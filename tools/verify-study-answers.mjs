@@ -149,9 +149,9 @@ test('Study Answers pairs reasons by option identity in display order and render
   for (const heading of ['Correct Answer', 'Why Other Options Are Incorrect', 'Real-World Example', 'Exam Tip']) {
     assert.equal(both.split(heading).length - 1, 1, heading);
   }
-  const ordered = ['Correct Answer', '>C</span>', 'Data Processor', 'ผู้ประมวลผลข้อมูล', 'Correct EN reasoning', 'เหตุผลที่ถูกต้อง',
-    'Why Other Options Are Incorrect', 'Choice A', 'ตัวเลือก A', 'Reason A EN', 'เหตุผล A',
-    'Choice B', 'ตัวเลือก B', 'Reason B EN', 'Choice D', 'ตัวเลือก D', 'Reason D EN', 'เหตุผล D', 'Example EN', 'ตัวอย่าง', 'เคล็ดลับ'];
+  const ordered = ['Correct Answer', '>C</span>', 'Data Processor', 'Correct EN reasoning', 'ผู้ประมวลผลข้อมูล', 'เหตุผลที่ถูกต้อง',
+    'Why Other Options Are Incorrect', 'Choice A', 'Reason A EN', 'ตัวเลือก A', 'เหตุผล A',
+    'Choice B', 'Reason B EN', 'ตัวเลือก B', 'Choice D', 'Reason D EN', 'ตัวเลือก D', 'เหตุผล D', 'Example EN', 'ตัวอย่าง', 'เคล็ดลับ'];
   let cursor = 0;
   for (const part of ordered) {
     const at = both.indexOf(part, cursor);
@@ -160,6 +160,7 @@ test('Study Answers pairs reasons by option identity in display order and render
   }
   assert.doesNotMatch(both, /exp-lang-block/);
   assert.equal(both.split('Reason B EN').length - 1, 1);
+  assert.match(both, /class="study-explanation-language" lang="th">\s*<div class="study-explanation-label">ตัวเลือก B<\/div>\s*<\/div>/);
   const en = explanation('en');
   assert.match(en, /Reason A EN/);
   assert.doesNotMatch(en, /เหตุผล|ตัวอย่าง|เคล็ดลับ|Exam Tip/);

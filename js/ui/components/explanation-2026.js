@@ -229,13 +229,24 @@ function studyLanguagePair(en, th, lang, render) {
   ].join('');
 }
 
-function studyReason(en, th, lang) {
-  return studyLanguagePair(en, th, lang, (text, code) =>
-    `<p class="study-explanation-text" lang="${code}">${escapeHtml(text)}</p>`);
+function studyLanguageGroup(label, reasoning, code) {
+  const title = hasStudyText(label) ? `<div class="study-explanation-label">${escapeHtml(label)}</div>` : '';
+  const body = hasStudyText(reasoning) ? `<p class="study-explanation-text">${escapeHtml(reasoning)}</p>` : '';
+  return title || body ? `
+    <div class="study-explanation-language" lang="${code}">
+      ${title}${body}
+    </div>` : '';
+}
+
+function studyOptionContent(enLabel, thLabel, enReason, thReason, lang) {
+  return [
+    lang !== 'th' ? studyLanguageGroup(enLabel, enReason, 'en') : '',
+    lang !== 'en' ? studyLanguageGroup(thLabel, thReason, 'th') : ''
+  ].join('');
 }
 
 function studyOptionalSection(title, detail, lang) {
-  const reasoning = studyReason(detail?.en, detail?.th, lang);
+  const reasoning = studyOptionContent(null, null, detail?.en, detail?.th, lang);
   return reasoning ? `
     <section class="exp-section">
       <h3 class="exp-section-title">${title}</h3>
@@ -243,13 +254,7 @@ function studyOptionalSection(title, detail, lang) {
     </section>` : '';
 }
 
-function studyOptionLabels(en, th, lang) {
-  const labels = studyLanguagePair(en, th, lang, (text, code) =>
-    `<span lang="${code}">${escapeHtml(text)}</span>`);
-  return labels ? `<div class="study-explanation-labels">${labels}</div>` : '';
-}
-
-/** Pairs each Study Answers explanation with its translation within the same semantic section. */
+/** Groups each option's label and reasoning by language across ISC2 CC 2026 explanations. */
 export function renderStudyExplanation2026Content(question, lang) {
   const detail = question.explanation_detail;
   const wrapper = `study-explanation${lang === 'both' ? ' study-explanation-both' : ''}`;
@@ -261,8 +266,9 @@ export function renderStudyExplanation2026Content(question, lang) {
 
   const { options, options_th: optionsTh, correct_idx: correctIndex } = question;
   const correctLetter = LETTERS[correctIndex];
-  const correctLabels = studyOptionLabels(options[correctIndex], optionsTh?.[correctIndex], lang);
-  const correctReasoning = studyReason(detail.correct.en, detail.correct.th, lang);
+  const correctContent = studyOptionContent(
+    options[correctIndex], optionsTh?.[correctIndex], detail.correct.en, detail.correct.th, lang
+  );
 
   // The bank identifies an incorrect reason by letter, with an explicit index as a fallback.
   const incorrectByOption = new Map();
@@ -274,15 +280,14 @@ export function renderStudyExplanation2026Content(question, lang) {
   }
   const incorrect = options.map((option, index) => {
     const item = incorrectByOption.get(index);
-    const reasoning = studyReason(item?.text_en, item?.text_th, lang);
-    if (!reasoning) return '';
-    const labels = studyOptionLabels(option, optionsTh?.[index], lang);
+    if (!item) return '';
+    const content = studyOptionContent(option, optionsTh?.[index], item.text_en, item.text_th, lang);
+    if (!content) return '';
     return `
       <div class="exp-incorrect-item study-explanation-row" data-study-option="${LETTERS[index]}" role="listitem">
         <span class="option-letter">${LETTERS[index]}</span>
         <div class="option-content">
-          ${labels}
-          <div class="exp-incorrect-body">${reasoning}</div>
+          ${content}
         </div>
       </div>`;
   }).join('');
@@ -297,10 +302,7 @@ export function renderStudyExplanation2026Content(question, lang) {
         <div class="study-explanation-options">
           <div class="study-explanation-row study-explanation-correct-row">
             <span class="option-letter">${correctLetter}</span>
-            <div class="option-content">
-              ${correctLabels}
-              ${correctReasoning ? `<div class="exp-section-body">${correctReasoning}</div>` : ''}
-            </div>
+            ${correctContent ? `<div class="option-content">${correctContent}</div>` : ''}
           </div>
         </div>
       </section>

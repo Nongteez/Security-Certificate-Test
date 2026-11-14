@@ -209,14 +209,20 @@ test('next-bank Practice and Review pair bilingual explanations for the current 
   assert.doesNotMatch(practice, /exp-lang-block|Correct Answer: Option/);
 
   const question = loadedNextBank[0];
-  const correct = question.explanation_detail.correct;
-  const content = [question.options[1], question.options_th[1], correct.en, correct.th];
-  let previous = -1;
-  for (const text of content) {
-    const position = practice.indexOf(escapeHtml(text), previous + 1);
-    assert.ok(position > previous, 'Correct answer labels and reasoning are paired in EN/TH order');
-    previous = position;
+  function assertGroupedAnswer(html, q) {
+    const correct = q.explanation_detail.correct;
+    const index = q.correct_idx;
+    const content = [q.options[index], correct.en, q.options_th[index], correct.th];
+    const section = html.split('Why Other Options Are Incorrect')[0];
+    let cursor = 0;
+    for (const text of content) {
+      const escaped = escapeHtml(text);
+      const position = section.indexOf(escaped, cursor);
+      assert.ok(position >= cursor, 'Each language label is followed by reasoning in that language');
+      cursor = position + escaped.length;
+    }
   }
+  assertGroupedAnswer(practice, question);
 
   // Now record answer for question 1 and finish quiz to test Review Screen
   engine.recordAnswer({ questionIndex: 1, selectedIndex: (loadedNextBank[1].correct_idx + 1) % 4 }); // wrong answer
@@ -241,9 +247,16 @@ test('next-bank Practice and Review pair bilingual explanations for the current 
   assert.equal(badge?.[1], letter);
   assert.equal(review.split('Why Other Options Are Incorrect').length - 1, 1);
   assert.doesNotMatch(review, /exp-lang-block|Correct Answer: Option/);
-  const correctEn = escapeHtml(missed.explanation_detail.correct.en);
-  const correctTh = escapeHtml(missed.explanation_detail.correct.th);
-  assert.ok(review.indexOf(correctEn) >= 0 && review.indexOf(correctTh) > review.indexOf(correctEn));
+  assertGroupedAnswer(review, missed);
+  assert.doesNotMatch(review, /<hr\b|explanation-divider/);
+
+  engine.startQuizSession({ mode: 'exam', questions: loadedNextBank.slice(0, 2) });
+  engine.recordAnswer({ questionIndex: 0, selectedIndex: (question.correct_idx + 1) % question.options.length });
+  renderQuizScreen(dummyContainer, () => {});
+  assert.doesNotMatch(dummyContainer.innerHTML, /quiz-explanation-box|study-explanation-language/);
+  engine.finishQuizSession();
+  renderReviewWrongScreen(dummyReviewContainer, () => {});
+  assertGroupedAnswer(dummyReviewContainer.innerHTML.split('id="review-explanation-title"')[1], question);
   const incorrectLetters = [...review.matchAll(/data-study-option="([A-D])"/g)].map(([, option]) => option);
   assert.deepEqual(incorrectLetters, ['A', 'B', 'C', 'D'].filter(option => option !== letter));
 
