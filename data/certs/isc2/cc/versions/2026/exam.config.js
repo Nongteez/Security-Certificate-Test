@@ -9,7 +9,7 @@ const config = {
   passingPercentage: 70,
   secondsPerQuestion: 90,
   defaultQuestionCount: 50,
-  totalQuestions: 583,
+  totalQuestions: 620,
   domains: [
     {
       id: 1,
@@ -41,8 +41,8 @@ const config = {
       },
       weight: 0.10,
       weightPercentage: 10,
-      questionCount: 65,
-      questionThCount: 65,
+      questionCount: 85,
+      questionThCount: 85,
       questionFile: "./questions/domain-2.js"
     },
     {
@@ -58,8 +58,8 @@ const config = {
       },
       weight: 0.22,
       weightPercentage: 22,
-      questionCount: 93,
-      questionThCount: 93,
+      questionCount: 110,
+      questionThCount: 110,
       questionFile: "./questions/domain-3.js"
     },
     {

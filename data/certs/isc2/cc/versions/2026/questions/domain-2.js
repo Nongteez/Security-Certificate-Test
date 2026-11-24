@@ -1,7 +1,7 @@
 /**
  * ISC2 Certified in Cybersecurity (CC) - 2026 Outline
  * Domain 2: BC / DR / Incident Response
- * Question Count: 65
+ * Question Count: 85
  */
 
 const questions = [
@@ -1434,6 +1434,446 @@ const questions = [
       "แจ้งเฉพาะผู้บริหารระดับสูงเท่านั้น"
     ],
     "explanation_th": "การทบทวนบทเรียนหลังเหตุการณ์ (Lessons Learned / Post-Incident Review) เป็นขั้นตอนสุดท้ายของกระบวนการตอบสนองเหตุการณ์ โดยทีมงานจะวิเคราะห์ว่าเกิดอะไรขึ้นและจะปรับปรุงการตอบสนองในอนาคตอย่างไร"
+  },
+  {
+    "id": 1084,
+    "dom": 2,
+    "question": "A financial organization's Business Impact Analysis (BIA) defines a Maximum Tolerable Downtime (MTD) of 8 hours and a Recovery Time Objective (RTO) of 5 hours for its payment platform. What is the maximum Work Recovery Time (WRT) available for verifying data integrity and resuming normal business operations without exceeding MTD?",
+    "options": [
+      "5 hours",
+      "3 hours",
+      "8 hours",
+      "13 hours"
+    ],
+    "correct_idx": 1,
+    "explanation": "Maximum Tolerable Downtime (MTD) equals or exceeds the sum of Recovery Time Objective (RTO) and Work Recovery Time (WRT): RTO + WRT <= MTD. With an MTD of 8 hours and an RTO of 5 hours, at most 3 hours remain for WRT.",
+    "short_explanation_en": "Maximum Tolerable Downtime (MTD) equals or exceeds the sum of Recovery Time Objective (RTO) and Work Recovery Time (WRT): RTO + WRT <= MTD. With an MTD of 8 hours and an RTO of 5 hours, at most 3 hours remain for WRT.",
+    "question_th": "การวิเคราะห์ผลกระทบทางธุรกิจ (BIA) ขององค์กรการเงินกำหนดระยะเวลาหยุดชะงักสูงสุดที่ยอมรับได้ (MTD) ไว้ที่ 8 ชั่วโมง และเป้าหมายระยะเวลาการกู้คืนระบบ (RTO) ไว้ที่ 5 ชั่วโมงสำหรับแพลตฟอร์มการชำระเงิน ระยะเวลาการกู้คืนงาน (WRT) สูงสุดที่เหลือสำหรับตรวจสอบความถูกต้องของข้อมูลและกลับมาดำเนินงานตามปกติโดยไม่เกิน MTD คือเท่าใด?",
+    "options_th": [
+      "5 ชั่วโมง",
+      "3 ชั่วโมง",
+      "8 ชั่วโมง",
+      "13 ชั่วโมง"
+    ],
+    "explanation_th": "MTD ต้องมีค่ามากกว่าหรือเท่ากับผลรวมของ RTO และ WRT (RTO + WRT <= MTD) เมื่อ MTD คือ 8 ชั่วโมง และ RTO คือ 5 ชั่วโมง จึงเหลือเวลาสำหรับ WRT ได้สูงสุดไม่เกิน 3 ชั่วโมง"
+  },
+  {
+    "id": 1085,
+    "dom": 2,
+    "question": "A data center manager is comparing two enterprise storage arrays. Model A advertises a significantly higher Mean Time Between Failures (MTBF) than Model B. What does a higher MTBF specifically indicate?",
+    "options": [
+      "Model A takes less time to repair once a hardware fault occurs",
+      "Model A requires fewer backup copies to meet the RPO",
+      "Model A is expected to operate longer on average before experiencing a failure",
+      "Model A automatically fails over to a secondary site during an outage"
+    ],
+    "correct_idx": 2,
+    "explanation": "Mean Time Between Failures (MTBF) measures expected reliability — the average operating time between system failures. A higher MTBF indicates greater reliability, whereas repair speed is measured by Mean Time to Repair (MTTR).",
+    "short_explanation_en": "Mean Time Between Failures (MTBF) measures expected reliability — the average operating time between system failures. A higher MTBF indicates greater reliability, whereas repair speed is measured by Mean Time to Repair (MTTR).",
+    "question_th": "ผู้จัดการศูนย์ข้อมูลกำลังเปรียบเทียบอุปกรณ์จัดเก็บข้อมูลระดับองค์กร 2 รุ่น โดยรุ่น A มีค่า Mean Time Between Failures (MTBF) สูงกว่ารุ่น B อย่างมาก ค่า MTBF ที่สูงกว่าบ่งชี้ถึงสิ่งใดโดยเฉพาะ?",
+    "options_th": [
+      "รุ่น A ใช้เวลาซ่อมแซมน้อยกว่าเมื่อเกิดความขัดข้องของฮาร์ดแวร์",
+      "รุ่น A ต้องการชุดสำรองข้อมูลน้อยกว่าเพื่อให้ได้ตามค่า RPO",
+      "รุ่น A คาดว่าจะทำงานต่อเนื่องได้นานกว่าโดยเฉลี่ยก่อนที่จะเกิดความขัดข้อง",
+      "รุ่น A สามารถสลับการทำงานไปยังศูนย์สำรองได้โดยอัตโนมัติเมื่อระบบล่ม"
+    ],
+    "explanation_th": "MTBF (Mean Time Between Failures) เป็นตัวชี้วัดความน่าเชื่อถือของอุปกรณ์ โดยระบุระยะเวลาการทำงานเฉลี่ยก่อนเกิดความขัดข้อง ค่า MTBF ยิ่งสูงหมายถึงอุปกรณ์ยิ่งมีความทนทานและเสถียรสูง ส่วนความเร็วในการซ่อมแซมวัดด้วย MTTR"
+  },
+  {
+    "id": 1086,
+    "dom": 2,
+    "question": "An e-commerce company deploys clustered web servers, redundant database nodes, and dual power supplies, but routes all production traffic through a single core network switch. What availability risk does this core switch represent?",
+    "options": [
+      "A Single Point of Failure (SPOF)",
+      "A Warm Site dependency",
+      "A Recovery Point Objective violation",
+      "A Separation of Duties conflict"
+    ],
+    "correct_idx": 0,
+    "explanation": "A Single Point of Failure (SPOF) is any single component whose failure causes the entire system or service to stop working. Even with redundant servers and power, one non-redundant core switch creates a SPOF.",
+    "short_explanation_en": "A Single Point of Failure (SPOF) is any single component whose failure causes the entire system or service to stop working. Even with redundant servers and power, one non-redundant core switch creates a SPOF.",
+    "question_th": "บริษัทอีคอมเมิร์ซติดตั้งเว็บเซิร์ฟเวอร์แบบคลัสเตอร์ ฐานข้อมูลสำรอง และแหล่งจ่ายไฟคู่ แต่ส่งทราฟฟิกการใช้งานจริงทั้งหมดผ่านคอร์สวิตช์เครือข่ายเพียงตัวเดียว คอร์สวิตช์ตัวนี้ก่อให้เกิดความเสี่ยงด้านความพร้อมใช้งานในลักษณะใด?",
+    "options_th": [
+      "จุดล้มเหลวเพียงจุดเดียว (Single Point of Failure - SPOF)",
+      "การพึ่งพาศูนย์สำรองแบบ Warm Site",
+      "การละเมิดเป้าหมายจุดกู้คืนข้อมูล (RPO)",
+      "ความขัดแย้งด้านการแบ่งแยกหน้าที่ (Separation of Duties)"
+    ],
+    "explanation_th": "Single Point of Failure (SPOF) คือองค์ประกอบใดก็ตามที่ไม่มีระบบสำรองรองรับ ซึ่งหากเกิดความเสียหายเพียงจุดเดียวจะทำให้ระบบหรือบริการทั้งหมดหยุดชะงัก แม้ส่วนอื่นจะมีระบบสำรองแล้วก็ตาม"
+  },
+  {
+    "id": 1087,
+    "dom": 2,
+    "question": "An organization recently acquired a regional competitor and migrated its core ERP system from an on-premises data center to a cloud provider. What should the organization do regarding its Business Continuity Plan (BCP) and Disaster Recovery Plan (DRP)?",
+    "options": [
+      "Wait until the next annual audit cycle before modifying either plan",
+      "Archive both plans because cloud providers handle all BC and DR responsibilities",
+      "Keep the existing plans unchanged to preserve historical test baselines",
+      "Review, update, and retest both plans to reflect the new business processes and IT architecture"
+    ],
+    "correct_idx": 3,
+    "explanation": "BCP and DRP documents are living plans that must be reviewed, updated, and retested whenever major organizational changes (such as mergers or acquisitions) or significant IT architecture changes occur.",
+    "short_explanation_en": "BCP and DRP documents are living plans that must be reviewed, updated, and retested whenever major organizational changes (such as mergers or acquisitions) or significant IT architecture changes occur.",
+    "question_th": "องค์กรเพิ่งเข้าซื้อกิจการของคู่แข่งระดับภูมิภาคและย้ายระบบ ERP หลักจากศูนย์ข้อมูลภายในองค์กรไปยังผู้ให้บริการคลาวด์ องค์กรควรดำเนินการอย่างไรกับแผนความต่อเนื่องทางธุรกิจ (BCP) และแผนกู้คืนจากภัยพิบัติ (DRP)?",
+    "options_th": [
+      "รอจนถึงรอบการตรวจสอบประจำปีครั้งถัดไปจึงค่อยแก้ไขแผนทั้งสอง",
+      "ยกเลิกแผนทั้งสองเพราะผู้ให้บริการคลาวด์รับผิดชอบงาน BC และ DR ทั้งหมดแทนแล้ว",
+      "คงแผนเดิมไว้ไม่เปลี่ยนแปลงเพื่อรักษาข้อมูลอ้างอิงจากการทดสอบในอดีต",
+      "ทบทวน ปรับปรุง และทดสอบแผนทั้งสองใหม่ให้สอดคล้องกับกระบวนการธุรกิจและสถาปัตยกรรมไอทีใหม่"
+    ],
+    "explanation_th": "BCP และ DRP เป็นแผนที่ต้องปรับปรุงให้ทันสมัยอยู่เสมอ โดยเฉพาะเมื่อเกิดการเปลี่ยนแปลงสำคัญในองค์กร เช่น การควบรวมกิจการ หรือการเปลี่ยนแปลงสถาปัตยกรรมระบบไอที เช่น การย้ายขึ้นคลาวด์ เพื่อให้แผนสามารถใช้งานได้จริงเมื่อเกิดเหตุ"
+  },
+  {
+    "id": 1088,
+    "dom": 2,
+    "question": "Two manufacturing firms located in the same industrial park sign a mutual aid (reciprocal) agreement to share each other's data center space in the event of a disaster. What is a MAJOR limitation of this strategy?",
+    "options": [
+      "It always requires purchasing duplicate mainframe hardware in advance",
+      "A regional disaster such as a flood or power grid outage could impact both organizations simultaneously",
+      "It eliminates the need for regular data backups at either facility",
+      "It is strictly prohibited by international business continuity standards"
+    ],
+    "correct_idx": 1,
+    "explanation": "A key drawback of a mutual aid (reciprocal) agreement between nearby organizations is that a regional disaster can affect both sites at the same time, and one partner may also lack sufficient spare capacity to support both businesses.",
+    "short_explanation_en": "A key drawback of a mutual aid (reciprocal) agreement between nearby organizations is that a regional disaster can affect both sites at the same time, and one partner may also lack sufficient spare capacity to support both businesses.",
+    "question_th": "บริษัทผลิตสินค้าสองแห่งที่ตั้งอยู่ในนิคมอุตสาหกรรมเดียวกันลงนามในข้อตกลงช่วยเหลือซึ่งกันและกัน (Mutual Aid / Reciprocal Agreement) เพื่อใช้พื้นที่ศูนย์ข้อมูลร่วมกันหากเกิดภัยพิบัติ ข้อจำกัดสำคัญของกลยุทธ์นี้คืออะไร?",
+    "options_th": [
+      "จำเป็นต้องซื้อฮาร์ดแวร์เมนเฟรมสำรองซ้ำซ้อนล่วงหน้าเสมอ",
+      "ภัยพิบัติระดับภูมิภาค เช่น น้ำท่วมหรือไฟฟ้าดับเป็นวงกว้าง อาจส่งผลกระทบต่อทั้งสององค์กรพร้อมกัน",
+      "ทำให้ไม่จำเป็นต้องสำรองข้อมูลเป็นประจำที่ศูนย์ใดศูนย์หนึ่งอีกต่อไป",
+      "เป็นวิธีที่ถูกห้ามอย่างเด็ดขาดตามมาตรฐานความต่อเนื่องทางธุรกิจสากล"
+    ],
+    "explanation_th": "ข้อจำกัดสำคัญของข้อตกลง Mutual Aid (Reciprocal Agreement) ระหว่างองค์กรที่ตั้งอยู่ใกล้กันคือ หากเกิดภัยพิบัติในพื้นที่เดียวกัน เช่น น้ำท่วมหรือไฟดับ ทั้งสององค์กรจะได้รับผลกระทบพร้อมกัน ทำให้ไม่สามารถช่วยรองรับระบบให้อีกฝ่ายได้"
+  },
+  {
+    "id": 1089,
+    "dom": 2,
+    "question": "A small business with a strict budget and a tolerant RTO of two weeks leases an empty alternate facility equipped only with electrical power, HVAC, and basic network cabling, planning to purchase and install servers only if a disaster strikes. Which recovery site option is this?",
+    "options": [
+      "Hot site",
+      "Warm site",
+      "Cold site",
+      "Mirrored site"
+    ],
+    "correct_idx": 2,
+    "explanation": "A Cold site provides only the physical space and basic utilities (power, cooling, cabling) without pre-installed servers or data. It is the lowest-cost dedicated site option but has the longest recovery time.",
+    "short_explanation_en": "A Cold site provides only the physical space and basic utilities (power, cooling, cabling) without pre-installed servers or data. It is the lowest-cost dedicated site option but has the longest recovery time.",
+    "question_th": "ธุรกิจขนาดเล็กที่มีงบประมาณจำกัดและสามารถยอมรับ RTO ได้นานถึง 2 สัปดาห์ ได้เช่าสถานที่สำรองเปล่าที่มีเพียงระบบไฟฟ้า ระบบปรับอากาศ และสายสัญญาณพื้นฐาน โดยวางแผนจะจัดซื้อและติดตั้งเซิร์ฟเวอร์ก็ต่อเมื่อเกิดภัยพิบัติจริง ตัวเลือกไซต์กู้คืนแบบนี้เรียกว่าอะไร?",
+    "options_th": [
+      "Hot site",
+      "Warm site",
+      "Cold site",
+      "Mirrored site"
+    ],
+    "explanation_th": "Cold site คือศูนย์สำรองที่มีเพียงพื้นที่อาคารและสาธารณูปโภคพื้นฐาน (ไฟฟ้า ระบบทำความเย็น สายเครือข่าย) โดยยังไม่ได้ติดตั้งเซิร์ฟเวอร์หรือข้อมูลไว้ล่วงหน้า มีค่าใช้จ่ายต่ำที่สุดแต่ใช้เวลากู้คืนนานที่สุด"
+  },
+  {
+    "id": 1090,
+    "dom": 2,
+    "question": "A utility company needs self-contained recovery infrastructure housed in specialized trailers that can be transported directly to a storm-damaged service area when local buildings are unusable. Which alternate processing site option BEST fits this requirement?",
+    "options": [
+      "Mobile site",
+      "Cold site",
+      "Mutual aid site",
+      "Cloud archive tier"
+    ],
+    "correct_idx": 0,
+    "explanation": "A Mobile site is a portable, self-contained facility (often built inside trailers or shipping containers) equipped with power, climate control, and IT equipment that can be transported wherever needed during a disaster.",
+    "short_explanation_en": "A Mobile site is a portable, self-contained facility (often built inside trailers or shipping containers) equipped with power, climate control, and IT equipment that can be transported wherever needed during a disaster.",
+    "question_th": "บริษัทสาธารณูปโภคต้องการโครงสร้างพื้นฐานสำรองแบบครบวงจรที่ติดตั้งอยู่ในรถพ่วงเฉพาะทาง ซึ่งสามารถเคลื่อนย้ายไปยังพื้นที่ที่ได้รับความเสียหายจากพายุได้โดยตรงเมื่ออาคารในพื้นที่ใช้งานไม่ได้ ตัวเลือกสถานที่สำรองแบบใดเหมาะสมที่สุด?",
+    "options_th": [
+      "Mobile site",
+      "Cold site",
+      "Mutual aid site",
+      "Cloud archive tier"
+    ],
+    "explanation_th": "Mobile site คือศูนย์สำรองแบบเคลื่อนที่ได้ (มักอยู่ในรูปแบบรถพ่วงหรือตู้คอนเทนเนอร์เฉพาะทาง) ที่มีระบบไฟฟ้า ระบบปรับอากาศ และอุปกรณ์ไอทีพร้อมใช้งาน สามารถขนส่งไปยังพื้นที่เกิดเหตุได้ทันที"
+  },
+  {
+    "id": 1091,
+    "dom": 2,
+    "question": "Ransomware variants frequently search corporate networks to locate and encrypt online backup shares. Which backup architecture practice provides the STRONGEST protection against having all backups encrypted alongside production data?",
+    "options": [
+      "Storing backups on a second partition of the same production file server",
+      "Using the same domain administrator credentials for both production servers and backup storage",
+      "Running only incremental backups to a continuously mounted SMB network drive",
+      "Maintaining an offline (air-gapped) or immutable offsite copy following the 3-2-1 backup strategy"
+    ],
+    "correct_idx": 3,
+    "explanation": "The 3-2-1 backup strategy (3 copies, 2 different media types, 1 offsite) combined with offline (air-gapped) or immutable storage prevents ransomware on the corporate network from altering or encrypting the recovery copy.",
+    "short_explanation_en": "The 3-2-1 backup strategy (3 copies, 2 different media types, 1 offsite) combined with offline (air-gapped) or immutable storage prevents ransomware on the corporate network from altering or encrypting the recovery copy.",
+    "question_th": "มัลแวร์เรียกค่าไถ่ (Ransomware) มักค้นหาและเข้ารหัสโฟลเดอร์สำรองข้อมูลที่เชื่อมต่ออยู่บนเครือข่ายองค์กร แนวทางการออกแบบระบบสำรองข้อมูลข้อใดที่ช่วยป้องกันไม่ให้ข้อมูลสำรองทั้งหมดถูกเข้ารหัสไปพร้อมกับระบบหลักได้ดีที่สุด?",
+    "options_th": [
+      "เก็บข้อมูลสำรองไว้ในพาร์ติชันที่สองของไฟล์เซิร์ฟเวอร์หลักเครื่องเดียวกัน",
+      "ใช้บัญชีผู้ดูแลระบบโดเมนเดียวกันทั้งสำหรับเซิร์ฟเวอร์หลักและระบบจัดเก็บข้อมูลสำรอง",
+      "สำรองข้อมูลแบบ Incremental ลงบนไดรฟ์เครือข่าย SMB ที่เชื่อมต่ออยู่ตลอดเวลาเท่านั้น",
+      "เก็บรักษาสำเนาข้อมูลนอกสถานที่แบบออฟไลน์ (Air-gapped) หรือแบบแก้ไขไม่ได้ (Immutable) ตามกฎ 3-2-1"
+    ],
+    "explanation_th": "การสำรองข้อมูลตามกฎ 3-2-1 (อย่างน้อย 3 สำเนา บนสื่อ 2 ประเภท และเก็บนอกสถานที่อย่างน้อย 1 ชุด) ร่วมกับการแยกออฟไลน์ (Air-gapped) หรือตั้งค่าเป็น Immutable ทำให้แรนซัมแวร์บนเครือข่ายไม่สามารถแก้ไขหรือเข้ารหัสข้อมูลสำรองได้"
+  },
+  {
+    "id": 1092,
+    "dom": 2,
+    "question": "An organization performs a full backup every Sunday night. If a critical server fails on Friday morning, why is restoring from differential backups generally faster than restoring from incremental backups?",
+    "options": [
+      "Differential backups never require restoring Sunday's full backup",
+      "Differential restoration requires only Sunday's full backup plus Thursday's single differential backup, whereas incremental requires Sunday's full backup plus every daily backup from Monday through Thursday",
+      "Differential backups compress data at a much higher ratio than incremental backups",
+      "Incremental backups cannot be used to restore operating system files"
+    ],
+    "correct_idx": 1,
+    "explanation": "A differential backup captures all changes since the last full backup, so recovery always needs just two sets (last full + latest differential). Incremental backups capture only changes since the previous backup of any type, so every daily incremental set since the last full backup must be restored in order.",
+    "short_explanation_en": "A differential backup captures all changes since the last full backup, so recovery always needs just two sets (last full + latest differential). Incremental backups capture only changes since the previous backup of any type, so every daily incremental set since the last full backup must be restored in order.",
+    "question_th": "องค์กรทำการสำรองข้อมูลแบบ Full Backup ทุกคืนวันอาทิตย์ หากเซิร์ฟเวอร์หลักเกิดเสียหายในเช้าวันศุกร์ เหตุใดการกู้คืนข้อมูลจาก Differential Backup จึงมักทำได้เร็วกว่า Incremental Backup?",
+    "options_th": [
+      "Differential Backup ไม่จำเป็นต้องใช้ข้อมูล Full Backup ของวันอาทิตย์ในการกู้คืน",
+      "การกู้คืนแบบ Differential ใช้เพียง Full Backup วันอาทิตย์รวมกับ Differential วันพฤหัสบดีชุดเดียว ขณะที่แบบ Incremental ต้องกู้คืน Full Backup วันอาทิตย์ตามด้วยชุดสำรองทุกวันตั้งแต่วันจันทร์ถึงวันพฤหัสบดี",
+      "Differential Backup บีบอัดข้อมูลได้ในอัตราส่วนที่สูงกว่า Incremental Backup มาก",
+      "Incremental Backup ไม่สามารถใช้กู้คืนไฟล์ระบบปฏิบัติการได้"
+    ],
+    "explanation_th": "Differential Backup บันทึกการเปลี่ยนแปลงทั้งหมดนับจาก Full Backup ล่าสุด จึงใช้เพียง 2 ชุดในการกู้คืน (Full ล่าสุด + Differential ล่าสุด) ส่วน Incremental Backup เก็บเฉพาะส่วนที่เปลี่ยนจากรอบก่อนหน้า ทำให้ต้องไล่กู้คืนครบทุกวันตามลำดับ"
+  },
+  {
+    "id": 1093,
+    "dom": 2,
+    "question": "After a severe flood forced an organization to operate from its secondary recovery site for four days, the primary data center has been repaired, secured, and verified. What is the controlled process of returning operations from the alternate site back to the primary site called?",
+    "options": [
+      "Failover",
+      "Containment",
+      "Failback",
+      "Load balancing"
+    ],
+    "correct_idx": 2,
+    "explanation": "Failover shifts operations from the primary site to the recovery site during a disruption, whereas failback is the planned, controlled process of transitioning operations back to the restored primary facility once it is ready.",
+    "short_explanation_en": "Failover shifts operations from the primary site to the recovery site during a disruption, whereas failback is the planned, controlled process of transitioning operations back to the restored primary facility once it is ready.",
+    "question_th": "หลังจากเหตุอุทกภัยรุนแรงทำให้องค์กรต้องสลับการทำงานไปยังศูนย์สำรองเป็นเวลา 4 วัน ขณะนี้ศูนย์ข้อมูลหลักได้รับการซ่อมแซม รักษาความปลอดภัย และตรวจสอบเรียบร้อยแล้ว กระบวนการย้ายการทำงานจากศูนย์สำรองกลับไปยังศูนย์ข้อมูลหลักอย่างเป็นระบบเรียกว่าอะไร?",
+    "options_th": [
+      "Failover",
+      "Containment",
+      "Failback",
+      "Load balancing"
+    ],
+    "explanation_th": "Failover คือการสลับระบบจากศูนย์หลักไปยังศูนย์สำรองเมื่อเกิดเหตุขัดข้อง ส่วน Failback คือกระบวนการวางแผนและย้ายการดำเนินงานจากศูนย์สำรองกลับคืนสู่ศูนย์ข้อมูลหลักเมื่อศูนย์หลักพร้อมใช้งานแล้ว"
+  },
+  {
+    "id": 1094,
+    "dom": 2,
+    "question": "As the first, least disruptive step in validating a Disaster Recovery Plan, copies of the plan are distributed to department managers to review individually and confirm that contact lists, inventories, and responsibilities are accurate. Which type of DR test is this?",
+    "options": [
+      "Checklist review",
+      "Parallel test",
+      "Full-interruption test",
+      "Live simulation test"
+    ],
+    "correct_idx": 0,
+    "explanation": "A checklist review (read-through) is the simplest, lowest-risk DR testing method in which stakeholders independently review copies of the plan to check for completeness, accuracy, and up-to-date details.",
+    "short_explanation_en": "A checklist review (read-through) is the simplest, lowest-risk DR testing method in which stakeholders independently review copies of the plan to check for completeness, accuracy, and up-to-date details.",
+    "question_th": "ในขั้นตอนแรกของการตรวจสอบแผน DR ที่ก่อให้เกิดผลกระทบน้อยที่สุด มีการแจกจ่ายสำเนาแผนให้ผู้จัดการแต่ละแผนกนำไปตรวจสอบด้วยตนเองเพื่อยืนยันความถูกต้องของรายชื่อผู้ติดต่อ รายการอุปกรณ์ และความรับผิดชอบ การทดสอบแผน DR ประเภทนี้เรียกว่าอะไร?",
+    "options_th": [
+      "Checklist review",
+      "Parallel test",
+      "Full-interruption test",
+      "Live simulation test"
+    ],
+    "explanation_th": "Checklist review (การทบทวนตามรายการตรวจสอบ) เป็นวิธีทดสอบแผน DR ที่เรียบง่ายและมีความเสี่ยงต่ำที่สุด โดยให้ผู้เกี่ยวข้องแต่ละฝ่ายตรวจสอบความครบถ้วนและความเป็นปัจจุบันของข้อมูลในแผน"
+  },
+  {
+    "id": 1095,
+    "dom": 2,
+    "question": "An organization wants to validate that its alternate DR site can actively process real business transactions while keeping the primary production facility running normally to avoid customer downtime. Which DR test type achieves this?",
+    "options": [
+      "Checklist review",
+      "Tabletop walkthrough",
+      "Full-interruption test",
+      "Parallel test"
+    ],
+    "correct_idx": 3,
+    "explanation": "A Parallel test activates and runs recovery systems at the alternate site alongside the live primary systems, allowing teams to compare processing results without interrupting actual production operations.",
+    "short_explanation_en": "A Parallel test activates and runs recovery systems at the alternate site alongside the live primary systems, allowing teams to compare processing results without interrupting actual production operations.",
+    "question_th": "องค์กรต้องการพิสูจน์ว่าศูนย์สำรอง DR สามารถประมวลผลธุรกรรมทางธุรกิจจริงได้ โดยยังคงให้ศูนย์หลักทำงานตามปกติเพื่อไม่ให้ลูกค้าได้รับผลกระทบจากการหยุดชะงัก การทดสอบแผน DR ประเภทใดตอบโจทย์นี้?",
+    "options_th": [
+      "Checklist review",
+      "Tabletop walkthrough",
+      "Full-interruption test",
+      "Parallel test"
+    ],
+    "explanation_th": "Parallel test (การทดสอบแบบคู่ขนาน) คือการเปิดใช้งานระบบที่ศูนย์สำรองเพื่อประมวลผลจริงควบคู่ไปกับระบบหลักที่ยังทำงานอยู่ ทำให้เปรียบเทียบผลลัพธ์และยืนยันความพร้อมได้โดยไม่หยุดระบบการผลิตหลัก"
+  },
+  {
+    "id": 1096,
+    "dom": 2,
+    "question": "Why do most organizations treat a full-interruption disaster recovery test with extreme caution and conduct it rarely?",
+    "options": [
+      "It only checks paper documentation and cannot test technical systems",
+      "It shuts down primary production operations completely, creating significant risk of unplanned business outage if recovery fails",
+      "It cannot be performed unless a real natural disaster has occurred",
+      "It requires permanently deleting production backups before starting"
+    ],
+    "correct_idx": 1,
+    "explanation": "A full-interruption test intentionally stops primary production systems and shifts all live processing to the DR site. Although it is the most realistic test, any flaw in recovery procedures can cause an actual business outage.",
+    "short_explanation_en": "A full-interruption test intentionally stops primary production systems and shifts all live processing to the DR site. Although it is the most realistic test, any flaw in recovery procedures can cause an actual business outage.",
+    "question_th": "เหตุใดองค์กรส่วนใหญ่จึงระมัดระวังอย่างมากและไม่ค่อยดำเนินการทดสอบแผนกู้คืนแบบ Full-Interruption Test?",
+    "options_th": [
+      "เพราะเป็นการตรวจเอกสารเท่านั้น ไม่สามารถทดสอบระบบทางเทคนิคได้",
+      "เพราะต้องปิดการทำงานของระบบการผลิตหลักทั้งหมด ทำให้มีความเสี่ยงสูงที่จะเกิดเหตุระบบล่มจริงหากการกู้คืนไม่สำเร็จ",
+      "เพราะไม่สามารถทำได้หากไม่เกิดภัยพิบัติทางธรรมชาติขึ้นจริง",
+      "เพราะต้องลบข้อมูลสำรองของระบบหลักออกอย่างถาวรก่อนเริ่มทดสอบ"
+    ],
+    "explanation_th": "Full-Interruption Test คือการหยุดการทำงานของระบบหลักจริงแล้วสลับภาระงานทั้งหมดไปยังศูนย์สำรอง แม้จะเป็นการทดสอบที่ใกล้เคียงสถานการณ์จริงที่สุด แต่หากมีข้อผิดพลาดจะส่งผลกระทบต่อธุรกิจโดยตรงทันที"
+  },
+  {
+    "id": 1097,
+    "dom": 2,
+    "question": "A Security Operations Center (SOC) logs thousands of normal user logins and routine firewall blocks each hour, while one investigation uncovers unauthorized exfiltration of payroll files. How are these distinguished in incident response terminology?",
+    "options": [
+      "Both are classified as breaches because they generate log entries",
+      "Routine logs are disasters, whereas data exfiltration is an event",
+      "Observable occurrences are events, whereas an occurrence that violates security policy or threatens CIA is a security incident",
+      "Routine logs are incidents, whereas confirmed attacks are vulnerabilities"
+    ],
+    "correct_idx": 2,
+    "explanation": "An event is any observable occurrence in a system or network (such as a login or firewall log). A security incident is an adverse event — or imminent threat — that violates security policy or compromises confidentiality, integrity, or availability.",
+    "short_explanation_en": "An event is any observable occurrence in a system or network (such as a login or firewall log). A security incident is an adverse event — or imminent threat — that violates security policy or compromises confidentiality, integrity, or availability.",
+    "question_th": "ศูนย์ปฏิบัติการความปลอดภัย (SOC) บันทึกการเข้าสู่ระบบตามปกติและการบล็อกพอร์ตของไฟร์วอลล์หลายพันรายการต่อชั่วโมง ขณะที่การตรวจสอบหนึ่งพบการลักลอบนำไฟล์ข้อมูลเงินเดือนออกไปโดยไม่ได้รับอนุญาต คำศัพท์ด้าน Incident Response แยกความแตกต่างของทั้งสองกรณีนี้อย่างไร?",
+    "options_th": [
+      "ทั้งสองกรณีถือเป็น Breach เพราะมีการสร้างบันทึกเหตุการณ์เหมือนกัน",
+      "บันทึกปกติคือ Disaster ส่วนการขโมยข้อมูลคือ Event",
+      "เหตุการณ์ทั่วไปที่สังเกตได้ในระบบคือ Event ส่วนเหตุการณ์ที่ละเมิดนโยบายความปลอดภัยหรือกระทบ CIA คือ Security Incident",
+      "บันทึกปกติคือ Incident ส่วนการโจมตีที่ยืนยันแล้วคือ Vulnerability"
+    ],
+    "explanation_th": "Event คือเหตุการณ์ทั่วไปที่เกิดขึ้นและสังเกตได้ในระบบหรือเครือข่าย (เช่น การล็อกอินหรือการบันทึกของไฟร์วอลล์) ส่วน Security Incident คือเหตุการณ์ไม่พึงประสงค์ที่ละเมิดนโยบายความปลอดภัยหรือส่งผลกระทบต่อความลับ ความถูกต้อง หรือความพร้อมใช้งาน (CIA)"
+  },
+  {
+    "id": 1098,
+    "dom": 2,
+    "question": "During the Preparation phase of incident response, why should a team maintain a pre-assembled 'jump kit' and an out-of-band communication plan?",
+    "options": [
+      "To ensure responders have trusted tools and reliable communication channels even if corporate networks, email, or chat systems are compromised",
+      "To replace the need for documenting an Incident Response Plan",
+      "To allow employees to bypass access controls during routine maintenance",
+      "To automatically decrypt ransomware files without backups"
+    ],
+    "correct_idx": 0,
+    "explanation": "Attackers often monitor or disrupt compromised corporate networks and messaging tools. A prepared jump kit (clean forensic tools, contact sheets, cables) and out-of-band communications let the IRT respond securely without tipping off the adversary.",
+    "short_explanation_en": "Attackers often monitor or disrupt compromised corporate networks and messaging tools. A prepared jump kit (clean forensic tools, contact sheets, cables) and out-of-band communications let the IRT respond securely without tipping off the adversary.",
+    "question_th": "ในขั้นตอน Preparation ของการตอบสนองต่อเหตุการณ์ เหตุใดทีมตอบสนองจึงควรจัดเตรียมชุดอุปกรณ์ 'Jump Kit' และแผนการสื่อสารนอกช่องทางหลัก (Out-of-Band Communication) ไว้ล่วงหน้า?",
+    "options_th": [
+      "เพื่อให้ทีมงานมีเครื่องมือที่เชื่อถือได้และช่องทางสื่อสารที่ใช้งานได้แม้เครือข่าย อีเมล หรือระบบแชทขององค์กรถูกโจมตีหรือถูกดักฟัง",
+      "เพื่อใช้แทนการจัดทำเอกสารแผนตอบสนองต่อเหตุการณ์ (IRP)",
+      "เพื่อให้พนักงานข้ามการควบคุมการเข้าถึงระหว่างการบำรุงรักษาปกติ",
+      "เพื่อถอดรหัสไฟล์ที่ติด Ransomware โดยอัตโนมัติโดยไม่ต้องใช้ข้อมูลสำรอง"
+    ],
+    "explanation_th": "ผู้โจมตีอาจควบคุมหรือเฝ้าดูอีเมลและแชทภายในองค์กรได้ การเตรียม Jump Kit (เครื่องมือตรวจสอบที่สะอาด เอกสารติดต่อฉุกเฉิน) และช่องทางสื่อสารสำรองนอกเครือข่ายองค์กรช่วยให้ทีม IRT ประสานงานได้อย่างปลอดภัยและต่อเนื่อง"
+  },
+  {
+    "id": 1099,
+    "dom": 2,
+    "question": "An incident responder immediately isolates a malware-infected workstation onto a quarantine VLAN to halt lateral movement, and later removes the attacker's backdoor scripts and patches the exploited flaw before rebuilding the host. Which two incident response activities do these actions represent, respectively?",
+    "options": [
+      "Preparation and Recovery",
+      "Detection and Lessons Learned",
+      "Recovery and Identification",
+      "Containment and Eradication"
+    ],
+    "correct_idx": 3,
+    "explanation": "Isolating the infected host to stop further spread is Containment, while removing malicious artifacts, backdoors, and root vulnerabilities from the environment is Eradication.",
+    "short_explanation_en": "Isolating the infected host to stop further spread is Containment, while removing malicious artifacts, backdoors, and root vulnerabilities from the environment is Eradication.",
+    "question_th": "เจ้าหน้าที่ตอบสนองเหตุการณ์แยกเครื่องคอมพิวเตอร์ที่ติดมัลแวร์ไปยัง Quarantine VLAN ทันทีเพื่อหยุดการแพร่กระจาย จากนั้นจึงลบสคริปต์ Backdoor ของผู้โจมตีและอัปเดตแพตช์ช่องโหว่ที่ถูกใช้โจมตีก่อนสร้างระบบใหม่ การกระทำทั้งสองนี้ตรงกับขั้นตอนใดตามลำดับ?",
+    "options_th": [
+      "Preparation และ Recovery",
+      "Detection และ Lessons Learned",
+      "Recovery และ Identification",
+      "Containment และ Eradication"
+    ],
+    "explanation_th": "การแยกเครื่องติดเชื้อเพื่อหยุดการลุกลามคือ Containment (การควบคุมขอบเขต) ส่วนการกำจัดมัลแวร์ Backdoor และอุดช่องโหว่ที่เป็นต้นเหตุคือ Eradication (การกำจัดสาเหตุ)"
+  },
+  {
+    "id": 1100,
+    "dom": 2,
+    "question": "A forensic responder arrives at a live, compromised server to preserve digital evidence before taking it offline. Following the Order of Volatility, which evidence source should be collected FIRST?",
+    "options": [
+      "Archived backup tapes stored in an offsite vault",
+      "CPU registers, cache, and system RAM (memory)",
+      "Hard disk drive partitions and local log files",
+      "Printed configuration records in a binder"
+    ],
+    "correct_idx": 1,
+    "explanation": "The Order of Volatility dictates collecting the most fleeting evidence first — starting with CPU registers, cache, and RAM (which disappear immediately if power is lost) before moving to disk storage and archival media.",
+    "short_explanation_en": "The Order of Volatility dictates collecting the most fleeting evidence first — starting with CPU registers, cache, and RAM (which disappear immediately if power is lost) before moving to disk storage and archival media.",
+    "question_th": "เจ้าหน้าที่นิติวิทยาศาสตร์ดิจิทัลเข้าตรวจสอบเซิร์ฟเวอร์ที่ถูกบุกรุกซึ่งยังเปิดทำงานอยู่เพื่อเก็บพยานหลักฐานก่อนปิดเครื่อง ตามหลัก Order of Volatility ควรเก็บหลักฐานจากแหล่งใดเป็นอันดับแรก?",
+    "options_th": [
+      "เทปสำรองข้อมูลที่เก็บไว้ในตู้นิรภัยนอกสถานที่",
+      "รีจิสเตอร์ของ CPU, แคช และหน่วยความจำหลัก (RAM)",
+      "พาร์ติชันของฮาร์ดดิสก์และไฟล์บันทึกในเครื่อง",
+      "เอกสารการตั้งค่าระบบที่พิมพ์เก็บไว้ในแฟ้ม"
+    ],
+    "explanation_th": "หลัก Order of Volatility กำหนดให้เก็บข้อมูลที่สูญหายง่ายที่สุดก่อนเสมอ โดยเริ่มจาก CPU registers, cache และ RAM ซึ่งจะหายไปทันทีเมื่อปิดเครื่อง จากนั้นจึงค่อยเก็บข้อมูลในฮาร์ดดิสก์และสื่อสำรอง"
+  },
+  {
+    "id": 1101,
+    "dom": 2,
+    "question": "After confirming a breach involving customer personal data, why should the Incident Response Team coordinate with Legal Counsel and Public Relations before releasing external notifications?",
+    "options": [
+      "To delay reporting indefinitely until the incident is forgotten",
+      "To assign technical malware removal tasks to marketing staff",
+      "To satisfy statutory breach-notification requirements accurately while avoiding premature disclosures that could create legal liability or jeopardize an investigation",
+      "To replace technical containment with a press release"
+    ],
+    "correct_idx": 2,
+    "explanation": "Coordinating with Legal and Public Relations ensures external breach notifications meet regulatory deadlines and accuracy standards without compromising evidence, ongoing law enforcement actions, or legal standing.",
+    "short_explanation_en": "Coordinating with Legal and Public Relations ensures external breach notifications meet regulatory deadlines and accuracy standards without compromising evidence, ongoing law enforcement actions, or legal standing.",
+    "question_th": "หลังจากยืนยันว่าเกิดเหตุข้อมูลส่วนบุคคลของลูกค้ารั่วไหล เหตุใดทีม Incident Response จึงควรประสานงานกับฝ่ายกฎหมาย (Legal) และฝ่ายประชาสัมพันธ์ (PR) ก่อนเผยแพร่ประกาศแจ้งเตือนภายนอก?",
+    "options_th": [
+      "เพื่อยืดเวลาการรายงานออกไปอย่างไม่มีกำหนดจนกว่าเหตุการณ์จะถูกลืม",
+      "เพื่อมอบหมายงานลบมัลแวร์ทางเทคนิคให้ฝ่ายการตลาดดำเนินการ",
+      "เพื่อให้การแจ้งเหตุเป็นไปตามข้อกำหนดและกรอบเวลาของกฎหมายอย่างถูกต้อง โดยหลีกเลี่ยงการเปิดเผยข้อมูลก่อนเวลาอันควรซึ่งอาจก่อให้เกิดความรับผิดทางกฎหมายหรือกระทบการสืบสวน",
+      "เพื่อใช้แถลงการณ์ข่าวแทนขั้นตอนการควบคุมเหตุการณ์ทางเทคนิค"
+    ],
+    "explanation_th": "การประสานงานกับฝ่ายกฎหมายและฝ่ายประชาสัมพันธ์ช่วยให้องค์กรแจ้งเหตุละเมิดข้อมูลได้ถูกต้องตามกรอบเวลาและข้อบังคับทางกฎหมาย พร้อมควบคุมการสื่อสารไม่ให้กระทบต่อการสืบสวนหรือความรับผิดทางกฎหมาย"
+  },
+  {
+    "id": 1102,
+    "dom": 2,
+    "question": "During a severe facility outage, why does a Business Continuity Plan restore Tier-1 (mission-critical) business functions ahead of lower-priority support systems?",
+    "options": [
+      "Tier-1 functions have the shortest Maximum Tolerable Downtime (MTD) and their prolonged outage poses the greatest threat to organizational survival",
+      "Lower-priority systems cannot be restored from offsite backups",
+      "Tier-1 functions never depend on IT infrastructure or network connectivity",
+      "Regulatory standards prohibit restoring more than one system per week"
+    ],
+    "correct_idx": 0,
+    "explanation": "A BIA ranks business functions by criticality and MTD. Mission-critical (Tier-1) functions have the shortest MTD, so restoring them first minimizes financial, operational, and reputational damage to the organization.",
+    "short_explanation_en": "A BIA ranks business functions by criticality and MTD. Mission-critical (Tier-1) functions have the shortest MTD, so restoring them first minimizes financial, operational, and reputational damage to the organization.",
+    "question_th": "ในระหว่างที่สถานที่ทำงานหลักเกิดเหตุขัดข้องรุนแรง เหตุใดแผน Business Continuity จึงจัดลำดับให้กู้คืนกระบวนการธุรกิจระดับ Tier-1 (Mission-Critical) ก่อนระบบสนับสนุนที่มีความสำคัญรองลงมา?",
+    "options_th": [
+      "เพราะกระบวนการระดับ Tier-1 มีค่า MTD สั้นที่สุด หากหยุดชะงักนานจะส่งผลกระทบร้ายแรงที่สุดต่อความอยู่รอดขององค์กร",
+      "เพราะระบบที่มีความสำคัญรองลงมาไม่สามารถกู้คืนจากข้อมูลสำรองนอกสถานที่ได้",
+      "เพราะกระบวนการระดับ Tier-1 ไม่ต้องพึ่งพาโครงสร้างพื้นฐานไอทีหรือเครือข่าย",
+      "เพราะมาตรฐานข้อบังคับห้ามกู้คืนระบบมากกว่าหนึ่งระบบต่อสัปดาห์"
+    ],
+    "explanation_th": "การวิเคราะห์ BIA จะจัดลำดับความสำคัญของงานตามผลกระทบและค่า MTD กระบวนการระดับ Tier-1 มีค่า MTD สั้นที่สุด จึงต้องกู้คืนก่อนเพื่อลดความเสียหายทางการเงิน การดำเนินงาน และชื่อเสียงให้มากที่สุด"
+  },
+  {
+    "id": 1103,
+    "dom": 2,
+    "question": "During a post-incident review of a credential-theft breach, the team discovers that a legacy remote-access portal lacked multi-factor authentication (MFA) and updates both its security controls and IR playbooks. What is the PRIMARY goal of this root cause analysis?",
+    "options": [
+      "Assigning personal blame to the employee whose password was phished",
+      "Deleting incident logs to reduce storage expenses",
+      "Avoiding future incident response tabletop exercises",
+      "Identifying and eliminating underlying systemic weaknesses so similar incidents are prevented or handled more effectively in the future"
+    ],
+    "correct_idx": 3,
+    "explanation": "Root cause analysis during the post-incident (lessons learned) phase focuses on uncovering systemic gaps — not blaming individuals — so controls, monitoring, and playbooks can be strengthened against recurrence.",
+    "short_explanation_en": "Root cause analysis during the post-incident (lessons learned) phase focuses on uncovering systemic gaps — not blaming individuals — so controls, monitoring, and playbooks can be strengthened against recurrence.",
+    "question_th": "ในการทบทวนหลังเหตุการณ์การขโมยข้อมูลบัญชีผู้ใช้ ทีมงานพบว่าพอร์ทัลเข้าถึงระยะไกลรุ่นเก่ายังไม่ได้เปิดใช้ MFA จึงปรับปรุงทั้งมาตรการควบคุมความปลอดภัยและคู่มือรับมือเหตุการณ์ (IR Playbooks) เป้าหมายหลักของการวิเคราะห์สาเหตุรากเหง้า (Root Cause Analysis) นี้คืออะไร?",
+    "options_th": [
+      "เพื่อหาตัวบุคคลมารับผิดเป็นการส่วนตัวต่อพนักงานที่ถูกหลอกเอารหัสผ่าน",
+      "เพื่อลบไฟล์บันทึกเหตุการณ์ออกทั้งหมดช่วยประหยัดพื้นที่จัดเก็บ",
+      "เพื่อหลีกเลี่ยงการฝึกซ้อม Tabletop Exercise ในอนาคต",
+      "เพื่อระบุและแก้ไขจุดอ่อนเชิงระบบที่เป็นต้นตอ ช่วยป้องกันไม่ให้เกิดเหตุซ้ำหรือรับมือได้อย่างมีประสิทธิภาพมากขึ้นในอนาคต"
+    ],
+    "explanation_th": "Root Cause Analysis ในขั้นตอนหลังเหตุการณ์ (Lessons Learned) มีเป้าหมายเพื่อค้นหาและแก้ไขจุดอ่อนเชิงระบบ ไม่ใช่การกล่าวโทษบุคคล เพื่อให้องค์กรปรับปรุงมาตรการควบคุมและแผนรับมือให้แข็งแกร่งขึ้นในอนาคต"
   }
 ];
 

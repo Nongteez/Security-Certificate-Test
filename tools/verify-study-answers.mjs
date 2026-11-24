@@ -42,7 +42,7 @@ test('unsupported versions, empty selections and invalid domains fail safely', a
   await assert.rejects(createStudySelection(cert, 'next-bank', { selectedDomains: new Set() }));
   await assert.rejects(createStudySelection(cert, 'next-bank', { selectedDomains: new Set([99]) }));
   const questions = await createStudySelection(cert, 'next-bank', { selectedDomains: new Set([1]), questionCount: 9999 });
-  assert.equal(questions.length, 48);
+  assert.equal(questions.length, 98);
 });
 
 function container() {

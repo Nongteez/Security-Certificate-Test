@@ -1,7 +1,7 @@
 /**
  * ISC2 Certified in Cybersecurity (CC) - 2026 Outline
  * Domain 3: Access Controls Concepts
- * Question Count: 93
+ * Question Count: 110
  */
 
 const questions = [
@@ -2050,6 +2050,380 @@ const questions = [
       "การติดตามและบันทึกกิจกรรมของผู้ใช้เพื่อทบทวนในภายหลัง"
     ],
     "explanation_th": "Accounting (หรือ Auditing) ในโมเดล IAAA หมายถึงการบันทึกและติดตามกิจกรรมของผู้ใช้ในระบบ เพื่อให้สามารถตรวจสอบย้อนหลังได้ว่าใครทำอะไร เมื่อใด ซึ่งช่วยสนับสนุนการตรวจสอบความรับผิดชอบ (accountability) และการสืบสวนเหตุการณ์ด้านความปลอดภัย"
+  },
+  {
+    "id": 1104,
+    "dom": 3,
+    "question": "An unauthorized visitor carrying heavy boxes smiles and asks a badged employee to hold the secure office entrance open, and the employee politely lets them in without checking credentials. How is this BEST classified compared to tailgating?",
+    "options": [
+      "Tailgating, because an electronic badge reader was bypassed",
+      "Shoulder surfing, because visual observation was involved",
+      "Piggybacking, because the authorized employee knowingly consented to let the unauthorized person enter",
+      "Mantrap bypass, because two doors opened simultaneously"
+    ],
+    "correct_idx": 2,
+    "explanation": "Piggybacking occurs when an authorized person knowingly allows an unauthorized person to follow them through a secured door (often via social engineering or politeness), whereas tailgating happens without the authorized person's awareness or consent.",
+    "short_explanation_en": "Piggybacking occurs when an authorized person knowingly allows an unauthorized person to follow them through a secured door (often via social engineering or politeness), whereas tailgating happens without the authorized person's awareness or consent.",
+    "question_th": "บุคคลภายนอกที่ไม่ได้รับอนุญาตถือกล่องใบใหญ่ยิ้มและขอให้พนักงานที่มีบัตรผ่านช่วยเปิดประตูสำนักงานเขตควบคุมค้างไว้ และพนักงานก็ยอมเปิดให้ด้วยความสุภาพโดยไม่ตรวจบัตร กรณีนี้จัดเป็นรูปแบบใดเมื่อเทียบกับ Tailgating?",
+    "options_th": [
+      "Tailgating เพราะมีการข้ามเครื่องอ่านบัตรอิเล็กทรอนิกส์",
+      "Shoulder surfing เพราะมีการสังเกตการณ์ด้วยสายตา",
+      "Piggybacking เพราะพนักงานผู้มีสิทธิ์รับรู้และยินยอมให้บุคคลที่ไม่ได้รับอนุญาตเข้าไปด้วย",
+      "Mantrap bypass เพราะประตูสองบานเปิดพร้อมกัน"
+    ],
+    "explanation_th": "Piggybacking คือกรณีที่ผู้มีสิทธิ์รับรู้และยินยอมให้บุคคลที่ไม่ได้รับอนุญาตผ่านประตูควบคุมเข้าไปด้วย (มักเกิดจากความเกรงใจหรือ Social Engineering) ต่างจาก Tailgating ซึ่งผู้บุกรุกแอบตามเข้าไปโดยที่ผู้มีสิทธิ์ไม่รู้ตัว"
+  },
+  {
+    "id": 1105,
+    "dom": 3,
+    "question": "A financial institution secures an unoccupied archive vault containing sensitive backup media with an electronic lock (with separate life-safety compliance for personnel areas). If building power fails, the vault door must automatically remain locked to protect the assets inside. Which configuration is required?",
+    "options": [
+      "Fail-secure (fail-closed)",
+      "Fail-safe (fail-open)",
+      "Fail-soft",
+      "Fail-over"
+    ],
+    "correct_idx": 0,
+    "explanation": "A fail-secure (fail-closed) lock remains locked when electrical power is lost, prioritizing asset security over egress. By contrast, fail-safe (fail-open) unlocks on power loss to prioritize human life safety in occupied areas.",
+    "short_explanation_en": "A fail-secure (fail-closed) lock remains locked when electrical power is lost, prioritizing asset security over egress. By contrast, fail-safe (fail-open) unlocks on power loss to prioritize human life safety in occupied areas.",
+    "question_th": "สถาบันการเงินป้องกันห้องนิรภัยเก็บสื่อสำรองข้อมูลที่ไม่มีพนักงานประจำอยู่ด้วยระบบล็อกอิเล็กทรอนิกส์ (โดยพื้นที่ที่มีคนทำงานมีทางหนีไฟตามมาตรฐานความปลอดภัยแยกต่างหาก) หากไฟฟ้าในอาคารดับ ประตูห้องนิรภัยต้องยังคงล็อกอยู่โดยอัตโนมัติเพื่อปกป้องทรัพย์สินภายใน ควรเลือกรูปแบบการตั้งค่าใด?",
+    "options_th": [
+      "Fail-secure (fail-closed)",
+      "Fail-safe (fail-open)",
+      "Fail-soft",
+      "Fail-over"
+    ],
+    "explanation_th": "Fail-secure (fail-closed) ทำให้ประตูยังคงล็อกอยู่เมื่อไฟฟ้าดับเพื่อเน้นปกป้องทรัพย์สินภายใน ส่วน Fail-safe (fail-open) จะปลดล็อกเมื่อไฟฟ้าดับเพื่อเน้นความปลอดภัยต่อชีวิตมนุษย์ในพื้นที่ที่มีคนใช้งาน"
+  },
+  {
+    "id": 1106,
+    "dom": 3,
+    "question": "Why do enterprise data centers typically install clean-agent gaseous fire suppression systems (such as FM-200 or inert gases) instead of standard wet-pipe water sprinklers inside server rooms?",
+    "options": [
+      "Water sprinklers cannot extinguish electrical fires under any circumstances",
+      "Clean agents are always cheaper to purchase and refill than water",
+      "Clean agents eliminate the need for smoke detectors or fire alarms",
+      "Clean agents suppress fires without leaving conductive residue or causing water damage to sensitive electronic equipment"
+    ],
+    "correct_idx": 3,
+    "explanation": "Clean-agent gaseous fire suppression extinguishes fires rapidly while leaving no liquid or conductive residue, minimizing collateral damage to expensive servers and storage arrays.",
+    "short_explanation_en": "Clean-agent gaseous fire suppression extinguishes fires rapidly while leaving no liquid or conductive residue, minimizing collateral damage to expensive servers and storage arrays.",
+    "question_th": "เหตุใดศูนย์ข้อมูลระดับองค์กรจึงมักติดตั้งระบบดับเพลิงด้วยสารสะอาดแบบก๊าซ (Clean Agent เช่น FM-200 หรือก๊าซเฉื่อย) แทนระบบสปริงเกอร์น้ำแบบท่อเปียกทั่วไปภายในห้องเซิร์ฟเวอร์?",
+    "options_th": [
+      "สปริงเกอร์น้ำไม่สามารถดับไฟที่เกิดจากอุปกรณ์ไฟฟ้าได้ในทุกกรณี",
+      "ระบบสารสะอาดมีราคาซื้อและเติมสารเคมีถูกกว่าน้ำเสมอ",
+      "ระบบสารสะอาดทำให้ไม่จำเป็นต้องติดตั้งเครื่องตรวจจับควันหรือสัญญาณเตือนไฟไหม้",
+      "สารสะอาดช่วยดับเพลิงได้โดยไม่ทิ้งคราบนำไฟฟ้าและไม่ก่อให้เกิดความเสียหายจากน้ำต่ออุปกรณ์อิเล็กทรอนิกส์ที่ละเอียดอ่อน"
+    ],
+    "explanation_th": "ระบบดับเพลิงสารสะอาด (Clean Agent) สามารถดับไฟในห้องเซิร์ฟเวอร์ได้อย่างรวดเร็วโดยไม่ทิ้งคราบหรือความชื้นที่ก่อความเสียหายต่ออุปกรณ์อิเล็กทรอนิกส์ราคาแพงเหมือนการฉีดน้ำ"
+  },
+  {
+    "id": 1107,
+    "dom": 3,
+    "question": "During a dry winter week, a data center's HVAC system fails to regulate moisture and relative humidity drops below 20%. Which physical threat to server hardware increases significantly?",
+    "options": [
+      "Condensation and corrosion on circuit boards",
+      "Electrostatic discharge (ESD) damaging sensitive electronic components",
+      "Unauthorized wireless eavesdropping",
+      "Increased biometric false acceptance rates"
+    ],
+    "correct_idx": 1,
+    "explanation": "Overly low humidity increases the buildup of static electricity, raising the risk of electrostatic discharge (ESD) that can fry sensitive electronics. Conversely, overly high humidity causes condensation and corrosion.",
+    "short_explanation_en": "Overly low humidity increases the buildup of static electricity, raising the risk of electrostatic discharge (ESD) that can fry sensitive electronics. Conversely, overly high humidity causes condensation and corrosion.",
+    "question_th": "ในช่วงฤดูหนาวที่อากาศแห้ง ระบบ HVAC ของศูนย์ข้อมูลไม่สามารถควบคุมความชื้นได้ ทำให้ความชื้นสัมพัทธ์ลดลงต่ำกว่า 20% ความเสี่ยงทางกายภาพใดต่อฮาร์ดแวร์เซิร์ฟเวอร์จะเพิ่มสูงขึ้นอย่างมาก?",
+    "options_th": [
+      "การเกิดหยดน้ำควบแน่นและการกัดกร่อนบนแผงวงจร",
+      "การเกิดไฟฟ้าสถิต (Electrostatic Discharge - ESD) ที่ทำลายชิ้นส่วนอิเล็กทรอนิกส์ที่ละเอียดอ่อน",
+      "การดักฟังสัญญาณเครือข่ายไร้สายโดยไม่ได้รับอนุญาต",
+      "อัตราการยอมรับผิดพลาด (FAR) ของระบบไบโอเมตริกซ์เพิ่มสูงขึ้น"
+    ],
+    "explanation_th": "ความชื้นในห้องเซิร์ฟเวอร์ที่ต่ำเกินไปจะเพิ่มการสะสมของประจุไฟฟ้าสถิต ทำให้เสี่ยงต่อการเกิด Electrostatic Discharge (ESD) ซึ่งสร้างความเสียหายต่อวงจรอิเล็กทรอนิกส์ ในทางกลับกันหากความชื้นสูงเกินไปจะเกิดหยดน้ำและการกัดกร่อน"
+  },
+  {
+    "id": 1108,
+    "dom": 3,
+    "question": "A third-party HVAC contractor arrives to repair cooling equipment inside a restricted server room. Which combination of physical access controls BEST maintains accountability and prevents unauthorized access?",
+    "options": [
+      "Issuing a permanent employee keycard so the technician can return anytime",
+      "Allowing the technician to enter unescorted after verbally confirming their company name",
+      "Verifying identity, logging entry and exit, issuing a clearly visible temporary visitor badge, and requiring a continuous authorized escort",
+      "Disabling CCTV cameras in the server room during the maintenance window"
+    ],
+    "correct_idx": 2,
+    "explanation": "Strong visitor management combines identity verification, sign-in/sign-out access logs, visually distinct temporary badges, and continuous escorting by authorized staff inside restricted zones.",
+    "short_explanation_en": "Strong visitor management combines identity verification, sign-in/sign-out access logs, visually distinct temporary badges, and continuous escorting by authorized staff inside restricted zones.",
+    "question_th": "ช่างเทคนิคจากบริษัทภายนอกเดินทางมาซ่อมระบบทำความเย็นภายในห้องเซิร์ฟเวอร์เขตหวงห้าม ชุดมาตรการควบคุมการเข้าถึงทางกายภาพข้อใดที่ช่วยรักษาความรับผิดชอบตรวจสอบได้ (Accountability) และป้องกันการเข้าถึงโดยไม่ได้รับอนุญาตได้ดีที่สุด?",
+    "options_th": [
+      "ออกบัตรพนักงานถาวรให้ช่างเพื่อให้กลับมาซ่อมบำรุงได้ทุกเมื่อ",
+      "อนุญาตให้ช่างเข้าไปคนเดียวหลังจากสอบถามชื่อบริษัทด้วยวาจา",
+      "ตรวจสอบบัตรประจำตัว บันทึกเวลาเข้า-ออก ออกบัตรผู้มาติดต่อชั่วคราวที่เห็นชัดเจน และจัดให้มีเจ้าหน้าที่ผู้มีสิทธิ์ควบคุมดูแลตลอดเวลา",
+      "ปิดกล้องวงจรปิดในห้องเซิร์ฟเวอร์ชั่วคราวระหว่างการซ่อมบำรุง"
+    ],
+    "explanation_th": "การจัดการผู้มาติดต่อในพื้นที่ความมั่นคงสูงควรทำครบทั้งการยืนยันตัวตน การลงบันทึกเข้า-ออก การติดบัตร Visitor ที่สังเกตเห็นได้ชัด และการจัดพนักงานผู้มีสิทธิ์ติดตามดูแลตลอดเวลา (Escort)"
+  },
+  {
+    "id": 1109,
+    "dom": 3,
+    "question": "Compared to a basic RFID proximity card that transmits only a static identifier, what key security advantage does a cryptographic smart card provide?",
+    "options": [
+      "An embedded microprocessor chip capable of storing private keys and performing onboard cryptographic authentication",
+      "It works without ever requiring a card reader or contact interface",
+      "It permanently eliminates the need for a PIN or password",
+      "It cannot be physically lost or stolen by an unauthorized user"
+    ],
+    "correct_idx": 0,
+    "explanation": "Smart cards contain an embedded integrated-circuit chip that securely stores cryptographic keys/certificates and performs challenge-response authentication onboard, making them far harder to clone than basic proximity cards.",
+    "short_explanation_en": "Smart cards contain an embedded integrated-circuit chip that securely stores cryptographic keys/certificates and performs challenge-response authentication onboard, making them far harder to clone than basic proximity cards.",
+    "question_th": "เมื่อเปรียบเทียบกับบัตร RFID Proximity พื้นฐานที่ส่งเพียงหมายเลขประจำตัวคงที่ บัตรสมาร์ตการ์ดเชิงวิทยาการเข้ารหัส (Cryptographic Smart Card) มีข้อได้เปรียบด้านความปลอดภัยที่สำคัญอย่างไร?",
+    "options_th": [
+      "มีไมโครชิปฝังอยู่ภายในที่สามารถเก็บกุญแจส่วนตัวและประมวลผลการยืนยันตัวตนด้วยการเข้ารหัสบนตัวบัตรได้",
+      "สามารถใช้งานได้โดยไม่ต้องใช้เครื่องอ่านบัตรหรือจุดเชื่อมต่อใดๆ",
+      "ช่วยยกเลิกความจำเป็นในการใช้ PIN หรือรหัสผ่านได้อย่างถาวร",
+      "ไม่สามารถสูญหายหรือถูกขโมยทางกายภาพได้"
+    ],
+    "explanation_th": "สมาร์ตการ์ดมีไมโครโปรเซสเซอร์ชิปในตัวซึ่งเก็บกุญแจลับ/ใบรับรองและคำนวณการยืนยันตัวตนแบบเข้ารหัสภายในชิปได้โดยตรง ทำให้ปลอมแปลงหรือคัดลอกได้ยากกว่าบัตร Proximity พื้นฐานมาก"
+  },
+  {
+    "id": 1110,
+    "dom": 3,
+    "question": "A security administrator configures a corporate firewall and remote access gateway so that connections to internal accounting servers are permitted only between 08:00 and 18:00 local time from approved office IP ranges, regardless of user job title. Which access control model is being used?",
+    "options": [
+      "Discretionary Access Control (DAC)",
+      "Mandatory Access Control (MAC)",
+      "Role-Based Access Control (RBAC)",
+      "Rule-Based Access Control (RuBAC)"
+    ],
+    "correct_idx": 3,
+    "explanation": "Rule-Based Access Control (RuBAC) enforces access decisions using predefined system rules — such as time-of-day restrictions or source IP allowlists — commonly implemented on firewalls, routers, and access gateways.",
+    "short_explanation_en": "Rule-Based Access Control (RuBAC) enforces access decisions using predefined system rules — such as time-of-day restrictions or source IP allowlists — commonly implemented on firewalls, routers, and access gateways.",
+    "question_th": "ผู้ดูแลความปลอดภัยตั้งค่าไฟร์วอลล์และเกตเวย์เข้าถึงระยะไกลให้อนุญาตเชื่อมต่อเซิร์ฟเวอร์บัญชีภายในเฉพาะช่วงเวลา 08:00–18:00 น. และจากช่วง IP ของสำนักงานที่ได้รับอนุญาตเท่านั้น โดยไม่ขึ้นกับตำแหน่งงานของผู้ใช้ แบบจำลองการควบคุมการเข้าถึงนี้คืออะไร?",
+    "options_th": [
+      "Discretionary Access Control (DAC)",
+      "Mandatory Access Control (MAC)",
+      "Role-Based Access Control (RBAC)",
+      "Rule-Based Access Control (RuBAC)"
+    ],
+    "explanation_th": "Rule-Based Access Control (RuBAC) ควบคุมการเข้าถึงโดยอิงจากกฎเกณฑ์ที่ระบบกำหนดไว้ล่วงหน้า เช่น ช่วงเวลาเข้าใช้งานหรือช่วงหมายเลข IP ต้นทาง ซึ่งพบได้บ่อยในไฟร์วอลล์ เราเตอร์ และเกตเวย์"
+  },
+  {
+    "id": 1111,
+    "dom": 3,
+    "question": "While the Bell-LaPadula access control model focuses on protecting confidentiality, what primary security property is the Biba model designed to protect?",
+    "options": [
+      "Availability",
+      "Integrity",
+      "Non-repudiation",
+      "Anonymity"
+    ],
+    "correct_idx": 1,
+    "explanation": "The Biba model is an integrity-focused access control model designed to prevent unauthorized data modification (enforcing 'no read down' and 'no write up' across integrity levels), complementing Bell-LaPadula's focus on confidentiality.",
+    "short_explanation_en": "The Biba model is an integrity-focused access control model designed to prevent unauthorized data modification (enforcing 'no read down' and 'no write up' across integrity levels), complementing Bell-LaPadula's focus on confidentiality.",
+    "question_th": "ในขณะที่แบบจำลองการควบคุมการเข้าถึง Bell-LaPadula มุ่งเน้นการรักษาความลับ (Confidentiality) แบบจำลอง Biba ถูกออกแบบมาเพื่อปกป้องคุณสมบัติความปลอดภัยหลักด้านใด?",
+    "options_th": [
+      "ความพร้อมใช้งาน (Availability)",
+      "ความถูกต้องครบถ้วนของข้อมูล (Integrity)",
+      "การปฏิเสธความรับผิดไม่ได้ (Non-repudiation)",
+      "การไม่เปิดเผยตัวตน (Anonymity)"
+    ],
+    "explanation_th": "แบบจำลอง Biba มุ่งเน้นปกป้องความถูกต้องครบถ้วนของข้อมูล (Integrity) เพื่อป้องกันการแก้ไขข้อมูลโดยไม่ได้รับอนุญาตหรือการปนเปื้อนข้อมูลจากแหล่งที่เชื่อถือได้ต่ำกว่า (No Read Down / No Write Up)"
+  },
+  {
+    "id": 1112,
+    "dom": 3,
+    "question": "A healthcare application evaluates multiple dynamic conditions before granting access to a medical chart: the clinician's department, whether they are currently on shift, device encryption status, and hospital network location. Which access control model BEST describes this approach?",
+    "options": [
+      "Discretionary Access Control (DAC)",
+      "Mandatory Access Control (MAC)",
+      "Attribute-Based Access Control (ABAC)",
+      "Physical Access Control"
+    ],
+    "correct_idx": 2,
+    "explanation": "Attribute-Based Access Control (ABAC) makes fine-grained, dynamic access decisions by evaluating policies against multiple attributes of the subject (user), object (resource), action, and environment (time, device posture, location).",
+    "short_explanation_en": "Attribute-Based Access Control (ABAC) makes fine-grained, dynamic access decisions by evaluating policies against multiple attributes of the subject (user), object (resource), action, and environment (time, device posture, location).",
+    "question_th": "แอปพลิเคชันโรงพยาบาลประเมินเงื่อนไขหลายประการแบบไดนามิกก่อนอนุญาตให้เข้าถึงเวชระเบียน ได้แก่ แผนกของแพทย์ สถานะการเข้าเวรในขณะนั้น สถานะการเข้ารหัสของอุปกรณ์ และตำแหน่งเครือข่ายภายในโรงพยาบาล แบบจำลองการควบคุมการเข้าถึงใดอธิบายแนวทางนี้ได้ดีที่สุด?",
+    "options_th": [
+      "Discretionary Access Control (DAC)",
+      "Mandatory Access Control (MAC)",
+      "Attribute-Based Access Control (ABAC)",
+      "Physical Access Control"
+    ],
+    "explanation_th": "Attribute-Based Access Control (ABAC) ตัดสินใจให้สิทธิ์แบบละเอียดและยืดหยุ่นโดยประเมินคุณลักษณะ (Attributes) หลายมิติร่วมกัน ทั้งของผู้ใช้ ทรัพยากร การกระทำ และบริบทแวดล้อม เช่น เวลา สถานะอุปกรณ์ และตำแหน่ง"
+  },
+  {
+    "id": 1113,
+    "dom": 3,
+    "question": "Beyond improving operational cross-training, what is a PRIMARY security benefit of implementing a job rotation policy for employees handling sensitive tasks?",
+    "options": [
+      "It reduces the risk of prolonged, undetected insider fraud or abuse by making it harder for one individual to conceal unauthorized actions over time",
+      "It eliminates the need for user authentication logs",
+      "It allows every employee to retain administrative permissions permanently",
+      "It replaces encryption for protecting data in transit"
+    ],
+    "correct_idx": 0,
+    "explanation": "Job rotation periodically moves employees between different roles or tasks, which limits any single individual's prolonged exclusive control over a sensitive process and increases the likelihood of detecting fraud or errors.",
+    "short_explanation_en": "Job rotation periodically moves employees between different roles or tasks, which limits any single individual's prolonged exclusive control over a sensitive process and increases the likelihood of detecting fraud or errors.",
+    "question_th": "นอกเหนือจากการช่วยฝึกทักษะงานทดแทนกันแล้ว ประโยชน์ด้านความปลอดภัยหลักของการใช้นโยบายการหมุนเวียนงาน (Job Rotation) สำหรับพนักงานที่ดูแลงานที่มีความอ่อนไหวคืออะไร?",
+    "options_th": [
+      "ช่วยลดความเสี่ยงของการทุจริตหรือการใช้อำนาจโดยมิชอบจากคนภายในที่ยืดเยื้อ เพราะทำให้บุคคลเดียวปกปิดการกระทำผิดในระยะยาวได้ยากขึ้น",
+      "ช่วยยกเลิกความจำเป็นในการเก็บบันทึกการยืนยันตัวตนผู้ใช้",
+      "ช่วยให้พนักงานทุกคนคงสิทธิ์ผู้ดูแลระบบไว้ได้ตลอดไป",
+      "ใช้ทดแทนการเข้ารหัสเพื่อปกป้องข้อมูลระหว่างส่ง"
+    ],
+    "explanation_th": "Job Rotation คือการสลับสับเปลี่ยนหน้าที่งานเป็นระยะ ช่วยลดโอกาสที่บุคคลใดบุคคลหนึ่งจะควบคุมกระบวนการสำคัญแต่เพียงผู้เดียวเป็นเวลานาน ทำให้ตรวจพบการทุจริตหรือความผิดพลาดได้ง่ายขึ้น"
+  },
+  {
+    "id": 1114,
+    "dom": 3,
+    "question": "A biometric fingerprint scanner protecting a restricted laboratory is configured with an overly lenient matching threshold, causing an unauthorized individual to be mistakenly granted entry. What error occurred, and why is it considered more severe than a False Rejection Rate (FRR)?",
+    "options": [
+      "A Type I error (FRR), because it slows down employee entry",
+      "A Crossover Error Rate (CER), because both error types are identical",
+      "A credential stuffing error, because passwords were reused",
+      "A Type II error (False Acceptance Rate / FAR), because it permits unauthorized access rather than merely inconveniencing legitimate users"
+    ],
+    "correct_idx": 3,
+    "explanation": "A False Acceptance Rate (FAR, or Type II error) occurs when an unauthorized user is falsely accepted. From a security standpoint, FAR is more dangerous than FRR (Type I error) because it results in an actual security breach rather than a usability inconvenience.",
+    "short_explanation_en": "A False Acceptance Rate (FAR, or Type II error) occurs when an unauthorized user is falsely accepted. From a security standpoint, FAR is more dangerous than FRR (Type I error) because it results in an actual security breach rather than a usability inconvenience.",
+    "question_th": "เครื่องสแกนลายนิ้วมือที่ป้องกันห้องปฏิบัติการหวงห้ามถูกตั้งค่าความละเอียดแบบหละหลวมเกินไป จนทำให้บุคคลที่ไม่ได้รับอนุญาตได้รับสิทธิ์เข้าไปในห้องได้โดยผิดพลาด เหตุการณ์นี้คือข้อผิดพลาดประเภทใด และเหตุใดจึงร้ายแรงกว่า False Rejection Rate (FRR)?",
+    "options_th": [
+      "ข้อผิดพลาดประเภทที่ 1 (FRR) เพราะทำให้พนักงานเข้างานช้าลง",
+      "ค่า Crossover Error Rate (CER) เพราะข้อผิดพลาดทั้งสองแบบเท่ากัน",
+      "ข้อผิดพลาดแบบ Credential Stuffing เพราะมีการใช้รหัสผ่านซ้ำ",
+      "ข้อผิดพลาดประเภทที่ 2 (False Acceptance Rate / FAR) เพราะเปิดช่องให้ผู้ไม่มีสิทธิ์เข้าถึงระบบได้จริง แทนที่จะเป็นเพียงความไม่สะดวกของผู้มีสิทธิ์"
+    ],
+    "explanation_th": "False Acceptance Rate (FAR หรือ Type II Error) คือการยอมรับผู้ที่ไม่ได้รับอนุญาตโดยผิดพลาด ซึ่งร้ายแรงกว่า FRR (Type I Error) ในมุมความปลอดภัย เพราะก่อให้เกิดการบุกรุกจริง ไม่ใช่แค่ความไม่สะดวกในการลองสแกนใหม่"
+  },
+  {
+    "id": 1115,
+    "dom": 3,
+    "question": "Instead of leaving system administrators permanently assigned to high-privilege domain administrator groups, an organization requires them to request temporary elevation tied to an approved ticket that automatically expires after two hours. What access control practice is this?",
+    "options": [
+      "Discretionary delegation",
+      "Just-in-Time (JIT) privileged access",
+      "Mandatory vacation",
+      "Implicit allow access"
+    ],
+    "correct_idx": 1,
+    "explanation": "Just-in-Time (JIT) privileged access grants elevated permissions only when needed and for a limited duration, minimizing standing privileges and reducing the blast radius if an administrator's regular account is compromised.",
+    "short_explanation_en": "Just-in-Time (JIT) privileged access grants elevated permissions only when needed and for a limited duration, minimizing standing privileges and reducing the blast radius if an administrator's regular account is compromised.",
+    "question_th": "แทนที่จะปล่อยให้ผู้ดูแลระบบถือสิทธิ์ Domain Administrator ไว้ตลอดเวลา องค์กรกำหนดให้ต้องขออนุมัติยกระดับสิทธิ์ชั่วคราวตามใบงานที่ได้รับอนุมัติ และสิทธิ์จะหมดอายุอัตโนมัติภายใน 2 ชั่วโมง แนวปฏิบัติด้านการควบคุมการเข้าถึงนี้เรียกว่าอะไร?",
+    "options_th": [
+      "Discretionary delegation",
+      "Just-in-Time (JIT) privileged access",
+      "Mandatory vacation",
+      "Implicit allow access"
+    ],
+    "explanation_th": "Just-in-Time (JIT) Privileged Access คือการให้สิทธิ์ระดับสูงเฉพาะเมื่อมีความจำเป็นและจำกัดระยะเวลาการใช้งาน ช่วยลดสิทธิ์ค้างถาวร (Standing Privileges) และจำกัดความเสียหายหากบัญชีผู้ดูแลถูกโจมตี"
+  },
+  {
+    "id": 1116,
+    "dom": 3,
+    "question": "A network engineering team needs a centralized AAA protocol for router and switch administration that encrypts the entire communication payload (not only the password) and separates authentication, authorization, and accounting into independent processes. Which protocol BEST meets these criteria?",
+    "options": [
+      "RADIUS",
+      "Telnet",
+      "TACACS+",
+      "SNMPv1"
+    ],
+    "correct_idx": 2,
+    "explanation": "TACACS+ runs over TCP, encrypts the entire packet body (not just the password as RADIUS does), and cleanly separates Authentication, Authorization, and Accounting — making it preferred for granular network device administration.",
+    "short_explanation_en": "TACACS+ runs over TCP, encrypts the entire packet body (not just the password as RADIUS does), and cleanly separates Authentication, Authorization, and Accounting — making it preferred for granular network device administration.",
+    "question_th": "ทีมวิศวกรเครือข่ายต้องการโปรโตคอล AAA แบบรวมศูนย์สำหรับการบริหารจัดการเราเตอร์และสวิตช์ ซึ่งเข้ารหัสข้อมูลในแพ็กเก็ตทั้งหมด (ไม่ใช่เฉพาะรหัสผ่าน) และแยกกระบวนการ Authentication, Authorization และ Accounting ออกจากกันอย่างอิสระ โปรโตคอลใดเหมาะสมที่สุด?",
+    "options_th": [
+      "RADIUS",
+      "Telnet",
+      "TACACS+",
+      "SNMPv1"
+    ],
+    "explanation_th": "TACACS+ ทำงานบน TCP เข้ารหัสเนื้อหาแพ็กเก็ตทั้งหมด (ต่างจาก RADIUS ที่เข้ารหัสเฉพาะรหัสผ่าน) และแยกการยืนยันตัวตน การกำหนดสิทธิ์ และการบันทึกบัญชีออกจากกันอย่างชัดเจน จึงเหมาะกับการจัดการอุปกรณ์เครือข่าย"
+  },
+  {
+    "id": 1117,
+    "dom": 3,
+    "question": "An enterprise wants employees to sign in once at its Identity Provider (IdP) to access multiple cloud SaaS applications using XML-based assertions, while separately allowing a third-party scheduling app to access calendar APIs with limited permissions without ever receiving the user's password. Which two standards align with these use cases, respectively?",
+    "options": [
+      "SAML for federated single sign-on authentication, and OAuth 2.0 for delegated authorization",
+      "OAuth 2.0 for physical badge access, and RADIUS for file encryption",
+      "LDAP for symmetric encryption, and Kerberos for web page formatting",
+      "DNSSEC for password storage, and SSH for biometric enrollment"
+    ],
+    "correct_idx": 0,
+    "explanation": "SAML (Security Assertion Markup Language) uses XML assertions to enable federated Single Sign-On (authentication) between an IdP and service providers, while OAuth 2.0 is an authorization framework that grants scoped token-based API access without sharing user credentials.",
+    "short_explanation_en": "SAML (Security Assertion Markup Language) uses XML assertions to enable federated Single Sign-On (authentication) between an IdP and service providers, while OAuth 2.0 is an authorization framework that grants scoped token-based API access without sharing user credentials.",
+    "question_th": "องค์กรต้องการให้พนักงานลงชื่อเข้าใช้ครั้งเดียวที่ Identity Provider (IdP) เพื่อเข้าใช้งานแอปพลิเคชัน SaaS หลายระบบผ่าน XML Assertions และแยกอีกส่วนหนึ่งให้แอปจัดตารางเวลาของบุคคลที่สามเข้าถึง API ปฏิทินได้ตามขอบเขตสิทธิ์โดยไม่ต้องรับรหัสผ่านของผู้ใช้ มาตรฐานคู่ใดตรงกับวัตถุประสงค์ทั้งสองตามลำดับ?",
+    "options_th": [
+      "SAML สำหรับการยืนยันตัวตนแบบ Federated SSO และ OAuth 2.0 สำหรับการมอบหมายสิทธิ์การเข้าถึง (Delegated Authorization)",
+      "OAuth 2.0 สำหรับการผ่านประตูด้วยบัตร และ RADIUS สำหรับการเข้ารหัสไฟล์",
+      "LDAP สำหรับการเข้ารหัสแบบสมมาตร และ Kerberos สำหรับจัดรูปแบบหน้าเว็บ",
+      "DNSSEC สำหรับจัดเก็บรหัสผ่าน และ SSH สำหรับลงทะเบียนไบโอเมตริกซ์"
+    ],
+    "explanation_th": "SAML ใช้ข้อความ XML Assertion เพื่อทำ Federated Single Sign-On (การยืนยันตัวตนข้ามระบบ) ส่วน OAuth 2.0 เป็นกรอบงานด้านการอนุญาตสิทธิ์ (Delegated Authorization) ด้วยโทเค็นโดยไม่ต้องเปิดเผยรหัสผ่านของผู้ใช้"
+  },
+  {
+    "id": 1118,
+    "dom": 3,
+    "question": "A security administrator sets an account lockout policy that permanently locks any user account after 3 failed login attempts until an IT administrator manually unlocks it. While this deters online password guessing, what operational risk does such a strict setting create?",
+    "options": [
+      "It automatically upgrades regular users to administrator privileges",
+      "It disables TLS encryption on the login portal",
+      "It prevents security logs from recording failed login attempts",
+      "An attacker can trigger a Denial of Service (DoS) against legitimate users by intentionally submitting wrong passwords for known usernames"
+    ],
+    "correct_idx": 3,
+    "explanation": "An overly aggressive permanent account lockout policy can be abused by attackers to deliberately lock out legitimate users — causing a self-inflicted Denial of Service (DoS) and overwhelming helpdesk staff. Time-based lockouts and MFA help balance security with availability.",
+    "short_explanation_en": "An overly aggressive permanent account lockout policy can be abused by attackers to deliberately lock out legitimate users — causing a self-inflicted Denial of Service (DoS) and overwhelming helpdesk staff. Time-based lockouts and MFA help balance security with availability.",
+    "question_th": "ผู้ดูแลความปลอดภัยตั้งนโยบายล็อกบัญชีถาวรทันทีเมื่อกรอกรหัสผ่านผิดครบ 3 ครั้ง โดยต้องให้เจ้าหน้าที่ไอทีปลดล็อกด้วยตนเองเท่านั้น แม้จะช่วยชะลอการเดารหัสผ่านออนไลน์ได้ แต่การตั้งค่าที่เข้มงวดเกินไปนี้ก่อให้เกิดความเสี่ยงด้านการปฏิบัติงานข้อใด?",
+    "options_th": [
+      "ระบบจะเลื่อนสิทธิ์ผู้ใช้ทั่วไปเป็นผู้ดูแลระบบโดยอัตโนมัติ",
+      "ทำให้การเข้ารหัส TLS บนหน้าล็อกอินถูกปิดใช้งาน",
+      "ทำให้ระบบบันทึกความปลอดภัยไม่สามารถเก็บข้อมูลการล็อกอินที่ล้มเหลวได้",
+      "ผู้โจมตีสามารถก่อเหตุ Denial of Service (DoS) กับผู้ใช้ตัวจริงได้โดยจงใจกรอกรหัสผ่านผิดกับชื่อบัญชีที่รู้จักเพื่อให้บัญชีถูกล็อก"
+    ],
+    "explanation_th": "นโยบายล็อกบัญชีแบบถาวรที่เข้มงวดเกินไปเปิดช่องให้ผู้โจมตีจงใจใส่รหัสผ่านผิดเพื่อล็อกบัญชีผู้ใช้ตัวจริงจำนวนมาก ก่อให้เกิด Denial of Service (DoS) และเพิ่มภาระให้ฝ่ายช่วยเหลือ การใช้เวลาล็อกแบบชั่วคราวร่วมกับ MFA ช่วยสร้างสมดุลได้ดีกว่า"
+  },
+  {
+    "id": 1119,
+    "dom": 3,
+    "question": "An organization maintains a high-privilege 'break-glass' emergency administrator account for use only when its primary Identity Provider is completely unavailable. Which security practice is MOST critical for governing this account?",
+    "options": [
+      "Sharing its password in a public IT wiki so any employee can respond quickly",
+      "Storing its strong credentials securely offline under dual control, generating immediate high-priority alerts on any use, and rotating credentials after every use",
+      "Using the break-glass account for routine daily troubleshooting to verify it works",
+      "Disabling audit logging on the break-glass account to speed up emergency logins"
+    ],
+    "correct_idx": 1,
+    "explanation": "Because break-glass accounts hold extreme privileges and often bypass normal SSO/IdP paths, they must be tightly safeguarded offline (ideally under dual control), monitored with real-time alerting on any activation, never used for routine work, and rotated immediately after any use.",
+    "short_explanation_en": "Because break-glass accounts hold extreme privileges and often bypass normal SSO/IdP paths, they must be tightly safeguarded offline (ideally under dual control), monitored with real-time alerting on any activation, never used for routine work, and rotated immediately after any use.",
+    "question_th": "องค์กรมีบัญชีผู้ดูแลระบบฉุกเฉินระดับสูงสุดแบบ 'Break-Glass' เพื่อใช้งานเฉพาะกรณีที่ระบบ Identity Provider หลักล่มทั้งหมดเท่านั้น แนวปฏิบัติใดสำคัญที่สุดในการกำกับดูแลบัญชีนี้?",
+    "options_th": [
+      "เผยแพร่รหัสผ่านไว้ในวิกิไอทีส่วนกลางเพื่อให้พนักงานทุกคนเข้าไปแก้ปัญหาได้อย่างรวดเร็ว",
+      "เก็บรักษาข้อมูลรับรองที่แข็งแกร่งไว้นอกระบบภายใต้การควบคุมร่วมกัน (Dual Control) ตั้งการแจ้งเตือนระดับวิกฤตทันทีที่มีการใช้งาน และเปลี่ยนรหัสผ่านทุกครั้งหลังใช้งาน",
+      "ใช้บัญชี Break-Glass ในการแก้ปัญหาประจำวันเพื่อทดสอบว่าบัญชีใช้งานได้อยู่เสมอ",
+      "ปิดการบันทึก Audit Log ของบัญชี Break-Glass เพื่อให้ล็อกอินฉุกเฉินได้เร็วขึ้น"
+    ],
+    "explanation_th": "บัญชี Break-Glass มีสิทธิ์สูงสุดและมักข้ามขั้นตอนการล็อกอินปกติ จึงต้องเก็บรักษาไว้นอกระบบอย่างรัดกุม (เช่น ภายใต้ Dual Control) ตั้งแจ้งเตือนแบบเรียลไทม์ทุกครั้งที่ถูกใช้งาน ห้ามใช้ในงานประจำวัน และต้องเปลี่ยนรหัสผ่านใหม่ทันทีหลังใช้งานทุกครั้ง"
+  },
+  {
+    "id": 1120,
+    "dom": 3,
+    "question": "An employee transfers internally from the Finance department to the Marketing department. During the identity lifecycle 'mover' process, what action should be taken to enforce least privilege and prevent privilege creep?",
+    "options": [
+      "Keep all Finance permissions permanently and add Marketing permissions on top",
+      "Delete the employee's historical audit logs from the Finance system",
+      "Revoke Finance-specific access rights that are no longer required for the new role while provisioning only the approved Marketing permissions",
+      "Disable the employee's user account for 90 days before granting any Marketing access"
+    ],
+    "correct_idx": 2,
+    "explanation": "During role transfers (the 'mover' phase of the Joiner-Mover-Leaver lifecycle), outdated permissions from the previous role must be revoked promptly while provisioning only the minimum permissions needed for the new role, preventing privilege creep.",
+    "short_explanation_en": "During role transfers (the 'mover' phase of the Joiner-Mover-Leaver lifecycle), outdated permissions from the previous role must be revoked promptly while provisioning only the minimum permissions needed for the new role, preventing privilege creep.",
+    "question_th": "พนักงานย้ายแผนกภายในองค์กรจากฝ่ายการเงินไปยังฝ่ายการตลาด ในขั้นตอน 'Mover' ของวงจรชีวิตตัวตน (Identity Lifecycle) ควรดำเนินการอย่างไรเพื่อบังคับใช้หลัก Least Privilege และป้องกันปัญหาสิทธิ์สะสม (Privilege Creep)?",
+    "options_th": [
+      "คงสิทธิ์ของฝ่ายการเงินทั้งหมดไว้ถาวรและเพิ่มสิทธิ์ของฝ่ายการตลาดเข้าไปด้วย",
+      "ลบบันทึกการตรวจสอบย้อนหลัง (Audit Logs) ของพนักงานออกจากระบบการเงิน",
+      "เพิกถอนสิทธิ์เฉพาะของฝ่ายการเงินที่ไม่จำเป็นต่อบทบาทใหม่ พร้อมจัดเตรียมเฉพาะสิทธิ์ของฝ่ายการตลาดที่ได้รับอนุมัติ",
+      "ปิดใช้งานบัญชีผู้ใช้ของพนักงานเป็นเวลา 90 วันก่อนให้สิทธิ์ฝ่ายการตลาด"
+    ],
+    "explanation_th": "เมื่อพนักงานเปลี่ยนตำแหน่งหรือย้ายแผนก (ขั้นตอน Mover ในวงจร Joiner-Mover-Leaver) ต้องเพิกถอนสิทธิ์เดิมที่ไม่จำเป็นออกทันทีและให้เฉพาะสิทธิ์ที่จำเป็นสำหรับหน้าที่ใหม่ เพื่อป้องกันปัญหา Privilege Creep และยังคงรักษาบันทึก Audit Log ไว้ตามเดิม"
   }
 ];
 

@@ -13,8 +13,8 @@ import certifications from '../data/certifications.js';
 
 const cc = certifications[0];
 
-test('2026 Domain 1 Data Structure: All 48 questions have valid explanation_detail', () => {
-  assert.equal(nextBankQuestions.length, 48, '2026 Domain 1 must contain exactly 48 questions');
+test('2026 Domain 1 Data Structure: All 98 questions have valid explanation_detail', () => {
+  assert.equal(nextBankQuestions.length, 98, '2026 Domain 1 must contain exactly 98 questions');
 
   let structuredCount = 0;
   let tipCount = 0;
@@ -55,7 +55,7 @@ test('2026 Domain 1 Data Structure: All 48 questions have valid explanation_deta
     structuredCount++;
   }
 
-  assert.equal(structuredCount, 48, 'All 48 questions must be structured');
+  assert.equal(structuredCount, 98, 'All 98 questions must be structured');
   assert.equal(tipCount, 2, 'Two questions have explicit exam tips (Q598, Q606)');
   assert.equal(exampleCount, 1, 'One question has an explicit example (Q607)');
 });

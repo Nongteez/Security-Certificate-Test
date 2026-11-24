@@ -1187,9 +1187,13 @@ $ALE = SLE \times ARO$
 
 ### 1.5.3 ISC2 Code of Ethics (The 4 Canons)
 
-สมาชิกและผู้ถือใบรับรองของ ISC2 ทุกคนต้องยึดมั่นและปฏิบัติตาม **ประมวลจริยธรรม 4 ข้อ (4 Canons)** โดยพิจารณาหน้าที่ทั้งสี่ร่วมกับข้อเท็จจริงและใช้ดุลยพินิจทางวิชาชีพ:
+สมาชิก ผู้ถือใบรับรอง และผู้สอบผ่านของ ISC2 ทุกคนมีข้อผูกพันเชิงบังคับ (**Mandatory Requirement**) ที่ต้องยึดมั่นและปฏิบัติตาม **ISC2 Code of Ethics (ประมวลจริยธรรมของ ISC2)** ซึ่งประกอบด้วย **คำปรารภ (Preamble)** และ **หลักจรรยาบรรณ 4 ข้อ (The 4 Canons)** โดยหากฝ่าฝืนอย่างร้ายแรงอาจถูกดำเนินการทางวินัย (**Disciplinary Action**) ไปจนถึงการเพิกถอนใบรับรอง (**Revocation of Certification**)
 
-<h4 class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>ประมวลจริยธรรม 4 ข้อ (The Four Canons):</h4>
+> **สาระสำคัญจากคำปรารภ (Code of Ethics Preamble):**  
+> *"The safety and welfare of society and the common good, duty to our principals, and duty to each other, requires that we adhere, and be seen to adhere, to the highest ethical standards of behavior."*  
+> **คำแปลเข้าใจง่าย:** ความปลอดภัยและสวัสดิภาพของสังคม ประโยชน์ส่วนรวม หน้าที่ต่อผู้ว่าจ้าง (Principals) และหน้าที่ต่อเพื่อนร่วมวิชาชีพ กำหนดให้เราต้อง **ยึดมั่น (adhere)** และ **แสดงให้เห็นเป็นที่ประจักษ์ (be seen to adhere)** ถึงมาตรฐานพฤติกรรมทางจริยธรรมในระดับสูงสุด
+
+<h4 class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>ประมวลจริยธรรม 4 ข้อ (The Four Canons) พร้อมคำแปลศัพท์และตัวอย่าง:</h4>
 
 <div class="reading-precedence-rule">
   <svg class="reading-rule-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
@@ -1206,7 +1210,9 @@ $ALE = SLE \times ARO$
       <span class="reading-precedence-badge">Canon 1</span>
     </div>
     <p class="reading-precedence-body">
-      <strong>ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจของสาธารณะ และโครงสร้างพื้นฐานสำคัญ:</strong> พิจารณาความปลอดภัยของสังคมและประโยชน์ส่วนรวมเมื่อประเมินผลกระทบของการกระทำ รวมถึงเมื่อมีแรงกดดันจากผลประโยชน์องค์กรหรือคำสั่งผู้ว่าจ้าง
+      <strong>ปกป้องสังคม (Society), ประโยชน์ส่วนรวม (Common Good), ความไว้วางใจและความเชื่อมั่นของสาธารณะ (Public Trust &amp; Confidence) และโครงสร้างพื้นฐานสำคัญ (Infrastructure):</strong> พิจารณาความปลอดภัยของประชาชนและโครงสร้างพื้นฐานสำคัญ (เช่น ระบบไฟฟ้า น้ำประปา โรงพยาบาล การเงิน คมนาคม) เมื่อประเมินผลกระทบของการกระทำ รวมถึงเมื่อมีแรงกดดันจากผลประโยชน์องค์กรหรือคำสั่งผู้ว่าจ้าง<br>
+      <strong>ตัวอย่างการปฏิบัติ (Do):</strong> แจ้งเตือนช่องโหว่ร้ายแรงในระบบสาธารณูปโภคหรืออุปกรณ์การแพทย์ผ่านช่องทางที่เหมาะสม (<strong>Responsible / Coordinated Disclosure</strong>) และปฏิเสธการปิดมาตรการความปลอดภัยที่อาจก่ออันตรายต่อชีวิตผู้ใช้งาน<br>
+      <strong>ตัวอย่างการละเมิด (Don't):</strong> ปกปิดช่องโหว่ร้ายแรงที่กระทบความปลอดภัยของประชาชนเพื่อรักษาภาพลักษณ์บริษัท หรือนำโค้ดโจมตี (Exploit) ออกเผยแพร่ต่อสาธารณะทันทีจนผู้โจมตีนำไปใช้ทำลายระบบได้
     </p>
   </div>
 
@@ -1219,7 +1225,9 @@ $ALE = SLE \times ARO$
       <span class="reading-precedence-badge">Canon 2</span>
     </div>
     <p class="reading-precedence-body">
-      <strong>ประพฤติตนอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม มีความรับผิดชอบ และถูกต้องตามกฎหมาย:</strong> ปฏิบัติตามกฎหมายอย่างเคร่งครัด ไม่โกหก ไม่บิดเบือนข้อเท็จจริง และรักษาความโปร่งใสในวิชาชีพ <em>(ข้อสังเกต: Canon 2 กำหนดหน้าที่เหล่านี้ร่วมกัน ไม่ควรอนุมานลำดับเหนือกว่ากันจากลำดับคำในประโยค การกระทำที่ไม่ผิดกฎหมายอาจยังขัดจริยธรรมหากเป็นการหลอกลวง บิดเบือนข้อเท็จจริง หรือไม่เป็นธรรม)</em>
+      <strong>ประพฤติตนอย่างมีเกียรติ (Honorably), ซื่อสัตย์ (Honestly), ยุติธรรม (Justly), มีความรับผิดชอบ (Responsibly) และถูกต้องตามกฎหมาย (Legally):</strong> ปฏิบัติตามกฎหมายอย่างเคร่งครัด ไม่โกหก ไม่บิดเบือนข้อเท็จจริง และรักษาความโปร่งใสในวิชาชีพ <em>(ข้อสังเกต: Canon 2 กำหนดหน้าที่เหล่านี้ร่วมกัน ไม่ควรอนุมานลำดับเหนือกว่ากันจากลำดับคำในประโยค การกระทำที่ไม่ผิดกฎหมายอาจยังขัดจริยธรรมหากเป็นการหลอกลวง บิดเบือนข้อเท็จจริง หรือไม่เป็นธรรม)</em><br>
+      <strong>ตัวอย่างการปฏิบัติ (Do):</strong> รายงานผลการตรวจสอบความปลอดภัย (Audit Findings) ตามข้อเท็จจริงอย่างตรงไปตรงมา, ยอมรับข้อผิดพลาดเมื่อเกิดเหตุ (Accountability) และเปิดเผย <strong>Conflict of Interest</strong> (ผลประโยชน์ทับซ้อน) ทันที<br>
+      <strong>ตัวอย่างการละเมิด (Don't):</strong> ปลอมแปลงหรือตัดทอนรายงานช่องโหว่เพื่อให้ผ่านเกณฑ์ Compliance, ใช้ซอฟต์แวร์ละเมิดลิขสิทธิ์, แอบสอดส่องข้อมูลส่วนตัวเพื่อนร่วมงานโดยไม่มีอำนาจ หรือกล่าวอ้างคุณวุฒิเกินจริงในเรซูเม่
     </p>
   </div>
 
@@ -1232,7 +1240,9 @@ $ALE = SLE \times ARO$
       <span class="reading-precedence-badge">Canon 3</span>
     </div>
     <p class="reading-precedence-body">
-      <strong>ให้บริการแก่นายจ้างหรือลูกค้าอย่างขยันขันแข็ง รอบคอบ และเต็มความสามารถ:</strong> รักษาความลับและผลประโยชน์ที่ชอบธรรมของผู้ว่าจ้าง ไม่นำข้อมูลลับไปแสวงหาผลประโยชน์ส่วนตน และไม่รับงานที่ตนขาดความเชี่ยวชาญโดยไม่แจ้งล่วงหน้า
+      <strong>ให้บริการแก่นายจ้างหรือผู้ว่าจ้าง (Principals = Employer, Client, Authorizing Entity) อย่างขยันขันแข็งรอบคอบ (Diligent) และมีความสามารถเหมาะสมกับงาน (Competent):</strong> รักษาความลับและผลประโยชน์ที่ชอบธรรมของผู้ว่าจ้าง (<strong>Confidentiality Obligation / NDA</strong>) ทำงานตามมาตรฐานที่ตกลงไว้อย่างเต็มที่ และไม่รับงานที่เกินขอบเขตความเชี่ยวชาญของตนโดยไม่แจ้งให้ทราบ<br>
+      <strong>ตัวอย่างการปฏิบัติ (Do):</strong> ปฏิเสธงานตรวจสอบระบบเฉพาะทางที่ตนไม่ถนัดพร้อมแนะนำผู้เชี่ยวชาญที่เหมาะสม, จัดทำรายงานความเสี่ยงตามความเป็นจริง และเก็บรักษาข้อมูลลับของลูกค้าไม่ให้นำไปใช้ส่วนตัว<br>
+      <strong>ตัวอย่างการละเมิด (Don't):</strong> รับงาน Penetration Test โดยไม่มีทักษะจนทำระบบลูกค้าล่ม, นำข้อมูลลูกค้าหรือซอร์สโค้ดของบริษัทเดิมไปใช้กับคู่แข่ง หรือทำงานเสริมให้คู่แข่งโดยเกิด Conflict of Interest
     </p>
   </div>
 
@@ -1245,7 +1255,9 @@ $ALE = SLE \times ARO$
       <span class="reading-precedence-badge">Canon 4</span>
     </div>
     <p class="reading-precedence-body">
-      <strong>ส่งเสริม ยกระดับ และปกป้องชื่อเสียงของวิชาชีพ:</strong> ร่วมแลกเปลี่ยนความรู้ ยกระดับมาตรฐานวิชาชีพด้านไซเบอร์ และไม่กระทำการใดที่ทำให้เกียรติภูมิของวิชาชีพเสื่อมเสีย
+      <strong>ส่งเสริม พัฒนา (Advance) และปกป้องชื่อเสียงเกียรติภูมิของวิชาชีพ (Protect the Profession):</strong> ร่วมแลกเปลี่ยนความรู้ ยกระดับมาตรฐานวิชาชีพด้านความมั่นคงปลอดภัยไซเบอร์ พัฒนาตนเองอย่างต่อเนื่อง (<strong>Professional Development / CPE</strong>) และไม่กระทำการใดที่ทำให้ความน่าเชื่อถือของวิชาชีพเสื่อมเสีย<br>
+      <strong>ตัวอย่างการปฏิบัติ (Do):</strong> เป็นพี่เลี้ยงให้รุ่นน้อง (<strong>Mentoring</strong>), เข้าร่วมอบรมและเก็บหน่วยกิตการศึกษาต่อเนื่อง (CPE), แบ่งปันแนวปฏิบัติที่ดี (Best Practices) ที่ไม่เปิดเผยความลับขององค์กร และปฏิบัติตามข้อตกลงการสอบของ ISC2<br>
+      <strong>ตัวอย่างการละเมิด (Don't):</strong> แชร์หรือซื้อขายข้อสอบจริง (<strong>Exam Brain Dumps / Violating Exam NDA</strong>), โจมตีหรือใส่ร้ายเพื่อนร่วมวิชาชีพอย่างไม่เป็นธรรม หรือแอบอ้างใช้ชื่อใบรับรอง ISC2 ทั้งที่ใบรับรองหมดอายุหรือยังไม่ผ่านการรับรอง
     </p>
   </div>
 </div>
@@ -1253,6 +1265,44 @@ $ALE = SLE \times ARO$
 > **สูตรจำตัวอักษรย่อ (Mnemonic):**  
 > "<strong class="reading-mnemonic-highlight">S - A - P - P</strong>"  
 > <strong class="reading-mnemonic-highlight">S</strong>ociety → <strong class="reading-mnemonic-highlight">A</strong>ct honorably → <strong class="reading-mnemonic-highlight">P</strong>rincipals → <strong class="reading-mnemonic-highlight">P</strong>rofession
+
+<h4 class="reading-subtopic-title">ตารางจับคู่สถานการณ์ข้อสอบกับ 4 Canons (Scenario-to-Canon Guide)</h4>
+
+| สถานการณ์ที่พบบ่อยในข้อสอบ (Exam Scenario) | Canon ที่เกี่ยวข้องหลัก | คำอธิบายเหตุผล (Thai + English) |
+|---|---|---|
+| พบช่องโหว่ร้ายแรงในระบบควบคุมโรงพยาบาลหรือไฟฟ้าสาธารณะ แล้วผู้บริหารสั่งให้เก็บเงียบ | **Canon 1** *(Protect Society)* | กระทบความปลอดภัยสาธารณะและโครงสร้างพื้นฐานสำคัญ (**Public Safety &amp; Critical Infrastructure**) |
+| ผู้ขายระบบ Security เสนอของขวัญราคาแพงหรือค่าคอมมิชชันให้กรรมการคัดเลือกจัดซื้อ | **Canon 2** *(Act Honorably &amp; Justly)* | เป็น **Conflict of Interest** (ผลประโยชน์ทับซ้อน) ทำลายความยุติธรรมและความซื่อสัตย์ ต้องปฏิเสธและเปิดเผย |
+| หัวหน้าขอให้ปรับแก้หรือตัดข้อค้นพบความเสี่ยงสูงออกจากรายงาน Audit ก่อนส่งผู้ตรวจสอบภายนอก | **Canon 2** *(Act Honestly &amp; Legally)* | การบิดเบือนรายงานขัดต่อ **Honesty** และความโปร่งใสในการรายงานข้อเท็จจริง |
+| ที่ปรึกษาได้รับมอบหมายให้ตรวจสอบระบบ ICS/SCADA ทั้งที่ไม่มีประสบการณ์ด้านนี้เลย | **Canon 3** *(Competent Service to Principals)* | ขัดหลัก **Professional Competence** ควรแจ้งข้อจำกัดอย่างตรงไปตรงมาและขอผู้เชี่ยวชาญร่วมทีม |
+| นักวิเคราะห์นำรายชื่อลูกค้าและเอกสารสถาปัตยกรรมของบริษัทเก่าไปใช้กับที่ทำงานใหม่ | **Canon 3** *(Service to Principals)* | ละเมิด **Confidentiality Obligation** และหน้าที่รักษาผลประโยชน์อันชอบธรรมของนายจ้างเดิม |
+| ผู้สอบผ่าน ISC2 CC นำโจทย์ข้อสอบจริงที่จำได้ไปโพสต์แจกในกลุ่มออนไลน์ | **Canon 4** *(Protect the Profession)* และ **Canon 2** | ทำลายความน่าเชื่อถือของใบรับรองและวิชาชีพ (**Exam Integrity / NDA Breach**) |
+| วิศวกรความปลอดภัยเขียนบทความวิชาการ (ไม่เปิดเผยข้อมูลลับ) และเป็น Mentor ให้นักศึกษาใหม่ | **Canon 4** *(Advance the Profession)* | ส่งเสริมและพัฒนาบุคลากรในวงการไซเบอร์ (**Mentoring &amp; Knowledge Sharing**) |
+| ค้นพบช่องโหว่ Zero-Day ในซอฟต์แวร์ยอดนิยม จึงแจ้งผู้ผลิตเป็นการส่วนตัวก่อนเผยแพร่สาธารณะ | **Canon 1** และ **Canon 2** | เป็น **Responsible Disclosure** ช่วยลดความเสียหายต่อผู้ใช้จำนวนมากและแสดงความรับผิดชอบ |
+
+<div class="reading-example-box">
+  <div class="reading-example-title"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><strong>ตัวอย่างสถานการณ์จริง 1: ผลประโยชน์ทับซ้อนและการบิดเบือนรายงาน (Conflict of Interest &amp; Honest Reporting)</strong></div>
+  <div class="reading-example-step"><strong>1. สถานการณ์ตั้งต้น (Initial Situation):</strong> สมชายเป็นนักวิเคราะห์ความปลอดภัยที่ได้รับมอบหมายให้ประเมินระบบ Cloud Firewall จากผู้ขาย 3 ราย โดยมีผู้ขายรายหนึ่งเป็นบริษัทที่ญาติสนิทของสมชายเป็นผู้ถือหุ้นใหญ่ และในรอบทดสอบพบว่าระบบของรายนั้นมีช่องโหว่การตั้งค่าสิทธิ์ที่สำคัญ</div>
+  <div class="reading-example-step"><strong>2. ประเด็นจริยธรรมที่เกี่ยวข้อง (Ethical Issues):</strong>
+    <ul>
+      <li><em>Canon 2 (Act honorably, honestly, justly):</em> การเข้าร่วมคัดเลือกโดยไม่เปิดเผยความสัมพันธ์ทำให้เกิด <strong>Conflict of Interest (ผลประโยชน์ทับซ้อน)</strong> และทำลายความเป็นกลาง (Impartiality)</li>
+      <li><em>Canon 3 (Diligent and competent service to principals):</em> นายจ้าง (Principal) คาดหวังผลการประเมินที่ตรงไปตรงมาและปกป้องผลประโยชน์ขององค์กร การปกปิดช่องโหว่ทำให้องค์กรเสี่ยงโดยไม่จำเป็น</li>
+    </ul>
+  </div>
+  <div class="reading-example-step"><strong>3. แนวทางปฏิบัติที่ถูกต้อง (Proper Ethical Action):</strong> สมชายต้องแจ้งเปิดเผยผลประโยชน์ทับซ้อนต่อผู้บังคับบัญชาอย่างโปร่งใส (<strong>Disclose the Conflict of Interest</strong>), ขอถอนตัวจากการตัดสินคัดเลือกผู้ขาย (<strong>Recuse Himself</strong>) และส่งมอบข้อมูลผลการทดสอบทางเทคนิคตามข้อเท็จจริงครบถ้วนโดยไม่ตัดทอน</div>
+  <div class="reading-example-takeaway">บทเรียนสำคัญ (Key Takeaway): ในข้อสอบ ISC2 หากเจอสถานการณ์ที่เกี่ยวข้องกับผลประโยชน์ส่วนตัว ของขวัญ หรือความสัมพันธ์กับผู้ขาย คำตอบที่ถูกต้องมักเริ่มจาก <strong>Disclose (เปิดเผย)</strong> และ <strong>Recuse / Decline (ถอนตัวหรือปฏิเสธ)</strong> เสมอ</div>
+</div>
+
+<div class="reading-example-box">
+  <div class="reading-example-title"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg><strong>ตัวอย่างสถานการณ์จริง 2: ขอบเขตความเชี่ยวชาญและการเปิดเผยช่องโหว่อย่างรับผิดชอบ (Competence &amp; Responsible Disclosure)</strong></div>
+  <div class="reading-example-step"><strong>1. สถานการณ์ตั้งต้น (Initial Situation):</strong> ระหว่างการทดสอบระบบภายในที่ได้รับอนุญาต (Authorized Testing) ทีมของมินตราบังเอิญพบช่องโหว่ร้ายแรงในซอฟต์แวร์ไลบรารีโอเพนซอร์สที่ใช้กันแพร่หลายในธนาคารหลายแห่ง ขณะเดียวกันลูกค้ายังชวนมินตรารับงานตรวจสอบระบบควบคุมโรงงานอุตสาหกรรม (OT/ICS) เพิ่มเติม ซึ่งมินตราไม่เคยมีประสบการณ์มาก่อน</div>
+  <div class="reading-example-step"><strong>2. ประเด็นจริยธรรมและการตัดสินใจ (Ethical Analysis &amp; Actions):</strong>
+    <ul>
+      <li><em>กรณีช่องโหว่ในไลบรารีสาธารณะ (Canon 1 &amp; Canon 2):</em> แทนที่จะโพสต์รายละเอียดช่องโหว่ลงโซเชียลมีเดียทันทีเพื่อสร้างชื่อเสียง มินตราปรึกษาผู้รับผิดชอบและแจ้งผู้พัฒนาซอฟต์แวร์อย่างเป็นความลับตามแนวทาง <strong>Responsible / Coordinated Disclosure</strong> เพื่อให้มีเวลาออกแพตช์ก่อนสาธารณะรับรู้ ช่วยปกป้องผู้ใช้จำนวนมากและโครงสร้างพื้นฐานทางการเงิน</li>
+      <li><em>กรณีงานตรวจสอบระบบ OT/ICS (Canon 3 — Competent Service):</em> มินตราชี้แจงกับลูกค้า (Principal) อย่างซื่อสัตย์ว่าตนยังขาดความเชี่ยวชาญเฉพาะทางด้าน OT/ICS จึงไม่รับทำเพียงลำพัง แต่เสนอให้เชิญผู้เชี่ยวชาญเฉพาะด้านมาร่วมดำเนินการแทน</li>
+    </ul>
+  </div>
+  <div class="reading-example-takeaway">บทเรียนสำคัญ (Key Takeaway): การเป็นมืออาชีพตามประมวลจริยธรรม ISC2 ไม่ได้แปลว่าต้องรู้ทุกเรื่องหรือต้องเปิดเผยทุกอย่างต่อสาธารณะทันที แต่คือการรู้จัก <strong>ขอบเขตความสามารถของตน (Competence Boundary)</strong> และเลือกช่องทางลดอันตรายต่อสังคมอย่างรับผิดชอบ</div>
+</div>
 
 <div class="reading-callout info">
   <div class="reading-callout-header">
@@ -1262,6 +1312,31 @@ $ALE = SLE \times ARO$
   <p><strong>สถานการณ์จำลอง:</strong> ผู้บริหารสั่งให้ผู้ดูแลระบบปกปิดรายงานช่องโหว่ความปลอดภัยร้ายแรงในระบบควบคุมการจ่ายน้ำประปาของเมือง (Critical Infrastructure) เนื่องจากกลัวผลกระทบต่อราคาหุ้นของบริษัท</p>
   <p><strong>แนวคิดการวิเคราะห์ตามหลักการ ISC2:</strong> เหตุการณ์นี้เกิดความขัดแย้งระหว่างหน้าที่ต่อผู้ว่าจ้าง (<strong>Canon 3:</strong> Diligent service to principals) กับความปลอดภัยของสังคม (<strong>Canon 1:</strong> Protect society, common good &amp; infrastructure)</p>
   <p><strong>แนวทางใช้ดุลยพินิจ (Professional judgment):</strong> คำนึงถึงความปลอดภัยของสาธารณะ เก็บรักษาหลักฐานที่เกี่ยวข้อง และขอคำแนะนำผ่านช่องทางที่มีอำนาจ เช่น ผู้รับผิดชอบด้านความปลอดภัยหรือฝ่ายกฎหมาย โดยพิจารณาหน้าที่ทั้งสี่ร่วมกับข้อเท็จจริง ไม่อนุมานว่ามีสิทธิปกปิด เปิดเผยข้อมูลต่อสาธารณะโดยพลการ หรือทำผิดกฎหมาย / Protect public welfare, preserve relevant evidence and seek guidance through authorized channels, such as security leadership or legal counsel, considering all four duties and the facts. Do not infer permission to conceal, disclose publicly without authorization or act illegally.</p>
+</div>
+
+<div class="reading-callout tip">
+  <div class="reading-callout-header">
+    <svg class="reading-callout-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+    <span>คำศัพท์ภาษาอังกฤษที่พบบ่อยในข้อสอบ Ethics (Key Terms &amp; Exam Traps)</span>
+  </div>
+  <div class="reading-callout-group">
+    <div class="reading-callout-item">
+      <h5 class="reading-concept-heading">Principals (ผู้ว่าจ้าง / นายจ้าง / ลูกค้า)</h5>
+      <p>ในข้อสอบ ISC2 คำว่า <em>Principals</em> ไม่ได้หมายถึง "ครูใหญ่" แต่หมายถึง <strong>Employer (นายจ้าง), Client (ลูกค้า) หรือ Authorizing Entity (ผู้มอบอำนาจ)</strong> ที่เราให้บริการอยู่ (Canon 3)</p>
+    </div>
+    <div class="reading-callout-item">
+      <h5 class="reading-concept-heading">Legal vs. Ethical (ถูกกฎหมาย ≠ มีจริยธรรมเสมอไป)</h5>
+      <p>การกระทำบางอย่างอาจยังไม่ผิดกฎหมายโดยตรง (<em>Not strictly illegal</em>) แต่ยังคงขัดต่อ <strong>Canon 2</strong> หากเป็นการหลอกลวง บิดเบือนข้อเท็จจริง หรือเอาเปรียบอย่างไม่เป็นธรรม</p>
+    </div>
+    <div class="reading-callout-item">
+      <h5 class="reading-concept-heading">Conflict of Interest (ผลประโยชน์ทับซ้อน)</h5>
+      <p>เมื่อผลประโยชน์ส่วนตัวหรือความสัมพันธ์ภายนอกกระทบต่อความเป็นกลาง ให้เลือกตัวเลือกที่มี <strong>Disclose (เปิดเผย)</strong> และ <strong>Recuse / Withdraw (ถอนตัวจากการตัดสินใจ)</strong></p>
+    </div>
+    <div class="reading-callout-item">
+      <h5 class="reading-concept-heading">Authorized Escalation vs. Unauthorized Public Leak</h5>
+      <p>เมื่อพบการกระทำผิดหรือช่องโหว่ร้ายแรง ให้ยึดช่องทางที่ได้รับอนุญาต (<strong>Security Leadership, Legal Counsel, Ethics Committee, Vendor CVD</strong>) และหลีกเลี่ยงตัวเลือกที่สั่งให้แอบปล่อยข้อมูลสู่สื่อหรือโซเชียลโดยพลการ</p>
+    </div>
+  </div>
 </div>
 
 <div id="topic-1-5-distinctions-scenarios" class="reading-topic-anchor"></div>

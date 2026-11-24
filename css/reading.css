@@ -99,6 +99,15 @@ body:has(.reading-screen) {
   overflow-x: clip;
 }
 
+/* Pure white page background for Reading Notes in Light Mode */
+html[data-theme="light"]:has(.reading-screen),
+html[data-theme="light"] body:has(.reading-screen),
+html.light-theme:has(.reading-screen),
+html.light-theme body:has(.reading-screen) {
+  --bg: #ffffff;
+  background: #ffffff;
+}
+
 .reading-screen {
   max-width: var(--reading-screen-max-width);
   margin: 0 auto;

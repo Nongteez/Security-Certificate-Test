@@ -6,10 +6,10 @@ const versions = [
     id: '2026',
     certificationId: 'isc2-cc',
     title: 'ISC2 CC — Pre-2026 Exam Outline',
-    description: '583 practice questions based on the previous ISC2 CC exam domain structure.',
+    description: '620 practice questions based on the previous ISC2 CC exam domain structure.',
     badge: '2026 Exam Outline',
     status: 'available',
-    questionCount: 583,
+    questionCount: 620,
     examConfigReference: './certs/isc2/cc/versions/2026/exam.config.js',
     domainMetadataReference: './certs/isc2/cc/versions/2026/exam.config.js',
     questionBankReference: './certs/isc2/cc/versions/2026/questions/'

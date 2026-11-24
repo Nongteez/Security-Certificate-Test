@@ -22,7 +22,7 @@ export const state = {
     practice: {
       order: "all", // "all" (sequential) | "random"
       selectedDomains: new Set([1, 2, 3, 4, 5]),
-      questionCount: 583
+      questionCount: 620
     },
 
     // Exam mode fixed outline values
@@ -71,7 +71,7 @@ export function selectCertification(cert, version) {
     state.setup.practice.selectedDomains = new Set([1, 2, 3, 4, 5]);
   }
   if (!state.setup.practice.questionCount) {
-    state.setup.practice.questionCount = 583;
+    state.setup.practice.questionCount = 620;
   }
 }
 

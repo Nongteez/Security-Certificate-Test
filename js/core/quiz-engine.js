@@ -115,7 +115,7 @@ export function createPracticeSession({
   questionsByDomain = {},
   selectedDomainIds = [],
   order = 'all',
-  questionCount = 583
+  questionCount = 620
 }) {
   const domainIdList = Array.from(selectedDomainIds).map(Number).sort((a, b) => a - b);
   let pool = [];
