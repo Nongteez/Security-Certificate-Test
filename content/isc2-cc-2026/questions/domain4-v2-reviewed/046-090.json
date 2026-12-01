@@ -1,0 +1,3087 @@
+[
+  {
+    "source_id": "D4-V2-046",
+    "question": {
+      "id": 1179,
+      "dom": 4,
+      "question": "A client receives a TLS certificate that does not match the hostname it is connecting to. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Change source port",
+        "Reject and investigate the certificate",
+        "Ignore the hostname",
+        "Increase TCP timeout"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — Changing the source port does not correct certificate identity.; B. Correct — Reject the hostname mismatch and investigate whether the connection reaches the intended authenticated service.; C. Incorrect — Ignoring the mismatch defeats an important server-identity check.; D. Incorrect — Increasing a TCP timeout does not fix certificate identity.",
+      "short_explanation_en": "Reject the hostname mismatch and investigate whether the connection reaches the intended authenticated service.",
+      "question_th": "ไคลเอนต์ได้รับใบรับรอง TLS ที่ไม่ครอบคลุมชื่อโฮสต์ที่กำลังเชื่อมต่อ ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "เปลี่ยนพอร์ตต้นทาง",
+        "ปฏิเสธการเชื่อมต่อและตรวจสอบใบรับรอง",
+        "ละเลยการตรวจชื่อโฮสต์",
+        "เพิ่มระยะเวลารอของ TCP"
+      ],
+      "explanation_th": "A. ผิด — การเปลี่ยนพอร์ตต้นทางไม่ได้แก้ข้อมูลระบุตัวตนในใบรับรอง; B. ถูก — ควรปฏิเสธเมื่อชื่อโฮสต์ไม่ตรงและตรวจสอบว่ากำลังเชื่อมต่อถึงบริการที่ต้องการจริงหรือไม่; C. ผิด — การละเลยชื่อที่ไม่ตรงทำให้ข้ามขั้นตอนสำคัญในการตรวจตัวตนของเซิร์ฟเวอร์; D. ผิด — การเพิ่มระยะเวลารอของ TCP ไม่ได้แก้ความไม่ตรงกันของตัวตนในใบรับรอง",
+      "explanation_detail": {
+        "correct": {
+          "en": "Reject the hostname mismatch and investigate whether the connection reaches the intended authenticated service.",
+          "th": "ควรปฏิเสธเมื่อชื่อโฮสต์ไม่ตรงและตรวจสอบว่ากำลังเชื่อมต่อถึงบริการที่ต้องการจริงหรือไม่"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Changing the source port does not correct certificate identity.",
+            "text_th": "การเปลี่ยนพอร์ตต้นทางไม่ได้แก้ข้อมูลระบุตัวตนในใบรับรอง"
+          },
+          {
+            "letter": "C",
+            "text_en": "Ignoring the mismatch defeats an important server-identity check.",
+            "text_th": "การละเลยชื่อที่ไม่ตรงทำให้ข้ามขั้นตอนสำคัญในการตรวจตัวตนของเซิร์ฟเวอร์"
+          },
+          {
+            "letter": "D",
+            "text_en": "Increasing a TCP timeout does not fix certificate identity.",
+            "text_th": "การเพิ่มระยะเวลารอของ TCP ไม่ได้แก้ความไม่ตรงกันของตัวตนในใบรับรอง"
+          }
+        ],
+        "exam_tip": {
+          "en": "Validate the intended service identity as well as the certificate trust chain.",
+          "th": "ตรวจทั้งตัวตนของบริการที่ต้องการเชื่อมต่อและสายโซ่ความเชื่อถือของใบรับรอง"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Clarified hostname identity matching and replaced all generic Thai distractor explanations with certificate-specific reasoning.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9525.html",
+          "title": "RFC 9525: Service Identity in TLS",
+          "claim": "TLS clients compare the intended reference identity with certificate identifiers and handle identity mismatch as a certificate error."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-047",
+    "question": {
+      "id": 1180,
+      "dom": 4,
+      "question": "A compromised workstation scans servers in the same internal network. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Encrypt backups only",
+        "Add public DNS records",
+        "Increase internet bandwidth",
+        "Restrict internal flows"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — Backup encryption does not restrict scanning between live internal hosts.; B. Incorrect — Public DNS records do not control internal lateral traffic.; C. Incorrect — Internet bandwidth does not restrict internal connections.; D. Correct — Restrict internal flows to reduce lateral movement from the compromised workstation.",
+      "short_explanation_en": "Restrict internal flows to reduce lateral movement from the compromised workstation.",
+      "question_th": "เวิร์กสเตชันที่ถูกบุกรุกสแกนเซิร์ฟเวอร์ในเครือข่ายภายในเดียวกัน ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "เข้ารหัสข้อมูลสำรองเพียงอย่างเดียว",
+        "เพิ่มระเบียน DNS สาธารณะ",
+        "เพิ่มแบนด์วิดท์อินเทอร์เน็ต",
+        "จำกัดการสื่อสารภายในเครือข่าย"
+      ],
+      "explanation_th": "A. ผิด — การเข้ารหัสข้อมูลสำรองไม่ได้จำกัดการสแกนระหว่างเครื่องที่กำลังใช้งานในเครือข่ายภายใน; B. ผิด — ระเบียน DNS สาธารณะไม่ได้ควบคุมการสื่อสารระหว่างเครื่องภายใน; C. ผิด — แบนด์วิดท์อินเทอร์เน็ตที่เพิ่มขึ้นไม่ได้จำกัดการเชื่อมต่อภายใน; D. ถูก — ควรจำกัดการสื่อสารภายในเพื่อลดโอกาสที่ผู้โจมตีจะเคลื่อนย้ายจากเวิร์กสเตชันที่ถูกบุกรุกไปยังระบบอื่น",
+      "explanation_detail": {
+        "correct": {
+          "en": "Restrict internal flows to reduce lateral movement from the compromised workstation.",
+          "th": "ควรจำกัดการสื่อสารภายในเพื่อลดโอกาสที่ผู้โจมตีจะเคลื่อนย้ายจากเวิร์กสเตชันที่ถูกบุกรุกไปยังระบบอื่น"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Backup encryption does not restrict scanning between live internal hosts.",
+            "text_th": "การเข้ารหัสข้อมูลสำรองไม่ได้จำกัดการสแกนระหว่างเครื่องที่กำลังใช้งานในเครือข่ายภายใน"
+          },
+          {
+            "letter": "B",
+            "text_en": "Public DNS records do not control internal lateral traffic.",
+            "text_th": "ระเบียน DNS สาธารณะไม่ได้ควบคุมการสื่อสารระหว่างเครื่องภายใน"
+          },
+          {
+            "letter": "C",
+            "text_en": "Internet bandwidth does not restrict internal connections.",
+            "text_th": "แบนด์วิดท์อินเทอร์เน็ตที่เพิ่มขึ้นไม่ได้จำกัดการเชื่อมต่อภายใน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Limit east-west traffic to reduce the reach of a compromised internal host.",
+          "th": "จำกัดทราฟฟิกระหว่างระบบภายในเพื่อลดขอบเขตที่เครื่องที่ถูกบุกรุกจะเข้าถึงได้"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Translated internal flows as internal communications and explained lateral-movement reduction without implying complete containment.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+          "title": "NIST SP 800-207: Zero Trust Architecture",
+          "claim": "Zero trust protects individual resources rather than implicitly trusting internal network location; segmentation limits access between resources."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-048",
+    "question": {
+      "id": 1181,
+      "dom": 4,
+      "question": "Two clouds fail over automatically but share one identity service. Both become inaccessible when it fails. What should improve?",
+      "options": [
+        "Add a third cloud with same identity",
+        "Add application servers",
+        "Faster failover only",
+        "Identity resilience and recovery tests"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — A third cloud sharing the same identity service retains the dependency.; B. Incorrect — Additional application servers do not restore a failed identity dependency.; C. Incorrect — Faster failover does not solve an identity failure common to both clouds.; D. Correct — Improve identity-service resilience and test recovery across the cloud failover design.",
+      "short_explanation_en": "Improve identity-service resilience and test recovery across the cloud failover design.",
+      "question_th": "ระบบบนคลาวด์สองแห่งสลับไปทำงานทดแทนกันโดยอัตโนมัติ แต่ใช้บริการยืนยันตัวตนร่วมกัน เมื่อบริการนี้ล่มจึงเข้าใช้ระบบทั้งสองแห่งไม่ได้ ควรปรับปรุงอะไร?",
+      "options_th": [
+        "เพิ่มคลาวด์แห่งที่สามที่ใช้บริการยืนยันตัวตนเดิม",
+        "เพิ่มเซิร์ฟเวอร์แอปพลิเคชัน",
+        "เพิ่มความเร็วในการสลับระบบเพียงอย่างเดียว",
+        "เพิ่มความทนทานของบริการยืนยันตัวตนและทดสอบการกู้คืน"
+      ],
+      "explanation_th": "A. ผิด — คลาวด์แห่งที่สามยังพึ่งบริการยืนยันตัวตนเดิม จึงยังได้รับผลกระทบจากการล่มร่วมกัน; B. ผิด — เซิร์ฟเวอร์แอปพลิเคชันที่เพิ่มขึ้นไม่ได้กู้บริการยืนยันตัวตนที่ล่ม; C. ผิด — การสลับระบบเร็วขึ้นไม่แก้การล่มของบริการยืนยันตัวตนที่ทั้งสองคลาวด์ต้องใช้; D. ถูก — ควรเพิ่มความทนทานของบริการยืนยันตัวตนและทดสอบการกู้คืนร่วมกับแผนสลับระบบคลาวด์",
+      "explanation_detail": {
+        "correct": {
+          "en": "Improve identity-service resilience and test recovery across the cloud failover design.",
+          "th": "ควรเพิ่มความทนทานของบริการยืนยันตัวตนและทดสอบการกู้คืนร่วมกับแผนสลับระบบคลาวด์"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "A third cloud sharing the same identity service retains the dependency.",
+            "text_th": "คลาวด์แห่งที่สามยังพึ่งบริการยืนยันตัวตนเดิม จึงยังได้รับผลกระทบจากการล่มร่วมกัน"
+          },
+          {
+            "letter": "B",
+            "text_en": "Additional application servers do not restore a failed identity dependency.",
+            "text_th": "เซิร์ฟเวอร์แอปพลิเคชันที่เพิ่มขึ้นไม่ได้กู้บริการยืนยันตัวตนที่ล่ม"
+          },
+          {
+            "letter": "C",
+            "text_en": "Faster failover does not solve an identity failure common to both clouds.",
+            "text_th": "การสลับระบบเร็วขึ้นไม่แก้การล่มของบริการยืนยันตัวตนที่ทั้งสองคลาวด์ต้องใช้"
+          }
+        ],
+        "exam_tip": {
+          "en": "Redundant workloads can still fail together when they share a critical dependency.",
+          "th": "ระบบงานที่มีสำรองยังล่มพร้อมกันได้หากพึ่งพาบริการสำคัญร่วมกัน"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Made the shared identity dependency explicit in Thai and distinguished dependency resilience from adding application capacity.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+          "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
+          "claim": "Recovery planning identifies interdependencies and tests recovery capabilities; a shared identity dependency must be included."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-049",
+    "question": {
+      "id": 1182,
+      "dom": 4,
+      "question": "A firewall permits HTTPS but an application exposes records to unauthorized users. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Enforce application access checks",
+        "Increase firewall throughput",
+        "Add identical port rule",
+        "Enable NAT only"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct — Application authorization must check whether each user may access the requested records.; B. Incorrect — Firewall throughput does not determine record-level permissions.; C. Incorrect — Another HTTPS port rule does not enforce application authorization.; D. Incorrect — NAT translates addresses rather than authorizes access to records.",
+      "short_explanation_en": "Application authorization must check whether each user may access the requested records.",
+      "question_th": "ไฟร์วอลล์อนุญาต HTTPS แต่แอปพลิเคชันเปิดเผยระเบียนข้อมูลแก่ผู้ใช้ที่ไม่มีสิทธิ์ ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "บังคับใช้การตรวจสิทธิ์เข้าถึงในแอปพลิเคชัน",
+        "เพิ่มอัตราการรับส่งข้อมูลของไฟร์วอลล์",
+        "เพิ่มกฎพอร์ตที่เหมือนเดิมอีกหนึ่งกฎ",
+        "เปิดใช้ NAT เพียงอย่างเดียว"
+      ],
+      "explanation_th": "A. ถูก — แอปพลิเคชันต้องตรวจว่าผู้ใช้แต่ละคนมีสิทธิ์เข้าถึงระเบียนข้อมูลที่ร้องขอหรือไม่; B. ผิด — อัตราการรับส่งข้อมูลของไฟร์วอลล์ไม่ได้กำหนดสิทธิ์เข้าถึงระเบียนข้อมูล; C. ผิด — การเพิ่มกฎอนุญาตพอร์ต HTTPS ซ้ำไม่ได้ทำให้แอปพลิเคชันตรวจสิทธิ์ของผู้ใช้; D. ผิด — NAT แปลงที่อยู่เครือข่าย ไม่ได้อนุญาตหรือปฏิเสธสิทธิ์เข้าถึงระเบียนข้อมูล",
+      "explanation_detail": {
+        "correct": {
+          "en": "Application authorization must check whether each user may access the requested records.",
+          "th": "แอปพลิเคชันต้องตรวจว่าผู้ใช้แต่ละคนมีสิทธิ์เข้าถึงระเบียนข้อมูลที่ร้องขอหรือไม่"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "Firewall throughput does not determine record-level permissions.",
+            "text_th": "อัตราการรับส่งข้อมูลของไฟร์วอลล์ไม่ได้กำหนดสิทธิ์เข้าถึงระเบียนข้อมูล"
+          },
+          {
+            "letter": "C",
+            "text_en": "Another HTTPS port rule does not enforce application authorization.",
+            "text_th": "การเพิ่มกฎอนุญาตพอร์ต HTTPS ซ้ำไม่ได้ทำให้แอปพลิเคชันตรวจสิทธิ์ของผู้ใช้"
+          },
+          {
+            "letter": "D",
+            "text_en": "NAT translates addresses rather than authorizes access to records.",
+            "text_th": "NAT แปลงที่อยู่เครือข่าย ไม่ได้อนุญาตหรือปฏิเสธสิทธิ์เข้าถึงระเบียนข้อมูล"
+          }
+        ],
+        "exam_tip": {
+          "en": "An allowed network connection still needs application-level authorization.",
+          "th": "แม้เครือข่ายจะอนุญาตการเชื่อมต่อ แอปพลิเคชันยังต้องตรวจสิทธิ์เข้าถึง"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "A",
+      "final_key": "A",
+      "changes": [
+        "Separated network port permission from per-record authorization and gave each distractor its own mechanism-specific explanation.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+          "title": "NIST SP 800-207: Zero Trust Architecture",
+          "claim": "Resource authorization is distinct from network location and authentication; application access must be enforced for protected resources."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-050",
+    "question": {
+      "id": 1183,
+      "dom": 4,
+      "question": "A server listens on TCP 3389, but the inventory does not list remote desktop services. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Verify process and business need",
+        "Change DNS record",
+        "Assume confirmed malware",
+        "Approve by port alone"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct — Verify the listening process and its business need; a port number is a clue rather than proof of service identity or approval.; B. Incorrect — A DNS change does not identify or authorize the listening process.; C. Incorrect — An unexpected listening port alone does not confirm malware.; D. Incorrect — A familiar port number does not establish that a service is approved.",
+      "short_explanation_en": "Verify the listening process and its business need; a port number is a clue rather than proof of service identity or approval.",
+      "question_th": "เซิร์ฟเวอร์เปิดรับการเชื่อมต่อที่ TCP พอร์ต 3389 แต่บัญชีรายการระบบไม่ได้ระบุว่ามีบริการเดสก์ท็อประยะไกล ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "ตรวจสอบโพรเซสที่เปิดพอร์ตและความจำเป็นทางธุรกิจ",
+        "เปลี่ยนระเบียน DNS",
+        "สรุปว่าเป็นมัลแวร์แน่นอน",
+        "อนุมัติโดยดูจากหมายเลขพอร์ตเพียงอย่างเดียว"
+      ],
+      "explanation_th": "A. ถูก — ควรตรวจสอบโพรเซสที่เปิดพอร์ตและความจำเป็นทางธุรกิจ หมายเลขพอร์ตเป็นเพียงเบาะแส ไม่ใช่หลักฐานยืนยันชนิดบริการหรือการอนุมัติใช้งาน; B. ผิด — การเปลี่ยน DNS ไม่ได้ระบุว่าโพรเซสใดเปิดพอร์ตหรือได้รับอนุญาตหรือไม่; C. ผิด — พอร์ตที่ไม่คาดหมายเพียงอย่างเดียวยังไม่ยืนยันว่าเป็นมัลแวร์; D. ผิด — หมายเลขพอร์ตที่คุ้นเคยไม่ได้พิสูจน์ว่าบริการได้รับอนุมัติ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Verify the listening process and its business need; a port number is a clue rather than proof of service identity or approval.",
+          "th": "ควรตรวจสอบโพรเซสที่เปิดพอร์ตและความจำเป็นทางธุรกิจ หมายเลขพอร์ตเป็นเพียงเบาะแส ไม่ใช่หลักฐานยืนยันชนิดบริการหรือการอนุมัติใช้งาน"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "A DNS change does not identify or authorize the listening process.",
+            "text_th": "การเปลี่ยน DNS ไม่ได้ระบุว่าโพรเซสใดเปิดพอร์ตหรือได้รับอนุญาตหรือไม่"
+          },
+          {
+            "letter": "C",
+            "text_en": "An unexpected listening port alone does not confirm malware.",
+            "text_th": "พอร์ตที่ไม่คาดหมายเพียงอย่างเดียวยังไม่ยืนยันว่าเป็นมัลแวร์"
+          },
+          {
+            "letter": "D",
+            "text_en": "A familiar port number does not establish that a service is approved.",
+            "text_th": "หมายเลขพอร์ตที่คุ้นเคยไม่ได้พิสูจน์ว่าบริการได้รับอนุมัติ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Treat well-known port numbers as investigation clues and verify the actual process.",
+          "th": "ใช้หมายเลขพอร์ตมาตรฐานเป็นเบาะแสและตรวจสอบโพรเซสที่ให้บริการจริง"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "A",
+      "final_key": "A",
+      "changes": [
+        "Preserved uncertainty: TCP 3389 is a clue, not proof of malware or an authorized RDP service.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+          "title": "IANA Service Name and Transport Protocol Port Number Registry",
+          "claim": "TCP port 3389 is registered for ms-wbt-server; the registry warns that traffic on a registered port need not correspond to its assigned service."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-051",
+    "question": {
+      "id": 1184,
+      "dom": 4,
+      "question": "A client expects TLS immediately on connection, but the server waits for an AUTH TLS command. What is the likely issue?",
+      "options": [
+        "DNS cache issue",
+        "NTP drift",
+        "Implicit versus explicit FTPS mismatch",
+        "SFTP key mismatch"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — DNS caching does not explain disagreement about when TLS begins.; B. Incorrect — Clock drift does not explain this TLS negotiation sequence.; C. Correct — Implicit FTPS starts TLS immediately, whereas explicit FTPS upgrades with AUTH TLS; align client and server modes.; D. Incorrect — SFTP uses SSH rather than the described FTPS negotiation.",
+      "short_explanation_en": "Implicit FTPS starts TLS immediately, whereas explicit FTPS upgrades with AUTH TLS; align client and server modes.",
+      "question_th": "ไคลเอนต์คาดว่าจะเริ่ม TLS ทันทีที่เชื่อมต่อ แต่เซิร์ฟเวอร์รอคำสั่ง AUTH TLS ปัญหาน่าจะเกิดจากอะไร?",
+      "options_th": [
+        "ปัญหาแคช DNS",
+        "ความคลาดเคลื่อนของเวลา NTP",
+        "การตั้งค่า FTPS แบบ implicit และ explicit ไม่ตรงกัน",
+        "กุญแจ SFTP ไม่ตรงกัน"
+      ],
+      "explanation_th": "A. ผิด — แคช DNS ไม่ได้อธิบายว่าทำไมทั้งสองฝ่ายคาดว่าจะเริ่ม TLS คนละจังหวะ; B. ผิด — นาฬิกาคลาดเคลื่อนไม่ได้อธิบายลำดับการเริ่ม TLS ที่ต่างกันนี้; C. ถูก — FTPS แบบ implicit เริ่ม TLS ทันที ส่วนแบบ explicit ขอเปลี่ยนเป็น TLS ด้วย AUTH TLS จึงต้องตั้งโหมดของทั้งสองฝ่ายให้ตรงกัน; D. ผิด — SFTP ใช้ SSH ไม่ใช่การเจรจา FTPS ที่ใช้ AUTH TLS ตามโจทย์",
+      "explanation_detail": {
+        "correct": {
+          "en": "Implicit FTPS starts TLS immediately, whereas explicit FTPS upgrades with AUTH TLS; align client and server modes.",
+          "th": "FTPS แบบ implicit เริ่ม TLS ทันที ส่วนแบบ explicit ขอเปลี่ยนเป็น TLS ด้วย AUTH TLS จึงต้องตั้งโหมดของทั้งสองฝ่ายให้ตรงกัน"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "DNS caching does not explain disagreement about when TLS begins.",
+            "text_th": "แคช DNS ไม่ได้อธิบายว่าทำไมทั้งสองฝ่ายคาดว่าจะเริ่ม TLS คนละจังหวะ"
+          },
+          {
+            "letter": "B",
+            "text_en": "Clock drift does not explain this TLS negotiation sequence.",
+            "text_th": "นาฬิกาคลาดเคลื่อนไม่ได้อธิบายลำดับการเริ่ม TLS ที่ต่างกันนี้"
+          },
+          {
+            "letter": "D",
+            "text_en": "SFTP uses SSH rather than the described FTPS negotiation.",
+            "text_th": "SFTP ใช้ SSH ไม่ใช่การเจรจา FTPS ที่ใช้ AUTH TLS ตามโจทย์"
+          }
+        ],
+        "exam_tip": {
+          "en": "Match both the file-transfer protocol and the TLS startup mode.",
+          "th": "ตรวจให้ตรงกันทั้งโปรโตคอลถ่ายโอนไฟล์และโหมดเริ่ม TLS"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Explained the AUTH TLS timing distinction while keeping SFTP separate from FTPS.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc4217.html",
+          "title": "RFC 4217: Securing FTP with TLS",
+          "claim": "RFC 4217 specifies requesting TLS with AUTH TLS on the FTP control connection."
+        },
+        {
+          "url": "https://man.openbsd.org/sftp",
+          "title": "OpenBSD sftp manual",
+          "claim": "SFTP uses SSH transport; FTPS uses FTP with TLS, so protocol and startup-mode compatibility are separate requirements."
+        },
+        {
+          "url": "https://everything.curl.dev/ftp/ftps.html",
+          "title": "curl project: FTPS",
+          "claim": "Implicit FTPS starts TLS immediately, conventionally on port 990; explicit FTPS uses a cleartext FTP connection first and requests TLS."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-052",
+    "question": {
+      "id": 1185,
+      "dom": 4,
+      "question": "A client connects to an implicit FTPS service using an SFTP client. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Disable certificate checks",
+        "Use a compatible FTPS client",
+        "Change password only",
+        "Increase TCP window"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — Disabling certificate checks does not make SFTP compatible with FTPS.; B. Correct — Use an FTPS client compatible with the server's implicit TLS mode.; C. Incorrect — A password change does not resolve incompatible protocols.; D. Incorrect — TCP window size does not reconcile SSH-based SFTP with TLS-based FTPS.",
+      "short_explanation_en": "Use an FTPS client compatible with the server's implicit TLS mode.",
+      "question_th": "ไคลเอนต์พยายามเชื่อมต่อบริการ FTPS แบบ implicit ด้วยโปรแกรมไคลเอนต์ SFTP ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "ปิดการตรวจสอบใบรับรอง",
+        "ใช้ไคลเอนต์ FTPS ที่รองรับโหมดของเซิร์ฟเวอร์",
+        "เปลี่ยนรหัสผ่านเพียงอย่างเดียว",
+        "เพิ่มขนาดหน้าต่าง TCP"
+      ],
+      "explanation_th": "A. ผิด — การปิดตรวจใบรับรองไม่ได้ทำให้ SFTP สื่อสารกับ FTPS ได้; B. ถูก — ต้องใช้ไคลเอนต์ FTPS ที่รองรับ TLS แบบ implicit ตามที่เซิร์ฟเวอร์ใช้; C. ผิด — การเปลี่ยนรหัสผ่านไม่ได้แก้ความเข้ากันไม่ได้ของโปรโตคอล; D. ผิด — ขนาดหน้าต่าง TCP ไม่ได้ทำให้ SFTP ซึ่งใช้ SSH สื่อสารกับ FTPS ซึ่งใช้ TLS ได้",
+      "explanation_detail": {
+        "correct": {
+          "en": "Use an FTPS client compatible with the server's implicit TLS mode.",
+          "th": "ต้องใช้ไคลเอนต์ FTPS ที่รองรับ TLS แบบ implicit ตามที่เซิร์ฟเวอร์ใช้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Disabling certificate checks does not make SFTP compatible with FTPS.",
+            "text_th": "การปิดตรวจใบรับรองไม่ได้ทำให้ SFTP สื่อสารกับ FTPS ได้"
+          },
+          {
+            "letter": "C",
+            "text_en": "A password change does not resolve incompatible protocols.",
+            "text_th": "การเปลี่ยนรหัสผ่านไม่ได้แก้ความเข้ากันไม่ได้ของโปรโตคอล"
+          },
+          {
+            "letter": "D",
+            "text_en": "TCP window size does not reconcile SSH-based SFTP with TLS-based FTPS.",
+            "text_th": "ขนาดหน้าต่าง TCP ไม่ได้ทำให้ SFTP ซึ่งใช้ SSH สื่อสารกับ FTPS ซึ่งใช้ TLS ได้"
+          }
+        ],
+        "exam_tip": {
+          "en": "SFTP uses SSH; FTPS uses FTP secured with TLS.",
+          "th": "SFTP ใช้ SSH ส่วน FTPS คือ FTP ที่ใช้ TLS เพื่อรักษาความปลอดภัย"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Replaced the vague TLS-versus-SSH slogan with explicit client compatibility and individual wrong-choice reasons.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://man.openbsd.org/sftp",
+          "title": "OpenBSD sftp manual",
+          "claim": "The sftp manual describes file transfer over encrypted SSH transport, a different protocol from FTP with TLS."
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc4217.html",
+          "title": "RFC 4217: Securing FTP with TLS",
+          "claim": "SFTP uses SSH transport; FTPS uses FTP with TLS, so protocol and startup-mode compatibility are separate requirements."
+        },
+        {
+          "url": "https://everything.curl.dev/ftp/ftps.html",
+          "title": "curl project: FTPS",
+          "claim": "Implicit FTPS starts TLS immediately, conventionally on port 990; explicit FTPS uses a cleartext FTP connection first and requests TLS."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-053",
+    "question": {
+      "id": 1186,
+      "dom": 4,
+      "question": "An HTTPS user is authenticated but can read another customer's records without authorization. Which control needs improvement?",
+      "options": [
+        "Application authorization",
+        "DNS resolution",
+        "TLS encryption",
+        "TCP reliability"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct — Application authorization must restrict each customer to records they are permitted to read.; B. Incorrect — DNS resolves service names rather than record permissions.; C. Incorrect — TLS protects transport but does not decide which records a user may access.; D. Incorrect — TCP reliability does not enforce application access rights.",
+      "short_explanation_en": "Application authorization must restrict each customer to records they are permitted to read.",
+      "question_th": "ผู้ใช้ HTTPS ยืนยันตัวตนสำเร็จแล้ว แต่กลับอ่านระเบียนข้อมูลของลูกค้าคนอื่นที่ตนไม่มีสิทธิ์เข้าถึงได้ ควรปรับปรุงการควบคุมใด?",
+      "options_th": [
+        "การตรวจสิทธิ์เข้าถึงในแอปพลิเคชัน",
+        "การแปลงชื่อด้วย DNS",
+        "การเข้ารหัส TLS",
+        "ความเชื่อถือได้ในการส่งข้อมูลของ TCP"
+      ],
+      "explanation_th": "A. ถูก — แอปพลิเคชันต้องจำกัดให้ลูกค้าแต่ละคนอ่านได้เฉพาะระเบียนข้อมูลที่ตนมีสิทธิ์; B. ผิด — DNS แปลงชื่อบริการเป็นที่อยู่ ไม่ได้ตัดสินสิทธิ์เข้าถึงระเบียนข้อมูล; C. ผิด — TLS ป้องกันข้อมูลระหว่างส่ง แต่ไม่ได้ตัดสินว่าผู้ใช้มีสิทธิ์อ่านระเบียนใด; D. ผิด — กลไกส่งข้อมูลอย่างเชื่อถือได้ของ TCP ไม่ได้บังคับใช้สิทธิ์เข้าถึงของแอปพลิเคชัน",
+      "explanation_detail": {
+        "correct": {
+          "en": "Application authorization must restrict each customer to records they are permitted to read.",
+          "th": "แอปพลิเคชันต้องจำกัดให้ลูกค้าแต่ละคนอ่านได้เฉพาะระเบียนข้อมูลที่ตนมีสิทธิ์"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "DNS resolves service names rather than record permissions.",
+            "text_th": "DNS แปลงชื่อบริการเป็นที่อยู่ ไม่ได้ตัดสินสิทธิ์เข้าถึงระเบียนข้อมูล"
+          },
+          {
+            "letter": "C",
+            "text_en": "TLS protects transport but does not decide which records a user may access.",
+            "text_th": "TLS ป้องกันข้อมูลระหว่างส่ง แต่ไม่ได้ตัดสินว่าผู้ใช้มีสิทธิ์อ่านระเบียนใด"
+          },
+          {
+            "letter": "D",
+            "text_en": "TCP reliability does not enforce application access rights.",
+            "text_th": "กลไกส่งข้อมูลอย่างเชื่อถือได้ของ TCP ไม่ได้บังคับใช้สิทธิ์เข้าถึงของแอปพลิเคชัน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Authentication establishes identity; authorization decides permitted resources.",
+          "th": "การยืนยันตัวตนระบุว่าเป็นใคร ส่วนการตรวจสิทธิ์กำหนดว่าเข้าถึงทรัพยากรใดได้"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "A",
+      "final_key": "A",
+      "changes": [
+        "Made unauthorized cross-customer access explicit in both languages to exclude legitimate shared-record access.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+          "title": "NIST SP 800-207: Zero Trust Architecture",
+          "claim": "Authentication and authorization are discrete functions, and access decisions apply to individual protected resources."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-054",
+    "question": {
+      "id": 1187,
+      "dom": 4,
+      "question": "A storage bucket containing private records uses encryption at rest but permits anonymous reads. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Correct bucket access policy",
+        "Review physical locks only",
+        "Rotate key only",
+        "Increase storage capacity"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct — Correct the bucket's access policy to prevent unauthorized anonymous reads.; B. Incorrect — Physical locks do not correct a cloud bucket's anonymous access policy.; C. Incorrect — Rotating a key alone does not revoke permitted anonymous reads.; D. Incorrect — Storage capacity does not restrict access.",
+      "short_explanation_en": "Correct the bucket's access policy to prevent unauthorized anonymous reads.",
+      "question_th": "บักเก็ตจัดเก็บระเบียนข้อมูลส่วนตัวมีการเข้ารหัสข้อมูลขณะจัดเก็บ แต่อนุญาตให้อ่านข้อมูลแบบไม่ระบุตัวตน ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "แก้ไขนโยบายสิทธิ์เข้าถึงบักเก็ต",
+        "ตรวจสอบเฉพาะกุญแจล็อกทางกายภาพ",
+        "เปลี่ยนกุญแจเข้ารหัสเพียงอย่างเดียว",
+        "เพิ่มความจุจัดเก็บข้อมูล"
+      ],
+      "explanation_th": "A. ถูก — ควรแก้นโยบายสิทธิ์ของบักเก็ตเพื่อป้องกันการอ่านแบบไม่ระบุตัวตนโดยไม่มีสิทธิ์; B. ผิด — กุญแจล็อกทางกายภาพไม่ได้แก้นโยบายของบักเก็ตคลาวด์ที่เปิดให้อ่านได้; C. ผิด — การเปลี่ยนกุญแจเพียงอย่างเดียวไม่ได้เพิกถอนสิทธิ์อ่านแบบไม่ระบุตัวตนที่นโยบายยังอนุญาต; D. ผิด — ความจุที่เพิ่มขึ้นไม่ได้จำกัดผู้ที่เข้าถึงข้อมูล",
+      "explanation_detail": {
+        "correct": {
+          "en": "Correct the bucket's access policy to prevent unauthorized anonymous reads.",
+          "th": "ควรแก้นโยบายสิทธิ์ของบักเก็ตเพื่อป้องกันการอ่านแบบไม่ระบุตัวตนโดยไม่มีสิทธิ์"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "Physical locks do not correct a cloud bucket's anonymous access policy.",
+            "text_th": "กุญแจล็อกทางกายภาพไม่ได้แก้นโยบายของบักเก็ตคลาวด์ที่เปิดให้อ่านได้"
+          },
+          {
+            "letter": "C",
+            "text_en": "Rotating a key alone does not revoke permitted anonymous reads.",
+            "text_th": "การเปลี่ยนกุญแจเพียงอย่างเดียวไม่ได้เพิกถอนสิทธิ์อ่านแบบไม่ระบุตัวตนที่นโยบายยังอนุญาต"
+          },
+          {
+            "letter": "D",
+            "text_en": "Storage capacity does not restrict access.",
+            "text_th": "ความจุที่เพิ่มขึ้นไม่ได้จำกัดผู้ที่เข้าถึงข้อมูล"
+          }
+        ],
+        "exam_tip": {
+          "en": "Encryption at rest and access authorization address different risks.",
+          "th": "การเข้ารหัสข้อมูลขณะจัดเก็บและการควบคุมสิทธิ์เข้าถึงจัดการความเสี่ยงต่างกัน"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "A",
+      "final_key": "A",
+      "changes": [
+        "Specified private records and encryption at rest in both languages so anonymous access is clearly inappropriate rather than an intentionally public bucket.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+          "title": "Microsoft Learn: Shared responsibility in the cloud",
+          "claim": "Customers retain responsibility for data and access controls; encryption does not replace customer-controlled access policy."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-055",
+    "question": {
+      "id": 1188,
+      "dom": 4,
+      "question": "A firewall allows TCP 990 for implicit FTPS but file transfers still fail after login. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Disable NTP",
+        "Verify negotiated data-channel rules",
+        "Open UDP 990",
+        "Replace DNS resolver"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — NTP does not define FTPS file-data connections.; B. Correct — FTPS uses separate control and data channels; verify rules for the negotiated data connections.; C. Incorrect — Implicit FTPS control uses TCP; opening UDP 990 does not fix its data path.; D. Incorrect — Changing DNS does not fix blocked negotiated data connections after successful login.",
+      "short_explanation_en": "FTPS uses separate control and data channels; verify rules for the negotiated data connections.",
+      "question_th": "ไฟร์วอลล์อนุญาต TCP พอร์ต 990 สำหรับ FTPS แบบ implicit แต่การถ่ายโอนไฟล์ยังล้มเหลวหลังเข้าสู่ระบบสำเร็จ ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "ปิด NTP",
+        "ตรวจสอบกฎที่รองรับช่องทางข้อมูลตามที่เจรจากัน",
+        "เปิด UDP พอร์ต 990",
+        "เปลี่ยนตัวแก้ชื่อ DNS"
+      ],
+      "explanation_th": "A. ผิด — NTP ไม่ได้กำหนดการเชื่อมต่อที่ FTPS ใช้ส่งข้อมูลไฟล์; B. ถูก — FTPS ใช้ช่องทางควบคุมและช่องทางข้อมูลแยกกัน จึงควรตรวจสอบกฎสำหรับการเชื่อมต่อข้อมูลที่เจรจากัน; C. ผิด — ช่องทางควบคุม FTPS แบบ implicit ใช้ TCP การเปิด UDP 990 จึงไม่แก้เส้นทางข้อมูล; D. ผิด — การเปลี่ยน DNS ไม่ได้แก้การบล็อกการเชื่อมต่อข้อมูลที่เจรจากันหลังเข้าสู่ระบบได้แล้ว",
+      "explanation_detail": {
+        "correct": {
+          "en": "FTPS uses separate control and data channels; verify rules for the negotiated data connections.",
+          "th": "FTPS ใช้ช่องทางควบคุมและช่องทางข้อมูลแยกกัน จึงควรตรวจสอบกฎสำหรับการเชื่อมต่อข้อมูลที่เจรจากัน"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "NTP does not define FTPS file-data connections.",
+            "text_th": "NTP ไม่ได้กำหนดการเชื่อมต่อที่ FTPS ใช้ส่งข้อมูลไฟล์"
+          },
+          {
+            "letter": "C",
+            "text_en": "Implicit FTPS control uses TCP; opening UDP 990 does not fix its data path.",
+            "text_th": "ช่องทางควบคุม FTPS แบบ implicit ใช้ TCP การเปิด UDP 990 จึงไม่แก้เส้นทางข้อมูล"
+          },
+          {
+            "letter": "D",
+            "text_en": "Changing DNS does not fix blocked negotiated data connections after successful login.",
+            "text_th": "การเปลี่ยน DNS ไม่ได้แก้การบล็อกการเชื่อมต่อข้อมูลที่เจรจากันหลังเข้าสู่ระบบได้แล้ว"
+          }
+        ],
+        "exam_tip": {
+          "en": "Successful FTPS login proves the control path works, not the separate data path.",
+          "th": "การเข้าสู่ระบบ FTPS สำเร็จยืนยันว่าช่องทางควบคุมใช้ได้ แต่ยังไม่ยืนยันว่าช่องทางข้อมูลใช้ได้"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Distinguished FTP control/data channels and avoided prescribing a universal fixed passive-data port.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc4217.html",
+          "title": "RFC 4217: Securing FTP with TLS",
+          "claim": "FTP over TLS retains separate control and data connections, with data-channel protection and negotiated connection behavior."
+        },
+        {
+          "url": "https://everything.curl.dev/ftp/ftps.html",
+          "title": "curl project: FTPS",
+          "claim": "Implicit FTPS starts TLS immediately, conventionally on port 990; explicit FTPS uses a cleartext FTP connection first and requests TLS."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-056",
+    "question": {
+      "id": 1189,
+      "dom": 4,
+      "question": "An employee authenticates successfully but requests a resource outside their role. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Grant permanent admin",
+        "Allow because internal",
+        "Deny unauthorized resource request",
+        "Allow because MFA passed"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — Permanent administrator access exceeds the user's role.; B. Incorrect — Internal network location does not grant authorization.; C. Correct — Deny the resource request when the employee lacks the required role permissions.; D. Incorrect — Successful MFA authenticates the user but does not grant every resource permission.",
+      "short_explanation_en": "Deny the resource request when the employee lacks the required role permissions.",
+      "question_th": "พนักงานยืนยันตัวตนสำเร็จ แต่ร้องขอทรัพยากรที่อยู่นอกสิทธิ์ตามบทบาทของตน ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "ให้สิทธิ์ผู้ดูแลระบบแบบถาวร",
+        "อนุญาตเพราะอยู่ในเครือข่ายภายใน",
+        "ปฏิเสธคำขอเข้าถึงทรัพยากรที่ไม่มีสิทธิ์",
+        "อนุญาตเพราะผ่าน MFA แล้ว"
+      ],
+      "explanation_th": "A. ผิด — สิทธิ์ผู้ดูแลระบบแบบถาวรเกินกว่าบทบาทของผู้ใช้; B. ผิด — การอยู่ในเครือข่ายภายในไม่ได้ทำให้ได้รับสิทธิ์เข้าถึง; C. ถูก — ควรปฏิเสธคำขอเมื่อพนักงานไม่มีสิทธิ์ตามบทบาทที่จำเป็นต่อทรัพยากรนั้น; D. ผิด — MFA ที่สำเร็จยืนยันตัวตนของผู้ใช้ แต่ไม่ได้ให้สิทธิ์เข้าถึงทรัพยากรทุกชนิด",
+      "explanation_detail": {
+        "correct": {
+          "en": "Deny the resource request when the employee lacks the required role permissions.",
+          "th": "ควรปฏิเสธคำขอเมื่อพนักงานไม่มีสิทธิ์ตามบทบาทที่จำเป็นต่อทรัพยากรนั้น"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Permanent administrator access exceeds the user's role.",
+            "text_th": "สิทธิ์ผู้ดูแลระบบแบบถาวรเกินกว่าบทบาทของผู้ใช้"
+          },
+          {
+            "letter": "B",
+            "text_en": "Internal network location does not grant authorization.",
+            "text_th": "การอยู่ในเครือข่ายภายในไม่ได้ทำให้ได้รับสิทธิ์เข้าถึง"
+          },
+          {
+            "letter": "D",
+            "text_en": "Successful MFA authenticates the user but does not grant every resource permission.",
+            "text_th": "MFA ที่สำเร็จยืนยันตัวตนของผู้ใช้ แต่ไม่ได้ให้สิทธิ์เข้าถึงทรัพยากรทุกชนิด"
+          }
+        ],
+        "exam_tip": {
+          "en": "Successful MFA does not replace resource-level authorization.",
+          "th": "การผ่าน MFA ไม่ได้ทดแทนการตรวจสิทธิ์ต่อทรัพยากร"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Kept successful authentication distinct from role permissions and explained why internal location grants no implicit authorization.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+          "title": "NIST SP 800-207: Zero Trust Architecture",
+          "claim": "Successful authentication does not provide implicit resource authorization based on internal network presence."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-057",
+    "question": {
+      "id": 1190,
+      "dom": 4,
+      "question": "Two departments need separate broadcast domains while using the same physical switch. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "TLS",
+        "DNS aliases",
+        "Separate VLANs",
+        "PAT"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — TLS protects sessions rather than separates Layer 2 broadcast domains.; B. Incorrect — DNS aliases name systems rather than create broadcast boundaries.; C. Correct — Separate VLANs create distinct Layer 2 broadcast domains on shared physical switching infrastructure.; D. Incorrect — PAT translates addresses and ports rather than separates switch broadcast domains.",
+      "short_explanation_en": "Separate VLANs create distinct Layer 2 broadcast domains on shared physical switching infrastructure.",
+      "question_th": "สองแผนกต้องการบรอดแคสต์โดเมนแยกกันโดยใช้สวิตช์กายภาพตัวเดียวกัน ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "TLS",
+        "ชื่อแฝง DNS",
+        "แยก VLAN",
+        "PAT"
+      ],
+      "explanation_th": "A. ผิด — TLS ป้องกันการสื่อสารเป็นเซสชัน ไม่ได้แยกบรอดแคสต์โดเมนในชั้นที่ 2; B. ผิด — ชื่อแฝง DNS ใช้ตั้งชื่อระบบ ไม่ได้สร้างขอบเขตบรอดแคสต์; C. ถูก — VLAN แยกบรอดแคสต์โดเมนในชั้นที่ 2 บนโครงสร้างสวิตช์กายภาพที่ใช้ร่วมกันได้; D. ผิด — PAT แปลงที่อยู่และพอร์ต ไม่ได้แยกบรอดแคสต์โดเมนของสวิตช์",
+      "explanation_detail": {
+        "correct": {
+          "en": "Separate VLANs create distinct Layer 2 broadcast domains on shared physical switching infrastructure.",
+          "th": "VLAN แยกบรอดแคสต์โดเมนในชั้นที่ 2 บนโครงสร้างสวิตช์กายภาพที่ใช้ร่วมกันได้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "TLS protects sessions rather than separates Layer 2 broadcast domains.",
+            "text_th": "TLS ป้องกันการสื่อสารเป็นเซสชัน ไม่ได้แยกบรอดแคสต์โดเมนในชั้นที่ 2"
+          },
+          {
+            "letter": "B",
+            "text_en": "DNS aliases name systems rather than create broadcast boundaries.",
+            "text_th": "ชื่อแฝง DNS ใช้ตั้งชื่อระบบ ไม่ได้สร้างขอบเขตบรอดแคสต์"
+          },
+          {
+            "letter": "D",
+            "text_en": "PAT translates addresses and ports rather than separates switch broadcast domains.",
+            "text_th": "PAT แปลงที่อยู่และพอร์ต ไม่ได้แยกบรอดแคสต์โดเมนของสวิตช์"
+          }
+        ],
+        "exam_tip": {
+          "en": "A VLAN creates a Layer 2 boundary; inter-VLAN access still needs policy.",
+          "th": "VLAN สร้างขอบเขตในชั้นที่ 2 และยังต้องกำหนดนโยบายการเข้าถึงระหว่าง VLAN"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Explained logical Layer 2 separation and avoided implying a VLAN alone enforces every inter-VLAN access restriction.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/vlan/vlan-configuration-guide/configure-vlan.html",
+          "title": "Cisco IOS XE: Configure VLAN",
+          "claim": "A VLAN forms a logical broadcast domain on switching infrastructure; different VLANs separate Layer 2 broadcasts."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-058",
+    "question": {
+      "id": 1191,
+      "dom": 4,
+      "question": "A provider dynamically allocates shared compute resources to different tenants. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Measured service",
+        "On-demand self-service",
+        "Broad network access",
+        "Resource pooling"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — Measured service concerns usage accounting rather than shared allocation.; B. Incorrect — On-demand self-service concerns consumer provisioning without provider interaction.; C. Incorrect — Broad network access concerns standard access methods.; D. Correct — Resource pooling dynamically allocates shared provider resources among multiple consumers.",
+      "short_explanation_en": "Resource pooling dynamically allocates shared provider resources among multiple consumers.",
+      "question_th": "ผู้ให้บริการจัดสรรทรัพยากรประมวลผลที่ใช้ร่วมกันให้ผู้เช่าหลายรายแบบปรับเปลี่ยนตามความต้องการ ข้อใดตรงกับลักษณะนี้มากที่สุด?",
+      "options_th": [
+        "การวัดการใช้บริการ (Measured service)",
+        "การจัดหาบริการด้วยตนเองตามต้องการ (On-demand self-service)",
+        "การเข้าถึงผ่านเครือข่ายอย่างกว้างขวาง (Broad network access)",
+        "การรวมทรัพยากรเพื่อใช้ร่วมกัน (Resource pooling)"
+      ],
+      "explanation_th": "A. ผิด — Measured service เน้นการวัดและบันทึกการใช้งาน มากกว่าการจัดสรรทรัพยากรร่วม; B. ผิด — On-demand self-service เน้นให้ผู้ใช้จัดหาทรัพยากรได้เองโดยไม่ต้องให้เจ้าหน้าที่ผู้ให้บริการดำเนินการแต่ละครั้ง; C. ผิด — Broad network access เน้นการเข้าถึงผ่านกลไกเครือข่ายมาตรฐาน; D. ถูก — Resource pooling คือการนำทรัพยากรผู้ให้บริการมาใช้ร่วมกันและจัดสรรให้ผู้ใช้หลายรายแบบปรับเปลี่ยนได้",
+      "explanation_detail": {
+        "correct": {
+          "en": "Resource pooling dynamically allocates shared provider resources among multiple consumers.",
+          "th": "Resource pooling คือการนำทรัพยากรผู้ให้บริการมาใช้ร่วมกันและจัดสรรให้ผู้ใช้หลายรายแบบปรับเปลี่ยนได้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Measured service concerns usage accounting rather than shared allocation.",
+            "text_th": "Measured service เน้นการวัดและบันทึกการใช้งาน มากกว่าการจัดสรรทรัพยากรร่วม"
+          },
+          {
+            "letter": "B",
+            "text_en": "On-demand self-service concerns consumer provisioning without provider interaction.",
+            "text_th": "On-demand self-service เน้นให้ผู้ใช้จัดหาทรัพยากรได้เองโดยไม่ต้องให้เจ้าหน้าที่ผู้ให้บริการดำเนินการแต่ละครั้ง"
+          },
+          {
+            "letter": "C",
+            "text_en": "Broad network access concerns standard access methods.",
+            "text_th": "Broad network access เน้นการเข้าถึงผ่านกลไกเครือข่ายมาตรฐาน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Pooling concerns shared allocation; elasticity concerns expansion and contraction.",
+          "th": "Resource pooling เน้นการจัดสรรทรัพยากรร่วม ส่วน elasticity เน้นการขยายและลดขนาด"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Preserved the dynamic multi-tenant allocation qualifier and translated all four NIST characteristics distinctly.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+          "claim": "Resource pooling serves multiple consumers through a multi-tenant model with dynamic resource assignment and reassignment."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-059",
+    "question": {
+      "id": 1192,
+      "dom": 4,
+      "question": "An inbound packet has source port 443 but matches no tracked connection on a stateful firewall. No rule permits this new inbound connection. Under a default-deny policy, which response is BEST?",
+      "options": [
+        "Allow based on source port",
+        "Treat as authenticated",
+        "Create permanent exception",
+        "Deny under default-deny policy"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — A source port alone does not establish authorized connection state.; B. Incorrect — A source port does not authenticate the sender.; C. Incorrect — A permanent exception would bypass the intended connection policy.; D. Correct — Under the stated default-deny policy, reject traffic that lacks an allowed rule or valid tracked state.",
+      "short_explanation_en": "Under the stated default-deny policy, reject traffic that lacks an allowed rule or valid tracked state.",
+      "question_th": "แพ็กเก็ตขาเข้ามีพอร์ตต้นทาง 443 แต่ไม่ตรงกับการเชื่อมต่อใดที่ไฟร์วอลล์แบบติดตามสถานะบันทึกไว้ และไม่มีกฎอนุญาตการเชื่อมต่อขาเข้าใหม่นี้ ภายใต้นโยบายปฏิเสธโดยปริยาย ข้อใดเหมาะสมที่สุด?",
+      "options_th": [
+        "อนุญาตโดยดูพอร์ตต้นทาง",
+        "ถือว่าผู้ส่งผ่านการยืนยันตัวตนแล้ว",
+        "สร้างข้อยกเว้นถาวร",
+        "ปฏิเสธตามนโยบายปฏิเสธโดยปริยาย"
+      ],
+      "explanation_th": "A. ผิด — พอร์ตต้นทางเพียงอย่างเดียวไม่ได้แสดงว่าแพ็กเก็ตเป็นส่วนหนึ่งของการเชื่อมต่อที่ได้รับอนุญาต; B. ผิด — หมายเลขพอร์ตต้นทางไม่ได้ยืนยันตัวตนผู้ส่ง; C. ผิด — ข้อยกเว้นถาวรจะเลี่ยงนโยบายควบคุมการเชื่อมต่อที่กำหนดไว้; D. ถูก — เมื่อไม่มีทั้งกฎอนุญาตและสถานะการเชื่อมต่อที่ถูกต้อง นโยบายปฏิเสธโดยปริยายกำหนดให้ปฏิเสธแพ็กเก็ตนี้",
+      "explanation_detail": {
+        "correct": {
+          "en": "Under the stated default-deny policy, reject traffic that lacks an allowed rule or valid tracked state.",
+          "th": "เมื่อไม่มีทั้งกฎอนุญาตและสถานะการเชื่อมต่อที่ถูกต้อง นโยบายปฏิเสธโดยปริยายกำหนดให้ปฏิเสธแพ็กเก็ตนี้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "A source port alone does not establish authorized connection state.",
+            "text_th": "พอร์ตต้นทางเพียงอย่างเดียวไม่ได้แสดงว่าแพ็กเก็ตเป็นส่วนหนึ่งของการเชื่อมต่อที่ได้รับอนุญาต"
+          },
+          {
+            "letter": "B",
+            "text_en": "A source port does not authenticate the sender.",
+            "text_th": "หมายเลขพอร์ตต้นทางไม่ได้ยืนยันตัวตนผู้ส่ง"
+          },
+          {
+            "letter": "C",
+            "text_en": "A permanent exception would bypass the intended connection policy.",
+            "text_th": "ข้อยกเว้นถาวรจะเลี่ยงนโยบายควบคุมการเชื่อมต่อที่กำหนดไว้"
+          }
+        ],
+        "exam_tip": {
+          "en": "Untracked traffic may be a permitted new connection; check policy as well as state.",
+          "th": "ทราฟฟิกที่ยังไม่มีสถานะอาจเป็นการเชื่อมต่อใหม่ที่ได้รับอนุญาต จึงต้องตรวจทั้งนโยบายและสถานะ"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Added the missing default-deny/stateful context and absence of a rule permitting the new inbound connection in both languages; untracked alone is not sufficient grounds for denial.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+          "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+          "claim": "Stateful inspection tracks connections, while firewall policy determines permitted new traffic; deny-by-default rejects traffic not expressly permitted."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-060",
+    "question": {
+      "id": 1193,
+      "dom": 4,
+      "question": "An office hides its SSID but uses weak authentication. What is the best improvement?",
+      "options": [
+        "Change channel only",
+        "Increase signal strength",
+        "Use strong WPA2 or WPA3 authentication",
+        "Hide the SSID again"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — A channel change does not strengthen authentication.; B. Incorrect — Stronger radio signals do not improve credential security.; C. Correct — Use strong WPA2 or WPA3 authentication; hiding an SSID does not substitute for access security.; D. Incorrect — Hiding the SSID again does not address weak authentication.",
+      "short_explanation_en": "Use strong WPA2 or WPA3 authentication; hiding an SSID does not substitute for access security.",
+      "question_th": "สำนักงานซ่อนชื่อเครือข่าย SSID แต่ใช้การยืนยันตัวตนที่อ่อนแอ ควรปรับปรุงอย่างไรจึงเหมาะสมที่สุด?",
+      "options_th": [
+        "เปลี่ยนช่องสัญญาณเพียงอย่างเดียว",
+        "เพิ่มความแรงสัญญาณ",
+        "ใช้การยืนยันตัวตน WPA2 หรือ WPA3 ที่รัดกุม",
+        "ซ่อน SSID อีกครั้ง"
+      ],
+      "explanation_th": "A. ผิด — การเปลี่ยนช่องสัญญาณไม่ได้เพิ่มความรัดกุมของการยืนยันตัวตน; B. ผิด — สัญญาณวิทยุที่แรงขึ้นไม่ได้เพิ่มความปลอดภัยของข้อมูลรับรอง; C. ถูก — ควรใช้การยืนยันตัวตน WPA2 หรือ WPA3 ที่รัดกุม การซ่อน SSID ไม่อาจทดแทนการควบคุมการเข้าถึง; D. ผิด — การซ่อน SSID ซ้ำไม่ได้แก้การยืนยันตัวตนที่อ่อนแอ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Use strong WPA2 or WPA3 authentication; hiding an SSID does not substitute for access security.",
+          "th": "ควรใช้การยืนยันตัวตน WPA2 หรือ WPA3 ที่รัดกุม การซ่อน SSID ไม่อาจทดแทนการควบคุมการเข้าถึง"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "A channel change does not strengthen authentication.",
+            "text_th": "การเปลี่ยนช่องสัญญาณไม่ได้เพิ่มความรัดกุมของการยืนยันตัวตน"
+          },
+          {
+            "letter": "B",
+            "text_en": "Stronger radio signals do not improve credential security.",
+            "text_th": "สัญญาณวิทยุที่แรงขึ้นไม่ได้เพิ่มความปลอดภัยของข้อมูลรับรอง"
+          },
+          {
+            "letter": "D",
+            "text_en": "Hiding the SSID again does not address weak authentication.",
+            "text_th": "การซ่อน SSID ซ้ำไม่ได้แก้การยืนยันตัวตนที่อ่อนแอ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Hidden SSIDs do not replace strong wireless authentication and secure configuration.",
+          "th": "การซ่อน SSID ทดแทนการยืนยันตัวตนไร้สายที่รัดกุมและการตั้งค่าที่ปลอดภัยไม่ได้"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Translated strong authentication as configuration strength rather than claiming any WPA2/WPA3 setting is automatically secure.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/153/final",
+          "title": "NIST SP 800-153: Guidelines for Securing Wireless Local Area Networks",
+          "claim": "WLAN security depends on appropriate authentication and security configuration rather than obscuring network identifiers."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-061",
+    "question": {
+      "id": 1194,
+      "dom": 4,
+      "question": "A router reports link failures, but the team also needs interface counters to calculate utilization. Which service should collect the counters?",
+      "options": [
+        "NTP synchronization",
+        "SNMP polling",
+        "SFTP archive transfer",
+        "Syslog forwarding"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — NTP synchronizes time rather than collects interface counters.; B. Correct — SNMP polling retrieves interface counters, such as octet counts, whose changes over time can be used to calculate utilization.; C. Incorrect — SFTP transfers files rather than queries live device counters.; D. Incorrect — Syslog forwards event messages rather than polling interface traffic counters.",
+      "short_explanation_en": "SNMP polling retrieves interface counters, such as octet counts, whose changes over time can be used to calculate utilization.",
+      "question_th": "เราเตอร์รายงานเหตุการณ์ลิงก์ขัดข้อง แต่ทีมต้องการเก็บค่าตัวนับเพื่อนำมาคำนวณการใช้แบนด์วิดท์ของอินเทอร์เฟซด้วย ควรใช้บริการใดเก็บค่าตัวนับ?",
+      "options_th": [
+        "การซิงก์เวลาด้วย NTP",
+        "การสอบถามข้อมูลด้วย SNMP",
+        "การถ่ายโอนไฟล์เก็บถาวรด้วย SFTP",
+        "การส่งต่อข้อความ Syslog"
+      ],
+      "explanation_th": "A. ผิด — NTP ใช้ซิงก์เวลา ไม่ได้เก็บค่าตัวนับของอินเทอร์เฟซ; B. ถูก — การสอบถามด้วย SNMP อ่านค่าตัวนับสำหรับการจัดการอุปกรณ์ เช่น จำนวนไบต์ของอินเทอร์เฟซเพื่อนำมาคำนวณอัตราการใช้งาน; C. ผิด — SFTP ถ่ายโอนไฟล์ ไม่ได้สอบถามค่าตัวนับปัจจุบันจากอุปกรณ์; D. ผิด — Syslog ส่งต่อข้อความเหตุการณ์ ไม่ใช่การสอบถามค่าตัวนับเพื่อคำนวณการใช้แบนด์วิดท์",
+      "explanation_detail": {
+        "correct": {
+          "en": "SNMP polling retrieves interface counters, such as octet counts, whose changes over time can be used to calculate utilization.",
+          "th": "การสอบถามด้วย SNMP อ่านค่าตัวนับสำหรับการจัดการอุปกรณ์ เช่น จำนวนไบต์ของอินเทอร์เฟซเพื่อนำมาคำนวณอัตราการใช้งาน"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "NTP synchronizes time rather than collects interface counters.",
+            "text_th": "NTP ใช้ซิงก์เวลา ไม่ได้เก็บค่าตัวนับของอินเทอร์เฟซ"
+          },
+          {
+            "letter": "C",
+            "text_en": "SFTP transfers files rather than queries live device counters.",
+            "text_th": "SFTP ถ่ายโอนไฟล์ ไม่ได้สอบถามค่าตัวนับปัจจุบันจากอุปกรณ์"
+          },
+          {
+            "letter": "D",
+            "text_en": "Syslog forwards event messages rather than polling interface traffic counters.",
+            "text_th": "Syslog ส่งต่อข้อความเหตุการณ์ ไม่ใช่การสอบถามค่าตัวนับเพื่อคำนวณการใช้แบนด์วิดท์"
+          }
+        ],
+        "exam_tip": {
+          "en": "SNMP counters support rate calculations; Syslog records events and NTP aligns time.",
+          "th": "ตัวนับ SNMP ใช้คำนวณอัตราการใช้งาน ส่วน Syslog บันทึกเหตุการณ์และ NTP ทำเวลาให้ตรงกัน"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Clarified that utilization is derived from interface counters over time, rather than presenting utilization as necessarily a raw counter.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc2863.html",
+          "title": "RFC 2863: The Interfaces Group MIB",
+          "claim": "Interface MIB octet counters provide traffic measurements; counter changes over time support interface utilization calculations."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-062",
+    "question": {
+      "id": 1195,
+      "dom": 4,
+      "question": "A network path works, but a TCP connection cannot be established to the application port. At which OSI layer does this failed connection-establishment mechanism operate?",
+      "options": [
+        "Physical",
+        "Transport",
+        "Data Link",
+        "Presentation"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — The scenario says the network path works; the reported failure concerns the TCP connection.; B. Correct — TCP connection establishment and port information belong to the Transport layer.; C. Incorrect — Data Link handles local frames rather than TCP connection establishment.; D. Incorrect — Presentation functions do not establish a TCP transport connection.",
+      "short_explanation_en": "TCP connection establishment and port information belong to the Transport layer.",
+      "question_th": "เส้นทางเครือข่ายใช้งานได้ แต่ไม่สามารถสร้างการเชื่อมต่อ TCP ไปยังพอร์ตของแอปพลิเคชันได้ กลไกการสร้างการเชื่อมต่อที่ล้มเหลวนี้อยู่ในชั้นใดของแบบจำลอง OSI?",
+      "options_th": [
+        "ชั้นกายภาพ (Physical)",
+        "ชั้นขนส่ง (Transport)",
+        "ชั้นเชื่อมโยงข้อมูล (Data Link)",
+        "ชั้นนำเสนอ (Presentation)"
+      ],
+      "explanation_th": "A. ผิด — โจทย์ระบุว่าเส้นทางเครือข่ายใช้งานได้ ส่วนกลไกที่ถามคือการสร้างการเชื่อมต่อ TCP ไม่ใช่การส่งสัญญาณทางกายภาพ; B. ถูก — การสร้างการเชื่อมต่อ TCP และหมายเลขพอร์ตเป็นหน้าที่ของชั้นขนส่ง; C. ผิด — ชั้นเชื่อมโยงข้อมูลจัดการเฟรมบนลิงก์ ไม่ได้สร้างการเชื่อมต่อ TCP; D. ผิด — หน้าที่ของชั้นนำเสนอไม่ได้รวมการสร้างการเชื่อมต่อ TCP",
+      "explanation_detail": {
+        "correct": {
+          "en": "TCP connection establishment and port information belong to the Transport layer.",
+          "th": "การสร้างการเชื่อมต่อ TCP และหมายเลขพอร์ตเป็นหน้าที่ของชั้นขนส่ง"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "The scenario says the network path works; the reported failure concerns the TCP connection.",
+            "text_th": "โจทย์ระบุว่าเส้นทางเครือข่ายใช้งานได้ ส่วนกลไกที่ถามคือการสร้างการเชื่อมต่อ TCP ไม่ใช่การส่งสัญญาณทางกายภาพ"
+          },
+          {
+            "letter": "C",
+            "text_en": "Data Link handles local frames rather than TCP connection establishment.",
+            "text_th": "ชั้นเชื่อมโยงข้อมูลจัดการเฟรมบนลิงก์ ไม่ได้สร้างการเชื่อมต่อ TCP"
+          },
+          {
+            "letter": "D",
+            "text_en": "Presentation functions do not establish a TCP transport connection.",
+            "text_th": "หน้าที่ของชั้นนำเสนอไม่ได้รวมการสร้างการเชื่อมต่อ TCP"
+          }
+        ],
+        "exam_tip": {
+          "en": "Classify the failed mechanism separately from investigating its underlying cause.",
+          "th": "แยกการระบุชั้นของกลไกที่ล้มเหลวออกจากการสืบหาสาเหตุที่แท้จริง"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Replaced the generic response prompt with an explicit OSI mechanism question; TCP failure does not by itself prove its root cause is a transport device.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
+          "title": "RFC 9293: Transmission Control Protocol",
+          "claim": "TCP is a transport protocol with connection establishment and port identifiers; this classifies the failed mechanism, not necessarily the root cause."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-063",
+    "question": {
+      "id": 1196,
+      "dom": 4,
+      "question": "A new service is not listed in an approved default-deny policy. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Review need and approve narrow rule",
+        "Permit temporarily without review",
+        "Remove default deny",
+        "Allow entire subnet"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct — Review the business need and approve only a narrowly scoped exception to default deny.; B. Incorrect — Unreviewed temporary permission bypasses the approval requirement.; C. Incorrect — Removing default deny unnecessarily broadens access.; D. Incorrect — Allowing an entire subnet is broader than a specific service requirement.",
+      "short_explanation_en": "Review the business need and approve only a narrowly scoped exception to default deny.",
+      "question_th": "บริการใหม่ยังไม่อยู่ในนโยบายปฏิเสธโดยปริยายที่ได้รับอนุมัติ ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "ทบทวนความจำเป็นและอนุมัติกฎที่จำกัดขอบเขต",
+        "อนุญาตชั่วคราวโดยไม่ทบทวน",
+        "ยกเลิกการปฏิเสธโดยปริยาย",
+        "อนุญาตทั้งซับเน็ต"
+      ],
+      "explanation_th": "A. ถูก — ควรทบทวนความจำเป็นทางธุรกิจและอนุมัติเฉพาะข้อยกเว้นที่จำกัดขอบเขตตามความจำเป็น; B. ผิด — การอนุญาตชั่วคราวโดยไม่ทบทวนข้ามกระบวนการอนุมัติ; C. ผิด — การยกเลิกการปฏิเสธโดยปริยายเปิดการเข้าถึงกว้างเกินจำเป็น; D. ผิด — การอนุญาตทั้งซับเน็ตกว้างกว่าความจำเป็นของบริการเฉพาะ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Review the business need and approve only a narrowly scoped exception to default deny.",
+          "th": "ควรทบทวนความจำเป็นทางธุรกิจและอนุมัติเฉพาะข้อยกเว้นที่จำกัดขอบเขตตามความจำเป็น"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "Unreviewed temporary permission bypasses the approval requirement.",
+            "text_th": "การอนุญาตชั่วคราวโดยไม่ทบทวนข้ามกระบวนการอนุมัติ"
+          },
+          {
+            "letter": "C",
+            "text_en": "Removing default deny unnecessarily broadens access.",
+            "text_th": "การยกเลิกการปฏิเสธโดยปริยายเปิดการเข้าถึงกว้างเกินจำเป็น"
+          },
+          {
+            "letter": "D",
+            "text_en": "Allowing an entire subnet is broader than a specific service requirement.",
+            "text_th": "การอนุญาตทั้งซับเน็ตกว้างกว่าความจำเป็นของบริการเฉพาะ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Keep default deny and allow only reviewed, necessary flows.",
+          "th": "คงการปฏิเสธโดยปริยายและอนุญาตเฉพาะการสื่อสารที่ผ่านการทบทวนและจำเป็น"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "A",
+      "final_key": "A",
+      "changes": [
+        "Explained narrow exceptions and approval rather than suggesting a new service justifies blanket subnet permission.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+          "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+          "claim": "Firewall policies should deny traffic not expressly permitted and allow only authorized traffic according to organizational requirements."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-064",
+    "question": {
+      "id": 1197,
+      "dom": 4,
+      "question": "An office upgrades to Wi-Fi 6 but retains weak shared credentials. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Increase channel width",
+        "Assume Wi-Fi 6 fixes access",
+        "Improve authentication configuration",
+        "Hide SSID only"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — Channel width changes radio performance rather than access authentication.; B. Incorrect — Wi-Fi 6 capability does not automatically correct weak credentials.; C. Correct — Improve the authentication configuration; radio generation alone does not establish secure access.; D. Incorrect — Hiding an SSID does not strengthen weak credentials.",
+      "short_explanation_en": "Improve the authentication configuration; radio generation alone does not establish secure access.",
+      "question_th": "สำนักงานอัปเกรดเป็น Wi-Fi 6 แต่ยังใช้ข้อมูลรับรองร่วมกันที่อ่อนแอ ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "เพิ่มความกว้างช่องสัญญาณ",
+        "ถือว่า Wi-Fi 6 แก้ปัญหาการเข้าถึงแล้ว",
+        "ปรับปรุงการตั้งค่าการยืนยันตัวตน",
+        "ซ่อน SSID เพียงอย่างเดียว"
+      ],
+      "explanation_th": "A. ผิด — ความกว้างช่องสัญญาณส่งผลต่อสมรรถนะทางวิทยุ ไม่ได้เพิ่มความรัดกุมของการยืนยันตัวตน; B. ผิด — ความสามารถของ Wi-Fi 6 ไม่ได้แก้ข้อมูลรับรองที่อ่อนแอโดยอัตโนมัติ; C. ถูก — ควรปรับปรุงการยืนยันตัวตน รุ่นของเทคโนโลยีวิทยุเพียงอย่างเดียวไม่ได้ทำให้การเข้าถึงปลอดภัย; D. ผิด — การซ่อน SSID ไม่ได้ทำให้ข้อมูลรับรองที่อ่อนแอรัดกุมขึ้น",
+      "explanation_detail": {
+        "correct": {
+          "en": "Improve the authentication configuration; radio generation alone does not establish secure access.",
+          "th": "ควรปรับปรุงการยืนยันตัวตน รุ่นของเทคโนโลยีวิทยุเพียงอย่างเดียวไม่ได้ทำให้การเข้าถึงปลอดภัย"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Channel width changes radio performance rather than access authentication.",
+            "text_th": "ความกว้างช่องสัญญาณส่งผลต่อสมรรถนะทางวิทยุ ไม่ได้เพิ่มความรัดกุมของการยืนยันตัวตน"
+          },
+          {
+            "letter": "B",
+            "text_en": "Wi-Fi 6 capability does not automatically correct weak credentials.",
+            "text_th": "ความสามารถของ Wi-Fi 6 ไม่ได้แก้ข้อมูลรับรองที่อ่อนแอโดยอัตโนมัติ"
+          },
+          {
+            "letter": "D",
+            "text_en": "Hiding an SSID does not strengthen weak credentials.",
+            "text_th": "การซ่อน SSID ไม่ได้ทำให้ข้อมูลรับรองที่อ่อนแอรัดกุมขึ้น"
+          }
+        ],
+        "exam_tip": {
+          "en": "A newer radio standard does not compensate for weak authentication settings.",
+          "th": "มาตรฐานวิทยุรุ่นใหม่ไม่ได้ชดเชยการตั้งค่าการยืนยันตัวตนที่อ่อนแอ"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Kept the shared-credential qualifier and separated radio capability from authentication strength.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/153/final",
+          "title": "NIST SP 800-153: Guidelines for Securing Wireless Local Area Networks",
+          "claim": "WLAN components require secure configuration and authentication; upgraded radio capability alone does not establish secure settings."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-065",
+    "question": {
+      "id": 1198,
+      "dom": 4,
+      "question": "A capture shows correct IP addresses but an incorrect destination MAC on the local link. To which OSI layer does this incorrect address field belong?",
+      "options": [
+        "Session",
+        "Network",
+        "Transport",
+        "Data Link"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — Session functions do not supply local Ethernet destination addressing.; B. Incorrect — Correct IP addresses do not resolve a wrong local MAC address.; C. Incorrect — Transport port and reliability functions do not select the local frame destination.; D. Correct — MAC addressing and local frame delivery belong to the Data Link layer.",
+      "short_explanation_en": "MAC addressing and local frame delivery belong to the Data Link layer.",
+      "question_th": "ข้อมูลที่จับได้แสดงที่อยู่ IP ถูกต้อง แต่ MAC ปลายทางบนลิงก์ภายในไม่ถูกต้อง ข้อมูลที่อยู่ MAC ที่ผิดนี้อยู่ในชั้นใดของแบบจำลอง OSI?",
+      "options_th": [
+        "ชั้นเซสชัน (Session)",
+        "ชั้นเครือข่าย (Network)",
+        "ชั้นขนส่ง (Transport)",
+        "ชั้นเชื่อมโยงข้อมูล (Data Link)"
+      ],
+      "explanation_th": "A. ผิด — หน้าที่ของชั้นเซสชันไม่ได้กำหนดที่อยู่ปลายทางของเฟรม Ethernet บนลิงก์; B. ผิด — แม้ IP ในชั้นเครือข่ายจะถูกต้อง ก็ไม่ได้ทำให้ MAC ปลายทางบนลิงก์ถูกต้องตามไปด้วย; C. ผิด — พอร์ตและกลไกความเชื่อถือได้ในชั้นขนส่งไม่ได้เลือก MAC ปลายทางของเฟรม; D. ถูก — การใช้ที่อยู่ MAC และการส่งเฟรมบนลิงก์เป็นหน้าที่ของชั้นเชื่อมโยงข้อมูล",
+      "explanation_detail": {
+        "correct": {
+          "en": "MAC addressing and local frame delivery belong to the Data Link layer.",
+          "th": "การใช้ที่อยู่ MAC และการส่งเฟรมบนลิงก์เป็นหน้าที่ของชั้นเชื่อมโยงข้อมูล"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Session functions do not supply local Ethernet destination addressing.",
+            "text_th": "หน้าที่ของชั้นเซสชันไม่ได้กำหนดที่อยู่ปลายทางของเฟรม Ethernet บนลิงก์"
+          },
+          {
+            "letter": "B",
+            "text_en": "Correct IP addresses do not resolve a wrong local MAC address.",
+            "text_th": "แม้ IP ในชั้นเครือข่ายจะถูกต้อง ก็ไม่ได้ทำให้ MAC ปลายทางบนลิงก์ถูกต้องตามไปด้วย"
+          },
+          {
+            "letter": "C",
+            "text_en": "Transport port and reliability functions do not select the local frame destination.",
+            "text_th": "พอร์ตและกลไกความเชื่อถือได้ในชั้นขนส่งไม่ได้เลือก MAC ปลายทางของเฟรม"
+          }
+        ],
+        "exam_tip": {
+          "en": "IP identifies network-layer destinations; Ethernet frames use link-layer MAC addresses.",
+          "th": "IP ระบุปลายทางในชั้นเครือข่าย ส่วนเฟรม Ethernet ใช้ที่อยู่ MAC ในชั้นเชื่อมโยงข้อมูล"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Asked explicitly for the OSI layer of the erroneous field, avoiding an unsupported inference about root cause.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc894.html",
+          "title": "RFC 894: A Standard for the Transmission of IP Datagrams over Ethernet Networks",
+          "claim": "IP datagrams are encapsulated in Ethernet frames with Ethernet destination addresses, distinct from IP addressing."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-066",
+    "question": {
+      "id": 1199,
+      "dom": 4,
+      "question": "Two Bluetooth devices display a matching numeric code during pairing. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Disable encryption",
+        "Accept without checking",
+        "Verify the code on both devices",
+        "Use Just Works instead"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — Disabling encryption weakens protection without verifying the peer.; B. Incorrect — Accepting without comparison defeats the numeric-comparison check.; C. Correct — Verify that both devices display the same code before accepting pairing.; D. Incorrect — Switching to Just Works removes the numeric verification rather than uses it.",
+      "short_explanation_en": "Verify that both devices display the same code before accepting pairing.",
+      "question_th": "อุปกรณ์ Bluetooth สองเครื่องแสดงรหัสตัวเลขตรงกันระหว่างการจับคู่ ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "ปิดการเข้ารหัส",
+        "ยอมรับโดยไม่ตรวจสอบ",
+        "ตรวจสอบรหัสบนอุปกรณ์ทั้งสองเครื่อง",
+        "เปลี่ยนไปใช้ Just Works"
+      ],
+      "explanation_th": "A. ผิด — การปิดการเข้ารหัสลดการป้องกันโดยไม่ได้ตรวจสอบว่าเป็นอุปกรณ์คู่สื่อสารที่ต้องการ; B. ผิด — การกดยอมรับโดยไม่เปรียบเทียบทำให้ไม่ได้ใช้ประโยชน์จากการตรวจสอบตัวเลข; C. ถูก — ควรตรวจว่าตัวเลขที่แสดงบนอุปกรณ์ทั้งสองเครื่องตรงกันก่อนยอมรับการจับคู่; D. ผิด — การเปลี่ยนเป็น Just Works ตัดขั้นตอนตรวจตัวเลขออกแทนที่จะใช้ขั้นตอนนี้ช่วยตรวจสอบคู่สื่อสาร",
+      "explanation_detail": {
+        "correct": {
+          "en": "Verify that both devices display the same code before accepting pairing.",
+          "th": "ควรตรวจว่าตัวเลขที่แสดงบนอุปกรณ์ทั้งสองเครื่องตรงกันก่อนยอมรับการจับคู่"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Disabling encryption weakens protection without verifying the peer.",
+            "text_th": "การปิดการเข้ารหัสลดการป้องกันโดยไม่ได้ตรวจสอบว่าเป็นอุปกรณ์คู่สื่อสารที่ต้องการ"
+          },
+          {
+            "letter": "B",
+            "text_en": "Accepting without comparison defeats the numeric-comparison check.",
+            "text_th": "การกดยอมรับโดยไม่เปรียบเทียบทำให้ไม่ได้ใช้ประโยชน์จากการตรวจสอบตัวเลข"
+          },
+          {
+            "letter": "D",
+            "text_en": "Switching to Just Works removes the numeric verification rather than uses it.",
+            "text_th": "การเปลี่ยนเป็น Just Works ตัดขั้นตอนตรวจตัวเลขออกแทนที่จะใช้ขั้นตอนนี้ช่วยตรวจสอบคู่สื่อสาร"
+          }
+        ],
+        "exam_tip": {
+          "en": "Numeric Comparison needs user verification to help resist man-in-the-middle pairing attacks.",
+          "th": "Numeric Comparison ต้องให้ผู้ใช้ตรวจตัวเลขเพื่อช่วยต้านการโจมตีแทรกกลางระหว่างจับคู่"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Explained the user verification step and its limited MITM benefit without claiming numeric comparison guarantees absolute security.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core-54/out/en/host/security-manager-specification.html",
+          "title": "Bluetooth Core Specification 5.4, Security Manager",
+          "claim": "Numeric Comparison requires user confirmation that displayed numbers match; Just Works omits this authenticated comparison."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-067",
+    "question": {
+      "id": 1200,
+      "dom": 4,
+      "question": "A signature-based IDS misses a new attack pattern. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Increase log retention only",
+        "Complement with anomaly detection",
+        "Assume traffic is safe",
+        "Remove all signatures"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — More log retention does not add detection of previously unknown patterns.; B. Correct — Complement signature matching with anomaly detection to identify suspicious deviations requiring investigation.; C. Incorrect — Missing a signature match does not prove traffic is safe.; D. Incorrect — Removing all signatures discards useful known-pattern detection.",
+      "short_explanation_en": "Complement signature matching with anomaly detection to identify suspicious deviations requiring investigation.",
+      "question_th": "IDS ที่ตรวจจับจากลายเซ็นพลาดรูปแบบการโจมตีใหม่ ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "เพิ่มระยะเวลาเก็บล็อกเพียงอย่างเดียว",
+        "เสริมด้วยการตรวจจับความผิดปกติ",
+        "ถือว่าทราฟฟิกปลอดภัย",
+        "ลบลายเซ็นทั้งหมด"
+      ],
+      "explanation_th": "A. ผิด — การเก็บล็อกนานขึ้นไม่ได้เพิ่มกลไกตรวจจับรูปแบบที่ยังไม่รู้จักโดยตรง; B. ถูก — ควรเสริมการจับคู่ลายเซ็นด้วยการตรวจจับพฤติกรรมที่เบี่ยงเบนและนำไปตรวจสอบต่อ; C. ผิด — การไม่มีลายเซ็นตรงกันไม่ได้พิสูจน์ว่าทราฟฟิกปลอดภัย; D. ผิด — การลบลายเซ็นทั้งหมดทำให้สูญเสียความสามารถตรวจจับรูปแบบที่รู้จักและยังมีประโยชน์",
+      "explanation_detail": {
+        "correct": {
+          "en": "Complement signature matching with anomaly detection to identify suspicious deviations requiring investigation.",
+          "th": "ควรเสริมการจับคู่ลายเซ็นด้วยการตรวจจับพฤติกรรมที่เบี่ยงเบนและนำไปตรวจสอบต่อ"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "More log retention does not add detection of previously unknown patterns.",
+            "text_th": "การเก็บล็อกนานขึ้นไม่ได้เพิ่มกลไกตรวจจับรูปแบบที่ยังไม่รู้จักโดยตรง"
+          },
+          {
+            "letter": "C",
+            "text_en": "Missing a signature match does not prove traffic is safe.",
+            "text_th": "การไม่มีลายเซ็นตรงกันไม่ได้พิสูจน์ว่าทราฟฟิกปลอดภัย"
+          },
+          {
+            "letter": "D",
+            "text_en": "Removing all signatures discards useful known-pattern detection.",
+            "text_th": "การลบลายเซ็นทั้งหมดทำให้สูญเสียความสามารถตรวจจับรูปแบบที่รู้จักและยังมีประโยชน์"
+          }
+        ],
+        "exam_tip": {
+          "en": "Combine detection methods; an anomaly is evidence to investigate, not proof of attack.",
+          "th": "ใช้วิธีตรวจจับร่วมกัน ความผิดปกติเป็นข้อมูลให้ตรวจสอบต่อ ไม่ใช่หลักฐานยืนยันการโจมตีทันที"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Presented anomaly detection as complementary and investigative rather than a guarantee of detecting every new attack.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/94/final",
+          "title": "NIST SP 800-94: Guide to Intrusion Detection and Prevention Systems",
+          "claim": "Signature detection matches known patterns; anomaly detection identifies deviations from expected behavior and can complement signatures."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-068",
+    "question": {
+      "id": 1201,
+      "dom": 4,
+      "question": "An ICS patch is delayed until a maintenance window and network restrictions are applied. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Mark vulnerability fixed",
+        "Remove restrictions",
+        "Ignore maintenance plan",
+        "Record mitigation and track remediation"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — A mitigation does not mean the vulnerable software has been fixed.; B. Incorrect — Removing restrictions restores exposure during the patch delay.; C. Incorrect — Ignoring the maintenance plan leaves permanent remediation untracked.; D. Correct — Record the compensating mitigation and track safe permanent remediation through the maintenance window.",
+      "short_explanation_en": "Record the compensating mitigation and track safe permanent remediation through the maintenance window.",
+      "question_th": "ระบบควบคุมอุตสาหกรรม (ICS) เลื่อนการติดตั้งแพตช์ไปยังช่วงเวลาบำรุงรักษาและได้จำกัดการเข้าถึงผ่านเครือข่ายแล้ว ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "บันทึกว่าช่องโหว่ถูกแก้ไขแล้ว",
+        "ยกเลิกข้อจำกัดเครือข่าย",
+        "ละเลยแผนบำรุงรักษา",
+        "บันทึกมาตรการลดความเสี่ยงและติดตามการแก้ไขถาวร"
+      ],
+      "explanation_th": "A. ผิด — มาตรการลดความเสี่ยงไม่ได้หมายความว่าซอฟต์แวร์ที่มีช่องโหว่ได้รับการแก้ไขแล้ว; B. ผิด — การยกเลิกข้อจำกัดทำให้ระบบกลับมาเปิดรับความเสี่ยงในช่วงที่รอแพตช์; C. ผิด — การละเลยแผนบำรุงรักษาทำให้ขาดการติดตามการแก้ไขถาวร; D. ถูก — ควรบันทึกมาตรการชดเชยที่ใช้ลดความเสี่ยงและติดตามการแก้ไขถาวรอย่างปลอดภัยในช่วงบำรุงรักษา",
+      "explanation_detail": {
+        "correct": {
+          "en": "Record the compensating mitigation and track safe permanent remediation through the maintenance window.",
+          "th": "ควรบันทึกมาตรการชดเชยที่ใช้ลดความเสี่ยงและติดตามการแก้ไขถาวรอย่างปลอดภัยในช่วงบำรุงรักษา"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "A mitigation does not mean the vulnerable software has been fixed.",
+            "text_th": "มาตรการลดความเสี่ยงไม่ได้หมายความว่าซอฟต์แวร์ที่มีช่องโหว่ได้รับการแก้ไขแล้ว"
+          },
+          {
+            "letter": "B",
+            "text_en": "Removing restrictions restores exposure during the patch delay.",
+            "text_th": "การยกเลิกข้อจำกัดทำให้ระบบกลับมาเปิดรับความเสี่ยงในช่วงที่รอแพตช์"
+          },
+          {
+            "letter": "C",
+            "text_en": "Ignoring the maintenance plan leaves permanent remediation untracked.",
+            "text_th": "การละเลยแผนบำรุงรักษาทำให้ขาดการติดตามการแก้ไขถาวร"
+          }
+        ],
+        "exam_tip": {
+          "en": "Track temporary mitigation separately from permanent vulnerability remediation.",
+          "th": "ติดตามมาตรการลดความเสี่ยงชั่วคราวแยกจากการแก้ช่องโหว่ถาวร"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Preserved both deferred patching and already-applied restrictions, and distinguished mitigation status from fixed status.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+          "title": "NIST SP 800-82 Rev. 3: Guide to Operational Technology Security",
+          "claim": "OT patching considers operational and safety constraints; compensating controls reduce risk pending tested, scheduled remediation."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-069",
+    "question": {
+      "id": 1202,
+      "dom": 4,
+      "question": "Two public providers host separate applications with no portability integration. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Community cloud",
+        "Private cloud",
+        "Always hybrid",
+        "Multi-cloud, not necessarily hybrid"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — Using two public providers does not establish a restricted community cloud.; B. Incorrect — Public-provider use does not establish exclusive private-cloud infrastructure.; C. Incorrect — Multiple providers alone do not establish a hybrid composition with portability integration.; D. Correct — This is multi-cloud use; distinct providers without the stated integration are not necessarily hybrid cloud.",
+      "short_explanation_en": "This is multi-cloud use; distinct providers without the stated integration are not necessarily hybrid cloud.",
+      "question_th": "องค์กรใช้ผู้ให้บริการคลาวด์สาธารณะสองรายโฮสต์แอปพลิเคชันแยกกัน โดยไม่มีการเชื่อมประสานให้ย้ายข้อมูลหรือแอปพลิเคชันระหว่างกันได้ ข้อใดเป็นข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "คลาวด์ชุมชน (Community cloud)",
+        "คลาวด์ส่วนตัว (Private cloud)",
+        "เป็น Hybrid cloud เสมอ",
+        "เป็น Multi-cloud แต่อาจไม่ใช่ Hybrid cloud"
+      ],
+      "explanation_th": "A. ผิด — การใช้คลาวด์สาธารณะสองรายไม่ได้แสดงว่าเป็นคลาวด์ที่สงวนให้ชุมชนเฉพาะ; B. ผิด — การใช้บริการสาธารณะไม่ได้แสดงว่าโครงสร้างคลาวด์ถูกสงวนให้ใช้งานโดยองค์กรเดียว; C. ผิด — การมีผู้ให้บริการหลายรายเพียงอย่างเดียวไม่ได้พิสูจน์ว่ามีการเชื่อมประสานเพื่อให้ย้ายข้อมูลหรือแอปพลิเคชันระหว่างคลาวด์ตามลักษณะ Hybrid; D. ถูก — สถานการณ์นี้เป็นการใช้หลายคลาวด์ แต่การไม่มีการเชื่อมประสานดังกล่าวยังไม่เพียงพอให้สรุปว่าเป็น Hybrid cloud",
+      "explanation_detail": {
+        "correct": {
+          "en": "This is multi-cloud use; distinct providers without the stated integration are not necessarily hybrid cloud.",
+          "th": "สถานการณ์นี้เป็นการใช้หลายคลาวด์ แต่การไม่มีการเชื่อมประสานดังกล่าวยังไม่เพียงพอให้สรุปว่าเป็น Hybrid cloud"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Using two public providers does not establish a restricted community cloud.",
+            "text_th": "การใช้คลาวด์สาธารณะสองรายไม่ได้แสดงว่าเป็นคลาวด์ที่สงวนให้ชุมชนเฉพาะ"
+          },
+          {
+            "letter": "B",
+            "text_en": "Public-provider use does not establish exclusive private-cloud infrastructure.",
+            "text_th": "การใช้บริการสาธารณะไม่ได้แสดงว่าโครงสร้างคลาวด์ถูกสงวนให้ใช้งานโดยองค์กรเดียว"
+          },
+          {
+            "letter": "C",
+            "text_en": "Multiple providers alone do not establish a hybrid composition with portability integration.",
+            "text_th": "การมีผู้ให้บริการหลายรายเพียงอย่างเดียวไม่ได้พิสูจน์ว่ามีการเชื่อมประสานเพื่อให้ย้ายข้อมูลหรือแอปพลิเคชันระหว่างคลาวด์ตามลักษณะ Hybrid"
+          }
+        ],
+        "exam_tip": {
+          "en": "Provider count alone does not establish a NIST hybrid-cloud composition.",
+          "th": "จำนวนผู้ให้บริการเพียงอย่างเดียวไม่ได้ยืนยันว่าเป็น Hybrid cloud ตามนิยาม NIST"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Rendered portability integration accurately and retained not necessarily hybrid rather than wrongly requiring every hybrid to combine public and private clouds.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+          "claim": "NIST hybrid cloud requires distinct cloud infrastructures bound by technology enabling data and application portability; provider count alone is insufficient."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-070",
+    "question": {
+      "id": 1203,
+      "dom": 4,
+      "question": "Many employees share one public IPv4 address while browsing. Which mechanism distinguishes their connections?",
+      "options": [
+        "Static NAT",
+        "VLAN",
+        "PAT",
+        "DNS"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — Static one-to-one NAT alone does not multiplex many simultaneous clients onto one address.; B. Incorrect — VLANs divide broadcast domains rather than distinguish shared-address transport connections.; C. Correct — PAT uses translated port mappings to distinguish connections sharing a public IPv4 address.; D. Incorrect — DNS resolves names rather than multiplexes client connections.",
+      "short_explanation_en": "PAT uses translated port mappings to distinguish connections sharing a public IPv4 address.",
+      "question_th": "พนักงานหลายคนใช้ที่อยู่ IPv4 สาธารณะเดียวกันขณะท่องเว็บ กลไกใดใช้แยกแยะการเชื่อมต่อของแต่ละคน?",
+      "options_th": [
+        "NAT แบบคงที่ (Static NAT)",
+        "VLAN",
+        "PAT",
+        "DNS"
+      ],
+      "explanation_th": "A. ผิด — NAT แบบคงที่ที่จับคู่ที่อยู่หนึ่งต่อหนึ่งเพียงอย่างเดียวไม่ได้รวมไคลเอนต์หลายรายที่เชื่อมต่อพร้อมกันให้ใช้ที่อยู่เดียว; B. ผิด — VLAN แบ่งบรอดแคสต์โดเมน ไม่ได้แยกการเชื่อมต่อในชั้นขนส่งที่ใช้ที่อยู่สาธารณะร่วมกัน; C. ถูก — PAT ใช้รายการจับคู่พอร์ตที่แปลงแล้วเพื่อแยกการเชื่อมต่อหลายรายการที่ใช้ที่อยู่ IPv4 สาธารณะเดียวกัน; D. ผิด — DNS แปลงชื่อเป็นที่อยู่ ไม่ได้รวมและแยกการเชื่อมต่อของไคลเอนต์ที่ใช้ที่อยู่เดียว",
+      "explanation_detail": {
+        "correct": {
+          "en": "PAT uses translated port mappings to distinguish connections sharing a public IPv4 address.",
+          "th": "PAT ใช้รายการจับคู่พอร์ตที่แปลงแล้วเพื่อแยกการเชื่อมต่อหลายรายการที่ใช้ที่อยู่ IPv4 สาธารณะเดียวกัน"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Static one-to-one NAT alone does not multiplex many simultaneous clients onto one address.",
+            "text_th": "NAT แบบคงที่ที่จับคู่ที่อยู่หนึ่งต่อหนึ่งเพียงอย่างเดียวไม่ได้รวมไคลเอนต์หลายรายที่เชื่อมต่อพร้อมกันให้ใช้ที่อยู่เดียว"
+          },
+          {
+            "letter": "B",
+            "text_en": "VLANs divide broadcast domains rather than distinguish shared-address transport connections.",
+            "text_th": "VLAN แบ่งบรอดแคสต์โดเมน ไม่ได้แยกการเชื่อมต่อในชั้นขนส่งที่ใช้ที่อยู่สาธารณะร่วมกัน"
+          },
+          {
+            "letter": "D",
+            "text_en": "DNS resolves names rather than multiplexes client connections.",
+            "text_th": "DNS แปลงชื่อเป็นที่อยู่ ไม่ได้รวมและแยกการเชื่อมต่อของไคลเอนต์ที่ใช้ที่อยู่เดียว"
+          }
+        ],
+        "exam_tip": {
+          "en": "PAT, also called NAPT, maps addresses and transport ports to support shared public IPv4 use.",
+          "th": "PAT หรือ NAPT จับคู่ทั้งที่อยู่และพอร์ตชั้นขนส่งเพื่อให้ใช้ IPv4 สาธารณะร่วมกันได้"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Specified static one-to-one NAT in its explanation and described PAT port mappings rather than confusing it with DNS or VLAN separation.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc3022.html",
+          "title": "RFC 3022: Traditional IP Network Address Translator",
+          "claim": "NAPT translates transport identifiers as well as IP addresses to multiplex multiple private connections over shared public addresses."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-071",
+    "question": {
+      "id": 1204,
+      "dom": 4,
+      "question": "A customer needs to install and patch a custom operating system. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Community cloud",
+        "IaaS",
+        "SaaS",
+        "PaaS"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — Community cloud describes who shares the cloud rather than who manages its OS.; B. Correct — IaaS gives the customer control of guest operating systems, including installation and patching.; C. Incorrect — SaaS provides a managed application rather than customer control of its OS.; D. Incorrect — PaaS manages the underlying platform rather than allowing the described custom OS administration.",
+      "short_explanation_en": "IaaS gives the customer control of guest operating systems, including installation and patching.",
+      "question_th": "ลูกค้าต้องการติดตั้งและลงแพตช์ระบบปฏิบัติการที่ปรับแต่งเอง ข้อใดเหมาะสมที่สุด?",
+      "options_th": [
+        "Community cloud",
+        "IaaS",
+        "SaaS",
+        "PaaS"
+      ],
+      "explanation_th": "A. ผิด — Community cloud ระบุว่ากลุ่มใดใช้คลาวด์ร่วมกัน ไม่ได้กำหนดว่าใครดูแลระบบปฏิบัติการ; B. ถูก — IaaS ให้ลูกค้าควบคุมระบบปฏิบัติการของเครื่องเสมือน รวมถึงการติดตั้งและลงแพตช์; C. ผิด — SaaS ให้แอปพลิเคชันที่ผู้ให้บริการดูแล ไม่ได้ให้ลูกค้าควบคุมระบบปฏิบัติการเบื้องหลัง; D. ผิด — PaaS ให้แพลตฟอร์มที่ผู้ให้บริการดูแล จึงไม่ใช่การให้ลูกค้าจัดการระบบปฏิบัติการที่ปรับแต่งเองตามโจทย์",
+      "explanation_detail": {
+        "correct": {
+          "en": "IaaS gives the customer control of guest operating systems, including installation and patching.",
+          "th": "IaaS ให้ลูกค้าควบคุมระบบปฏิบัติการของเครื่องเสมือน รวมถึงการติดตั้งและลงแพตช์"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Community cloud describes who shares the cloud rather than who manages its OS.",
+            "text_th": "Community cloud ระบุว่ากลุ่มใดใช้คลาวด์ร่วมกัน ไม่ได้กำหนดว่าใครดูแลระบบปฏิบัติการ"
+          },
+          {
+            "letter": "C",
+            "text_en": "SaaS provides a managed application rather than customer control of its OS.",
+            "text_th": "SaaS ให้แอปพลิเคชันที่ผู้ให้บริการดูแล ไม่ได้ให้ลูกค้าควบคุมระบบปฏิบัติการเบื้องหลัง"
+          },
+          {
+            "letter": "D",
+            "text_en": "PaaS manages the underlying platform rather than allowing the described custom OS administration.",
+            "text_th": "PaaS ให้แพลตฟอร์มที่ผู้ให้บริการดูแล จึงไม่ใช่การให้ลูกค้าจัดการระบบปฏิบัติการที่ปรับแต่งเองตามโจทย์"
+          }
+        ],
+        "exam_tip": {
+          "en": "Choose a service model by the control required; deployment models describe a different dimension.",
+          "th": "เลือกแบบจำลองบริการตามระดับการควบคุมที่ต้องการ ส่วนแบบจำลองการติดตั้งคลาวด์เป็นอีกมิติหนึ่ง"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Distinguished service and deployment models and retained the custom guest-OS installation and patching requirement.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+          "claim": "IaaS consumers control operating systems and deployed applications; community cloud is a deployment model, not an OS-management service model."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-072",
+    "question": {
+      "id": 1205,
+      "dom": 4,
+      "question": "A guest copies an approved device MAC address and joins a filtered wireless network. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Add more MAC entries",
+        "Hide network name",
+        "Use strong authentication beyond MAC filtering",
+        "Change channel"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — More MAC entries do not prevent copying an approved address.; B. Incorrect — A hidden network name does not authenticate a connecting device.; C. Correct — Use strong authentication beyond MAC filtering because MAC addresses can be spoofed.; D. Incorrect — Changing the radio channel does not stop MAC spoofing.",
+      "short_explanation_en": "Use strong authentication beyond MAC filtering because MAC addresses can be spoofed.",
+      "question_th": "ผู้มาเยือนคัดลอกที่อยู่ MAC ของอุปกรณ์ที่ได้รับอนุญาตและเข้าเครือข่ายไร้สายที่กรอง MAC ได้ ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "เพิ่มรายการ MAC ที่อนุญาต",
+        "ซ่อนชื่อเครือข่าย",
+        "ใช้การยืนยันตัวตนที่รัดกุมนอกเหนือจากการกรอง MAC",
+        "เปลี่ยนช่องสัญญาณ"
+      ],
+      "explanation_th": "A. ผิด — การเพิ่มรายการ MAC ไม่ได้ป้องกันการคัดลอกที่อยู่ที่อนุญาตอยู่แล้ว; B. ผิด — การซ่อนชื่อเครือข่ายไม่ได้ยืนยันตัวตนอุปกรณ์ที่เชื่อมต่อ; C. ถูก — ควรใช้การยืนยันตัวตนที่รัดกุมนอกเหนือจากการกรอง MAC เพราะที่อยู่ MAC ปลอมแปลงได้; D. ผิด — การเปลี่ยนช่องสัญญาณวิทยุไม่ได้หยุดการปลอม MAC",
+      "explanation_detail": {
+        "correct": {
+          "en": "Use strong authentication beyond MAC filtering because MAC addresses can be spoofed.",
+          "th": "ควรใช้การยืนยันตัวตนที่รัดกุมนอกเหนือจากการกรอง MAC เพราะที่อยู่ MAC ปลอมแปลงได้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "More MAC entries do not prevent copying an approved address.",
+            "text_th": "การเพิ่มรายการ MAC ไม่ได้ป้องกันการคัดลอกที่อยู่ที่อนุญาตอยู่แล้ว"
+          },
+          {
+            "letter": "B",
+            "text_en": "A hidden network name does not authenticate a connecting device.",
+            "text_th": "การซ่อนชื่อเครือข่ายไม่ได้ยืนยันตัวตนอุปกรณ์ที่เชื่อมต่อ"
+          },
+          {
+            "letter": "D",
+            "text_en": "Changing the radio channel does not stop MAC spoofing.",
+            "text_th": "การเปลี่ยนช่องสัญญาณวิทยุไม่ได้หยุดการปลอม MAC"
+          }
+        ],
+        "exam_tip": {
+          "en": "An observable, spoofable MAC address is not a strong authentication credential.",
+          "th": "ที่อยู่ MAC ที่สังเกตและปลอมแปลงได้ไม่ใช่ข้อมูลรับรองที่ใช้ยืนยันตัวตนอย่างรัดกุม"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Preserved the successful MAC-spoofing scenario and explained why hiding the name or changing channels does not authenticate a device.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/153/final",
+          "title": "NIST SP 800-153: Guidelines for Securing Wireless Local Area Networks",
+          "claim": "WLAN authentication controls must address unauthorized access; MAC filtering and concealed identifiers do not establish strong identity assurance."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-073",
+    "question": {
+      "id": 1206,
+      "dom": 4,
+      "question": "An application fails over successfully but its database is unavailable in the second region. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Measure application startup only",
+        "Disable failover",
+        "Validate database recovery and dependencies",
+        "Add more front ends"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — Application startup alone does not demonstrate database availability.; B. Incorrect — Disabling failover does not restore the missing dependency.; C. Correct — Validate database recovery and dependent services so the complete application can operate in the second region.; D. Incorrect — Additional front ends do not recover the unavailable database.",
+      "short_explanation_en": "Validate database recovery and dependent services so the complete application can operate in the second region.",
+      "question_th": "แอปพลิเคชันสลับไปทำงานทดแทนได้สำเร็จ แต่ฐานข้อมูลใช้ไม่ได้ในภูมิภาคที่สอง ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "วัดเฉพาะเวลาเริ่มแอปพลิเคชัน",
+        "ปิดการสลับระบบ",
+        "ตรวจสอบการกู้คืนฐานข้อมูลและบริการที่ต้องพึ่งพา",
+        "เพิ่มส่วนหน้าระบบ"
+      ],
+      "explanation_th": "A. ผิด — การเริ่มแอปพลิเคชันได้เพียงอย่างเดียวไม่ได้แสดงว่าฐานข้อมูลพร้อมใช้งาน; B. ผิด — การปิดการสลับระบบไม่ได้กู้บริการที่จำเป็นซึ่งยังขาดอยู่; C. ถูก — ควรตรวจสอบการกู้คืนฐานข้อมูลและบริการที่ต้องพึ่งพา เพื่อให้แอปพลิเคชันทั้งระบบทำงานได้ในภูมิภาคที่สอง; D. ผิด — การเพิ่มส่วนหน้าระบบไม่ได้กู้ฐานข้อมูลที่ยังใช้ไม่ได้",
+      "explanation_detail": {
+        "correct": {
+          "en": "Validate database recovery and dependent services so the complete application can operate in the second region.",
+          "th": "ควรตรวจสอบการกู้คืนฐานข้อมูลและบริการที่ต้องพึ่งพา เพื่อให้แอปพลิเคชันทั้งระบบทำงานได้ในภูมิภาคที่สอง"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Application startup alone does not demonstrate database availability.",
+            "text_th": "การเริ่มแอปพลิเคชันได้เพียงอย่างเดียวไม่ได้แสดงว่าฐานข้อมูลพร้อมใช้งาน"
+          },
+          {
+            "letter": "B",
+            "text_en": "Disabling failover does not restore the missing dependency.",
+            "text_th": "การปิดการสลับระบบไม่ได้กู้บริการที่จำเป็นซึ่งยังขาดอยู่"
+          },
+          {
+            "letter": "D",
+            "text_en": "Additional front ends do not recover the unavailable database.",
+            "text_th": "การเพิ่มส่วนหน้าระบบไม่ได้กู้ฐานข้อมูลที่ยังใช้ไม่ได้"
+          }
+        ],
+        "exam_tip": {
+          "en": "Test recovery of the complete service, including data and dependencies.",
+          "th": "ทดสอบการกู้คืนบริการทั้งระบบ รวมข้อมูลและบริการที่ต้องพึ่งพา"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Translated dependencies as dependent services and explained why successful front-end failover does not establish complete recovery.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+          "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
+          "claim": "Contingency planning addresses system interdependencies, data recovery and testing of restored operation."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-074",
+    "question": {
+      "id": 1207,
+      "dom": 4,
+      "question": "A dashboard tracks storage and compute consumption for usage reporting. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Broad network access",
+        "Resource pooling",
+        "Rapid elasticity",
+        "Measured service"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — Broad network access describes how clients connect rather than consumption reporting.; B. Incorrect — Resource pooling describes shared allocation rather than usage measurement.; C. Incorrect — Rapid elasticity describes changing capacity rather than reporting consumption.; D. Correct — Measured service monitors and reports resource consumption such as storage and compute usage.",
+      "short_explanation_en": "Measured service monitors and reports resource consumption such as storage and compute usage.",
+      "question_th": "แดชบอร์ดติดตามการใช้พื้นที่จัดเก็บและทรัพยากรประมวลผลเพื่อจัดทำรายงานการใช้งาน ข้อใดตรงกับลักษณะนี้มากที่สุด?",
+      "options_th": [
+        "การเข้าถึงผ่านเครือข่ายอย่างกว้างขวาง (Broad network access)",
+        "การรวมทรัพยากรเพื่อใช้ร่วมกัน (Resource pooling)",
+        "การปรับขนาดอย่างยืดหยุ่นรวดเร็ว (Rapid elasticity)",
+        "การวัดการใช้บริการ (Measured service)"
+      ],
+      "explanation_th": "A. ผิด — Broad network access อธิบายวิธีที่ไคลเอนต์เชื่อมต่อ ไม่ใช่การรายงานปริมาณการใช้งาน; B. ผิด — Resource pooling อธิบายการจัดสรรทรัพยากรร่วม ไม่ใช่การวัดการใช้งาน; C. ผิด — Rapid elasticity อธิบายการเปลี่ยนขนาดทรัพยากร ไม่ใช่การรายงานปริมาณการใช้; D. ถูก — Measured service ติดตามและรายงานการใช้ทรัพยากร เช่น พื้นที่จัดเก็บและทรัพยากรประมวลผล",
+      "explanation_detail": {
+        "correct": {
+          "en": "Measured service monitors and reports resource consumption such as storage and compute usage.",
+          "th": "Measured service ติดตามและรายงานการใช้ทรัพยากร เช่น พื้นที่จัดเก็บและทรัพยากรประมวลผล"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Broad network access describes how clients connect rather than consumption reporting.",
+            "text_th": "Broad network access อธิบายวิธีที่ไคลเอนต์เชื่อมต่อ ไม่ใช่การรายงานปริมาณการใช้งาน"
+          },
+          {
+            "letter": "B",
+            "text_en": "Resource pooling describes shared allocation rather than usage measurement.",
+            "text_th": "Resource pooling อธิบายการจัดสรรทรัพยากรร่วม ไม่ใช่การวัดการใช้งาน"
+          },
+          {
+            "letter": "C",
+            "text_en": "Rapid elasticity describes changing capacity rather than reporting consumption.",
+            "text_th": "Rapid elasticity อธิบายการเปลี่ยนขนาดทรัพยากร ไม่ใช่การรายงานปริมาณการใช้"
+          }
+        ],
+        "exam_tip": {
+          "en": "Measured service includes monitoring and reporting, not just billing.",
+          "th": "Measured service ครอบคลุมการติดตามและรายงานการใช้ ไม่ได้จำกัดแค่การคิดค่าบริการ"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Distinguished consumption reporting from access, pooling and scaling without equating measured service only with billing.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+          "claim": "Measured service meters, monitors, controls and reports resource use, including storage and processing."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-075",
+    "question": {
+      "id": 1208,
+      "dom": 4,
+      "question": "A dual-stack server blocks unwanted IPv4 traffic but accepts the same traffic over IPv6. What should be done?",
+      "options": [
+        "Add IPv4 NAT",
+        "Increase IPv4 logging",
+        "Change DNS TTL",
+        "Apply and test equivalent IPv6 rules"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — IPv4 NAT does not enforce IPv6 policy.; B. Incorrect — More IPv4 logging does not block the unwanted IPv6 traffic.; C. Incorrect — DNS TTL does not control network access.; D. Correct — Apply and test equivalent restrictions for IPv6 to close the dual-stack policy gap.",
+      "short_explanation_en": "Apply and test equivalent restrictions for IPv6 to close the dual-stack policy gap.",
+      "question_th": "เซิร์ฟเวอร์ที่รองรับทั้ง IPv4 และ IPv6 บล็อกทราฟฟิก IPv4 ที่ไม่ต้องการ แต่กลับยอมรับทราฟฟิกแบบเดียวกันผ่าน IPv6 ควรทำอย่างไร?",
+      "options_th": [
+        "เพิ่ม NAT สำหรับ IPv4",
+        "เพิ่มการบันทึกล็อก IPv4",
+        "เปลี่ยนค่า TTL ของ DNS",
+        "ใช้และทดสอบกฎ IPv6 ที่บังคับข้อจำกัดเทียบเท่ากัน"
+      ],
+      "explanation_th": "A. ผิด — NAT สำหรับ IPv4 ไม่ได้บังคับใช้นโยบาย IPv6; B. ผิด — การเก็บล็อก IPv4 เพิ่มขึ้นไม่ได้บล็อกทราฟฟิก IPv6 ที่ไม่ต้องการ; C. ผิด — ค่า TTL ของ DNS ไม่ได้ควบคุมสิทธิ์เข้าถึงเครือข่าย; D. ถูก — ควรใช้และทดสอบข้อจำกัดที่เทียบเท่ากันสำหรับ IPv6 เพื่อปิดช่องว่างของนโยบายในระบบที่รองรับสองโปรโตคอล",
+      "explanation_detail": {
+        "correct": {
+          "en": "Apply and test equivalent restrictions for IPv6 to close the dual-stack policy gap.",
+          "th": "ควรใช้และทดสอบข้อจำกัดที่เทียบเท่ากันสำหรับ IPv6 เพื่อปิดช่องว่างของนโยบายในระบบที่รองรับสองโปรโตคอล"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "IPv4 NAT does not enforce IPv6 policy.",
+            "text_th": "NAT สำหรับ IPv4 ไม่ได้บังคับใช้นโยบาย IPv6"
+          },
+          {
+            "letter": "B",
+            "text_en": "More IPv4 logging does not block the unwanted IPv6 traffic.",
+            "text_th": "การเก็บล็อก IPv4 เพิ่มขึ้นไม่ได้บล็อกทราฟฟิก IPv6 ที่ไม่ต้องการ"
+          },
+          {
+            "letter": "C",
+            "text_en": "DNS TTL does not control network access.",
+            "text_th": "ค่า TTL ของ DNS ไม่ได้ควบคุมสิทธิ์เข้าถึงเครือข่าย"
+          }
+        ],
+        "exam_tip": {
+          "en": "Apply equivalent security outcomes to every enabled IP protocol, adapting rules to protocol differences.",
+          "th": "บังคับผลลัพธ์ด้านความปลอดภัยให้เทียบเท่ากันในทุกโปรโตคอล IP ที่เปิดใช้ โดยปรับกฎให้เหมาะกับแต่ละโปรโตคอล"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Clarified equivalent restrictions rather than blindly identical IPv4/IPv6 rule syntax.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/119/final",
+          "title": "NIST SP 800-119: Guidelines for the Secure Deployment of IPv6",
+          "claim": "Dual-stack environments require security policy and protections for IPv6 in addition to IPv4."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-076",
+    "question": {
+      "id": 1209,
+      "dom": 4,
+      "question": "A SaaS administrator gives every employee administrator rights. Which party should correct the configuration?",
+      "options": [
+        "ISP",
+        "Provider hardware team",
+        "Data center guard",
+        "Customer administrator"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — The ISP does not administer application user roles.; B. Incorrect — Provider hardware staff do not assign the customer's user privileges.; C. Incorrect — A data-center guard does not manage SaaS application permissions.; D. Correct — The customer administrator must correct customer-controlled user permissions and apply least privilege.",
+      "short_explanation_en": "The customer administrator must correct customer-controlled user permissions and apply least privilege.",
+      "question_th": "ผู้ดูแล SaaS ให้สิทธิ์ผู้ดูแลระบบแก่พนักงานทุกคน ใครควรแก้ไขการตั้งค่านี้?",
+      "options_th": [
+        "ผู้ให้บริการอินเทอร์เน็ต (ISP)",
+        "ทีมฮาร์ดแวร์ของผู้ให้บริการ",
+        "เจ้าหน้าที่รักษาความปลอดภัยศูนย์ข้อมูล",
+        "ผู้ดูแลระบบของลูกค้า"
+      ],
+      "explanation_th": "A. ผิด — ISP ไม่ได้ดูแลบทบาทผู้ใช้ในแอปพลิเคชัน; B. ผิด — ทีมฮาร์ดแวร์ของผู้ให้บริการไม่ได้กำหนดสิทธิ์ผู้ใช้ของลูกค้า; C. ผิด — เจ้าหน้าที่รักษาความปลอดภัยศูนย์ข้อมูลไม่ได้จัดการสิทธิ์ในแอปพลิเคชัน SaaS; D. ถูก — ผู้ดูแลระบบของลูกค้าต้องแก้สิทธิ์ผู้ใช้ในส่วนที่ลูกค้าควบคุมและให้สิทธิ์เท่าที่จำเป็น",
+      "explanation_detail": {
+        "correct": {
+          "en": "The customer administrator must correct customer-controlled user permissions and apply least privilege.",
+          "th": "ผู้ดูแลระบบของลูกค้าต้องแก้สิทธิ์ผู้ใช้ในส่วนที่ลูกค้าควบคุมและให้สิทธิ์เท่าที่จำเป็น"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "The ISP does not administer application user roles.",
+            "text_th": "ISP ไม่ได้ดูแลบทบาทผู้ใช้ในแอปพลิเคชัน"
+          },
+          {
+            "letter": "B",
+            "text_en": "Provider hardware staff do not assign the customer's user privileges.",
+            "text_th": "ทีมฮาร์ดแวร์ของผู้ให้บริการไม่ได้กำหนดสิทธิ์ผู้ใช้ของลูกค้า"
+          },
+          {
+            "letter": "C",
+            "text_en": "A data-center guard does not manage SaaS application permissions.",
+            "text_th": "เจ้าหน้าที่รักษาความปลอดภัยศูนย์ข้อมูลไม่ได้จัดการสิทธิ์ในแอปพลิเคชัน SaaS"
+          }
+        ],
+        "exam_tip": {
+          "en": "SaaS customers still manage their users and customer-controlled access settings.",
+          "th": "ลูกค้า SaaS ยังต้องดูแลผู้ใช้และการตั้งค่าสิทธิ์ในส่วนที่ตนควบคุม"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Preserved the shared-responsibility boundary and linked overprivileged SaaS users to customer-admin least privilege.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+          "title": "Microsoft Learn: Shared responsibility in the cloud",
+          "claim": "Customers remain responsible for accounts, identities and access management across cloud service models, including SaaS."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-077",
+    "question": {
+      "id": 1210,
+      "dom": 4,
+      "question": "An application automatically adds capacity during a sale and removes it afterward. Which characteristic is shown?",
+      "options": [
+        "Rapid elasticity",
+        "Resource pooling",
+        "Broad network access",
+        "Measured service"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct — Rapid elasticity expands and contracts capacity in response to demand.; B. Incorrect — Resource pooling concerns shared resource allocation rather than the described demand response.; C. Incorrect — Broad network access concerns standard client access mechanisms.; D. Incorrect — Measured service concerns usage monitoring rather than automatic scaling.",
+      "short_explanation_en": "Rapid elasticity expands and contracts capacity in response to demand.",
+      "question_th": "แอปพลิเคชันเพิ่มขีดความสามารถโดยอัตโนมัติระหว่างกิจกรรมลดราคาและลดลงเมื่อกิจกรรมสิ้นสุด แสดงลักษณะใด?",
+      "options_th": [
+        "การปรับขนาดอย่างยืดหยุ่นรวดเร็ว (Rapid elasticity)",
+        "การรวมทรัพยากรเพื่อใช้ร่วมกัน (Resource pooling)",
+        "การเข้าถึงผ่านเครือข่ายอย่างกว้างขวาง (Broad network access)",
+        "การวัดการใช้บริการ (Measured service)"
+      ],
+      "explanation_th": "A. ถูก — Rapid elasticity คือการขยายและลดขีดความสามารถตามความต้องการ; B. ผิด — Resource pooling เน้นการจัดสรรทรัพยากรร่วม ไม่ใช่การปรับตามความต้องการที่โจทย์ระบุ; C. ผิด — Broad network access เน้นกลไกมาตรฐานที่ไคลเอนต์ใช้เข้าถึงบริการ; D. ผิด — Measured service เน้นการติดตามการใช้ ไม่ใช่การปรับขนาดโดยอัตโนมัติ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Rapid elasticity expands and contracts capacity in response to demand.",
+          "th": "Rapid elasticity คือการขยายและลดขีดความสามารถตามความต้องการ"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "Resource pooling concerns shared resource allocation rather than the described demand response.",
+            "text_th": "Resource pooling เน้นการจัดสรรทรัพยากรร่วม ไม่ใช่การปรับตามความต้องการที่โจทย์ระบุ"
+          },
+          {
+            "letter": "C",
+            "text_en": "Broad network access concerns standard client access mechanisms.",
+            "text_th": "Broad network access เน้นกลไกมาตรฐานที่ไคลเอนต์ใช้เข้าถึงบริการ"
+          },
+          {
+            "letter": "D",
+            "text_en": "Measured service concerns usage monitoring rather than automatic scaling.",
+            "text_th": "Measured service เน้นการติดตามการใช้ ไม่ใช่การปรับขนาดโดยอัตโนมัติ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Elasticity includes releasing capacity when demand falls, as well as adding it when demand rises.",
+          "th": "Elasticity รวมทั้งการคืนทรัพยากรเมื่อความต้องการลดลงและการเพิ่มเมื่อความต้องการสูงขึ้น"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "A",
+      "final_key": "A",
+      "changes": [
+        "Retained both scale-out and scale-in behavior and distinguished elasticity from monitoring or resource pooling.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+          "claim": "Rapid elasticity provisions and releases capabilities in response to demand, including outward and inward scaling."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-078",
+    "question": {
+      "id": 1211,
+      "dom": 4,
+      "question": "A standby environment exists but nobody has tested switching under load. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Review invoice",
+        "Assume standby is sufficient",
+        "Increase backup retention only",
+        "Test failover and recovery"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — An invoice does not verify successful recovery under load.; B. Incorrect — The existence of standby resources does not prove they can take over.; C. Incorrect — Backup retention alone does not validate failover behavior.; D. Correct — Test failover and recovery under representative load to verify operational readiness.",
+      "short_explanation_en": "Test failover and recovery under representative load to verify operational readiness.",
+      "question_th": "มีสภาพแวดล้อมสำรองพร้อมอยู่แล้ว แต่ยังไม่มีใครทดสอบการสลับระบบภายใต้ภาระงาน ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "ตรวจสอบใบแจ้งหนี้",
+        "ถือว่ามีระบบสำรองก็เพียงพอ",
+        "เพิ่มระยะเวลาเก็บข้อมูลสำรองเพียงอย่างเดียว",
+        "ทดสอบการสลับระบบและการกู้คืน"
+      ],
+      "explanation_th": "A. ผิด — ใบแจ้งหนี้ไม่ได้ยืนยันว่าระบบกู้คืนและรับภาระงานได้; B. ผิด — การมีทรัพยากรสำรองไม่ได้พิสูจน์ว่าสามารถรับงานแทนได้จริง; C. ผิด — ระยะเวลาเก็บข้อมูลสำรองเพียงอย่างเดียวไม่ได้ยืนยันพฤติกรรมเมื่อสลับระบบ; D. ถูก — ควรทดสอบการสลับระบบและการกู้คืนภายใต้ภาระงานที่เป็นตัวแทนของการใช้งานจริง เพื่อยืนยันความพร้อม",
+      "explanation_detail": {
+        "correct": {
+          "en": "Test failover and recovery under representative load to verify operational readiness.",
+          "th": "ควรทดสอบการสลับระบบและการกู้คืนภายใต้ภาระงานที่เป็นตัวแทนของการใช้งานจริง เพื่อยืนยันความพร้อม"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "An invoice does not verify successful recovery under load.",
+            "text_th": "ใบแจ้งหนี้ไม่ได้ยืนยันว่าระบบกู้คืนและรับภาระงานได้"
+          },
+          {
+            "letter": "B",
+            "text_en": "The existence of standby resources does not prove they can take over.",
+            "text_th": "การมีทรัพยากรสำรองไม่ได้พิสูจน์ว่าสามารถรับงานแทนได้จริง"
+          },
+          {
+            "letter": "C",
+            "text_en": "Backup retention alone does not validate failover behavior.",
+            "text_th": "ระยะเวลาเก็บข้อมูลสำรองเพียงอย่างเดียวไม่ได้ยืนยันพฤติกรรมเมื่อสลับระบบ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Validate recovery with representative load and dependencies, not just the existence of standby resources.",
+          "th": "ยืนยันการกู้คืนด้วยภาระงานที่ใกล้เคียงของจริงและบริการที่ต้องพึ่งพา ไม่ใช่ดูเพียงว่ามีทรัพยากรสำรอง"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Preserved the untested-under-load condition and explained why standby existence and backup retention are insufficient evidence.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+          "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
+          "claim": "Recovery testing validates operational capabilities and readiness of recovery resources, rather than assuming standby availability proves readiness."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-079",
+    "question": {
+      "id": 1212,
+      "dom": 4,
+      "question": "An IDS flags unusual internal traffic without a known signature match. What should an analyst conclude?",
+      "options": [
+        "Dismiss the alert",
+        "Declare confirmed compromise",
+        "Disable baseline monitoring",
+        "Investigate the anomaly"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — Absence of a known signature does not justify dismissing an anomaly.; B. Incorrect — An unusual pattern alone does not confirm compromise.; C. Incorrect — Disabling baseline monitoring removes useful behavioral visibility.; D. Correct — Investigate the anomaly and gather evidence before deciding whether it is malicious.",
+      "short_explanation_en": "Investigate the anomaly and gather evidence before deciding whether it is malicious.",
+      "question_th": "IDS แจ้งเตือนทราฟฟิกภายในที่ผิดปกติโดยไม่มีลายเซ็นที่รู้จักตรงกัน นักวิเคราะห์ควรสรุปอย่างไร?",
+      "options_th": [
+        "ละเลยการแจ้งเตือน",
+        "ประกาศว่ายืนยันการบุกรุกแล้ว",
+        "ปิดการตรวจเทียบกับพฤติกรรมปกติ",
+        "ตรวจสอบความผิดปกติ"
+      ],
+      "explanation_th": "A. ผิด — การไม่มีลายเซ็นตรงกันไม่ได้เป็นเหตุให้ละเลยความผิดปกติ; B. ผิด — รูปแบบที่ผิดปกติเพียงอย่างเดียวยังไม่ยืนยันว่าระบบถูกบุกรุก; C. ผิด — การปิดการตรวจเทียบกับพฤติกรรมปกติทำให้สูญเสียข้อมูลพฤติกรรมที่ช่วยวิเคราะห์; D. ถูก — ควรตรวจสอบความผิดปกติและรวบรวมหลักฐานก่อนตัดสินว่าเป็นกิจกรรมมุ่งร้ายหรือไม่",
+      "explanation_detail": {
+        "correct": {
+          "en": "Investigate the anomaly and gather evidence before deciding whether it is malicious.",
+          "th": "ควรตรวจสอบความผิดปกติและรวบรวมหลักฐานก่อนตัดสินว่าเป็นกิจกรรมมุ่งร้ายหรือไม่"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Absence of a known signature does not justify dismissing an anomaly.",
+            "text_th": "การไม่มีลายเซ็นตรงกันไม่ได้เป็นเหตุให้ละเลยความผิดปกติ"
+          },
+          {
+            "letter": "B",
+            "text_en": "An unusual pattern alone does not confirm compromise.",
+            "text_th": "รูปแบบที่ผิดปกติเพียงอย่างเดียวยังไม่ยืนยันว่าระบบถูกบุกรุก"
+          },
+          {
+            "letter": "C",
+            "text_en": "Disabling baseline monitoring removes useful behavioral visibility.",
+            "text_th": "การปิดการตรวจเทียบกับพฤติกรรมปกติทำให้สูญเสียข้อมูลพฤติกรรมที่ช่วยวิเคราะห์"
+          }
+        ],
+        "exam_tip": {
+          "en": "An anomaly alert warrants investigation; benign changes can also depart from a baseline.",
+          "th": "การเตือนความผิดปกติควรนำไปตรวจสอบ เพราะการเปลี่ยนแปลงที่ไม่เป็นอันตรายก็อาจต่างจากพฤติกรรมปกติ"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Balanced both false dismissal and premature confirmed-compromise conclusions; translated baseline monitoring as behavioral comparison.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/94/final",
+          "title": "NIST SP 800-94: Guide to Intrusion Detection and Prevention Systems",
+          "claim": "Anomaly detection compares activity to expected behavior and may produce false positives, so alerts need analysis."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-080",
+    "question": {
+      "id": 1213,
+      "dom": 4,
+      "question": "A NAT gateway translates addresses but an unwanted inbound flow is still permitted by policy. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Add address translations",
+        "Change subnet label",
+        "Increase DNS TTL",
+        "Restrict firewall policy"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — More address translations do not correct the permissive access policy.; B. Incorrect — A subnet label does not enforce restrictions.; C. Incorrect — DNS TTL does not enforce inbound authorization.; D. Correct — Restrict the firewall policy; address translation alone does not provide the required access enforcement.",
+      "short_explanation_en": "Restrict the firewall policy; address translation alone does not provide the required access enforcement.",
+      "question_th": "เกตเวย์ NAT แปลงที่อยู่แล้ว แต่นโยบายยังอนุญาตทราฟฟิกขาเข้าที่ไม่ต้องการ ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "เพิ่มรายการแปลงที่อยู่",
+        "เปลี่ยนป้ายชื่อซับเน็ต",
+        "เพิ่มค่า TTL ของ DNS",
+        "ปรับนโยบายไฟร์วอลล์ให้จำกัดการเข้าถึง"
+      ],
+      "explanation_th": "A. ผิด — รายการแปลงที่อยู่ที่เพิ่มขึ้นไม่ได้แก้นโยบายการเข้าถึงที่อนุญาตกว้างเกินไป; B. ผิด — ป้ายชื่อซับเน็ตไม่ได้บังคับข้อจำกัดการสื่อสาร; C. ผิด — TTL ของ DNS ไม่ได้บังคับสิทธิ์การเชื่อมต่อขาเข้า; D. ถูก — ควรจำกัดนโยบายไฟร์วอลล์ การแปลงที่อยู่เพียงอย่างเดียวไม่ได้บังคับข้อจำกัดการเข้าถึงตามที่ต้องการ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Restrict the firewall policy; address translation alone does not provide the required access enforcement.",
+          "th": "ควรจำกัดนโยบายไฟร์วอลล์ การแปลงที่อยู่เพียงอย่างเดียวไม่ได้บังคับข้อจำกัดการเข้าถึงตามที่ต้องการ"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "More address translations do not correct the permissive access policy.",
+            "text_th": "รายการแปลงที่อยู่ที่เพิ่มขึ้นไม่ได้แก้นโยบายการเข้าถึงที่อนุญาตกว้างเกินไป"
+          },
+          {
+            "letter": "B",
+            "text_en": "A subnet label does not enforce restrictions.",
+            "text_th": "ป้ายชื่อซับเน็ตไม่ได้บังคับข้อจำกัดการสื่อสาร"
+          },
+          {
+            "letter": "C",
+            "text_en": "DNS TTL does not enforce inbound authorization.",
+            "text_th": "TTL ของ DNS ไม่ได้บังคับสิทธิ์การเชื่อมต่อขาเข้า"
+          }
+        ],
+        "exam_tip": {
+          "en": "Address translation and traffic authorization are distinct functions, even on the same gateway.",
+          "th": "การแปลงที่อยู่และการอนุญาตทราฟฟิกเป็นคนละหน้าที่ แม้อยู่บนเกตเวย์เครื่องเดียวกัน"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Avoided the overclaim that NAT never has filtering effects; identified the explicit permissive firewall policy as the control gap.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+          "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+          "claim": "NAT and firewall filtering are distinct functions; an access-control policy must enforce permitted traffic."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-081",
+    "question": {
+      "id": 1214,
+      "dom": 4,
+      "question": "A stateless firewall allows outbound HTTPS but blocks replies. Which property explains this?",
+      "options": [
+        "TCP requires UDP replies",
+        "Packets are evaluated independently",
+        "DNS changes source ports",
+        "TLS hides destination IP"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — TCP replies use TCP rather than requiring UDP.; B. Correct — A stateless firewall evaluates packets independently and does not automatically recognize return traffic as established state.; C. Incorrect — DNS does not determine the TCP reply-state behavior described.; D. Incorrect — TLS does not hide the routing IP headers from this firewall.",
+      "short_explanation_en": "A stateless firewall evaluates packets independently and does not automatically recognize return traffic as established state.",
+      "question_th": "ไฟร์วอลล์แบบไม่ติดตามสถานะอนุญาต HTTPS ขาออก แต่บล็อกแพ็กเก็ตตอบกลับ คุณสมบัติใดอธิบายปัญหานี้?",
+      "options_th": [
+        "TCP ต้องได้รับคำตอบผ่าน UDP",
+        "ประเมินแพ็กเก็ตแต่ละรายการแยกกัน",
+        "DNS เปลี่ยนพอร์ตต้นทาง",
+        "TLS ซ่อน IP ปลายทาง"
+      ],
+      "explanation_th": "A. ผิด — แพ็กเก็ตตอบกลับของการเชื่อมต่อ TCP ใช้ TCP ไม่ได้บังคับให้ใช้ UDP; B. ถูก — ไฟร์วอลล์แบบไม่ติดตามสถานะตรวจแพ็กเก็ตแต่ละรายการแยกกัน จึงไม่รู้โดยอัตโนมัติว่าทราฟฟิกตอบกลับเป็นส่วนหนึ่งของการเชื่อมต่อที่สร้างไว้; C. ผิด — DNS ไม่ได้กำหนดพฤติกรรมการติดตามสถานะของแพ็กเก็ตตอบกลับ TCP; D. ผิด — TLS ไม่ได้ซ่อนส่วนหัว IP ที่ไฟร์วอลล์นี้ใช้ตรวจและกำหนดเส้นทาง",
+      "explanation_detail": {
+        "correct": {
+          "en": "A stateless firewall evaluates packets independently and does not automatically recognize return traffic as established state.",
+          "th": "ไฟร์วอลล์แบบไม่ติดตามสถานะตรวจแพ็กเก็ตแต่ละรายการแยกกัน จึงไม่รู้โดยอัตโนมัติว่าทราฟฟิกตอบกลับเป็นส่วนหนึ่งของการเชื่อมต่อที่สร้างไว้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "TCP replies use TCP rather than requiring UDP.",
+            "text_th": "แพ็กเก็ตตอบกลับของการเชื่อมต่อ TCP ใช้ TCP ไม่ได้บังคับให้ใช้ UDP"
+          },
+          {
+            "letter": "C",
+            "text_en": "DNS does not determine the TCP reply-state behavior described.",
+            "text_th": "DNS ไม่ได้กำหนดพฤติกรรมการติดตามสถานะของแพ็กเก็ตตอบกลับ TCP"
+          },
+          {
+            "letter": "D",
+            "text_en": "TLS does not hide the routing IP headers from this firewall.",
+            "text_th": "TLS ไม่ได้ซ่อนส่วนหัว IP ที่ไฟร์วอลล์นี้ใช้ตรวจและกำหนดเส้นทาง"
+          }
+        ],
+        "exam_tip": {
+          "en": "Stateless filtering needs rules that explicitly accommodate the required return traffic.",
+          "th": "การกรองแบบไม่ติดตามสถานะต้องมีกฎที่รองรับทราฟฟิกตอบกลับที่จำเป็นอย่างชัดเจน"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Explained independent packet evaluation without claiming stateless firewalls inherently block every reply.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+          "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+          "claim": "Stateless packet filtering evaluates packets against rules independently; stateful inspection additionally tracks connections."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-082",
+    "question": {
+      "id": 1215,
+      "dom": 4,
+      "question": "A host agent stops enforcing workload rules after an update. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Add VLAN names",
+        "Trust dashboard policy alone",
+        "Verify enforcement and isolate if needed",
+        "Increase CPU allocation"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — VLAN names do not restore host-agent enforcement.; B. Incorrect — Dashboard policy alone does not prove that the host agent enforces it.; C. Correct — Verify actual enforcement and isolate affected workloads if necessary while correcting the failed control.; D. Incorrect — CPU allocation does not demonstrate enforcement of workload rules.",
+      "short_explanation_en": "Verify actual enforcement and isolate affected workloads if necessary while correcting the failed control.",
+      "question_th": "เอเจนต์บนโฮสต์หยุดบังคับใช้กฎควบคุมระบบงานหลังอัปเดต ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "เพิ่มชื่อ VLAN",
+        "เชื่อเฉพาะนโยบายที่แสดงบนแดชบอร์ด",
+        "ตรวจสอบการบังคับใช้จริงและแยกระบบที่ได้รับผลกระทบหากจำเป็น",
+        "เพิ่ม CPU ที่จัดสรร"
+      ],
+      "explanation_th": "A. ผิด — ชื่อ VLAN ไม่ได้ทำให้เอเจนต์กลับมาบังคับใช้กฎ; B. ผิด — การมีนโยบายบนแดชบอร์ดเพียงอย่างเดียวไม่ได้พิสูจน์ว่าเอเจนต์บังคับใช้นโยบายนั้นจริง; C. ถูก — ควรตรวจสอบการบังคับใช้จริงและแยกระบบงานที่ได้รับผลกระทบหากจำเป็น ระหว่างแก้การควบคุมที่ขัดข้อง; D. ผิด — CPU ที่เพิ่มขึ้นไม่ได้ยืนยันว่ากฎของระบบงานถูกบังคับใช้แล้ว",
+      "explanation_detail": {
+        "correct": {
+          "en": "Verify actual enforcement and isolate affected workloads if necessary while correcting the failed control.",
+          "th": "ควรตรวจสอบการบังคับใช้จริงและแยกระบบงานที่ได้รับผลกระทบหากจำเป็น ระหว่างแก้การควบคุมที่ขัดข้อง"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "VLAN names do not restore host-agent enforcement.",
+            "text_th": "ชื่อ VLAN ไม่ได้ทำให้เอเจนต์กลับมาบังคับใช้กฎ"
+          },
+          {
+            "letter": "B",
+            "text_en": "Dashboard policy alone does not prove that the host agent enforces it.",
+            "text_th": "การมีนโยบายบนแดชบอร์ดเพียงอย่างเดียวไม่ได้พิสูจน์ว่าเอเจนต์บังคับใช้นโยบายนั้นจริง"
+          },
+          {
+            "letter": "D",
+            "text_en": "CPU allocation does not demonstrate enforcement of workload rules.",
+            "text_th": "CPU ที่เพิ่มขึ้นไม่ได้ยืนยันว่ากฎของระบบงานถูกบังคับใช้แล้ว"
+          }
+        ],
+        "exam_tip": {
+          "en": "Verify effective controls at the enforcement point after changes.",
+          "th": "หลังการเปลี่ยนแปลง ให้ตรวจว่าการควบคุมทำงานจริง ณ จุดบังคับใช้"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Translated workloads as systems/workloads rather than reports, and preserved conditional isolation while distinguishing configured from effective policy.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+          "title": "NIST SP 800-207: Zero Trust Architecture",
+          "claim": "Policy decisions require an effective policy enforcement point to permit or deny resource access; configured policy alone is insufficient."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-083",
+    "question": {
+      "id": 1216,
+      "dom": 4,
+      "question": "A team moves from IaaS to PaaS. A flaw remains in its own application code. Who should fix it?",
+      "options": [
+        "Hardware vendor",
+        "Provider OS team",
+        "Customer application team",
+        "Network carrier"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — A hardware vendor does not maintain the customer's application code.; B. Incorrect — A provider OS team maintains its platform scope rather than the customer's code.; C. Correct — The customer application team remains responsible for its own application code in PaaS.; D. Incorrect — A network carrier does not correct customer application logic.",
+      "short_explanation_en": "The customer application team remains responsible for its own application code in PaaS.",
+      "question_th": "ทีมย้ายจาก IaaS ไปใช้ PaaS แต่ยังมีช่องโหว่ในโค้ดแอปพลิเคชันที่ทีมพัฒนาเอง ใครควรแก้ไข?",
+      "options_th": [
+        "ผู้ขายฮาร์ดแวร์",
+        "ทีมระบบปฏิบัติการของผู้ให้บริการ",
+        "ทีมแอปพลิเคชันของลูกค้า",
+        "ผู้ให้บริการโครงข่าย"
+      ],
+      "explanation_th": "A. ผิด — ผู้ขายฮาร์ดแวร์ไม่ได้บำรุงรักษาโค้ดแอปพลิเคชันของลูกค้า; B. ผิด — ทีมระบบปฏิบัติการของผู้ให้บริการดูแลส่วนแพลตฟอร์มในขอบเขตของตน ไม่ใช่โค้ดของลูกค้า; C. ถูก — ใน PaaS ทีมแอปพลิเคชันของลูกค้ายังคงรับผิดชอบโค้ดที่ตนพัฒนา; D. ผิด — ผู้ให้บริการโครงข่ายไม่ได้แก้ตรรกะในแอปพลิเคชันของลูกค้า",
+      "explanation_detail": {
+        "correct": {
+          "en": "The customer application team remains responsible for its own application code in PaaS.",
+          "th": "ใน PaaS ทีมแอปพลิเคชันของลูกค้ายังคงรับผิดชอบโค้ดที่ตนพัฒนา"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "A hardware vendor does not maintain the customer's application code.",
+            "text_th": "ผู้ขายฮาร์ดแวร์ไม่ได้บำรุงรักษาโค้ดแอปพลิเคชันของลูกค้า"
+          },
+          {
+            "letter": "B",
+            "text_en": "A provider OS team maintains its platform scope rather than the customer's code.",
+            "text_th": "ทีมระบบปฏิบัติการของผู้ให้บริการดูแลส่วนแพลตฟอร์มในขอบเขตของตน ไม่ใช่โค้ดของลูกค้า"
+          },
+          {
+            "letter": "D",
+            "text_en": "A network carrier does not correct customer application logic.",
+            "text_th": "ผู้ให้บริการโครงข่ายไม่ได้แก้ตรรกะในแอปพลิเคชันของลูกค้า"
+          }
+        ],
+        "exam_tip": {
+          "en": "Moving to PaaS changes platform duties but does not transfer ownership of customer-written code.",
+          "th": "การย้ายไป PaaS เปลี่ยนหน้าที่ดูแลแพลตฟอร์ม แต่ไม่ได้โอนความรับผิดชอบโค้ดที่ลูกค้าเขียนเอง"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Kept own application code explicit and explained why provider OS responsibility does not include customer code fixes.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility",
+          "title": "Microsoft Learn: Shared responsibility in the cloud",
+          "claim": "Customers retain responsibility for their application code and access controls when using a managed PaaS platform."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-084",
+    "question": {
+      "id": 1217,
+      "dom": 4,
+      "question": "A controller has a vulnerability but restarting now risks physical safety. What is the best immediate response?",
+      "options": [
+        "Restrict exposure and plan safe remediation",
+        "Restart immediately",
+        "Wait without controls",
+        "Close the finding"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct — Reduce exposure with compensating restrictions and plan remediation that preserves physical safety.; B. Incorrect — An immediate restart may create the physical safety risk stated in the scenario.; C. Incorrect — Waiting without controls leaves avoidable exposure.; D. Incorrect — Closing the finding does not remove the vulnerability.",
+      "short_explanation_en": "Reduce exposure with compensating restrictions and plan remediation that preserves physical safety.",
+      "question_th": "อุปกรณ์ควบคุมมีช่องโหว่ แต่การรีสตาร์ตตอนนี้เสี่ยงต่อความปลอดภัยทางกายภาพ ควรตอบสนองทันทีอย่างไรจึงเหมาะสมที่สุด?",
+      "options_th": [
+        "จำกัดการเปิดรับความเสี่ยงและวางแผนแก้ไขอย่างปลอดภัย",
+        "รีสตาร์ตทันที",
+        "รอโดยไม่มีมาตรการควบคุม",
+        "ปิดประเด็นช่องโหว่"
+      ],
+      "explanation_th": "A. ถูก — ควรใช้ข้อจำกัดเป็นมาตรการชดเชยเพื่อลดการเปิดรับความเสี่ยง และวางแผนแก้ไขโดยรักษาความปลอดภัยทางกายภาพ; B. ผิด — การรีสตาร์ตทันทีอาจก่ออันตรายทางกายภาพตามเงื่อนไขที่โจทย์ระบุ; C. ผิด — การรอโดยไม่มีมาตรการควบคุมปล่อยให้มีการเปิดรับความเสี่ยงที่ลดลงได้; D. ผิด — การปิดประเด็นไม่ได้ทำให้ช่องโหว่หายไป",
+      "explanation_detail": {
+        "correct": {
+          "en": "Reduce exposure with compensating restrictions and plan remediation that preserves physical safety.",
+          "th": "ควรใช้ข้อจำกัดเป็นมาตรการชดเชยเพื่อลดการเปิดรับความเสี่ยง และวางแผนแก้ไขโดยรักษาความปลอดภัยทางกายภาพ"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "An immediate restart may create the physical safety risk stated in the scenario.",
+            "text_th": "การรีสตาร์ตทันทีอาจก่ออันตรายทางกายภาพตามเงื่อนไขที่โจทย์ระบุ"
+          },
+          {
+            "letter": "C",
+            "text_en": "Waiting without controls leaves avoidable exposure.",
+            "text_th": "การรอโดยไม่มีมาตรการควบคุมปล่อยให้มีการเปิดรับความเสี่ยงที่ลดลงได้"
+          },
+          {
+            "letter": "D",
+            "text_en": "Closing the finding does not remove the vulnerability.",
+            "text_th": "การปิดประเด็นไม่ได้ทำให้ช่องโหว่หายไป"
+          }
+        ],
+        "exam_tip": {
+          "en": "In OT, coordinate remediation with safety and operational constraints while reducing exposure.",
+          "th": "ในระบบ OT ให้ประสานการแก้ไขกับข้อจำกัดด้านความปลอดภัยและการปฏิบัติงาน พร้อมลดการเปิดรับความเสี่ยง"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "A",
+      "final_key": "A",
+      "changes": [
+        "Preserved the physical-safety constraint and the immediate/temporary versus planned-permanent remediation distinction.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+          "title": "NIST SP 800-82 Rev. 3: Guide to Operational Technology Security",
+          "claim": "OT security actions account for physical safety and availability; compensating controls can reduce exposure pending safe remediation."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-085",
+    "question": {
+      "id": 1218,
+      "dom": 4,
+      "question": "Logs arrive at the SIEM but server clocks differ. Which change addresses the actual problem?",
+      "options": [
+        "Increase Syslog capacity",
+        "Synchronize with approved NTP",
+        "Use SFTP copies",
+        "Poll SNMP more often"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — Messages already arrive; collection capacity does not correct clock drift.; B. Correct — Synchronize systems with an approved NTP source to correct inconsistent event timestamps.; C. Incorrect — Copying logs with SFTP does not synchronize their source clocks.; D. Incorrect — More SNMP polling does not adjust server time.",
+      "short_explanation_en": "Synchronize systems with an approved NTP source to correct inconsistent event timestamps.",
+      "question_th": "ล็อกส่งถึง SIEM แล้ว แต่นาฬิกาของเซิร์ฟเวอร์แต่ละเครื่องไม่ตรงกัน การเปลี่ยนแปลงใดแก้ปัญหาที่แท้จริง?",
+      "options_th": [
+        "เพิ่มความสามารถรับข้อมูล Syslog",
+        "ซิงก์เวลากับแหล่ง NTP ที่ได้รับอนุมัติ",
+        "ใช้ SFTP คัดลอกล็อก",
+        "สอบถาม SNMP ให้ถี่ขึ้น"
+      ],
+      "explanation_th": "A. ผิด — ข้อความส่งมาถึงแล้ว ความสามารถรับข้อมูลที่เพิ่มขึ้นไม่ได้แก้นาฬิกาที่คลาดเคลื่อน; B. ถูก — ควรซิงก์เวลากับแหล่ง NTP ที่ได้รับอนุมัติ เพื่อแก้เวลาที่บันทึกเหตุการณ์ไม่สอดคล้องกัน; C. ผิด — การคัดลอกล็อกด้วย SFTP ไม่ได้ซิงก์นาฬิกาของระบบต้นทาง; D. ผิด — การสอบถาม SNMP ถี่ขึ้นไม่ได้ปรับเวลาของเซิร์ฟเวอร์",
+      "explanation_detail": {
+        "correct": {
+          "en": "Synchronize systems with an approved NTP source to correct inconsistent event timestamps.",
+          "th": "ควรซิงก์เวลากับแหล่ง NTP ที่ได้รับอนุมัติ เพื่อแก้เวลาที่บันทึกเหตุการณ์ไม่สอดคล้องกัน"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Messages already arrive; collection capacity does not correct clock drift.",
+            "text_th": "ข้อความส่งมาถึงแล้ว ความสามารถรับข้อมูลที่เพิ่มขึ้นไม่ได้แก้นาฬิกาที่คลาดเคลื่อน"
+          },
+          {
+            "letter": "C",
+            "text_en": "Copying logs with SFTP does not synchronize their source clocks.",
+            "text_th": "การคัดลอกล็อกด้วย SFTP ไม่ได้ซิงก์นาฬิกาของระบบต้นทาง"
+          },
+          {
+            "letter": "D",
+            "text_en": "More SNMP polling does not adjust server time.",
+            "text_th": "การสอบถาม SNMP ถี่ขึ้นไม่ได้ปรับเวลาของเซิร์ฟเวอร์"
+          }
+        ],
+        "exam_tip": {
+          "en": "Reliable event correlation needs consistent source-system clocks as well as successful log delivery.",
+          "th": "การเชื่อมโยงเหตุการณ์อย่างเชื่อถือได้ต้องอาศัยทั้งนาฬิกาต้นทางที่ตรงกันและการส่งล็อกสำเร็จ"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Focused on source clock synchronization, not SIEM ingestion, file copying or more frequent monitoring.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc5905.html",
+          "title": "RFC 5905: Network Time Protocol Version 4",
+          "claim": "NTP synchronizes computer clocks; consistent clock time supports meaningful cross-system event timestamps."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-086",
+    "question": {
+      "id": 1219,
+      "dom": 4,
+      "question": "A developer wants to deploy code without managing the runtime platform. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "PaaS",
+        "IaaS with unmanaged VM",
+        "SaaS email",
+        "Private cloud alone"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct — PaaS provides a managed runtime platform on which the customer deploys code.; B. Incorrect — An unmanaged IaaS VM leaves runtime and OS administration to the customer.; C. Incorrect — SaaS email is a ready-to-use application rather than a platform for deploying the developer's code.; D. Incorrect — Private cloud describes deployment scope rather than managed runtime capabilities.",
+      "short_explanation_en": "PaaS provides a managed runtime platform on which the customer deploys code.",
+      "question_th": "นักพัฒนาต้องการนำโค้ดขึ้นใช้งานโดยไม่ต้องดูแลแพลตฟอร์มรันไทม์เอง ข้อใดเหมาะสมที่สุด?",
+      "options_th": [
+        "PaaS",
+        "IaaS ที่ใช้ VM แบบไม่มีผู้ดูแลให้",
+        "บริการอีเมลแบบ SaaS",
+        "การเป็น Private cloud เพียงอย่างเดียว"
+      ],
+      "explanation_th": "A. ถูก — PaaS จัดเตรียมแพลตฟอร์มรันไทม์ที่มีผู้ให้บริการดูแล เพื่อให้ลูกค้านำโค้ดขึ้นใช้งาน; B. ผิด — VM แบบไม่มีผู้ดูแลให้ใน IaaS ยังคงให้ลูกค้าดูแลระบบปฏิบัติการและรันไทม์เอง; C. ผิด — อีเมล SaaS เป็นแอปพลิเคชันพร้อมใช้ ไม่ใช่แพลตฟอร์มสำหรับนำโค้ดของนักพัฒนาขึ้นใช้งาน; D. ผิด — Private cloud ระบุขอบเขตผู้ใช้โครงสร้างคลาวด์ ไม่ได้ยืนยันว่ามีบริการดูแลรันไทม์ให้",
+      "explanation_detail": {
+        "correct": {
+          "en": "PaaS provides a managed runtime platform on which the customer deploys code.",
+          "th": "PaaS จัดเตรียมแพลตฟอร์มรันไทม์ที่มีผู้ให้บริการดูแล เพื่อให้ลูกค้านำโค้ดขึ้นใช้งาน"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "An unmanaged IaaS VM leaves runtime and OS administration to the customer.",
+            "text_th": "VM แบบไม่มีผู้ดูแลให้ใน IaaS ยังคงให้ลูกค้าดูแลระบบปฏิบัติการและรันไทม์เอง"
+          },
+          {
+            "letter": "C",
+            "text_en": "SaaS email is a ready-to-use application rather than a platform for deploying the developer's code.",
+            "text_th": "อีเมล SaaS เป็นแอปพลิเคชันพร้อมใช้ ไม่ใช่แพลตฟอร์มสำหรับนำโค้ดของนักพัฒนาขึ้นใช้งาน"
+          },
+          {
+            "letter": "D",
+            "text_en": "Private cloud describes deployment scope rather than managed runtime capabilities.",
+            "text_th": "Private cloud ระบุขอบเขตผู้ใช้โครงสร้างคลาวด์ ไม่ได้ยืนยันว่ามีบริการดูแลรันไทม์ให้"
+          }
+        ],
+        "exam_tip": {
+          "en": "PaaS supplies the managed application platform; the customer still maintains deployed code.",
+          "th": "PaaS ให้แพลตฟอร์มแอปพลิเคชันที่มีผู้ดูแล ส่วนลูกค้ายังดูแลโค้ดที่นำขึ้นใช้งาน"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "A",
+      "final_key": "A",
+      "changes": [
+        "Distinguished a managed runtime platform from a ready-made SaaS application and the private deployment model.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf",
+          "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+          "claim": "PaaS lets consumers deploy applications without managing underlying servers, operating systems or platform infrastructure."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-087",
+    "question": {
+      "id": 1220,
+      "dom": 4,
+      "question": "A sensor at the internet gateway misses traffic between internal servers. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Add internal monitoring coverage",
+        "Use external DNS",
+        "Increase gateway logging only",
+        "Change public IP"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct — Add internal monitoring to observe east-west traffic between internal servers.; B. Incorrect — External DNS does not add visibility to internal server traffic.; C. Incorrect — More gateway logging cannot reveal flows that never traverse the gateway.; D. Incorrect — Changing the public IP does not change internal monitoring coverage.",
+      "short_explanation_en": "Add internal monitoring to observe east-west traffic between internal servers.",
+      "question_th": "เซนเซอร์ที่เกตเวย์อินเทอร์เน็ตตรวจไม่พบทราฟฟิกระหว่างเซิร์ฟเวอร์ภายใน ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "เพิ่มจุดตรวจติดตามให้ครอบคลุมเครือข่ายภายใน",
+        "ใช้ DNS ภายนอก",
+        "เพิ่มเฉพาะการบันทึกล็อกที่เกตเวย์",
+        "เปลี่ยน IP สาธารณะ"
+      ],
+      "explanation_th": "A. ถูก — ควรเพิ่มการตรวจติดตามภายในเพื่อให้เห็นทราฟฟิกระหว่างเซิร์ฟเวอร์ภายในหรือ east-west traffic; B. ผิด — DNS ภายนอกไม่ได้เพิ่มการมองเห็นทราฟฟิกระหว่างเซิร์ฟเวอร์ภายใน; C. ผิด — ล็อกที่เกตเวย์เพิ่มขึ้นไม่สามารถแสดงการสื่อสารที่ไม่ผ่านเกตเวย์นั้นได้; D. ผิด — การเปลี่ยน IP สาธารณะไม่ได้เพิ่มความครอบคลุมของการตรวจติดตามภายใน",
+      "explanation_detail": {
+        "correct": {
+          "en": "Add internal monitoring to observe east-west traffic between internal servers.",
+          "th": "ควรเพิ่มการตรวจติดตามภายในเพื่อให้เห็นทราฟฟิกระหว่างเซิร์ฟเวอร์ภายในหรือ east-west traffic"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "External DNS does not add visibility to internal server traffic.",
+            "text_th": "DNS ภายนอกไม่ได้เพิ่มการมองเห็นทราฟฟิกระหว่างเซิร์ฟเวอร์ภายใน"
+          },
+          {
+            "letter": "C",
+            "text_en": "More gateway logging cannot reveal flows that never traverse the gateway.",
+            "text_th": "ล็อกที่เกตเวย์เพิ่มขึ้นไม่สามารถแสดงการสื่อสารที่ไม่ผ่านเกตเวย์นั้นได้"
+          },
+          {
+            "letter": "D",
+            "text_en": "Changing the public IP does not change internal monitoring coverage.",
+            "text_th": "การเปลี่ยน IP สาธารณะไม่ได้เพิ่มความครอบคลุมของการตรวจติดตามภายใน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Place sensors where the traffic of interest actually traverses.",
+          "th": "วางเซนเซอร์ในจุดที่ทราฟฟิกที่ต้องการตรวจผ่านจริง"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "A",
+      "final_key": "A",
+      "changes": [
+        "Explained the sensor visibility boundary and why gateway logging cannot recover unobserved internal traffic.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/94/final",
+          "title": "NIST SP 800-94: Guide to Intrusion Detection and Prevention Systems",
+          "claim": "Network sensor placement determines observed traffic; internal coverage is required for traffic that does not cross an external sensor."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-088",
+    "question": {
+      "id": 1221,
+      "dom": 4,
+      "question": "A laptop has a valid IP address but cannot resolve hostnames. Direct IP connections work. Which service should be checked?",
+      "options": [
+        "DHCP",
+        "DNS",
+        "NTP",
+        "SNMP"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect — DHCP distributes network settings, potentially including DNS server addresses, but it does not directly resolve queried hostnames.; B. Correct — DNS resolves hostnames; working direct-IP connections point to checking name resolution.; C. Incorrect — NTP synchronizes clocks rather than resolves names.; D. Incorrect — SNMP monitors or manages devices rather than resolves hostnames.",
+      "short_explanation_en": "DNS resolves hostnames; working direct-IP connections point to checking name resolution.",
+      "question_th": "แล็ปท็อปมีที่อยู่ IP ที่ถูกต้อง แต่แปลงชื่อโฮสต์เป็นที่อยู่ไม่ได้ ขณะที่เชื่อมต่อด้วย IP โดยตรงได้ ควรตรวจสอบบริการใด?",
+      "options_th": [
+        "DHCP",
+        "DNS",
+        "NTP",
+        "SNMP"
+      ],
+      "explanation_th": "A. ผิด — DHCP แจกจ่ายค่าตั้งเครือข่าย ไม่ได้ตอบคำขอแปลงชื่อโดยตรง แม้อาจแจกค่าตั้ง DNS ได้; B. ถูก — DNS ทำหน้าที่แปลงชื่อโฮสต์ การเชื่อมต่อด้วย IP โดยตรงได้จึงชี้ว่าควรตรวจการแปลงชื่อ; C. ผิด — NTP ซิงก์นาฬิกา ไม่ได้แปลงชื่อโฮสต์; D. ผิด — SNMP ใช้ตรวจติดตามหรือจัดการอุปกรณ์ ไม่ได้แปลงชื่อโฮสต์",
+      "explanation_detail": {
+        "correct": {
+          "en": "DNS resolves hostnames; working direct-IP connections point to checking name resolution.",
+          "th": "DNS ทำหน้าที่แปลงชื่อโฮสต์ การเชื่อมต่อด้วย IP โดยตรงได้จึงชี้ว่าควรตรวจการแปลงชื่อ"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "DHCP distributes network settings, potentially including DNS server addresses, but it does not directly resolve queried hostnames.",
+            "text_th": "DHCP แจกจ่ายค่าตั้งเครือข่าย ไม่ได้ตอบคำขอแปลงชื่อโดยตรง แม้อาจแจกค่าตั้ง DNS ได้"
+          },
+          {
+            "letter": "C",
+            "text_en": "NTP synchronizes clocks rather than resolves names.",
+            "text_th": "NTP ซิงก์นาฬิกา ไม่ได้แปลงชื่อโฮสต์"
+          },
+          {
+            "letter": "D",
+            "text_en": "SNMP monitors or manages devices rather than resolves hostnames.",
+            "text_th": "SNMP ใช้ตรวจติดตามหรือจัดการอุปกรณ์ ไม่ได้แปลงชื่อโฮสต์"
+          }
+        ],
+        "exam_tip": {
+          "en": "Direct-IP success helps isolate name-resolution problems; then check DNS settings and responses.",
+          "th": "การเชื่อมต่อผ่าน IP ได้ช่วยแยกปัญหาการแปลงชื่อ จากนั้นตรวจค่าตั้งและคำตอบ DNS"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "B",
+      "final_key": "B",
+      "changes": [
+        "Acknowledged DHCP can supply DNS settings while retaining DNS as the name-resolution service to check.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc1034.html",
+          "title": "RFC 1034: Domain Names — Concepts and Facilities",
+          "claim": "DNS provides name-to-resource mappings including host address information, supporting hostname resolution."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-089",
+    "question": {
+      "id": 1222,
+      "dom": 4,
+      "question": "A vendor requires remote maintenance access to an industrial network for two hours. Which response or conclusion BEST fits this situation?",
+      "options": [
+        "Permanent unrestricted VPN",
+        "Direct public controller access",
+        "Shared administrator password",
+        "Time-limited monitored access"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect — Permanent unrestricted access exceeds the two-hour maintenance requirement.; B. Incorrect — Direct public controller exposure creates unnecessary risk.; C. Incorrect — A shared administrator password weakens accountability and does not limit the access window.; D. Correct — Provide time-limited monitored maintenance access to reduce exposure while supporting the authorized task.",
+      "short_explanation_en": "Provide time-limited monitored maintenance access to reduce exposure while supporting the authorized task.",
+      "question_th": "ผู้ขายต้องเข้าบำรุงรักษาเครือข่ายอุตสาหกรรมจากระยะไกลเป็นเวลาสองชั่วโมง ข้อใดเป็นการตอบสนองหรือข้อสรุปที่เหมาะสมที่สุด?",
+      "options_th": [
+        "VPN แบบถาวรที่ไม่จำกัดการเข้าถึง",
+        "เปิดให้อุปกรณ์ควบคุมถูกเข้าถึงโดยตรงจากอินเทอร์เน็ต",
+        "ใช้รหัสผ่านผู้ดูแลระบบร่วมกัน",
+        "ให้เข้าถึงแบบจำกัดเวลาและมีการติดตามตรวจสอบ"
+      ],
+      "explanation_th": "A. ผิด — การเข้าถึงแบบถาวรโดยไม่จำกัดขอบเขตเกินกว่าความจำเป็นในการบำรุงรักษาสองชั่วโมง; B. ผิด — การเปิดอุปกรณ์ควบคุมให้เข้าถึงโดยตรงจากอินเทอร์เน็ตสร้างความเสี่ยงที่ไม่จำเป็น; C. ผิด — รหัสผ่านผู้ดูแลระบบร่วมกันลดความสามารถระบุผู้กระทำและไม่ได้จำกัดช่วงเวลาเข้าถึง; D. ถูก — ควรให้เข้าถึงเพื่อบำรุงรักษาแบบจำกัดเวลาและมีการติดตามตรวจสอบ เพื่อลดการเปิดรับความเสี่ยงขณะที่ยังทำงานที่อนุญาตได้",
+      "explanation_detail": {
+        "correct": {
+          "en": "Provide time-limited monitored maintenance access to reduce exposure while supporting the authorized task.",
+          "th": "ควรให้เข้าถึงเพื่อบำรุงรักษาแบบจำกัดเวลาและมีการติดตามตรวจสอบ เพื่อลดการเปิดรับความเสี่ยงขณะที่ยังทำงานที่อนุญาตได้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Permanent unrestricted access exceeds the two-hour maintenance requirement.",
+            "text_th": "การเข้าถึงแบบถาวรโดยไม่จำกัดขอบเขตเกินกว่าความจำเป็นในการบำรุงรักษาสองชั่วโมง"
+          },
+          {
+            "letter": "B",
+            "text_en": "Direct public controller exposure creates unnecessary risk.",
+            "text_th": "การเปิดอุปกรณ์ควบคุมให้เข้าถึงโดยตรงจากอินเทอร์เน็ตสร้างความเสี่ยงที่ไม่จำเป็น"
+          },
+          {
+            "letter": "C",
+            "text_en": "A shared administrator password weakens accountability and does not limit the access window.",
+            "text_th": "รหัสผ่านผู้ดูแลระบบร่วมกันลดความสามารถระบุผู้กระทำและไม่ได้จำกัดช่วงเวลาเข้าถึง"
+          }
+        ],
+        "exam_tip": {
+          "en": "Constrain vendor remote access by task, time, privilege and monitoring.",
+          "th": "จำกัดการเข้าถึงระยะไกลของผู้ขายตามงาน เวลา และสิทธิ์ พร้อมติดตามตรวจสอบ"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "D",
+      "final_key": "D",
+      "changes": [
+        "Retained the two-hour maintenance constraint and explained exposure, accountability and access-window failures individually.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+          "title": "NIST SP 800-82 Rev. 3: Guide to Operational Technology Security",
+          "claim": "OT remote access should be controlled, monitored and limited to authorized needs without bypassing safety or security controls."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D4-V2-090",
+    "question": {
+      "id": 1223,
+      "dom": 4,
+      "question": "Two workloads share a VLAN but only one needs database access. Which control is most precise?",
+      "options": [
+        "Add perimeter firewall only",
+        "Allow the entire VLAN",
+        "Workload-specific access rules",
+        "Block internet access only"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect — A perimeter firewall alone may not inspect traffic between workloads inside the same VLAN.; B. Incorrect — Allowing the whole VLAN grants unnecessary database access.; C. Correct — Workload-specific rules restrict database access to the individual workload that needs it.; D. Incorrect — Blocking internet access alone does not restrict internal east-west database traffic.",
+      "short_explanation_en": "Workload-specific rules restrict database access to the individual workload that needs it.",
+      "question_th": "ระบบงานสองระบบอยู่ใน VLAN เดียวกัน แต่มีเพียงระบบเดียวที่จำเป็นต้องเข้าถึงฐานข้อมูล การควบคุมใดจำกัดการเข้าถึงได้เจาะจงที่สุด?",
+      "options_th": [
+        "เพิ่มเฉพาะไฟร์วอลล์ที่ขอบเครือข่าย",
+        "อนุญาตทั้ง VLAN",
+        "ใช้กฎเข้าถึงเฉพาะแต่ละระบบงาน",
+        "บล็อกเฉพาะการเข้าถึงอินเทอร์เน็ต"
+      ],
+      "explanation_th": "A. ผิด — ไฟร์วอลล์ที่ขอบเครือข่ายเพียงอย่างเดียวอาจไม่ได้ตรวจทราฟฟิกระหว่างระบบงานใน VLAN เดียวกัน; B. ผิด — การอนุญาตทั้ง VLAN ให้สิทธิ์เข้าถึงฐานข้อมูลเกินความจำเป็น; C. ถูก — กฎเฉพาะระบบงานจำกัดสิทธิ์เข้าถึงฐานข้อมูลให้เฉพาะระบบที่จำเป็นต้องใช้ได้; D. ผิด — การบล็อกอินเทอร์เน็ตเพียงอย่างเดียวไม่ได้จำกัดการสื่อสารกับฐานข้อมูลภายใน",
+      "explanation_detail": {
+        "correct": {
+          "en": "Workload-specific rules restrict database access to the individual workload that needs it.",
+          "th": "กฎเฉพาะระบบงานจำกัดสิทธิ์เข้าถึงฐานข้อมูลให้เฉพาะระบบที่จำเป็นต้องใช้ได้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "A perimeter firewall alone may not inspect traffic between workloads inside the same VLAN.",
+            "text_th": "ไฟร์วอลล์ที่ขอบเครือข่ายเพียงอย่างเดียวอาจไม่ได้ตรวจทราฟฟิกระหว่างระบบงานใน VLAN เดียวกัน"
+          },
+          {
+            "letter": "B",
+            "text_en": "Allowing the whole VLAN grants unnecessary database access.",
+            "text_th": "การอนุญาตทั้ง VLAN ให้สิทธิ์เข้าถึงฐานข้อมูลเกินความจำเป็น"
+          },
+          {
+            "letter": "D",
+            "text_en": "Blocking internet access alone does not restrict internal east-west database traffic.",
+            "text_th": "การบล็อกอินเทอร์เน็ตเพียงอย่างเดียวไม่ได้จำกัดการสื่อสารกับฐานข้อมูลภายใน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Use workload-level least privilege when a VLAN boundary is too broad.",
+          "th": "ใช้หลักสิทธิ์เท่าที่จำเป็นในระดับระบบงานเมื่อขอบเขต VLAN กว้างเกินไป"
+        }
+      }
+    },
+    "audit": {
+      "answer_verdict": "confirmed",
+      "source_key": "C",
+      "final_key": "C",
+      "changes": [
+        "Corrected the Thai mistranslation of workload as a processing report and explained precision within a shared VLAN.",
+        "Rewrote the Thai stem, all four Thai options and all four Thai reasons for semantic parity; synchronized flat explanations and added a bilingual transferable exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+          "title": "NIST SP 800-207: Zero Trust Architecture",
+          "claim": "Access decisions and policy enforcement can target individual resources and workloads rather than granting trust to an entire network segment."
+        }
+      ]
+    }
+  }
+]

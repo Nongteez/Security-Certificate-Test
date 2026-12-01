@@ -1,0 +1,1627 @@
+[
+  {
+    "source_id": "D1-UPDATE-001",
+    "question": {
+      "id": 1264,
+      "dom": 1,
+      "question": "A user successfully logs into a corporate application but is denied access to financial records. Which component of AAA is responsible for this restriction?",
+      "options": [
+        "Authentication",
+        "Accounting",
+        "Authorization",
+        "Identification"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect: Authentication verifies identity; the successful login has already satisfied that check.\nB. Incorrect: Accounting records activity for later review; it does not decide permission to view financial records.\nC. Correct: Authorization evaluates access rights, so it can deny financial records to an authenticated user.\nD. Incorrect: Identification states the claimed identity, such as a username; it does not determine access rights.",
+      "short_explanation_en": "Authorization evaluates access rights, so it can deny financial records to an authenticated user.",
+      "question_th": "ผู้ใช้เข้าสู่แอปพลิเคชันขององค์กรสำเร็จ แต่ถูกปฏิเสธการเข้าถึงข้อมูลทางการเงิน องค์ประกอบใดของ AAA รับผิดชอบข้อจำกัดนี้?",
+      "options_th": [
+        "การพิสูจน์ตัวตน",
+        "การบันทึกกิจกรรม",
+        "การกำหนดสิทธิ์",
+        "การระบุตัวตน"
+      ],
+      "explanation_th": "A. ผิด — Authentication ใช้พิสูจน์ตัวตน ซึ่งผู้ใช้ผ่านขั้นตอนนี้แล้วเมื่อเข้าสู่ระบบสำเร็จ\nB. ผิด — Accounting บันทึกกิจกรรมเพื่อการตรวจสอบย้อนหลัง ไม่ได้ตัดสินสิทธิ์ในการดูข้อมูลทางการเงิน\nC. ถูก — Authorization ตรวจสอบสิทธิ์การเข้าถึง จึงปฏิเสธการดูข้อมูลทางการเงินได้แม้ผู้ใช้พิสูจน์ตัวตนสำเร็จแล้ว\nD. ผิด — Identification คือการระบุตัวตนที่อ้าง เช่น ชื่อผู้ใช้ ไม่ได้กำหนดสิทธิ์การเข้าถึง",
+      "explanation_detail": {
+        "correct": {
+          "en": "Authorization evaluates access rights, so it can deny financial records to an authenticated user.",
+          "th": "Authorization ตรวจสอบสิทธิ์การเข้าถึง จึงปฏิเสธการดูข้อมูลทางการเงินได้แม้ผู้ใช้พิสูจน์ตัวตนสำเร็จแล้ว"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Authentication verifies identity; the successful login has already satisfied that check.",
+            "text_th": "Authentication ใช้พิสูจน์ตัวตน ซึ่งผู้ใช้ผ่านขั้นตอนนี้แล้วเมื่อเข้าสู่ระบบสำเร็จ"
+          },
+          {
+            "letter": "B",
+            "text_en": "Accounting records activity for later review; it does not decide permission to view financial records.",
+            "text_th": "Accounting บันทึกกิจกรรมเพื่อการตรวจสอบย้อนหลัง ไม่ได้ตัดสินสิทธิ์ในการดูข้อมูลทางการเงิน"
+          },
+          {
+            "letter": "D",
+            "text_en": "Identification states the claimed identity, such as a username; it does not determine access rights.",
+            "text_th": "Identification คือการระบุตัวตนที่อ้าง เช่น ชื่อผู้ใช้ ไม่ได้กำหนดสิทธิ์การเข้าถึง"
+          }
+        ],
+        "exam_tip": {
+          "en": "Separate identity verification from permission decisions: a successful login does not grant access to every resource.",
+          "th": "แยกการพิสูจน์ตัวตนออกจากการตัดสินสิทธิ์ การเข้าสู่ระบบสำเร็จไม่ได้ให้สิทธิ์เข้าถึงทรัพยากรทุกอย่าง"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "C",
+      "final_key": "C",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/info/rfc2903/",
+          "title": "RFC 2903: Generic AAA Architecture, section 7",
+          "claim": "Distinguishes authentication, authorization decisions, and accounting records."
+        },
+        {
+          "url": "https://csrc.nist.gov/glossary/term/authorization",
+          "title": "NIST CSRC Glossary: authorization",
+          "claim": "Authorization concerns granted access privileges and permission."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-002",
+    "question": {
+      "id": 1265,
+      "dom": 1,
+      "question": "An organization regularly reviews whether previously implemented security controls remain effective. Which risk management activity does this represent?",
+      "options": [
+        "Risk monitoring",
+        "Risk avoidance",
+        "Risk identification",
+        "Risk transfer"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct: Risk monitoring checks changes in risk and whether implemented controls continue to work as intended.\nB. Incorrect: Risk avoidance stops or avoids the activity causing the risk; reviewing controls does not stop that activity.\nC. Incorrect: Risk identification discovers and describes risks; this scenario emphasizes reviewing controls already in use.\nD. Incorrect: Risk transfer allocates specified consequences to another party, such as through insurance; no such arrangement is described.",
+      "short_explanation_en": "Risk monitoring checks changes in risk and whether implemented controls continue to work as intended.",
+      "question_th": "องค์กรตรวจสอบเป็นประจำว่ามาตรการรักษาความปลอดภัยที่นำมาใช้ก่อนหน้านี้ยังมีประสิทธิผลหรือไม่ นี่คือกิจกรรมใดในการบริหารความเสี่ยง?",
+      "options_th": [
+        "การติดตามความเสี่ยง",
+        "การหลีกเลี่ยงความเสี่ยง",
+        "การระบุความเสี่ยง",
+        "การถ่ายโอนความเสี่ยง"
+      ],
+      "explanation_th": "A. ถูก — การติดตามความเสี่ยงตรวจสอบการเปลี่ยนแปลงของความเสี่ยงและดูว่ามาตรการที่ใช้ยังทำงานได้ตามที่ตั้งใจหรือไม่\nB. ผิด — การหลีกเลี่ยงความเสี่ยงคือการหยุดหรือไม่ทำกิจกรรมที่ก่อความเสี่ยง การทบทวนมาตรการไม่ได้หยุดกิจกรรมนั้น\nC. ผิด — การระบุความเสี่ยงคือการค้นหาและอธิบายความเสี่ยง แต่สถานการณ์นี้เน้นทบทวนมาตรการที่ใช้อยู่แล้ว\nD. ผิด — การถ่ายโอนความเสี่ยงคือการให้บุคคลอื่นรับผลกระทบบางส่วน เช่น ผ่านประกันภัย โจทย์ไม่ได้กล่าวถึงข้อตกลงเช่นนั้น",
+      "explanation_detail": {
+        "correct": {
+          "en": "Risk monitoring checks changes in risk and whether implemented controls continue to work as intended.",
+          "th": "การติดตามความเสี่ยงตรวจสอบการเปลี่ยนแปลงของความเสี่ยงและดูว่ามาตรการที่ใช้ยังทำงานได้ตามที่ตั้งใจหรือไม่"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "Risk avoidance stops or avoids the activity causing the risk; reviewing controls does not stop that activity.",
+            "text_th": "การหลีกเลี่ยงความเสี่ยงคือการหยุดหรือไม่ทำกิจกรรมที่ก่อความเสี่ยง การทบทวนมาตรการไม่ได้หยุดกิจกรรมนั้น"
+          },
+          {
+            "letter": "C",
+            "text_en": "Risk identification discovers and describes risks; this scenario emphasizes reviewing controls already in use.",
+            "text_th": "การระบุความเสี่ยงคือการค้นหาและอธิบายความเสี่ยง แต่สถานการณ์นี้เน้นทบทวนมาตรการที่ใช้อยู่แล้ว"
+          },
+          {
+            "letter": "D",
+            "text_en": "Risk transfer allocates specified consequences to another party, such as through insurance; no such arrangement is described.",
+            "text_th": "การถ่ายโอนความเสี่ยงคือการให้บุคคลอื่นรับผลกระทบบางส่วน เช่น ผ่านประกันภัย โจทย์ไม่ได้กล่าวถึงข้อตกลงเช่นนั้น"
+          }
+        ],
+        "exam_tip": {
+          "en": "When controls already exist, checking their continuing effectiveness points to monitoring.",
+          "th": "เมื่อมีมาตรการอยู่แล้ว การตรวจว่ายังมีประสิทธิผลต่อไปหรือไม่ชี้ไปที่การติดตาม"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "A",
+      "final_key": "A",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/39/final",
+          "title": "NIST SP 800-39: Managing Information Security Risk",
+          "claim": "Risk management includes assessment, response, and ongoing monitoring across organizational impacts."
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+          "title": "NIST SP 800-37 Revision 2: Risk Management Framework",
+          "claim": "Risk management spans the system lifecycle and includes control assessment and continuous monitoring."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-003",
+    "question": {
+      "id": 1266,
+      "dom": 1,
+      "question": "Before selecting a cloud service provider, a security professional investigates its security practices, audit reports, and compliance history. What does this demonstrate?",
+      "options": [
+        "Due care",
+        "Risk acceptance",
+        "Accounting",
+        "Due diligence"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect: Due care concerns reasonable protection overall and overlaps with diligence, but investigation before selection is best characterized as due diligence.\nB. Incorrect: Risk acceptance is an informed decision to retain a risk; collecting vendor evidence does not itself show acceptance.\nC. Incorrect: Accounting records system or user activity; reviewing a supplier's audit reports is an investigation into the supplier.\nD. Correct: Due diligence involves investigating relevant evidence to support an informed decision about a prospective provider.",
+      "short_explanation_en": "Due diligence involves investigating relevant evidence to support an informed decision about a prospective provider.",
+      "question_th": "ก่อนเลือกผู้ให้บริการคลาวด์ ผู้เชี่ยวชาญด้านความปลอดภัยตรวจสอบแนวปฏิบัติด้านความปลอดภัย รายงานการตรวจประเมิน และประวัติการปฏิบัติตามข้อกำหนด สิ่งนี้แสดงถึงอะไร?",
+      "options_th": [
+        "การใช้ความระมัดระวังและลงมือป้องกันอย่างเหมาะสม",
+        "การยอมรับความเสี่ยง",
+        "การบันทึกกิจกรรม",
+        "การตรวจสอบอย่างรอบคอบ"
+      ],
+      "explanation_th": "A. ผิด — Due care เกี่ยวกับการปกป้องอย่างสมเหตุสมผลโดยรวมและเกี่ยวข้องกับ due diligence แต่การตรวจสอบก่อนเลือกผู้ให้บริการตรงกับ due diligence มากที่สุด\nB. ผิด — การยอมรับความเสี่ยงคือการตัดสินใจคงความเสี่ยงไว้โดยมีข้อมูลประกอบ การรวบรวมหลักฐานผู้ให้บริการยังไม่แสดงว่าตัดสินใจยอมรับแล้ว\nC. ผิด — Accounting บันทึกกิจกรรมของระบบหรือผู้ใช้ ส่วนการอ่านรายงานตรวจประเมินผู้ให้บริการเป็นการตรวจสอบผู้ให้บริการ\nD. ถูก — Due diligence คือการตรวจสอบหลักฐานที่เกี่ยวข้องอย่างรอบคอบ เพื่อให้ตัดสินใจเลือกผู้ให้บริการได้โดยมีข้อมูลเพียงพอ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Due diligence involves investigating relevant evidence to support an informed decision about a prospective provider.",
+          "th": "Due diligence คือการตรวจสอบหลักฐานที่เกี่ยวข้องอย่างรอบคอบ เพื่อให้ตัดสินใจเลือกผู้ให้บริการได้โดยมีข้อมูลเพียงพอ"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Due care concerns reasonable protection overall and overlaps with diligence, but investigation before selection is best characterized as due diligence.",
+            "text_th": "Due care เกี่ยวกับการปกป้องอย่างสมเหตุสมผลโดยรวมและเกี่ยวข้องกับ due diligence แต่การตรวจสอบก่อนเลือกผู้ให้บริการตรงกับ due diligence มากที่สุด"
+          },
+          {
+            "letter": "B",
+            "text_en": "Risk acceptance is an informed decision to retain a risk; collecting vendor evidence does not itself show acceptance.",
+            "text_th": "การยอมรับความเสี่ยงคือการตัดสินใจคงความเสี่ยงไว้โดยมีข้อมูลประกอบ การรวบรวมหลักฐานผู้ให้บริการยังไม่แสดงว่าตัดสินใจยอมรับแล้ว"
+          },
+          {
+            "letter": "C",
+            "text_en": "Accounting records system or user activity; reviewing a supplier's audit reports is an investigation into the supplier.",
+            "text_th": "Accounting บันทึกกิจกรรมของระบบหรือผู้ใช้ ส่วนการอ่านรายงานตรวจประเมินผู้ให้บริการเป็นการตรวจสอบผู้ให้บริการ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Match the emphasized action: researching and verifying evidence usually signals due diligence, which can support due care.",
+          "th": "พิจารณาการกระทำที่โจทย์เน้น การค้นคว้าและตรวจสอบหลักฐานมักสื่อถึง due diligence ซึ่งช่วยสนับสนุน due care ได้"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "D",
+      "final_key": "D",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip.",
+        "Explained due care/due diligence by the action emphasized; avoided treating the concepts as mutually exclusive or making a legal negligence determination."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/1326/final",
+          "title": "NIST SP 1326: Cybersecurity Supply Chain Risk Management Due Diligence Assessment Quick-Start Guide",
+          "claim": "Supplier diligence involves investigating relevant information for informed decisions on new acquisitions and existing systems; the supplier-specific definition informs these examples."
+        },
+        {
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-PURL-gpo28781/pdf/GOVPUB-C13-PURL-gpo28781.pdf",
+          "title": "NIST IR 7298 Revision 1: Glossary of Key Information Security Terms, Due Care",
+          "claim": "Due care concerns responsibility for appropriate control selection, cost, and deployment; used here as conceptual guidance, not a legal finding."
+        },
+        {
+          "url": "https://www.isc2.org/ethics",
+          "title": "ISC2 Code of Ethics",
+          "claim": "Requires responsible conduct and diligent, competent service; does not define an exclusive care-versus-diligence binary."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-004",
+    "question": {
+      "id": 1267,
+      "dom": 1,
+      "question": "Which governance element provides recommended practices that allow flexibility based on organizational circumstances?",
+      "options": [
+        "Regulations",
+        "Guidelines",
+        "Mandatory standards",
+        "Procedures"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect: Applicable regulations impose obligations rather than merely suggesting flexible practices.\nB. Correct: Guidelines offer recommended approaches that can be adapted while still meeting applicable mandatory requirements.\nC. Incorrect: Mandatory standards specify requirements that must be met within their scope; they are not optional recommendations.\nD. Incorrect: Procedures explain detailed steps for performing a task; flexibility in recommended practices is the distinguishing clue here.",
+      "short_explanation_en": "Guidelines offer recommended approaches that can be adapted while still meeting applicable mandatory requirements.",
+      "question_th": "องค์ประกอบด้านการกำกับดูแลใดให้แนวปฏิบัติที่แนะนำและสามารถปรับเปลี่ยนได้ตามสถานการณ์ขององค์กร?",
+      "options_th": [
+        "กฎระเบียบ",
+        "แนวทางปฏิบัติ",
+        "มาตรฐานที่บังคับใช้",
+        "ขั้นตอนปฏิบัติ"
+      ],
+      "explanation_th": "A. ผิด — กฎระเบียบที่มีผลใช้บังคับกำหนดหน้าที่ที่ต้องปฏิบัติ ไม่ใช่เพียงแนะนำแนวปฏิบัติที่ยืดหยุ่น\nB. ถูก — แนวทางปฏิบัติให้คำแนะนำที่ปรับใช้ได้ โดยยังต้องเป็นไปตามข้อกำหนดที่บังคับใช้\nC. ผิด — มาตรฐานที่บังคับใช้ระบุข้อกำหนดที่ต้องปฏิบัติตามภายในขอบเขตของมาตรฐาน ไม่ใช่คำแนะนำให้เลือกทำ\nD. ผิด — ขั้นตอนปฏิบัติอธิบายวิธีทำงานเป็นลำดับขั้น แต่จุดชี้ขาดในโจทย์คือคำแนะนำที่ปรับใช้ได้",
+      "explanation_detail": {
+        "correct": {
+          "en": "Guidelines offer recommended approaches that can be adapted while still meeting applicable mandatory requirements.",
+          "th": "แนวทางปฏิบัติให้คำแนะนำที่ปรับใช้ได้ โดยยังต้องเป็นไปตามข้อกำหนดที่บังคับใช้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Applicable regulations impose obligations rather than merely suggesting flexible practices.",
+            "text_th": "กฎระเบียบที่มีผลใช้บังคับกำหนดหน้าที่ที่ต้องปฏิบัติ ไม่ใช่เพียงแนะนำแนวปฏิบัติที่ยืดหยุ่น"
+          },
+          {
+            "letter": "C",
+            "text_en": "Mandatory standards specify requirements that must be met within their scope; they are not optional recommendations.",
+            "text_th": "มาตรฐานที่บังคับใช้ระบุข้อกำหนดที่ต้องปฏิบัติตามภายในขอบเขตของมาตรฐาน ไม่ใช่คำแนะนำให้เลือกทำ"
+          },
+          {
+            "letter": "D",
+            "text_en": "Procedures explain detailed steps for performing a task; flexibility in recommended practices is the distinguishing clue here.",
+            "text_th": "ขั้นตอนปฏิบัติอธิบายวิธีทำงานเป็นลำดับขั้น แต่จุดชี้ขาดในโจทย์คือคำแนะนำที่ปรับใช้ได้"
+          }
+        ],
+        "exam_tip": {
+          "en": "Classify the content by its force and purpose: recommended approaches indicate guidelines; required criteria indicate mandatory standards.",
+          "th": "จำแนกจากสถานะและวัตถุประสงค์ของเนื้อหา คำแนะนำสื่อถึงแนวทางปฏิบัติ ส่วนเกณฑ์ที่ต้องทำตามสื่อถึงมาตรฐานที่บังคับใช้"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "B",
+      "final_key": "B",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+          "title": "NIST SP 800-12 Revision 1, section 5.1",
+          "claim": "Distinguishes compulsory organizational standards, adaptable guidelines, and detailed task procedures; guidance does not supersede governing requirements."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-005",
+    "question": {
+      "id": 1268,
+      "dom": 1,
+      "question": "A security team uses a structured collection of cybersecurity outcomes to organize its security program. What is it using?",
+      "options": [
+        "A procedure",
+        "An audit log",
+        "A framework",
+        "A regulation"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect: A procedure describes how to complete a particular task through detailed steps, rather than organizing program outcomes.\nB. Incorrect: An audit log records events that occurred; it does not organize desired cybersecurity outcomes.\nC. Correct: A framework supplies an organizing structure; an outcome-based framework helps a team arrange and communicate its security goals.\nD. Incorrect: A regulation establishes applicable obligations; the defining feature here is an organized collection of outcomes.",
+      "short_explanation_en": "A framework supplies an organizing structure; an outcome-based framework helps a team arrange and communicate its security goals.",
+      "question_th": "ทีมรักษาความปลอดภัยใช้ชุดผลลัพธ์ด้านความมั่นคงปลอดภัยไซเบอร์ที่จัดไว้อย่างเป็นระบบเพื่อจัดระเบียบแผนงานด้านความปลอดภัย ทีมกำลังใช้อะไร?",
+      "options_th": [
+        "ขั้นตอนปฏิบัติ",
+        "บันทึกการตรวจสอบ",
+        "กรอบการดำเนินงาน",
+        "กฎระเบียบ"
+      ],
+      "explanation_th": "A. ผิด — ขั้นตอนปฏิบัติระบุวิธีทำงานเฉพาะเรื่องเป็นลำดับขั้น ไม่ใช่โครงสร้างจัดระเบียบผลลัพธ์ของแผนงาน\nB. ผิด — บันทึกการตรวจสอบเก็บเหตุการณ์ที่เกิดขึ้น ไม่ได้จัดระเบียบผลลัพธ์ด้านไซเบอร์ที่ต้องการ\nC. ถูก — กรอบการดำเนินงานให้โครงสร้างในการจัดระเบียบ กรอบที่มุ่งผลลัพธ์ช่วยให้ทีมจัดและสื่อสารเป้าหมายด้านความปลอดภัย\nD. ผิด — กฎระเบียบกำหนดหน้าที่ที่มีผลบังคับใช้ แต่ลักษณะสำคัญในโจทย์คือชุดผลลัพธ์ที่จัดไว้อย่างเป็นระบบ",
+      "explanation_detail": {
+        "correct": {
+          "en": "A framework supplies an organizing structure; an outcome-based framework helps a team arrange and communicate its security goals.",
+          "th": "กรอบการดำเนินงานให้โครงสร้างในการจัดระเบียบ กรอบที่มุ่งผลลัพธ์ช่วยให้ทีมจัดและสื่อสารเป้าหมายด้านความปลอดภัย"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "A procedure describes how to complete a particular task through detailed steps, rather than organizing program outcomes.",
+            "text_th": "ขั้นตอนปฏิบัติระบุวิธีทำงานเฉพาะเรื่องเป็นลำดับขั้น ไม่ใช่โครงสร้างจัดระเบียบผลลัพธ์ของแผนงาน"
+          },
+          {
+            "letter": "B",
+            "text_en": "An audit log records events that occurred; it does not organize desired cybersecurity outcomes.",
+            "text_th": "บันทึกการตรวจสอบเก็บเหตุการณ์ที่เกิดขึ้น ไม่ได้จัดระเบียบผลลัพธ์ด้านไซเบอร์ที่ต้องการ"
+          },
+          {
+            "letter": "D",
+            "text_en": "A regulation establishes applicable obligations; the defining feature here is an organized collection of outcomes.",
+            "text_th": "กฎระเบียบกำหนดหน้าที่ที่มีผลบังคับใช้ แต่ลักษณะสำคัญในโจทย์คือชุดผลลัพธ์ที่จัดไว้อย่างเป็นระบบ"
+          }
+        ],
+        "exam_tip": {
+          "en": "An organizing structure of outcomes suggests a framework; detailed task instructions suggest a procedure.",
+          "th": "โครงสร้างที่จัดระเบียบผลลัพธ์สื่อถึงกรอบการดำเนินงาน ส่วนคำสั่งทำงานทีละขั้นสื่อถึงขั้นตอนปฏิบัติ"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "C",
+      "final_key": "C",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+          "title": "NIST Cybersecurity Framework 2.0",
+          "claim": "Organizes high-level cybersecurity outcomes to help organizations manage risk without prescribing how outcomes must be achieved."
+        },
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+          "title": "NIST SP 800-12 Revision 1, section 5.1",
+          "claim": "Distinguishes compulsory organizational standards, adaptable guidelines, and detailed task procedures; guidance does not supersede governing requirements."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-006",
+    "question": {
+      "id": 1269,
+      "dom": 1,
+      "question": "An administrator records which users accessed a sensitive system, when they logged in, and what actions they performed. Which AAA component is being implemented?",
+      "options": [
+        "Authorization",
+        "Authentication",
+        "Identification",
+        "Accounting"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect: Authorization grants or denies requested actions; it does not supply the activity history described.\nB. Incorrect: Authentication verifies a claimed identity; logging what users did after access is a different function.\nC. Incorrect: Identification supplies an identity claim, such as an account name; it does not record a session's actions.\nD. Correct: Accounting records access and activity, providing a history that supports auditing and accountability.",
+      "short_explanation_en": "Accounting records access and activity, providing a history that supports auditing and accountability.",
+      "question_th": "ผู้ดูแลระบบบันทึกว่าผู้ใช้คนใดเข้าถึงระบบที่มีความอ่อนไหว เข้าสู่ระบบเมื่อใด และทำกิจกรรมอะไร นี่คือองค์ประกอบใดของ AAA?",
+      "options_th": [
+        "การกำหนดสิทธิ์",
+        "การพิสูจน์ตัวตน",
+        "การระบุตัวตน",
+        "การบันทึกกิจกรรม"
+      ],
+      "explanation_th": "A. ผิด — Authorization อนุญาตหรือปฏิเสธการกระทำที่ร้องขอ ไม่ใช่การจัดทำประวัติกิจกรรมตามที่โจทย์ระบุ\nB. ผิด — Authentication พิสูจน์ตัวตนที่อ้าง ส่วนการบันทึกสิ่งที่ผู้ใช้ทำหลังเข้าถึงระบบเป็นอีกหน้าที่หนึ่ง\nC. ผิด — Identification ระบุตัวตนที่อ้าง เช่น ชื่อบัญชี ไม่ใช่การบันทึกกิจกรรมตลอดเซสชัน\nD. ถูก — Accounting บันทึกการเข้าถึงและกิจกรรม เพื่อให้มีประวัติที่ช่วยตรวจสอบย้อนหลังและระบุความรับผิดชอบ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Accounting records access and activity, providing a history that supports auditing and accountability.",
+          "th": "Accounting บันทึกการเข้าถึงและกิจกรรม เพื่อให้มีประวัติที่ช่วยตรวจสอบย้อนหลังและระบุความรับผิดชอบ"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Authorization grants or denies requested actions; it does not supply the activity history described.",
+            "text_th": "Authorization อนุญาตหรือปฏิเสธการกระทำที่ร้องขอ ไม่ใช่การจัดทำประวัติกิจกรรมตามที่โจทย์ระบุ"
+          },
+          {
+            "letter": "B",
+            "text_en": "Authentication verifies a claimed identity; logging what users did after access is a different function.",
+            "text_th": "Authentication พิสูจน์ตัวตนที่อ้าง ส่วนการบันทึกสิ่งที่ผู้ใช้ทำหลังเข้าถึงระบบเป็นอีกหน้าที่หนึ่ง"
+          },
+          {
+            "letter": "C",
+            "text_en": "Identification supplies an identity claim, such as an account name; it does not record a session's actions.",
+            "text_th": "Identification ระบุตัวตนที่อ้าง เช่น ชื่อบัญชี ไม่ใช่การบันทึกกิจกรรมตลอดเซสชัน"
+          }
+        ],
+        "exam_tip": {
+          "en": "For AAA questions, records of who did what and when point to accounting.",
+          "th": "ในคำถาม AAA หลักฐานว่าใครทำอะไรและเมื่อใดชี้ไปที่ accounting"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "D",
+      "final_key": "D",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/info/rfc2903/",
+          "title": "RFC 2903: Generic AAA Architecture, section 7",
+          "claim": "Distinguishes authentication, authorization decisions, and accounting records."
+        },
+        {
+          "url": "https://www.rfc-editor.org/info/rfc2866/",
+          "title": "RFC 2866: RADIUS Accounting",
+          "claim": "Describes accounting records associated with user sessions."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-007",
+    "question": {
+      "id": 1270,
+      "dom": 1,
+      "question": "Management implements appropriate security controls after discovering a significant vulnerability. Which professional responsibility is best demonstrated?",
+      "options": [
+        "Due care",
+        "Due diligence",
+        "Risk transfer",
+        "Risk avoidance"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct: Due care is best demonstrated by taking reasonable protective action, here implementing appropriate controls for a known vulnerability.\nB. Incorrect: Due diligence includes careful investigation and review and can overlap with due care; the action emphasized here is deploying safeguards.\nC. Incorrect: Risk transfer shifts specified consequences to another party; deploying the organization's own controls does not describe that.\nD. Incorrect: Risk avoidance removes the risky activity or exposure; adding controls generally reduces risk while the activity continues.",
+      "short_explanation_en": "Due care is best demonstrated by taking reasonable protective action, here implementing appropriate controls for a known vulnerability.",
+      "question_th": "ฝ่ายบริหารนำมาตรการรักษาความปลอดภัยที่เหมาะสมมาใช้หลังพบช่องโหว่สำคัญ การกระทำนี้แสดงถึงความรับผิดชอบทางวิชาชีพข้อใดมากที่สุด?",
+      "options_th": [
+        "การใช้ความระมัดระวังและลงมือป้องกันอย่างเหมาะสม",
+        "การตรวจสอบอย่างรอบคอบ",
+        "การถ่ายโอนความเสี่ยง",
+        "การหลีกเลี่ยงความเสี่ยง"
+      ],
+      "explanation_th": "A. ถูก — การนำมาตรการที่เหมาะสมมาใช้รับมือช่องโหว่ที่ทราบแล้วเป็นการปกป้องอย่างสมเหตุสมผล จึงแสดงถึง due care ได้ชัดที่สุด\nB. ผิด — Due diligence รวมถึงการตรวจสอบและทบทวนอย่างรอบคอบ และอาจเกี่ยวข้องกับ due care แต่โจทย์นี้เน้นการนำมาตรการป้องกันมาใช้\nC. ผิด — การถ่ายโอนความเสี่ยงให้บุคคลอื่นรับผลกระทบบางส่วน แต่การใช้มาตรการขององค์กรเองไม่ได้แสดงถึงการถ่ายโอน\nD. ผิด — การหลีกเลี่ยงความเสี่ยงคือการยกเลิกกิจกรรมหรือการเผชิญความเสี่ยง ส่วนการเพิ่มมาตรการมักลดความเสี่ยงขณะยังทำกิจกรรมนั้นต่อ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Due care is best demonstrated by taking reasonable protective action, here implementing appropriate controls for a known vulnerability.",
+          "th": "การนำมาตรการที่เหมาะสมมาใช้รับมือช่องโหว่ที่ทราบแล้วเป็นการปกป้องอย่างสมเหตุสมผล จึงแสดงถึง due care ได้ชัดที่สุด"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "Due diligence includes careful investigation and review and can overlap with due care; the action emphasized here is deploying safeguards.",
+            "text_th": "Due diligence รวมถึงการตรวจสอบและทบทวนอย่างรอบคอบ และอาจเกี่ยวข้องกับ due care แต่โจทย์นี้เน้นการนำมาตรการป้องกันมาใช้"
+          },
+          {
+            "letter": "C",
+            "text_en": "Risk transfer shifts specified consequences to another party; deploying the organization's own controls does not describe that.",
+            "text_th": "การถ่ายโอนความเสี่ยงให้บุคคลอื่นรับผลกระทบบางส่วน แต่การใช้มาตรการขององค์กรเองไม่ได้แสดงถึงการถ่ายโอน"
+          },
+          {
+            "letter": "D",
+            "text_en": "Risk avoidance removes the risky activity or exposure; adding controls generally reduces risk while the activity continues.",
+            "text_th": "การหลีกเลี่ยงความเสี่ยงคือการยกเลิกกิจกรรมหรือการเผชิญความเสี่ยง ส่วนการเพิ่มมาตรการมักลดความเสี่ยงขณะยังทำกิจกรรมนั้นต่อ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Choose the best characterization of the stated action; reasonable safeguards demonstrate due care, supported by ongoing diligence.",
+          "th": "เลือกแนวคิดที่ตรงกับการกระทำมากที่สุด การป้องกันอย่างสมเหตุสมผลแสดงถึง due care และอาศัย due diligence อย่างต่อเนื่องได้"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "A",
+      "final_key": "A",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip.",
+        "Explained due care/due diligence by the action emphasized; avoided treating the concepts as mutually exclusive or making a legal negligence determination."
+      ],
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-PURL-gpo28781/pdf/GOVPUB-C13-PURL-gpo28781.pdf",
+          "title": "NIST IR 7298 Revision 1: Glossary of Key Information Security Terms, Due Care",
+          "claim": "Due care concerns responsibility for appropriate control selection, cost, and deployment; used here as conceptual guidance, not a legal finding."
+        },
+        {
+          "url": "https://www.isc2.org/ethics",
+          "title": "ISC2 Code of Ethics",
+          "claim": "Requires responsible conduct and diligent, competent service; does not define an exclusive care-versus-diligence binary."
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/39/final",
+          "title": "NIST SP 800-39: Managing Information Security Risk",
+          "claim": "Risk management includes assessment, response, and ongoing monitoring across organizational impacts."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-008",
+    "question": {
+      "id": 1271,
+      "dom": 1,
+      "question": "Which statement best describes the risk management lifecycle?",
+      "options": [
+        "It ends once a security control is implemented.",
+        "It focuses exclusively on financial losses.",
+        "It is a continuous process that adapts to changing risks.",
+        "It is performed only after a security incident."
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect: Controls can lose effectiveness as systems and threats change, so implementation does not end risk management.\nB. Incorrect: Security risk also affects operations, people, reputation, and assets; financial loss is only one possible impact.\nC. Correct: Risk management is ongoing: organizations assess, respond to, and monitor risks as conditions change.\nD. Incorrect: Risk management includes proactive assessment and treatment before incidents, as well as learning from incidents afterward.",
+      "short_explanation_en": "Risk management is ongoing: organizations assess, respond to, and monitor risks as conditions change.",
+      "question_th": "ข้อความใดอธิบายวงจรการบริหารความเสี่ยงได้ดีที่สุด?",
+      "options_th": [
+        "สิ้นสุดเมื่อนำมาตรการรักษาความปลอดภัยมาใช้",
+        "มุ่งเน้นเฉพาะความสูญเสียทางการเงิน",
+        "เป็นกระบวนการต่อเนื่องที่ปรับตามความเสี่ยงที่เปลี่ยนแปลง",
+        "ดำเนินการเฉพาะหลังเกิดเหตุการณ์ด้านความปลอดภัย"
+      ],
+      "explanation_th": "A. ผิด — มาตรการอาจมีประสิทธิผลลดลงเมื่อระบบและภัยคุกคามเปลี่ยนไป การนำมาตรการมาใช้จึงไม่ใช่จุดสิ้นสุดของการบริหารความเสี่ยง\nB. ผิด — ความเสี่ยงด้านความปลอดภัยยังกระทบการดำเนินงาน บุคคล ชื่อเสียง และทรัพย์สิน ความเสียหายทางการเงินเป็นเพียงผลกระทบหนึ่ง\nC. ถูก — การบริหารความเสี่ยงดำเนินไปอย่างต่อเนื่อง องค์กรประเมิน ตอบสนอง และติดตามความเสี่ยงตามสภาพการณ์ที่เปลี่ยนแปลง\nD. ผิด — การบริหารความเสี่ยงมีทั้งการประเมินและจัดการเชิงรุกก่อนเกิดเหตุ และการเรียนรู้หลังเกิดเหตุ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Risk management is ongoing: organizations assess, respond to, and monitor risks as conditions change.",
+          "th": "การบริหารความเสี่ยงดำเนินไปอย่างต่อเนื่อง องค์กรประเมิน ตอบสนอง และติดตามความเสี่ยงตามสภาพการณ์ที่เปลี่ยนแปลง"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Controls can lose effectiveness as systems and threats change, so implementation does not end risk management.",
+            "text_th": "มาตรการอาจมีประสิทธิผลลดลงเมื่อระบบและภัยคุกคามเปลี่ยนไป การนำมาตรการมาใช้จึงไม่ใช่จุดสิ้นสุดของการบริหารความเสี่ยง"
+          },
+          {
+            "letter": "B",
+            "text_en": "Security risk also affects operations, people, reputation, and assets; financial loss is only one possible impact.",
+            "text_th": "ความเสี่ยงด้านความปลอดภัยยังกระทบการดำเนินงาน บุคคล ชื่อเสียง และทรัพย์สิน ความเสียหายทางการเงินเป็นเพียงผลกระทบหนึ่ง"
+          },
+          {
+            "letter": "D",
+            "text_en": "Risk management includes proactive assessment and treatment before incidents, as well as learning from incidents afterward.",
+            "text_th": "การบริหารความเสี่ยงมีทั้งการประเมินและจัดการเชิงรุกก่อนเกิดเหตุ และการเรียนรู้หลังเกิดเหตุ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Treat risk management as a recurring feedback process rather than a task completed by installing a control.",
+          "th": "มองการบริหารความเสี่ยงเป็นกระบวนการวนทบทวนจากข้อมูลใหม่ ไม่ใช่งานที่เสร็จเพียงติดตั้งมาตรการ"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "C",
+      "final_key": "C",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/39/final",
+          "title": "NIST SP 800-39: Managing Information Security Risk",
+          "claim": "Risk management includes assessment, response, and ongoing monitoring across organizational impacts."
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+          "title": "NIST SP 800-37 Revision 2: Risk Management Framework",
+          "claim": "Risk management spans the system lifecycle and includes control assessment and continuous monitoring."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-009",
+    "question": {
+      "id": 1272,
+      "dom": 1,
+      "question": "Which framework is specifically designed to help organizations understand and manage cybersecurity risk?",
+      "options": [
+        "HIPAA",
+        "NIST Cybersecurity Framework",
+        "GDPR",
+        "Acceptable Use Policy"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect: HIPAA is U.S. legislation associated with health information protections, not the named cybersecurity risk framework.\nB. Correct: The NIST Cybersecurity Framework organizes cybersecurity outcomes to help organizations understand, assess, prioritize, and communicate risk.\nC. Incorrect: GDPR is an EU data protection regulation, rather than a framework for organizing cybersecurity risk outcomes.\nD. Incorrect: An acceptable use policy defines permitted and prohibited use of organizational resources, rather than providing a broad cybersecurity framework.",
+      "short_explanation_en": "The NIST Cybersecurity Framework organizes cybersecurity outcomes to help organizations understand, assess, prioritize, and communicate risk.",
+      "question_th": "กรอบการดำเนินงานใดได้รับการออกแบบโดยเฉพาะเพื่อช่วยให้องค์กรเข้าใจและบริหารความเสี่ยงด้านความมั่นคงปลอดภัยไซเบอร์?",
+      "options_th": [
+        "กฎหมายคุ้มครองข้อมูลสุขภาพของสหรัฐฯ (HIPAA)",
+        "กรอบความมั่นคงปลอดภัยไซเบอร์ของ NIST",
+        "กฎระเบียบคุ้มครองข้อมูลส่วนบุคคลของสหภาพยุโรป (GDPR)",
+        "นโยบายการใช้งานที่ยอมรับได้"
+      ],
+      "explanation_th": "A. ผิด — HIPAA เป็นกฎหมายสหรัฐฯ ที่เกี่ยวข้องกับการคุ้มครองข้อมูลสุขภาพ ไม่ใช่กรอบการบริหารความเสี่ยงไซเบอร์ที่ถาม\nB. ถูก — กรอบความมั่นคงปลอดภัยไซเบอร์ของ NIST จัดระเบียบผลลัพธ์เพื่อช่วยให้องค์กรเข้าใจ ประเมิน จัดลำดับความสำคัญ และสื่อสารความเสี่ยง\nC. ผิด — GDPR เป็นกฎระเบียบคุ้มครองข้อมูลส่วนบุคคลของสหภาพยุโรป ไม่ใช่กรอบจัดระเบียบผลลัพธ์การบริหารความเสี่ยงไซเบอร์\nD. ผิด — นโยบายการใช้งานที่ยอมรับได้กำหนดการใช้ทรัพยากรองค์กรที่อนุญาตและห้าม ไม่ใช่กรอบด้านไซเบอร์ในภาพรวม",
+      "explanation_detail": {
+        "correct": {
+          "en": "The NIST Cybersecurity Framework organizes cybersecurity outcomes to help organizations understand, assess, prioritize, and communicate risk.",
+          "th": "กรอบความมั่นคงปลอดภัยไซเบอร์ของ NIST จัดระเบียบผลลัพธ์เพื่อช่วยให้องค์กรเข้าใจ ประเมิน จัดลำดับความสำคัญ และสื่อสารความเสี่ยง"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "HIPAA is U.S. legislation associated with health information protections, not the named cybersecurity risk framework.",
+            "text_th": "HIPAA เป็นกฎหมายสหรัฐฯ ที่เกี่ยวข้องกับการคุ้มครองข้อมูลสุขภาพ ไม่ใช่กรอบการบริหารความเสี่ยงไซเบอร์ที่ถาม"
+          },
+          {
+            "letter": "C",
+            "text_en": "GDPR is an EU data protection regulation, rather than a framework for organizing cybersecurity risk outcomes.",
+            "text_th": "GDPR เป็นกฎระเบียบคุ้มครองข้อมูลส่วนบุคคลของสหภาพยุโรป ไม่ใช่กรอบจัดระเบียบผลลัพธ์การบริหารความเสี่ยงไซเบอร์"
+          },
+          {
+            "letter": "D",
+            "text_en": "An acceptable use policy defines permitted and prohibited use of organizational resources, rather than providing a broad cybersecurity framework.",
+            "text_th": "นโยบายการใช้งานที่ยอมรับได้กำหนดการใช้ทรัพยากรองค์กรที่อนุญาตและห้าม ไม่ใช่กรอบด้านไซเบอร์ในภาพรวม"
+          }
+        ],
+        "exam_tip": {
+          "en": "Distinguish an outcome-based cybersecurity framework from legislation, regulations, and an organization's use policy.",
+          "th": "แยกกรอบด้านไซเบอร์ที่มุ่งผลลัพธ์ออกจากกฎหมาย กฎระเบียบ และนโยบายการใช้ทรัพยากรขององค์กร"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "B",
+      "final_key": "B",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip.",
+        "Kept HIPAA and GDPR discussion at the general legislation/regulation classification level without scope or penalty claims."
+      ],
+      "sources": [
+        {
+          "url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+          "title": "NIST Cybersecurity Framework 2.0",
+          "claim": "Organizes high-level cybersecurity outcomes to help organizations manage risk without prescribing how outcomes must be achieved."
+        },
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+          "title": "NIST SP 800-12 Revision 1, section 5.1",
+          "claim": "Distinguishes compulsory organizational standards, adaptable guidelines, and detailed task procedures; guidance does not supersede governing requirements."
+        },
+        {
+          "url": "https://www.hhs.gov/hipaa/for-professionals/index.html",
+          "title": "HHS: HIPAA for Professionals",
+          "claim": "HIPAA is U.S. legislation that includes provisions supporting health information privacy and security rules; cited only for general classification."
+        },
+        {
+          "url": "https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en",
+          "title": "European Commission: Legal framework of EU data protection",
+          "claim": "Identifies GDPR as EU data protection legislation; cited only for general classification."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-010",
+    "question": {
+      "id": 1273,
+      "dom": 1,
+      "question": "An employee enters a username and then provides a fingerprint to prove their identity. What is the purpose of the fingerprint?",
+      "options": [
+        "Accounting",
+        "Authorization",
+        "Risk assessment",
+        "Authentication"
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect: Accounting records activity, such as login events; the fingerprint's stated purpose is proving identity.\nB. Incorrect: Authorization decides which resources or actions the employee may access, rather than verifying the claimed identity.\nC. Incorrect: Risk assessment analyzes risk, including likelihood and impact; matching a fingerprint is an identity check.\nD. Correct: Authentication verifies the employee's claimed identity; the fingerprint is biometric evidence, commonly classified as something you are.",
+      "short_explanation_en": "Authentication verifies the employee's claimed identity; the fingerprint is biometric evidence, commonly classified as something you are.",
+      "question_th": "พนักงานกรอกชื่อผู้ใช้แล้วใช้ลายนิ้วมือเพื่อพิสูจน์ตัวตน ลายนิ้วมือมีวัตถุประสงค์อะไร?",
+      "options_th": [
+        "การบันทึกกิจกรรม",
+        "การกำหนดสิทธิ์",
+        "การประเมินความเสี่ยง",
+        "การพิสูจน์ตัวตน"
+      ],
+      "explanation_th": "A. ผิด — Accounting บันทึกกิจกรรม เช่น เหตุการณ์เข้าสู่ระบบ แต่โจทย์ระบุว่าใช้ลายนิ้วมือเพื่อพิสูจน์ตัวตน\nB. ผิด — Authorization ตัดสินว่าพนักงานเข้าถึงทรัพยากรหรือทำสิ่งใดได้ ไม่ใช่พิสูจน์ตัวตนที่อ้าง\nC. ผิด — การประเมินความเสี่ยงวิเคราะห์ความเสี่ยง รวมถึงโอกาสเกิดและผลกระทบ ส่วนการตรวจลายนิ้วมือเป็นการตรวจตัวตน\nD. ถูก — Authentication พิสูจน์ตัวตนที่พนักงานอ้าง ลายนิ้วมือเป็นหลักฐานชีวมิติซึ่งจัดเป็นปัจจัยประเภทสิ่งที่คุณเป็น",
+      "explanation_detail": {
+        "correct": {
+          "en": "Authentication verifies the employee's claimed identity; the fingerprint is biometric evidence, commonly classified as something you are.",
+          "th": "Authentication พิสูจน์ตัวตนที่พนักงานอ้าง ลายนิ้วมือเป็นหลักฐานชีวมิติซึ่งจัดเป็นปัจจัยประเภทสิ่งที่คุณเป็น"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Accounting records activity, such as login events; the fingerprint's stated purpose is proving identity.",
+            "text_th": "Accounting บันทึกกิจกรรม เช่น เหตุการณ์เข้าสู่ระบบ แต่โจทย์ระบุว่าใช้ลายนิ้วมือเพื่อพิสูจน์ตัวตน"
+          },
+          {
+            "letter": "B",
+            "text_en": "Authorization decides which resources or actions the employee may access, rather than verifying the claimed identity.",
+            "text_th": "Authorization ตัดสินว่าพนักงานเข้าถึงทรัพยากรหรือทำสิ่งใดได้ ไม่ใช่พิสูจน์ตัวตนที่อ้าง"
+          },
+          {
+            "letter": "C",
+            "text_en": "Risk assessment analyzes risk, including likelihood and impact; matching a fingerprint is an identity check.",
+            "text_th": "การประเมินความเสี่ยงวิเคราะห์ความเสี่ยง รวมถึงโอกาสเกิดและผลกระทบ ส่วนการตรวจลายนิ้วมือเป็นการตรวจตัวตน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Identify the purpose of the evidence: proving an identity is authentication; checking permissions is authorization.",
+          "th": "พิจารณาว่าใช้หลักฐานเพื่ออะไร การพิสูจน์ตัวตนคือ authentication ส่วนการตรวจสิทธิ์คือ authorization"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "D",
+      "final_key": "D",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/glossary/term/authentication",
+          "title": "NIST CSRC Glossary: authentication",
+          "claim": "Authentication verifies a claimed identity."
+        },
+        {
+          "url": "https://www.rfc-editor.org/info/rfc2903/",
+          "title": "RFC 2903: Generic AAA Architecture, section 7",
+          "claim": "Distinguishes authentication, authorization decisions, and accounting records."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-011",
+    "question": {
+      "id": 1274,
+      "dom": 1,
+      "question": "An organization recommends using long passphrases but permits alternative approaches that meet its mandatory security requirements. What type of document contains this recommendation?",
+      "options": [
+        "A guideline",
+        "A regulation",
+        "A mandatory standard",
+        "A procedure"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct: A guideline fits because the passphrase approach is recommended and other compliant approaches are permitted.\nB. Incorrect: A regulation imposes applicable obligations; this statement describes an organizational recommendation with permitted alternatives.\nC. Incorrect: A mandatory standard sets required criteria; the recommended method here is optional although the underlying security requirements remain mandatory.\nD. Incorrect: A procedure provides ordered instructions for completing a task; the question instead describes a flexible recommendation.",
+      "short_explanation_en": "A guideline fits because the passphrase approach is recommended and other compliant approaches are permitted.",
+      "question_th": "องค์กรแนะนำให้ใช้วลีรหัสผ่านที่ยาว แต่อนุญาตวิธีอื่นที่ตรงตามข้อกำหนดด้านความปลอดภัยที่บังคับใช้ คำแนะนำนี้อยู่ในเอกสารประเภทใด?",
+      "options_th": [
+        "แนวทางปฏิบัติ",
+        "กฎระเบียบ",
+        "มาตรฐานที่บังคับใช้",
+        "ขั้นตอนปฏิบัติ"
+      ],
+      "explanation_th": "A. ถูก — แนวทางปฏิบัติตรงกับโจทย์ เพราะเป็นการแนะนำให้ใช้วลีรหัสผ่านและยังอนุญาตวิธีอื่นที่เป็นไปตามข้อกำหนด\nB. ผิด — กฎระเบียบกำหนดหน้าที่ที่มีผลบังคับใช้ แต่ข้อความนี้เป็นคำแนะนำขององค์กรที่ยอมให้เลือกวิธีอื่นได้\nC. ผิด — มาตรฐานที่บังคับใช้กำหนดเกณฑ์ที่ต้องทำตาม แต่วิธีที่แนะนำในโจทย์เลือกใช้ได้ ขณะที่ข้อกำหนดด้านความปลอดภัยยังต้องปฏิบัติตาม\nD. ผิด — ขั้นตอนปฏิบัติให้คำสั่งตามลำดับเพื่อทำงานให้สำเร็จ แต่โจทย์นี้เป็นคำแนะนำที่ยืดหยุ่น",
+      "explanation_detail": {
+        "correct": {
+          "en": "A guideline fits because the passphrase approach is recommended and other compliant approaches are permitted.",
+          "th": "แนวทางปฏิบัติตรงกับโจทย์ เพราะเป็นการแนะนำให้ใช้วลีรหัสผ่านและยังอนุญาตวิธีอื่นที่เป็นไปตามข้อกำหนด"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "A regulation imposes applicable obligations; this statement describes an organizational recommendation with permitted alternatives.",
+            "text_th": "กฎระเบียบกำหนดหน้าที่ที่มีผลบังคับใช้ แต่ข้อความนี้เป็นคำแนะนำขององค์กรที่ยอมให้เลือกวิธีอื่นได้"
+          },
+          {
+            "letter": "C",
+            "text_en": "A mandatory standard sets required criteria; the recommended method here is optional although the underlying security requirements remain mandatory.",
+            "text_th": "มาตรฐานที่บังคับใช้กำหนดเกณฑ์ที่ต้องทำตาม แต่วิธีที่แนะนำในโจทย์เลือกใช้ได้ ขณะที่ข้อกำหนดด้านความปลอดภัยยังต้องปฏิบัติตาม"
+          },
+          {
+            "letter": "D",
+            "text_en": "A procedure provides ordered instructions for completing a task; the question instead describes a flexible recommendation.",
+            "text_th": "ขั้นตอนปฏิบัติให้คำสั่งตามลำดับเพื่อทำงานให้สำเร็จ แต่โจทย์นี้เป็นคำแนะนำที่ยืดหยุ่น"
+          }
+        ],
+        "exam_tip": {
+          "en": "An optional method can support a mandatory objective; distinguish the recommendation from the requirement it helps satisfy.",
+          "th": "วิธีที่เลือกใช้ได้อาจช่วยให้บรรลุข้อกำหนดที่บังคับ จึงต้องแยกคำแนะนำออกจากข้อกำหนดที่คำแนะนำนั้นสนับสนุน"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "A",
+      "final_key": "A",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+          "title": "NIST SP 800-12 Revision 1, section 5.1",
+          "claim": "Distinguishes compulsory organizational standards, adaptable guidelines, and detailed task procedures; guidance does not supersede governing requirements."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-012",
+    "question": {
+      "id": 1275,
+      "dom": 1,
+      "question": "A company implements MFA to reduce the risk of unauthorized access. What is the risk that remains after MFA has been implemented?",
+      "options": [
+        "Inherent risk",
+        "Transferred risk",
+        "Residual risk",
+        "Avoided risk"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect: Inherent risk is considered before accounting for controls; the question explicitly asks about risk after MFA.\nB. Incorrect: Transferred risk concerns allocating specified consequences to another party; MFA is a technical control used to reduce risk.\nC. Correct: Residual risk is the risk remaining after controls or other risk responses have been applied; MFA does not remove every access risk.\nD. Incorrect: Avoided risk would involve not undertaking the risk-producing activity; using MFA permits access with additional protection.",
+      "short_explanation_en": "Residual risk is the risk remaining after controls or other risk responses have been applied; MFA does not remove every access risk.",
+      "question_th": "บริษัทนำ MFA มาใช้เพื่อลดความเสี่ยงจากการเข้าถึงโดยไม่ได้รับอนุญาต ความเสี่ยงที่ยังเหลือหลังใช้ MFA เรียกว่าอะไร?",
+      "options_th": [
+        "ความเสี่ยงโดยธรรมชาติก่อนพิจารณามาตรการควบคุม",
+        "ความเสี่ยงที่ถ่ายโอน",
+        "ความเสี่ยงคงเหลือ",
+        "ความเสี่ยงที่หลีกเลี่ยง"
+      ],
+      "explanation_th": "A. ผิด — ความเสี่ยงโดยธรรมชาติพิจารณาก่อนคำนึงถึงมาตรการควบคุม แต่โจทย์ถามถึงความเสี่ยงหลังนำ MFA มาใช้แล้ว\nB. ผิด — ความเสี่ยงที่ถ่ายโอนเกี่ยวกับการให้บุคคลอื่นรับผลกระทบบางส่วน ส่วน MFA เป็นมาตรการทางเทคนิคเพื่อลดความเสี่ยง\nC. ถูก — ความเสี่ยงคงเหลือคือความเสี่ยงที่ยังอยู่หลังใช้มาตรการหรือวิธีตอบสนองความเสี่ยงอื่นแล้ว MFA ไม่ได้กำจัดความเสี่ยงด้านการเข้าถึงทั้งหมด\nD. ผิด — การหลีกเลี่ยงความเสี่ยงหมายถึงไม่ทำกิจกรรมที่ก่อความเสี่ยง แต่การใช้ MFA ยังอนุญาตให้เข้าถึงโดยเพิ่มการป้องกัน",
+      "explanation_detail": {
+        "correct": {
+          "en": "Residual risk is the risk remaining after controls or other risk responses have been applied; MFA does not remove every access risk.",
+          "th": "ความเสี่ยงคงเหลือคือความเสี่ยงที่ยังอยู่หลังใช้มาตรการหรือวิธีตอบสนองความเสี่ยงอื่นแล้ว MFA ไม่ได้กำจัดความเสี่ยงด้านการเข้าถึงทั้งหมด"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Inherent risk is considered before accounting for controls; the question explicitly asks about risk after MFA.",
+            "text_th": "ความเสี่ยงโดยธรรมชาติพิจารณาก่อนคำนึงถึงมาตรการควบคุม แต่โจทย์ถามถึงความเสี่ยงหลังนำ MFA มาใช้แล้ว"
+          },
+          {
+            "letter": "B",
+            "text_en": "Transferred risk concerns allocating specified consequences to another party; MFA is a technical control used to reduce risk.",
+            "text_th": "ความเสี่ยงที่ถ่ายโอนเกี่ยวกับการให้บุคคลอื่นรับผลกระทบบางส่วน ส่วน MFA เป็นมาตรการทางเทคนิคเพื่อลดความเสี่ยง"
+          },
+          {
+            "letter": "D",
+            "text_en": "Avoided risk would involve not undertaking the risk-producing activity; using MFA permits access with additional protection.",
+            "text_th": "การหลีกเลี่ยงความเสี่ยงหมายถึงไม่ทำกิจกรรมที่ก่อความเสี่ยง แต่การใช้ MFA ยังอนุญาตให้เข้าถึงโดยเพิ่มการป้องกัน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Locate the reference point: before controls suggests inherent risk; after controls suggests residual risk.",
+          "th": "ดูจุดอ้างอิงของโจทย์ ก่อนพิจารณามาตรการคือความเสี่ยงโดยธรรมชาติ หลังใช้มาตรการคือความเสี่ยงคงเหลือ"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "C",
+      "final_key": "C",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/glossary/term/residual_risk",
+          "title": "NIST CSRC Glossary: residual risk",
+          "claim": "Residual risk remains after safeguards or risk responses are applied."
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/39/final",
+          "title": "NIST SP 800-39: Managing Information Security Risk",
+          "claim": "Risk management includes assessment, response, and ongoing monitoring across organizational impacts."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-013",
+    "question": {
+      "id": 1276,
+      "dom": 1,
+      "question": "A security professional periodically investigates emerging threats and evaluates whether existing safeguards remain adequate. Which concept is most closely associated with this activity?",
+      "options": [
+        "Authorization",
+        "Due diligence",
+        "Risk avoidance",
+        "Authentication"
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect: Authorization decides what a user or process may access; it does not describe researching threats or evaluating safeguards.\nB. Correct: Due diligence includes ongoing investigation and review to judge whether protections remain adequate as threats change.\nC. Incorrect: Risk avoidance involves discontinuing or avoiding a risky activity; investigating new threats does not itself do that.\nD. Incorrect: Authentication verifies identity, whereas this activity evaluates threats and the adequacy of safeguards.",
+      "short_explanation_en": "Due diligence includes ongoing investigation and review to judge whether protections remain adequate as threats change.",
+      "question_th": "ผู้เชี่ยวชาญด้านความปลอดภัยตรวจสอบภัยคุกคามใหม่เป็นระยะและประเมินว่ามาตรการป้องกันเดิมยังเพียงพอหรือไม่ กิจกรรมนี้เกี่ยวข้องกับแนวคิดใดมากที่สุด?",
+      "options_th": [
+        "การกำหนดสิทธิ์",
+        "การตรวจสอบอย่างรอบคอบ",
+        "การหลีกเลี่ยงความเสี่ยง",
+        "การพิสูจน์ตัวตน"
+      ],
+      "explanation_th": "A. ผิด — Authorization ตัดสินสิทธิ์เข้าถึงของผู้ใช้หรือกระบวนการ ไม่ใช่การศึกษาภัยคุกคามและประเมินมาตรการป้องกัน\nB. ถูก — Due diligence รวมถึงการตรวจสอบและทบทวนอย่างต่อเนื่อง เพื่อประเมินว่าการป้องกันยังเพียงพอเมื่อภัยคุกคามเปลี่ยนไปหรือไม่\nC. ผิด — การหลีกเลี่ยงความเสี่ยงคือการหยุดหรือไม่ทำกิจกรรมที่ก่อความเสี่ยง การตรวจสอบภัยคุกคามใหม่เพียงอย่างเดียวยังไม่ใช่การหลีกเลี่ยง\nD. ผิด — Authentication พิสูจน์ตัวตน แต่กิจกรรมในโจทย์ประเมินภัยคุกคามและความเพียงพอของมาตรการป้องกัน",
+      "explanation_detail": {
+        "correct": {
+          "en": "Due diligence includes ongoing investigation and review to judge whether protections remain adequate as threats change.",
+          "th": "Due diligence รวมถึงการตรวจสอบและทบทวนอย่างต่อเนื่อง เพื่อประเมินว่าการป้องกันยังเพียงพอเมื่อภัยคุกคามเปลี่ยนไปหรือไม่"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Authorization decides what a user or process may access; it does not describe researching threats or evaluating safeguards.",
+            "text_th": "Authorization ตัดสินสิทธิ์เข้าถึงของผู้ใช้หรือกระบวนการ ไม่ใช่การศึกษาภัยคุกคามและประเมินมาตรการป้องกัน"
+          },
+          {
+            "letter": "C",
+            "text_en": "Risk avoidance involves discontinuing or avoiding a risky activity; investigating new threats does not itself do that.",
+            "text_th": "การหลีกเลี่ยงความเสี่ยงคือการหยุดหรือไม่ทำกิจกรรมที่ก่อความเสี่ยง การตรวจสอบภัยคุกคามใหม่เพียงอย่างเดียวยังไม่ใช่การหลีกเลี่ยง"
+          },
+          {
+            "letter": "D",
+            "text_en": "Authentication verifies identity, whereas this activity evaluates threats and the adequacy of safeguards.",
+            "text_th": "Authentication พิสูจน์ตัวตน แต่กิจกรรมในโจทย์ประเมินภัยคุกคามและความเพียงพอของมาตรการป้องกัน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Due diligence can continue after an initial decision; periodic evidence-based review helps keep protection appropriate.",
+          "th": "Due diligence ทำต่อเนื่องหลังตัดสินใจครั้งแรกได้ การทบทวนหลักฐานเป็นระยะช่วยให้การป้องกันยังเหมาะสม"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "B",
+      "final_key": "B",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip.",
+        "Explained due care/due diligence by the action emphasized; avoided treating the concepts as mutually exclusive or making a legal negligence determination."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+          "title": "NIST SP 800-37 Revision 2: Risk Management Framework",
+          "claim": "Risk management spans the system lifecycle and includes control assessment and continuous monitoring."
+        },
+        {
+          "url": "https://www.isc2.org/ethics",
+          "title": "ISC2 Code of Ethics",
+          "claim": "Requires responsible conduct and diligent, competent service; does not define an exclusive care-versus-diligence binary."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-014",
+    "question": {
+      "id": 1277,
+      "dom": 1,
+      "question": "Which statement best distinguishes a framework from a procedure?",
+      "options": [
+        "A framework is always legally mandatory.",
+        "A procedure defines the organization's overall strategic objectives.",
+        "A framework records individual user activities.",
+        "A framework provides an organizing structure, while a procedure provides detailed steps."
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect: A framework is not automatically legally mandatory; an obligation may arise from a separate law, contract, or policy.\nB. Incorrect: Overall strategic objectives are set through governance and policy; a procedure describes how to perform a task.\nC. Incorrect: Individual activity records belong in logs; a framework supplies a structure for organizing a program.\nD. Correct: A framework organizes related outcomes or activities at a broader level, while a procedure specifies the steps for a particular task.",
+      "short_explanation_en": "A framework organizes related outcomes or activities at a broader level, while a procedure specifies the steps for a particular task.",
+      "question_th": "ข้อความใดแยกความแตกต่างระหว่างกรอบการดำเนินงานกับขั้นตอนปฏิบัติได้ดีที่สุด?",
+      "options_th": [
+        "กรอบการดำเนินงานมีผลบังคับตามกฎหมายเสมอ",
+        "ขั้นตอนปฏิบัติกำหนดเป้าหมายเชิงกลยุทธ์โดยรวมขององค์กร",
+        "กรอบการดำเนินงานบันทึกกิจกรรมของผู้ใช้แต่ละคน",
+        "กรอบการดำเนินงานให้โครงสร้างในการจัดระเบียบ ส่วนขั้นตอนปฏิบัติให้รายละเอียดทีละขั้น"
+      ],
+      "explanation_th": "A. ผิด — กรอบการดำเนินงานไม่ได้มีผลบังคับตามกฎหมายโดยอัตโนมัติ หน้าที่ในการใช้กรอบอาจเกิดจากกฎหมาย สัญญา หรือนโยบายอื่น\nB. ผิด — เป้าหมายเชิงกลยุทธ์โดยรวมมาจากการกำกับดูแลและนโยบาย ส่วนขั้นตอนปฏิบัติอธิบายวิธีทำงาน\nC. ผิด — กิจกรรมของผู้ใช้แต่ละคนจัดเก็บในบันทึก ส่วนกรอบการดำเนินงานให้โครงสร้างสำหรับจัดระเบียบแผนงาน\nD. ถูก — กรอบการดำเนินงานจัดระเบียบผลลัพธ์หรือกิจกรรมที่เกี่ยวข้องในภาพรวม ส่วนขั้นตอนปฏิบัติระบุลำดับขั้นสำหรับงานเฉพาะ",
+      "explanation_detail": {
+        "correct": {
+          "en": "A framework organizes related outcomes or activities at a broader level, while a procedure specifies the steps for a particular task.",
+          "th": "กรอบการดำเนินงานจัดระเบียบผลลัพธ์หรือกิจกรรมที่เกี่ยวข้องในภาพรวม ส่วนขั้นตอนปฏิบัติระบุลำดับขั้นสำหรับงานเฉพาะ"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "A framework is not automatically legally mandatory; an obligation may arise from a separate law, contract, or policy.",
+            "text_th": "กรอบการดำเนินงานไม่ได้มีผลบังคับตามกฎหมายโดยอัตโนมัติ หน้าที่ในการใช้กรอบอาจเกิดจากกฎหมาย สัญญา หรือนโยบายอื่น"
+          },
+          {
+            "letter": "B",
+            "text_en": "Overall strategic objectives are set through governance and policy; a procedure describes how to perform a task.",
+            "text_th": "เป้าหมายเชิงกลยุทธ์โดยรวมมาจากการกำกับดูแลและนโยบาย ส่วนขั้นตอนปฏิบัติอธิบายวิธีทำงาน"
+          },
+          {
+            "letter": "C",
+            "text_en": "Individual activity records belong in logs; a framework supplies a structure for organizing a program.",
+            "text_th": "กิจกรรมของผู้ใช้แต่ละคนจัดเก็บในบันทึก ส่วนกรอบการดำเนินงานให้โครงสร้างสำหรับจัดระเบียบแผนงาน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Distinguish organizational structure from task execution: a framework organizes; a procedure explains how to carry out a task.",
+          "th": "แยกโครงสร้างของงานออกจากวิธีลงมือทำ กรอบการดำเนินงานช่วยจัดระเบียบ ส่วนขั้นตอนปฏิบัติอธิบายวิธีทำงาน"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "D",
+      "final_key": "D",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.nist.gov/publications/nist-cybersecurity-framework-csf-20",
+          "title": "NIST Cybersecurity Framework 2.0",
+          "claim": "Organizes high-level cybersecurity outcomes to help organizations manage risk without prescribing how outcomes must be achieved."
+        },
+        {
+          "url": "https://www.nist.gov/cyberframework/faqs",
+          "title": "NIST Cybersecurity Framework FAQs",
+          "claim": "Explains outcome-based flexibility and that obligations to use a framework can arise in specific contexts."
+        },
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+          "title": "NIST SP 800-12 Revision 1, section 5.1",
+          "claim": "Distinguishes compulsory organizational standards, adaptable guidelines, and detailed task procedures; guidance does not supersede governing requirements."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-015",
+    "question": {
+      "id": 1278,
+      "dom": 1,
+      "question": "Which option correctly expands the acronym AAA?",
+      "options": [
+        "Authentication, Authorization, Accounting",
+        "Authorization, Availability, Authentication",
+        "Authentication, Accountability, Availability",
+        "Accounting, Assessment, Authorization"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct: AAA expands to Authentication, Authorization, and Accounting: identity verification, permission decisions, and activity records.\nB. Incorrect: Availability is a security objective, but it is not one of the three terms in AAA; this option omits accounting.\nC. Incorrect: Accountability is supported by reliable activity records, but it does not replace accounting in AAA; availability is also outside the acronym.\nD. Incorrect: Assessment evaluates something such as risk or controls, but it is not an AAA component; authentication is missing.",
+      "short_explanation_en": "AAA expands to Authentication, Authorization, and Accounting: identity verification, permission decisions, and activity records.",
+      "question_th": "ข้อใดระบุคำเต็มของ AAA ได้ถูกต้อง?",
+      "options_th": [
+        "การพิสูจน์ตัวตน การกำหนดสิทธิ์ การบันทึกกิจกรรม",
+        "การกำหนดสิทธิ์ ความพร้อมใช้งาน การพิสูจน์ตัวตน",
+        "การพิสูจน์ตัวตน ความรับผิดชอบที่ตรวจสอบได้ ความพร้อมใช้งาน",
+        "การบันทึกกิจกรรม การประเมิน การกำหนดสิทธิ์"
+      ],
+      "explanation_th": "A. ถูก — AAA ย่อมาจาก Authentication, Authorization และ Accounting คือการพิสูจน์ตัวตน การตัดสินสิทธิ์ และการบันทึกกิจกรรม\nB. ผิด — Availability หรือความพร้อมใช้งานเป็นเป้าหมายด้านความปลอดภัย แต่ไม่ใช่คำหนึ่งใน AAA และตัวเลือกนี้ขาด accounting\nC. ผิด — Accountability อาศัยบันทึกกิจกรรมที่เชื่อถือได้ช่วยระบุความรับผิดชอบ แต่ไม่ใช้แทน accounting ใน AAA และ availability ก็ไม่ใช่องค์ประกอบของคำย่อนี้\nD. ผิด — Assessment คือการประเมิน เช่น ความเสี่ยงหรือมาตรการ แต่ไม่ใช่องค์ประกอบ AAA และตัวเลือกนี้ขาด authentication",
+      "explanation_detail": {
+        "correct": {
+          "en": "AAA expands to Authentication, Authorization, and Accounting: identity verification, permission decisions, and activity records.",
+          "th": "AAA ย่อมาจาก Authentication, Authorization และ Accounting คือการพิสูจน์ตัวตน การตัดสินสิทธิ์ และการบันทึกกิจกรรม"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "Availability is a security objective, but it is not one of the three terms in AAA; this option omits accounting.",
+            "text_th": "Availability หรือความพร้อมใช้งานเป็นเป้าหมายด้านความปลอดภัย แต่ไม่ใช่คำหนึ่งใน AAA และตัวเลือกนี้ขาด accounting"
+          },
+          {
+            "letter": "C",
+            "text_en": "Accountability is supported by reliable activity records, but it does not replace accounting in AAA; availability is also outside the acronym.",
+            "text_th": "Accountability อาศัยบันทึกกิจกรรมที่เชื่อถือได้ช่วยระบุความรับผิดชอบ แต่ไม่ใช้แทน accounting ใน AAA และ availability ก็ไม่ใช่องค์ประกอบของคำย่อนี้"
+          },
+          {
+            "letter": "D",
+            "text_en": "Assessment evaluates something such as risk or controls, but it is not an AAA component; authentication is missing.",
+            "text_th": "Assessment คือการประเมิน เช่น ความเสี่ยงหรือมาตรการ แต่ไม่ใช่องค์ประกอบ AAA และตัวเลือกนี้ขาด authentication"
+          }
+        ],
+        "exam_tip": {
+          "en": "Remember the acronym's expansion without assuming it mandates a universal chronological sequence in every system.",
+          "th": "จำคำเต็มของ AAA โดยไม่ตีความว่าทุกระบบต้องทำตามลำดับเวลาเดียวกันเสมอ"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "A",
+      "final_key": "A",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip.",
+        "Reworded EN/TH stem to ask for the acronym expansion, avoiding an unintended universal sequence requirement."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/info/rfc2903/",
+          "title": "RFC 2903: Generic AAA Architecture, section 7",
+          "claim": "Distinguishes authentication, authorization decisions, and accounting records."
+        },
+        {
+          "url": "https://www.rfc-editor.org/info/rfc2866/",
+          "title": "RFC 2866: RADIUS Accounting",
+          "claim": "Describes accounting records associated with user sessions."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-016",
+    "question": {
+      "id": 1279,
+      "dom": 1,
+      "question": "An organization knows that a critical security patch is available but fails to apply it or implement alternative safeguards without justification. Which responsibility has it most clearly failed to demonstrate?",
+      "options": [
+        "Accounting",
+        "Risk transfer",
+        "Due care",
+        "Identification"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect: Accounting concerns recording activity; the stated failure is leaving a known vulnerability without justified protection.\nB. Incorrect: Risk transfer requires an arrangement assigning specified consequences to another party; leaving a patch unapplied is not such an arrangement.\nC. Correct: Due care calls for reasonable protective action. Failing to patch or use alternative safeguards without justification most clearly falls short of that responsibility.\nD. Incorrect: Identification states a claimed identity, such as an account name; it does not address patch management responsibilities.",
+      "short_explanation_en": "Due care calls for reasonable protective action. Failing to patch or use alternative safeguards without justification most clearly falls short of that responsibility.",
+      "question_th": "องค์กรทราบว่ามีแพตช์ความปลอดภัยที่สำคัญ แต่ไม่ติดตั้งหรือใช้มาตรการป้องกันทดแทนโดยไม่มีเหตุผลอันสมควร องค์กรบกพร่องต่อความรับผิดชอบใดชัดเจนที่สุด?",
+      "options_th": [
+        "การบันทึกกิจกรรม",
+        "การถ่ายโอนความเสี่ยง",
+        "การใช้ความระมัดระวังและลงมือป้องกันอย่างเหมาะสม",
+        "การระบุตัวตน"
+      ],
+      "explanation_th": "A. ผิด — Accounting เกี่ยวกับการบันทึกกิจกรรม แต่ความบกพร่องที่ระบุคือการปล่อยช่องโหว่ที่ทราบแล้วไว้โดยไม่มีการป้องกันหรือเหตุผลอันสมควร\nB. ผิด — การถ่ายโอนความเสี่ยงต้องมีข้อตกลงให้บุคคลอื่นรับผลกระทบบางส่วน การไม่ติดตั้งแพตช์ไม่ได้เป็นข้อตกลงเช่นนั้น\nC. ถูก — Due care ต้องอาศัยการปกป้องอย่างสมเหตุสมผล การไม่ติดตั้งแพตช์หรือใช้มาตรการทดแทนโดยไม่มีเหตุผลอันสมควรจึงบกพร่องต่อความรับผิดชอบนี้ชัดที่สุด\nD. ผิด — Identification ระบุตัวตนที่อ้าง เช่น ชื่อบัญชี ไม่ใช่ความรับผิดชอบในการจัดการแพตช์",
+      "explanation_detail": {
+        "correct": {
+          "en": "Due care calls for reasonable protective action. Failing to patch or use alternative safeguards without justification most clearly falls short of that responsibility.",
+          "th": "Due care ต้องอาศัยการปกป้องอย่างสมเหตุสมผล การไม่ติดตั้งแพตช์หรือใช้มาตรการทดแทนโดยไม่มีเหตุผลอันสมควรจึงบกพร่องต่อความรับผิดชอบนี้ชัดที่สุด"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Accounting concerns recording activity; the stated failure is leaving a known vulnerability without justified protection.",
+            "text_th": "Accounting เกี่ยวกับการบันทึกกิจกรรม แต่ความบกพร่องที่ระบุคือการปล่อยช่องโหว่ที่ทราบแล้วไว้โดยไม่มีการป้องกันหรือเหตุผลอันสมควร"
+          },
+          {
+            "letter": "B",
+            "text_en": "Risk transfer requires an arrangement assigning specified consequences to another party; leaving a patch unapplied is not such an arrangement.",
+            "text_th": "การถ่ายโอนความเสี่ยงต้องมีข้อตกลงให้บุคคลอื่นรับผลกระทบบางส่วน การไม่ติดตั้งแพตช์ไม่ได้เป็นข้อตกลงเช่นนั้น"
+          },
+          {
+            "letter": "D",
+            "text_en": "Identification states a claimed identity, such as an account name; it does not address patch management responsibilities.",
+            "text_th": "Identification ระบุตัวตนที่อ้าง เช่น ชื่อบัญชี ไม่ใช่ความรับผิดชอบในการจัดการแพตช์"
+          }
+        ],
+        "exam_tip": {
+          "en": "Assess reasonableness in context: a justified alternative safeguard differs from simply ignoring a known vulnerability.",
+          "th": "พิจารณาความสมเหตุสมผลตามบริบท การใช้มาตรการทดแทนที่มีเหตุผลรองรับต่างจากการเพิกเฉยต่อช่องโหว่ที่ทราบแล้ว"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "C",
+      "final_key": "C",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip.",
+        "Explained due care/due diligence by the action emphasized; avoided treating the concepts as mutually exclusive or making a legal negligence determination."
+      ],
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-PURL-gpo28781/pdf/GOVPUB-C13-PURL-gpo28781.pdf",
+          "title": "NIST IR 7298 Revision 1: Glossary of Key Information Security Terms, Due Care",
+          "claim": "Due care concerns responsibility for appropriate control selection, cost, and deployment; used here as conceptual guidance, not a legal finding."
+        },
+        {
+          "url": "https://www.isc2.org/ethics",
+          "title": "ISC2 Code of Ethics",
+          "claim": "Requires responsible conduct and diligent, competent service; does not define an exclusive care-versus-diligence binary."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-017",
+    "question": {
+      "id": 1280,
+      "dom": 1,
+      "question": "After a risk has been assessed, what should an organization generally do next?",
+      "options": [
+        "Assume the risk has been eliminated.",
+        "Select an appropriate risk treatment based on the assessment.",
+        "Delete all records of the risk.",
+        "Automatically purchase insurance."
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect: Assessment informs decisions but does not itself eliminate risk; suitable responses still need to be chosen.\nB. Correct: The assessment should inform a suitable risk response, considering impact, likelihood, organizational priorities, and risk tolerance.\nC. Incorrect: Risk records support decisions, accountability, and subsequent monitoring; deleting them does not treat the risk.\nD. Incorrect: Insurance can transfer some financial consequences, but it is only one possible response and should not be selected automatically.",
+      "short_explanation_en": "The assessment should inform a suitable risk response, considering impact, likelihood, organizational priorities, and risk tolerance.",
+      "question_th": "หลังจากประเมินความเสี่ยงแล้ว โดยทั่วไปองค์กรควรทำอะไรต่อไป?",
+      "options_th": [
+        "สันนิษฐานว่าความเสี่ยงถูกกำจัดแล้ว",
+        "เลือกวิธีจัดการความเสี่ยงที่เหมาะสมตามผลการประเมิน",
+        "ลบบันทึกทั้งหมดเกี่ยวกับความเสี่ยง",
+        "ซื้อประกันโดยอัตโนมัติ"
+      ],
+      "explanation_th": "A. ผิด — การประเมินให้ข้อมูลเพื่อการตัดสินใจ แต่ไม่ได้กำจัดความเสี่ยงด้วยตัวเอง ยังต้องเลือกวิธีตอบสนองที่เหมาะสม\nB. ถูก — ควรใช้ผลประเมินเลือกวิธีตอบสนองที่เหมาะสม โดยคำนึงถึงผลกระทบ โอกาสเกิด ลำดับความสำคัญ และระดับความเสี่ยงที่องค์กรยอมรับได้\nC. ผิด — บันทึกความเสี่ยงช่วยในการตัดสินใจ ระบุความรับผิดชอบ และติดตามภายหลัง การลบบันทึกไม่ได้จัดการความเสี่ยง\nD. ผิด — ประกันภัยอาจถ่ายโอนผลกระทบทางการเงินบางส่วน แต่เป็นเพียงทางเลือกหนึ่งและไม่ควรเลือกโดยอัตโนมัติ",
+      "explanation_detail": {
+        "correct": {
+          "en": "The assessment should inform a suitable risk response, considering impact, likelihood, organizational priorities, and risk tolerance.",
+          "th": "ควรใช้ผลประเมินเลือกวิธีตอบสนองที่เหมาะสม โดยคำนึงถึงผลกระทบ โอกาสเกิด ลำดับความสำคัญ และระดับความเสี่ยงที่องค์กรยอมรับได้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Assessment informs decisions but does not itself eliminate risk; suitable responses still need to be chosen.",
+            "text_th": "การประเมินให้ข้อมูลเพื่อการตัดสินใจ แต่ไม่ได้กำจัดความเสี่ยงด้วยตัวเอง ยังต้องเลือกวิธีตอบสนองที่เหมาะสม"
+          },
+          {
+            "letter": "C",
+            "text_en": "Risk records support decisions, accountability, and subsequent monitoring; deleting them does not treat the risk.",
+            "text_th": "บันทึกความเสี่ยงช่วยในการตัดสินใจ ระบุความรับผิดชอบ และติดตามภายหลัง การลบบันทึกไม่ได้จัดการความเสี่ยง"
+          },
+          {
+            "letter": "D",
+            "text_en": "Insurance can transfer some financial consequences, but it is only one possible response and should not be selected automatically.",
+            "text_th": "ประกันภัยอาจถ่ายโอนผลกระทบทางการเงินบางส่วน แต่เป็นเพียงทางเลือกหนึ่งและไม่ควรเลือกโดยอัตโนมัติ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Use assessment results to choose a response: mitigate, accept, avoid, or share/transfer, as appropriate.",
+          "th": "ใช้ผลประเมินเลือกการตอบสนองที่เหมาะสม เช่น ลด ยอมรับ หลีกเลี่ยง หรือแบ่งปัน/ถ่ายโอนความเสี่ยง"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "B",
+      "final_key": "B",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/39/final",
+          "title": "NIST SP 800-39: Managing Information Security Risk",
+          "claim": "Risk management includes assessment, response, and ongoing monitoring across organizational impacts."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-018",
+    "question": {
+      "id": 1281,
+      "dom": 1,
+      "question": "Which statement about security guidelines is most accurate?",
+      "options": [
+        "They always carry criminal penalties.",
+        "They replace applicable laws.",
+        "They must always contain detailed operational steps.",
+        "They provide recommended practices but cannot override mandatory requirements."
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect: Guidelines do not inherently create criminal penalties; penalties depend on applicable legal obligations.\nB. Incorrect: An organizational recommendation cannot replace an applicable law; both must be interpreted within the governing requirements.\nC. Incorrect: Detailed operational steps characterize procedures; guidelines can provide recommendations without a complete step-by-step workflow.\nD. Correct: Guidelines recommend ways to achieve security objectives while remaining subordinate to applicable mandatory requirements.",
+      "short_explanation_en": "Guidelines recommend ways to achieve security objectives while remaining subordinate to applicable mandatory requirements.",
+      "question_th": "ข้อความใดเกี่ยวกับแนวทางปฏิบัติด้านความปลอดภัยถูกต้องที่สุด?",
+      "options_th": [
+        "มีบทลงโทษทางอาญาเสมอ",
+        "ใช้แทนกฎหมายที่บังคับใช้ได้",
+        "ต้องมีขั้นตอนการปฏิบัติงานโดยละเอียดเสมอ",
+        "ให้แนวปฏิบัติที่แนะนำ แต่ไม่สามารถอยู่เหนือข้อกำหนดที่บังคับใช้ได้"
+      ],
+      "explanation_th": "A. ผิด — แนวทางปฏิบัติไม่ได้ก่อให้เกิดโทษทางอาญาโดยตัวมันเอง บทลงโทษขึ้นกับข้อกำหนดทางกฎหมายที่มีผลใช้บังคับ\nB. ผิด — คำแนะนำขององค์กรใช้แทนกฎหมายที่มีผลบังคับไม่ได้ ต้องตีความและใช้ให้สอดคล้องกับข้อกำหนดที่เกี่ยวข้อง\nC. ผิด — ลำดับขั้นการทำงานโดยละเอียดเป็นลักษณะของขั้นตอนปฏิบัติ แนวทางปฏิบัติอาจให้คำแนะนำโดยไม่มีลำดับงานครบทุกขั้น\nD. ถูก — แนวทางปฏิบัติแนะนำวิธีบรรลุเป้าหมายด้านความปลอดภัย โดยยังต้องอยู่ภายใต้ข้อกำหนดที่บังคับใช้",
+      "explanation_detail": {
+        "correct": {
+          "en": "Guidelines recommend ways to achieve security objectives while remaining subordinate to applicable mandatory requirements.",
+          "th": "แนวทางปฏิบัติแนะนำวิธีบรรลุเป้าหมายด้านความปลอดภัย โดยยังต้องอยู่ภายใต้ข้อกำหนดที่บังคับใช้"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Guidelines do not inherently create criminal penalties; penalties depend on applicable legal obligations.",
+            "text_th": "แนวทางปฏิบัติไม่ได้ก่อให้เกิดโทษทางอาญาโดยตัวมันเอง บทลงโทษขึ้นกับข้อกำหนดทางกฎหมายที่มีผลใช้บังคับ"
+          },
+          {
+            "letter": "B",
+            "text_en": "An organizational recommendation cannot replace an applicable law; both must be interpreted within the governing requirements.",
+            "text_th": "คำแนะนำขององค์กรใช้แทนกฎหมายที่มีผลบังคับไม่ได้ ต้องตีความและใช้ให้สอดคล้องกับข้อกำหนดที่เกี่ยวข้อง"
+          },
+          {
+            "letter": "C",
+            "text_en": "Detailed operational steps characterize procedures; guidelines can provide recommendations without a complete step-by-step workflow.",
+            "text_th": "ลำดับขั้นการทำงานโดยละเอียดเป็นลักษณะของขั้นตอนปฏิบัติ แนวทางปฏิบัติอาจให้คำแนะนำโดยไม่มีลำดับงานครบทุกขั้น"
+          }
+        ],
+        "exam_tip": {
+          "en": "Flexible guidance does not authorize exceptions to mandatory requirements; check the authority behind each requirement.",
+          "th": "คำแนะนำที่ยืดหยุ่นไม่ได้ให้อำนาจยกเว้นข้อกำหนดที่บังคับใช้ ต้องดูอำนาจหรือแหล่งที่มาของข้อกำหนดแต่ละข้อ"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "D",
+      "final_key": "D",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+          "title": "NIST SP 800-12 Revision 1, section 5.1",
+          "claim": "Distinguishes compulsory organizational standards, adaptable guidelines, and detailed task procedures; guidance does not supersede governing requirements."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-019",
+    "question": {
+      "id": 1282,
+      "dom": 1,
+      "question": "A company evaluates a vendor's security controls before signing a contract and continues reviewing the vendor throughout the relationship. What does this demonstrate?",
+      "options": [
+        "Due diligence",
+        "Risk elimination",
+        "Authorization",
+        "Risk avoidance"
+      ],
+      "correct_idx": 0,
+      "explanation": "A. Correct: Due diligence investigates a vendor before selection and continues reviewing relevant evidence during the relationship.\nB. Incorrect: Vendor reviews can uncover or help reduce risk, but they do not demonstrate that every risk has been eliminated.\nC. Incorrect: Authorization grants or denies access rights; evaluating a vendor's controls is a broader investigative activity.\nD. Incorrect: Risk avoidance would mean not entering or discontinuing the risky activity; this company maintains and reviews the relationship.",
+      "short_explanation_en": "Due diligence investigates a vendor before selection and continues reviewing relevant evidence during the relationship.",
+      "question_th": "บริษัทประเมินมาตรการรักษาความปลอดภัยของผู้ให้บริการก่อนลงนามในสัญญา และตรวจสอบต่อเนื่องตลอดความสัมพันธ์ทางธุรกิจ สิ่งนี้แสดงถึงอะไร?",
+      "options_th": [
+        "การตรวจสอบอย่างรอบคอบ",
+        "การกำจัดความเสี่ยง",
+        "การกำหนดสิทธิ์",
+        "การหลีกเลี่ยงความเสี่ยง"
+      ],
+      "explanation_th": "A. ถูก — Due diligence ตรวจสอบผู้ให้บริการก่อนเลือกใช้ และทบทวนหลักฐานที่เกี่ยวข้องต่อเนื่องระหว่างความสัมพันธ์ทางธุรกิจ\nB. ผิด — การทบทวนผู้ให้บริการอาจค้นพบหรือช่วยลดความเสี่ยง แต่ไม่ได้แสดงว่าความเสี่ยงทุกอย่างหมดไป\nC. ผิด — Authorization อนุญาตหรือปฏิเสธสิทธิ์เข้าถึง ส่วนการประเมินมาตรการของผู้ให้บริการเป็นกิจกรรมตรวจสอบในขอบเขตที่กว้างกว่า\nD. ผิด — การหลีกเลี่ยงความเสี่ยงหมายถึงไม่เริ่มหรือเลิกกิจกรรมที่เสี่ยง แต่บริษัทนี้ยังรักษาความสัมพันธ์และทบทวนผู้ให้บริการ",
+      "explanation_detail": {
+        "correct": {
+          "en": "Due diligence investigates a vendor before selection and continues reviewing relevant evidence during the relationship.",
+          "th": "Due diligence ตรวจสอบผู้ให้บริการก่อนเลือกใช้ และทบทวนหลักฐานที่เกี่ยวข้องต่อเนื่องระหว่างความสัมพันธ์ทางธุรกิจ"
+        },
+        "incorrect": [
+          {
+            "letter": "B",
+            "text_en": "Vendor reviews can uncover or help reduce risk, but they do not demonstrate that every risk has been eliminated.",
+            "text_th": "การทบทวนผู้ให้บริการอาจค้นพบหรือช่วยลดความเสี่ยง แต่ไม่ได้แสดงว่าความเสี่ยงทุกอย่างหมดไป"
+          },
+          {
+            "letter": "C",
+            "text_en": "Authorization grants or denies access rights; evaluating a vendor's controls is a broader investigative activity.",
+            "text_th": "Authorization อนุญาตหรือปฏิเสธสิทธิ์เข้าถึง ส่วนการประเมินมาตรการของผู้ให้บริการเป็นกิจกรรมตรวจสอบในขอบเขตที่กว้างกว่า"
+          },
+          {
+            "letter": "D",
+            "text_en": "Risk avoidance would mean not entering or discontinuing the risky activity; this company maintains and reviews the relationship.",
+            "text_th": "การหลีกเลี่ยงความเสี่ยงหมายถึงไม่เริ่มหรือเลิกกิจกรรมที่เสี่ยง แต่บริษัทนี้ยังรักษาความสัมพันธ์และทบทวนผู้ให้บริการ"
+          }
+        ],
+        "exam_tip": {
+          "en": "Supplier due diligence is a lifecycle activity; a pre-contract review does not remove the need for later reviews.",
+          "th": "Due diligence ของผู้ให้บริการเป็นกิจกรรมตลอดวงจรความสัมพันธ์ การตรวจสอบก่อนทำสัญญาไม่ได้ทำให้ไม่ต้องทบทวนภายหลัง"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "A",
+      "final_key": "A",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip.",
+        "Explained due care/due diligence by the action emphasized; avoided treating the concepts as mutually exclusive or making a legal negligence determination."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/1326/final",
+          "title": "NIST SP 1326: Cybersecurity Supply Chain Risk Management Due Diligence Assessment Quick-Start Guide",
+          "claim": "Supplier diligence involves investigating relevant information for informed decisions on new acquisitions and existing systems; the supplier-specific definition informs these examples."
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+          "title": "NIST SP 800-37 Revision 2: Risk Management Framework",
+          "claim": "Risk management spans the system lifecycle and includes control assessment and continuous monitoring."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-020",
+    "question": {
+      "id": 1283,
+      "dom": 1,
+      "question": "Which AAA component provides the records needed to investigate whether a privileged user misused their access?",
+      "options": [
+        "Authentication",
+        "Authorization",
+        "Accounting",
+        "Identification"
+      ],
+      "correct_idx": 2,
+      "explanation": "A. Incorrect: Authentication verifies identity; it does not by itself supply a detailed record of privileged actions.\nB. Incorrect: Authorization defines permitted access; knowing what was allowed is different from recording what was actually done.\nC. Correct: Accounting supplies activity records for investigating possible misuse; useful evidence also depends on adequate logging and protection of those records.\nD. Incorrect: Identification supplies the claimed identity; it does not document subsequent use of privileges.",
+      "short_explanation_en": "Accounting supplies activity records for investigating possible misuse; useful evidence also depends on adequate logging and protection of those records.",
+      "question_th": "องค์ประกอบใดของ AAA ให้บันทึกที่จำเป็นต่อการตรวจสอบว่าผู้ใช้ที่มีสิทธิ์ระดับสูงใช้สิทธิ์ในทางที่ผิดหรือไม่?",
+      "options_th": [
+        "การพิสูจน์ตัวตน",
+        "การกำหนดสิทธิ์",
+        "การบันทึกกิจกรรม",
+        "การระบุตัวตน"
+      ],
+      "explanation_th": "A. ผิด — Authentication พิสูจน์ตัวตน แต่เพียงอย่างเดียวไม่ได้ให้บันทึกรายละเอียดการกระทำของผู้มีสิทธิ์ระดับสูง\nB. ผิด — Authorization กำหนดสิทธิ์ที่อนุญาต การรู้ว่าทำอะไรได้ต่างจากการบันทึกว่าทำอะไรไปจริง\nC. ถูก — Accounting ให้บันทึกกิจกรรมเพื่อสืบสวนการใช้สิทธิ์ในทางที่ผิด ทั้งนี้หลักฐานจะมีประโยชน์เพียงใดขึ้นกับความครบถ้วนและการปกป้องบันทึกด้วย\nD. ผิด — Identification ระบุตัวตนที่อ้าง ไม่ได้บันทึกการใช้สิทธิ์ที่เกิดขึ้นหลังจากนั้น",
+      "explanation_detail": {
+        "correct": {
+          "en": "Accounting supplies activity records for investigating possible misuse; useful evidence also depends on adequate logging and protection of those records.",
+          "th": "Accounting ให้บันทึกกิจกรรมเพื่อสืบสวนการใช้สิทธิ์ในทางที่ผิด ทั้งนี้หลักฐานจะมีประโยชน์เพียงใดขึ้นกับความครบถ้วนและการปกป้องบันทึกด้วย"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Authentication verifies identity; it does not by itself supply a detailed record of privileged actions.",
+            "text_th": "Authentication พิสูจน์ตัวตน แต่เพียงอย่างเดียวไม่ได้ให้บันทึกรายละเอียดการกระทำของผู้มีสิทธิ์ระดับสูง"
+          },
+          {
+            "letter": "B",
+            "text_en": "Authorization defines permitted access; knowing what was allowed is different from recording what was actually done.",
+            "text_th": "Authorization กำหนดสิทธิ์ที่อนุญาต การรู้ว่าทำอะไรได้ต่างจากการบันทึกว่าทำอะไรไปจริง"
+          },
+          {
+            "letter": "D",
+            "text_en": "Identification supplies the claimed identity; it does not document subsequent use of privileges.",
+            "text_th": "Identification ระบุตัวตนที่อ้าง ไม่ได้บันทึกการใช้สิทธิ์ที่เกิดขึ้นหลังจากนั้น"
+          }
+        ],
+        "exam_tip": {
+          "en": "Accounting supports accountability, but reliable attribution also needs trustworthy identities and protected, sufficiently detailed logs.",
+          "th": "Accounting ช่วยให้ระบุความรับผิดชอบได้ แต่การเชื่อมโยงกิจกรรมกับผู้กระทำยังต้องอาศัยตัวตนที่เชื่อถือได้และบันทึกที่ละเอียดเพียงพอและได้รับการปกป้อง"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "C",
+      "final_key": "C",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/info/rfc2866/",
+          "title": "RFC 2866: RADIUS Accounting",
+          "claim": "Describes accounting records associated with user sessions."
+        },
+        {
+          "url": "https://www.rfc-editor.org/info/rfc2903/",
+          "title": "RFC 2903: Generic AAA Architecture, section 7",
+          "claim": "Distinguishes authentication, authorization decisions, and accounting records."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-021",
+    "question": {
+      "id": 1284,
+      "dom": 1,
+      "question": "An organization introduces a new AI-powered application after completing its annual risk assessment. What should the security team do?",
+      "options": [
+        "Wait until next year's scheduled assessment.",
+        "Identify and assess the new risks introduced by the application.",
+        "Assume existing controls eliminate all AI-related risks.",
+        "Transfer all responsibility to the application vendor."
+      ],
+      "correct_idx": 1,
+      "explanation": "A. Incorrect: Waiting for the annual review may leave newly introduced risks unassessed; significant changes call for timely reassessment.\nB. Correct: Introducing a new application changes the risk context, so the team should identify and assess the resulting risks and review control adequacy.\nC. Incorrect: Existing controls must be evaluated against the new application's threats and exposure; their presence does not prove all AI risks are eliminated.\nD. Incorrect: A vendor can take agreed duties, but the organization still must understand and manage the risks of its use of the application.",
+      "short_explanation_en": "Introducing a new application changes the risk context, so the team should identify and assess the resulting risks and review control adequacy.",
+      "question_th": "องค์กรนำแอปพลิเคชันที่ขับเคลื่อนด้วย AI มาใช้หลังเสร็จสิ้นการประเมินความเสี่ยงประจำปี ทีมรักษาความปลอดภัยควรทำอะไร?",
+      "options_th": [
+        "รอการประเมินตามกำหนดในปีหน้า",
+        "ระบุและประเมินความเสี่ยงใหม่ที่เกิดจากแอปพลิเคชัน",
+        "สันนิษฐานว่ามาตรการเดิมกำจัดความเสี่ยงเกี่ยวกับ AI ทั้งหมด",
+        "ถ่ายโอนความรับผิดชอบทั้งหมดให้ผู้ให้บริการแอปพลิเคชัน"
+      ],
+      "explanation_th": "A. ผิด — การรอทบทวนประจำปีอาจทำให้ความเสี่ยงใหม่ยังไม่ได้รับการประเมิน การเปลี่ยนแปลงสำคัญควรกระตุ้นให้ประเมินใหม่อย่างทันท่วงที\nB. ถูก — แอปพลิเคชันใหม่เปลี่ยนบริบทความเสี่ยง ทีมจึงควรระบุและประเมินความเสี่ยงที่เกิดขึ้น พร้อมทบทวนความเพียงพอของมาตรการ\nC. ผิด — ต้องประเมินมาตรการเดิมเทียบกับภัยคุกคามและการเผชิญความเสี่ยงของแอปพลิเคชันใหม่ การมีมาตรการไม่ได้ยืนยันว่าความเสี่ยง AI หมดไป\nD. ผิด — ผู้ให้บริการอาจรับหน้าที่ตามที่ตกลง แต่องค์กรยังต้องเข้าใจและบริหารความเสี่ยงจากการใช้แอปพลิเคชันของตน",
+      "explanation_detail": {
+        "correct": {
+          "en": "Introducing a new application changes the risk context, so the team should identify and assess the resulting risks and review control adequacy.",
+          "th": "แอปพลิเคชันใหม่เปลี่ยนบริบทความเสี่ยง ทีมจึงควรระบุและประเมินความเสี่ยงที่เกิดขึ้น พร้อมทบทวนความเพียงพอของมาตรการ"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Waiting for the annual review may leave newly introduced risks unassessed; significant changes call for timely reassessment.",
+            "text_th": "การรอทบทวนประจำปีอาจทำให้ความเสี่ยงใหม่ยังไม่ได้รับการประเมิน การเปลี่ยนแปลงสำคัญควรกระตุ้นให้ประเมินใหม่อย่างทันท่วงที"
+          },
+          {
+            "letter": "C",
+            "text_en": "Existing controls must be evaluated against the new application's threats and exposure; their presence does not prove all AI risks are eliminated.",
+            "text_th": "ต้องประเมินมาตรการเดิมเทียบกับภัยคุกคามและการเผชิญความเสี่ยงของแอปพลิเคชันใหม่ การมีมาตรการไม่ได้ยืนยันว่าความเสี่ยง AI หมดไป"
+          },
+          {
+            "letter": "D",
+            "text_en": "A vendor can take agreed duties, but the organization still must understand and manage the risks of its use of the application.",
+            "text_th": "ผู้ให้บริการอาจรับหน้าที่ตามที่ตกลง แต่องค์กรยังต้องเข้าใจและบริหารความเสี่ยงจากการใช้แอปพลิเคชันของตน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Reassess after material changes as well as on a schedule; a calendar-based review cannot anticipate every new exposure.",
+          "th": "ประเมินใหม่เมื่อมีการเปลี่ยนแปลงสำคัญควบคู่กับการทบทวนตามกำหนด การทบทวนตามปฏิทินไม่อาจครอบคลุมความเสี่ยงใหม่ทุกอย่างล่วงหน้า"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "B",
+      "final_key": "B",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip."
+      ],
+      "sources": [
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/39/final",
+          "title": "NIST SP 800-39: Managing Information Security Risk",
+          "claim": "Risk management includes assessment, response, and ongoing monitoring across organizational impacts."
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+          "title": "NIST SP 800-37 Revision 2: Risk Management Framework",
+          "claim": "Risk management spans the system lifecycle and includes control assessment and continuous monitoring."
+        }
+      ]
+    }
+  },
+  {
+    "source_id": "D1-UPDATE-022",
+    "question": {
+      "id": 1285,
+      "dom": 1,
+      "question": "A security manager investigates a known threat and then implements reasonable safeguards to protect organizational assets. Which statement best characterizes the primary emphasis of these actions?",
+      "options": [
+        "Both actions represent accounting.",
+        "Investigation is due care, and implementation is due diligence.",
+        "Both actions represent risk acceptance.",
+        "Investigation is due diligence, and implementation is due care."
+      ],
+      "correct_idx": 3,
+      "explanation": "A. Incorrect: Accounting concerns activity records; neither threat investigation nor safeguard deployment is best described by that AAA function.\nB. Incorrect: This reverses the usual emphasis: investigation supports informed decisions through diligence, while reasonable protective action demonstrates care. The concepts overlap.\nC. Incorrect: Risk acceptance is a decision to retain a risk; investigating a threat and implementing safeguards instead describes evaluation and protective action.\nD. Correct: Investigation is best characterized as due diligence, and reasonable safeguard implementation as due care; these are complementary responsibilities rather than mutually exclusive categories.",
+      "short_explanation_en": "Investigation is best characterized as due diligence, and reasonable safeguard implementation as due care; these are complementary responsibilities rather than mutually exclusive categories.",
+      "question_th": "ผู้จัดการด้านความปลอดภัยตรวจสอบภัยคุกคามที่ทราบแล้ว จากนั้นนำมาตรการป้องกันที่สมเหตุสมผลมาใช้เพื่อปกป้องทรัพย์สินขององค์กร ข้อใดอธิบายจุดเน้นหลักของการกระทำแต่ละอย่างได้เหมาะสมที่สุด?",
+      "options_th": [
+        "ทั้งสองการกระทำคือการบันทึกกิจกรรม",
+        "การตรวจสอบคือ Due Care และการนำมาตรการมาใช้คือ Due Diligence",
+        "ทั้งสองการกระทำคือการยอมรับความเสี่ยง",
+        "การตรวจสอบคือ Due Diligence และการนำมาตรการมาใช้คือ Due Care"
+      ],
+      "explanation_th": "A. ผิด — Accounting เกี่ยวกับบันทึกกิจกรรม การตรวจสอบภัยคุกคามและนำมาตรการมาใช้ไม่ตรงกับหน้าที่ AAA นี้มากที่สุด\nB. ผิด — ตัวเลือกนี้สลับจุดเน้นโดยทั่วไป การตรวจสอบเพื่อให้ตัดสินใจอย่างมีข้อมูลตรงกับ diligence ส่วนการปกป้องอย่างสมเหตุสมผลแสดงถึง care ทั้งสองแนวคิดเกี่ยวข้องกันได้\nC. ผิด — การยอมรับความเสี่ยงคือการตัดสินใจคงความเสี่ยงไว้ แต่โจทย์กล่าวถึงการประเมินภัยคุกคามและลงมือป้องกัน\nD. ถูก — การตรวจสอบตรงกับ due diligence มากที่สุด ส่วนการนำมาตรการที่สมเหตุสมผลมาใช้ตรงกับ due care ทั้งสองเป็นความรับผิดชอบที่สนับสนุนกัน ไม่ใช่หมวดที่แยกขาดจากกัน",
+      "explanation_detail": {
+        "correct": {
+          "en": "Investigation is best characterized as due diligence, and reasonable safeguard implementation as due care; these are complementary responsibilities rather than mutually exclusive categories.",
+          "th": "การตรวจสอบตรงกับ due diligence มากที่สุด ส่วนการนำมาตรการที่สมเหตุสมผลมาใช้ตรงกับ due care ทั้งสองเป็นความรับผิดชอบที่สนับสนุนกัน ไม่ใช่หมวดที่แยกขาดจากกัน"
+        },
+        "incorrect": [
+          {
+            "letter": "A",
+            "text_en": "Accounting concerns activity records; neither threat investigation nor safeguard deployment is best described by that AAA function.",
+            "text_th": "Accounting เกี่ยวกับบันทึกกิจกรรม การตรวจสอบภัยคุกคามและนำมาตรการมาใช้ไม่ตรงกับหน้าที่ AAA นี้มากที่สุด"
+          },
+          {
+            "letter": "B",
+            "text_en": "This reverses the usual emphasis: investigation supports informed decisions through diligence, while reasonable protective action demonstrates care. The concepts overlap.",
+            "text_th": "ตัวเลือกนี้สลับจุดเน้นโดยทั่วไป การตรวจสอบเพื่อให้ตัดสินใจอย่างมีข้อมูลตรงกับ diligence ส่วนการปกป้องอย่างสมเหตุสมผลแสดงถึง care ทั้งสองแนวคิดเกี่ยวข้องกันได้"
+          },
+          {
+            "letter": "C",
+            "text_en": "Risk acceptance is a decision to retain a risk; investigating a threat and implementing safeguards instead describes evaluation and protective action.",
+            "text_th": "การยอมรับความเสี่ยงคือการตัดสินใจคงความเสี่ยงไว้ แต่โจทย์กล่าวถึงการประเมินภัยคุกคามและลงมือป้องกัน"
+          }
+        ],
+        "exam_tip": {
+          "en": "Use the action emphasized to select the best answer, while remembering that investigation, implementation, and ongoing review can support both responsibilities.",
+          "th": "ใช้การกระทำที่โจทย์เน้นเพื่อเลือกคำตอบที่ดีที่สุด และจำไว้ว่าการตรวจสอบ ลงมือทำ และทบทวนต่อเนื่องช่วยสนับสนุนความรับผิดชอบทั้งสองด้านได้"
+        }
+      }
+    },
+    "audit": {
+      "source_key": "D",
+      "final_key": "D",
+      "answer_verdict": "confirmed",
+      "changes": [
+        "Confirmed source answer and EN/TH option alignment; preserved option order.",
+        "Expanded the original Thai-only explanation into four option-specific bilingual rationales and a transferable bilingual exam tip.",
+        "Explained due care/due diligence by the action emphasized; avoided treating the concepts as mutually exclusive or making a legal negligence determination.",
+        "Qualified EN/TH stem to ask for the best characterization of the primary emphasis, preserving D while avoiding an absolute care/diligence binary."
+      ],
+      "sources": [
+        {
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-C13-PURL-gpo28781/pdf/GOVPUB-C13-PURL-gpo28781.pdf",
+          "title": "NIST IR 7298 Revision 1: Glossary of Key Information Security Terms, Due Care",
+          "claim": "Due care concerns responsibility for appropriate control selection, cost, and deployment; used here as conceptual guidance, not a legal finding."
+        },
+        {
+          "url": "https://csrc.nist.gov/pubs/sp/1326/final",
+          "title": "NIST SP 1326: Cybersecurity Supply Chain Risk Management Due Diligence Assessment Quick-Start Guide",
+          "claim": "Supplier diligence involves investigating relevant information for informed decisions on new acquisitions and existing systems; the supplier-specific definition informs these examples."
+        },
+        {
+          "url": "https://www.isc2.org/ethics",
+          "title": "ISC2 Code of Ethics",
+          "claim": "Requires responsible conduct and diligent, competent service; does not define an exclusive care-versus-diligence binary."
+        }
+      ]
+    }
+  }
+]

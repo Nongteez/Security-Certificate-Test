@@ -1,7 +1,7 @@
 /**
  * ISC2 Certified in Cybersecurity (CC) - 2026 Outline
  * Domain 1: Security Principles
- * Question Count: 98
+ * Question Count: 120
  * Version: next-bank (ISC2 CC 2026 Exam Outline)
  */
 
@@ -2178,2255 +2178,3333 @@ const questions = [
       ]
     }
   },
-    {
-      "id": 1084,
-      "dom": 1,
-      "question": "Which principle ensures information is accessible when needed?",
-      "options": [
-        "Confidentiality",
-        "Integrity",
-        "Availability",
-        "Non-repudiation"
-      ],
-      "correct_idx": 2,
-      "explanation": "Availability means authorized users can access information and services when needed.\n- A: Confidentiality prevents unauthorized disclosure.\n- B: Integrity protects against improper changes.\n- D: Non-repudiation supports evidence of an attributed action.",
-      "short_explanation_en": "Availability means authorized users can access information and services when needed.",
-      "question_th": "หลักการใดทำให้มั่นใจว่าข้อมูลสามารถเข้าถึงได้เมื่อต้องการ?",
-      "options_th": [
-        "การรักษาความลับ (Confidentiality)",
-        "ความถูกต้องสมบูรณ์ (Integrity)",
-        "ความพร้อมใช้งาน (Availability)",
-        "การไม่สามารถปฏิเสธการกระทำ (Non-repudiation)"
-      ],
-      "explanation_th": "Availability คือการทำให้ระบบและข้อมูลพร้อมใช้งานเมื่อจำเป็น\n- A: Confidentiality ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต\n- B: Integrity ป้องกันการเปลี่ยนแปลงข้อมูลอย่างไม่เหมาะสม\n- D: Non-repudiation สนับสนุนหลักฐานว่าการกระทำมาจากผู้ที่ถูกอ้างถึง",
-      "explanation_detail": {
-        "correct": {
-          "en": "Availability means authorized users can access information and services when needed.",
-          "th": "Availability คือการทำให้ระบบและข้อมูลพร้อมใช้งานเมื่อจำเป็น"
+  {
+    "id": 1084,
+    "dom": 1,
+    "question": "Which principle ensures information is accessible when needed?",
+    "options": [
+      "Confidentiality",
+      "Integrity",
+      "Availability",
+      "Non-repudiation"
+    ],
+    "correct_idx": 2,
+    "explanation": "Availability means authorized users can access information and services when needed.\n- A: Confidentiality prevents unauthorized disclosure.\n- B: Integrity protects against improper changes.\n- D: Non-repudiation supports evidence of an attributed action.",
+    "short_explanation_en": "Availability means authorized users can access information and services when needed.",
+    "question_th": "หลักการใดทำให้มั่นใจว่าข้อมูลสามารถเข้าถึงได้เมื่อต้องการ?",
+    "options_th": [
+      "การรักษาความลับ (Confidentiality)",
+      "ความถูกต้องสมบูรณ์ (Integrity)",
+      "ความพร้อมใช้งาน (Availability)",
+      "การไม่สามารถปฏิเสธการกระทำ (Non-repudiation)"
+    ],
+    "explanation_th": "Availability คือการทำให้ระบบและข้อมูลพร้อมใช้งานเมื่อจำเป็น\n- A: Confidentiality ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต\n- B: Integrity ป้องกันการเปลี่ยนแปลงข้อมูลอย่างไม่เหมาะสม\n- D: Non-repudiation สนับสนุนหลักฐานว่าการกระทำมาจากผู้ที่ถูกอ้างถึง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Availability means authorized users can access information and services when needed.",
+        "th": "Availability คือการทำให้ระบบและข้อมูลพร้อมใช้งานเมื่อจำเป็น"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Confidentiality prevents unauthorized disclosure.",
+          "text_th": "Confidentiality ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Confidentiality prevents unauthorized disclosure.",
-            "text_th": "Confidentiality ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต"
-          },
-          {
-            "letter": "B",
-            "text_en": "Integrity protects against improper changes.",
-            "text_th": "Integrity ป้องกันการเปลี่ยนแปลงข้อมูลอย่างไม่เหมาะสม"
-          },
-          {
-            "letter": "D",
-            "text_en": "Non-repudiation supports evidence of an attributed action.",
-            "text_th": "Non-repudiation สนับสนุนหลักฐานว่าการกระทำมาจากผู้ที่ถูกอ้างถึง"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1085,
-      "dom": 1,
-      "question": "An attacker changes a bank account number in a payment record. Which principle is MOST directly affected?",
-      "options": [
-        "Integrity",
-        "Availability",
-        "Confidentiality",
-        "Privacy"
-      ],
-      "correct_idx": 0,
-      "explanation": "Changing a payment record without authorization compromises integrity, which protects information against improper modification.\n- B: Availability concerns access to the record, not its accuracy.\n- C: Confidentiality concerns unauthorized disclosure rather than modification.\n- D: Privacy concerns the appropriate handling of personal information; the stated change directly affects integrity.",
-      "short_explanation_en": "Changing a payment record without authorization compromises integrity, which protects information against improper modification.",
-      "question_th": "ผู้โจมตีเปลี่ยนหมายเลขบัญชีธนาคารในบันทึกการชำระเงิน หลักการใดได้รับผลกระทบโดยตรงมากที่สุด?",
-      "options_th": [
-        "ความถูกต้องสมบูรณ์ (Integrity)",
-        "ความพร้อมใช้งาน (Availability)",
-        "การรักษาความลับ (Confidentiality)",
-        "ความเป็นส่วนตัว (Privacy)"
-      ],
-      "explanation_th": "การแก้ข้อมูลโดยไม่ได้รับอนุญาตกระทบ Integrity\n- B: Availability เกี่ยวกับการเข้าถึงบันทึก ไม่ใช่ความถูกต้องของบันทึก\n- C: Confidentiality เกี่ยวกับการเปิดเผยโดยไม่ได้รับอนุญาต ไม่ใช่การแก้ไขข้อมูล\n- D: Privacy เกี่ยวกับการจัดการข้อมูลส่วนบุคคลอย่างเหมาะสม แต่การเปลี่ยนข้อมูลในโจทย์กระทบ Integrity โดยตรง",
-      "explanation_detail": {
-        "correct": {
-          "en": "Changing a payment record without authorization compromises integrity, which protects information against improper modification.",
-          "th": "การแก้ข้อมูลโดยไม่ได้รับอนุญาตกระทบ Integrity"
+        {
+          "letter": "B",
+          "text_en": "Integrity protects against improper changes.",
+          "text_th": "Integrity ป้องกันการเปลี่ยนแปลงข้อมูลอย่างไม่เหมาะสม"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Availability concerns access to the record, not its accuracy.",
-            "text_th": "Availability เกี่ยวกับการเข้าถึงบันทึก ไม่ใช่ความถูกต้องของบันทึก"
-          },
-          {
-            "letter": "C",
-            "text_en": "Confidentiality concerns unauthorized disclosure rather than modification.",
-            "text_th": "Confidentiality เกี่ยวกับการเปิดเผยโดยไม่ได้รับอนุญาต ไม่ใช่การแก้ไขข้อมูล"
-          },
-          {
-            "letter": "D",
-            "text_en": "Privacy concerns the appropriate handling of personal information; the stated change directly affects integrity.",
-            "text_th": "Privacy เกี่ยวกับการจัดการข้อมูลส่วนบุคคลอย่างเหมาะสม แต่การเปลี่ยนข้อมูลในโจทย์กระทบ Integrity โดยตรง"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1086,
-      "dom": 1,
-      "question": "A leaked employee salary spreadsheet MOST directly violates which principle?",
-      "options": [
-        "Availability",
-        "Confidentiality",
-        "Integrity",
-        "Resilience"
-      ],
-      "correct_idx": 1,
-      "explanation": "Disclosure of confidential salary information to unauthorized parties directly violates confidentiality.\n- A: Availability concerns access by authorized users; no outage is described.\n- C: Integrity concerns unauthorized changes; the scenario describes disclosure.\n- D: Resilience concerns withstanding and recovering from disruption rather than the secrecy of salary records.",
-      "short_explanation_en": "Disclosure of confidential salary information to unauthorized parties directly violates confidentiality.",
-      "question_th": "ไฟล์ตารางเงินเดือนพนักงานรั่วไหล เหตุการณ์นี้ละเมิดหลักการใดโดยตรงมากที่สุด?",
-      "options_th": [
-        "ความพร้อมใช้งาน (Availability)",
-        "การรักษาความลับ (Confidentiality)",
-        "ความถูกต้องสมบูรณ์ (Integrity)",
-        "ความสามารถในการรับมือและฟื้นตัว (Resilience)"
-      ],
-      "explanation_th": "ข้อมูลลับรั่วไหลกระทบ Confidentiality\n- A: Availability เกี่ยวกับการเข้าถึงของผู้มีสิทธิ์ แต่โจทย์ไม่ได้ระบุว่าระบบหยุดทำงาน\n- C: Integrity เกี่ยวกับการเปลี่ยนแปลงโดยไม่ได้รับอนุญาต แต่โจทย์กล่าวถึงข้อมูลรั่วไหล\n- D: Resilience เกี่ยวกับการรับมือและฟื้นตัวจากการหยุดชะงัก ไม่ใช่การรักษาความลับของข้อมูลเงินเดือน",
-      "explanation_detail": {
-        "correct": {
-          "en": "Disclosure of confidential salary information to unauthorized parties directly violates confidentiality.",
-          "th": "ข้อมูลลับรั่วไหลกระทบ Confidentiality"
+        {
+          "letter": "D",
+          "text_en": "Non-repudiation supports evidence of an attributed action.",
+          "text_th": "Non-repudiation สนับสนุนหลักฐานว่าการกระทำมาจากผู้ที่ถูกอ้างถึง"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1085,
+    "dom": 1,
+    "question": "An attacker changes a bank account number in a payment record. Which principle is MOST directly affected?",
+    "options": [
+      "Integrity",
+      "Availability",
+      "Confidentiality",
+      "Privacy"
+    ],
+    "correct_idx": 0,
+    "explanation": "Changing a payment record without authorization compromises integrity, which protects information against improper modification.\n- B: Availability concerns access to the record, not its accuracy.\n- C: Confidentiality concerns unauthorized disclosure rather than modification.\n- D: Privacy concerns the appropriate handling of personal information; the stated change directly affects integrity.",
+    "short_explanation_en": "Changing a payment record without authorization compromises integrity, which protects information against improper modification.",
+    "question_th": "ผู้โจมตีเปลี่ยนหมายเลขบัญชีธนาคารในบันทึกการชำระเงิน หลักการใดได้รับผลกระทบโดยตรงมากที่สุด?",
+    "options_th": [
+      "ความถูกต้องสมบูรณ์ (Integrity)",
+      "ความพร้อมใช้งาน (Availability)",
+      "การรักษาความลับ (Confidentiality)",
+      "ความเป็นส่วนตัว (Privacy)"
+    ],
+    "explanation_th": "การแก้ข้อมูลโดยไม่ได้รับอนุญาตกระทบ Integrity\n- B: Availability เกี่ยวกับการเข้าถึงบันทึก ไม่ใช่ความถูกต้องของบันทึก\n- C: Confidentiality เกี่ยวกับการเปิดเผยโดยไม่ได้รับอนุญาต ไม่ใช่การแก้ไขข้อมูล\n- D: Privacy เกี่ยวกับการจัดการข้อมูลส่วนบุคคลอย่างเหมาะสม แต่การเปลี่ยนข้อมูลในโจทย์กระทบ Integrity โดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Changing a payment record without authorization compromises integrity, which protects information against improper modification.",
+        "th": "การแก้ข้อมูลโดยไม่ได้รับอนุญาตกระทบ Integrity"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Availability concerns access to the record, not its accuracy.",
+          "text_th": "Availability เกี่ยวกับการเข้าถึงบันทึก ไม่ใช่ความถูกต้องของบันทึก"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Availability concerns access by authorized users; no outage is described.",
-            "text_th": "Availability เกี่ยวกับการเข้าถึงของผู้มีสิทธิ์ แต่โจทย์ไม่ได้ระบุว่าระบบหยุดทำงาน"
-          },
-          {
-            "letter": "C",
-            "text_en": "Integrity concerns unauthorized changes; the scenario describes disclosure.",
-            "text_th": "Integrity เกี่ยวกับการเปลี่ยนแปลงโดยไม่ได้รับอนุญาต แต่โจทย์กล่าวถึงข้อมูลรั่วไหล"
-          },
-          {
-            "letter": "D",
-            "text_en": "Resilience concerns withstanding and recovering from disruption rather than the secrecy of salary records.",
-            "text_th": "Resilience เกี่ยวกับการรับมือและฟื้นตัวจากการหยุดชะงัก ไม่ใช่การรักษาความลับของข้อมูลเงินเดือน"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1087,
-      "dom": 1,
-      "question": "Which measure BEST helps verify a downloaded file has not changed?",
-      "options": [
-        "Hash comparison",
-        "Data backup",
-        "Load balancing",
-        "Physical lock"
-      ],
-      "correct_idx": 0,
-      "explanation": "Comparing a downloaded file's hash with a trusted reference hash helps detect changes to the file. The reference itself must be trustworthy.\n- B: A backup provides a recovery copy but does not itself verify the downloaded file.\n- C: Load balancing distributes workloads rather than detecting file changes.\n- D: A physical lock restricts physical access rather than verifying file content.",
-      "short_explanation_en": "Comparing a downloaded file's hash with a trusted reference hash helps detect changes to the file. The reference itself must be trustworthy.",
-      "question_th": "มาตรการใดช่วยตรวจสอบได้ดีที่สุดว่าไฟล์ที่ดาวน์โหลดมาไม่มีการเปลี่ยนแปลง?",
-      "options_th": [
-        "การเปรียบเทียบค่าแฮช (Hash comparison)",
-        "การสำรองข้อมูล",
-        "การกระจายภาระงาน (Load balancing)",
-        "กุญแจล็อกทางกายภาพ"
-      ],
-      "explanation_th": "เปรียบเทียบ Hash ช่วยตรวจจับการเปลี่ยนแปลงของไฟล์\n- B: ข้อมูลสำรองช่วยกู้คืนข้อมูล แต่ไม่ได้ตรวจสอบไฟล์ที่ดาวน์โหลดมาโดยตัวมันเอง\n- C: Load balancing กระจายภาระงาน ไม่ได้ตรวจจับการเปลี่ยนแปลงไฟล์\n- D: กุญแจล็อกจำกัดการเข้าถึงทางกายภาพ ไม่ได้ตรวจสอบเนื้อหาไฟล์",
-      "explanation_detail": {
-        "correct": {
-          "en": "Comparing a downloaded file's hash with a trusted reference hash helps detect changes to the file. The reference itself must be trustworthy.",
-          "th": "เปรียบเทียบ Hash ช่วยตรวจจับการเปลี่ยนแปลงของไฟล์"
+        {
+          "letter": "C",
+          "text_en": "Confidentiality concerns unauthorized disclosure rather than modification.",
+          "text_th": "Confidentiality เกี่ยวกับการเปิดเผยโดยไม่ได้รับอนุญาต ไม่ใช่การแก้ไขข้อมูล"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A backup provides a recovery copy but does not itself verify the downloaded file.",
-            "text_th": "ข้อมูลสำรองช่วยกู้คืนข้อมูล แต่ไม่ได้ตรวจสอบไฟล์ที่ดาวน์โหลดมาโดยตัวมันเอง"
-          },
-          {
-            "letter": "C",
-            "text_en": "Load balancing distributes workloads rather than detecting file changes.",
-            "text_th": "Load balancing กระจายภาระงาน ไม่ได้ตรวจจับการเปลี่ยนแปลงไฟล์"
-          },
-          {
-            "letter": "D",
-            "text_en": "A physical lock restricts physical access rather than verifying file content.",
-            "text_th": "กุญแจล็อกจำกัดการเข้าถึงทางกายภาพ ไม่ได้ตรวจสอบเนื้อหาไฟล์"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1088,
-      "dom": 1,
-      "question": "Which mechanism BEST supports non-repudiation of a digitally signed message?",
-      "options": [
-        "Digital signature",
-        "Shared password",
-        "Data compression",
-        "Redundant power"
-      ],
-      "correct_idx": 0,
-      "explanation": "A digital signature binds the signed content to a signing key and supports integrity and origin verification. Reliable attribution also depends on key protection and trusted identity binding.\n- B: A shared password cannot reliably distinguish which holder performed an action.\n- C: Compression reduces data size and does not establish who signed a message.\n- D: Redundant power supports availability rather than evidence of message origin.",
-      "short_explanation_en": "A digital signature binds the signed content to a signing key and supports integrity and origin verification. Reliable attribution also depends on key protection and trusted identity binding.",
-      "question_th": "กลไกใดสนับสนุนการไม่สามารถปฏิเสธการส่งข้อความที่ลงลายมือชื่อดิจิทัลได้ดีที่สุด?",
-      "options_th": [
-        "ลายมือชื่อดิจิทัล (Digital signature)",
-        "รหัสผ่านที่ใช้ร่วมกัน",
-        "การบีบอัดข้อมูล",
-        "ระบบจ่ายไฟสำรอง"
-      ],
-      "explanation_th": "Digital Signature ช่วยผูกการลงนามกับกุญแจของผู้ลงนามและตรวจสอบความถูกต้อง\n- B: รหัสผ่านที่ใช้ร่วมกันไม่สามารถแยกได้อย่างน่าเชื่อถือว่าผู้ถือรหัสคนใดเป็นผู้กระทำ\n- C: การบีบอัดลดขนาดข้อมูล ไม่ได้ยืนยันว่าใครลงนามในข้อความ\n- D: ระบบจ่ายไฟสำรองสนับสนุน Availability ไม่ใช่หลักฐานแหล่งที่มาของข้อความ",
-      "explanation_detail": {
-        "correct": {
-          "en": "A digital signature binds the signed content to a signing key and supports integrity and origin verification. Reliable attribution also depends on key protection and trusted identity binding.",
-          "th": "Digital Signature ช่วยผูกการลงนามกับกุญแจของผู้ลงนามและตรวจสอบความถูกต้อง"
+        {
+          "letter": "D",
+          "text_en": "Privacy concerns the appropriate handling of personal information; the stated change directly affects integrity.",
+          "text_th": "Privacy เกี่ยวกับการจัดการข้อมูลส่วนบุคคลอย่างเหมาะสม แต่การเปลี่ยนข้อมูลในโจทย์กระทบ Integrity โดยตรง"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1086,
+    "dom": 1,
+    "question": "A leaked employee salary spreadsheet MOST directly violates which principle?",
+    "options": [
+      "Availability",
+      "Confidentiality",
+      "Integrity",
+      "Resilience"
+    ],
+    "correct_idx": 1,
+    "explanation": "Disclosure of confidential salary information to unauthorized parties directly violates confidentiality.\n- A: Availability concerns access by authorized users; no outage is described.\n- C: Integrity concerns unauthorized changes; the scenario describes disclosure.\n- D: Resilience concerns withstanding and recovering from disruption rather than the secrecy of salary records.",
+    "short_explanation_en": "Disclosure of confidential salary information to unauthorized parties directly violates confidentiality.",
+    "question_th": "ไฟล์ตารางเงินเดือนพนักงานรั่วไหล เหตุการณ์นี้ละเมิดหลักการใดโดยตรงมากที่สุด?",
+    "options_th": [
+      "ความพร้อมใช้งาน (Availability)",
+      "การรักษาความลับ (Confidentiality)",
+      "ความถูกต้องสมบูรณ์ (Integrity)",
+      "ความสามารถในการรับมือและฟื้นตัว (Resilience)"
+    ],
+    "explanation_th": "ข้อมูลลับรั่วไหลกระทบ Confidentiality\n- A: Availability เกี่ยวกับการเข้าถึงของผู้มีสิทธิ์ แต่โจทย์ไม่ได้ระบุว่าระบบหยุดทำงาน\n- C: Integrity เกี่ยวกับการเปลี่ยนแปลงโดยไม่ได้รับอนุญาต แต่โจทย์กล่าวถึงข้อมูลรั่วไหล\n- D: Resilience เกี่ยวกับการรับมือและฟื้นตัวจากการหยุดชะงัก ไม่ใช่การรักษาความลับของข้อมูลเงินเดือน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Disclosure of confidential salary information to unauthorized parties directly violates confidentiality.",
+        "th": "ข้อมูลลับรั่วไหลกระทบ Confidentiality"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Availability concerns access by authorized users; no outage is described.",
+          "text_th": "Availability เกี่ยวกับการเข้าถึงของผู้มีสิทธิ์ แต่โจทย์ไม่ได้ระบุว่าระบบหยุดทำงาน"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A shared password cannot reliably distinguish which holder performed an action.",
-            "text_th": "รหัสผ่านที่ใช้ร่วมกันไม่สามารถแยกได้อย่างน่าเชื่อถือว่าผู้ถือรหัสคนใดเป็นผู้กระทำ"
-          },
-          {
-            "letter": "C",
-            "text_en": "Compression reduces data size and does not establish who signed a message.",
-            "text_th": "การบีบอัดลดขนาดข้อมูล ไม่ได้ยืนยันว่าใครลงนามในข้อความ"
-          },
-          {
-            "letter": "D",
-            "text_en": "Redundant power supports availability rather than evidence of message origin.",
-            "text_th": "ระบบจ่ายไฟสำรองสนับสนุน Availability ไม่ใช่หลักฐานแหล่งที่มาของข้อความ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1089,
-      "dom": 1,
-      "question": "Which action MOST directly improves availability during a single server failure?",
-      "options": [
-        "Redundant server",
-        "Stronger password",
-        "Data classification",
-        "Screen privacy filter"
-      ],
-      "correct_idx": 0,
-      "explanation": "A redundant server can take over service when one server fails, reducing a single point of failure when failover is properly configured and tested.\n- B: A stronger password reduces credential attacks but does not replace a failed server.\n- C: Data classification identifies protection needs but provides no failover capacity.\n- D: A screen privacy filter reduces visual disclosure rather than server downtime.",
-      "short_explanation_en": "A redundant server can take over service when one server fails, reducing a single point of failure when failover is properly configured and tested.",
-      "question_th": "การดำเนินการใดช่วยเพิ่มความพร้อมใช้งานโดยตรงมากที่สุดเมื่อเซิร์ฟเวอร์หนึ่งเครื่องขัดข้อง?",
-      "options_th": [
-        "เซิร์ฟเวอร์สำรอง",
-        "รหัสผ่านที่รัดกุมขึ้น",
-        "การจัดประเภทข้อมูล",
-        "แผ่นกรองหน้าจอเพื่อความเป็นส่วนตัว"
-      ],
-      "explanation_th": "ระบบสำรองช่วยลด Single Point of Failure\n- B: รหัสผ่านที่รัดกุมลดการโจมตีบัญชี แต่ไม่สามารถทดแทนเซิร์ฟเวอร์ที่เสียได้\n- C: การจัดประเภทข้อมูลระบุความต้องการในการปกป้อง แต่ไม่ได้เพิ่มระบบสำรอง\n- D: แผ่นกรองหน้าจอลดการมองเห็นข้อมูลจากด้านข้าง ไม่ได้ลดเวลาที่เซิร์ฟเวอร์หยุดทำงาน",
-      "explanation_detail": {
-        "correct": {
-          "en": "A redundant server can take over service when one server fails, reducing a single point of failure when failover is properly configured and tested.",
-          "th": "ระบบสำรองช่วยลด Single Point of Failure"
+        {
+          "letter": "C",
+          "text_en": "Integrity concerns unauthorized changes; the scenario describes disclosure.",
+          "text_th": "Integrity เกี่ยวกับการเปลี่ยนแปลงโดยไม่ได้รับอนุญาต แต่โจทย์กล่าวถึงข้อมูลรั่วไหล"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A stronger password reduces credential attacks but does not replace a failed server.",
-            "text_th": "รหัสผ่านที่รัดกุมลดการโจมตีบัญชี แต่ไม่สามารถทดแทนเซิร์ฟเวอร์ที่เสียได้"
-          },
-          {
-            "letter": "C",
-            "text_en": "Data classification identifies protection needs but provides no failover capacity.",
-            "text_th": "การจัดประเภทข้อมูลระบุความต้องการในการปกป้อง แต่ไม่ได้เพิ่มระบบสำรอง"
-          },
-          {
-            "letter": "D",
-            "text_en": "A screen privacy filter reduces visual disclosure rather than server downtime.",
-            "text_th": "แผ่นกรองหน้าจอลดการมองเห็นข้อมูลจากด้านข้าง ไม่ได้ลดเวลาที่เซิร์ฟเวอร์หยุดทำงาน"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1090,
-      "dom": 1,
-      "question": "An organization encrypts customer records stored on laptops. Which objective is PRIMARY?",
-      "options": [
-        "Confidentiality",
-        "Availability",
-        "Integrity",
-        "Accountability"
-      ],
-      "correct_idx": 0,
-      "explanation": "Encryption at rest primarily protects confidentiality by making stored records unreadable without the appropriate decryption key.\n- B: Availability requires accessible services; encryption alone does not ensure uptime.\n- C: Encryption alone does not necessarily detect unauthorized modification; integrity protection may require additional mechanisms.\n- D: Accountability requires attributable activity records, which storage encryption alone does not provide.",
-      "short_explanation_en": "Encryption at rest primarily protects confidentiality by making stored records unreadable without the appropriate decryption key.",
-      "question_th": "องค์กรเข้ารหัสข้อมูลลูกค้าที่จัดเก็บอยู่บนแล็ปท็อป วัตถุประสงค์หลักคือข้อใด?",
-      "options_th": [
-        "การรักษาความลับ (Confidentiality)",
-        "ความพร้อมใช้งาน (Availability)",
-        "ความถูกต้องสมบูรณ์ (Integrity)",
-        "การตรวจสอบความรับผิดชอบ (Accountability)"
-      ],
-      "explanation_th": "Encryption at rest มุ่งป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต\n- B: Availability ต้องมีบริการที่เข้าถึงได้ การเข้ารหัสเพียงอย่างเดียวไม่ได้รับประกันเวลาทำงาน\n- C: การเข้ารหัสเพียงอย่างเดียวอาจตรวจไม่พบการแก้ไขโดยไม่ได้รับอนุญาต จึงอาจต้องมีกลไกปกป้อง Integrity เพิ่มเติม\n- D: Accountability ต้องมีบันทึกการกระทำที่เชื่อมโยงกับผู้กระทำได้ การเข้ารหัสข้อมูลที่จัดเก็บเพียงอย่างเดียวไม่ได้ให้สิ่งนี้",
-      "explanation_detail": {
-        "correct": {
-          "en": "Encryption at rest primarily protects confidentiality by making stored records unreadable without the appropriate decryption key.",
-          "th": "Encryption at rest มุ่งป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต"
+        {
+          "letter": "D",
+          "text_en": "Resilience concerns withstanding and recovering from disruption rather than the secrecy of salary records.",
+          "text_th": "Resilience เกี่ยวกับการรับมือและฟื้นตัวจากการหยุดชะงัก ไม่ใช่การรักษาความลับของข้อมูลเงินเดือน"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1087,
+    "dom": 1,
+    "question": "Which measure BEST helps verify a downloaded file has not changed?",
+    "options": [
+      "Hash comparison",
+      "Data backup",
+      "Load balancing",
+      "Physical lock"
+    ],
+    "correct_idx": 0,
+    "explanation": "Comparing a downloaded file's hash with a trusted reference hash helps detect changes to the file. The reference itself must be trustworthy.\n- B: A backup provides a recovery copy but does not itself verify the downloaded file.\n- C: Load balancing distributes workloads rather than detecting file changes.\n- D: A physical lock restricts physical access rather than verifying file content.",
+    "short_explanation_en": "Comparing a downloaded file's hash with a trusted reference hash helps detect changes to the file. The reference itself must be trustworthy.",
+    "question_th": "มาตรการใดช่วยตรวจสอบได้ดีที่สุดว่าไฟล์ที่ดาวน์โหลดมาไม่มีการเปลี่ยนแปลง?",
+    "options_th": [
+      "การเปรียบเทียบค่าแฮช (Hash comparison)",
+      "การสำรองข้อมูล",
+      "การกระจายภาระงาน (Load balancing)",
+      "กุญแจล็อกทางกายภาพ"
+    ],
+    "explanation_th": "เปรียบเทียบ Hash ช่วยตรวจจับการเปลี่ยนแปลงของไฟล์\n- B: ข้อมูลสำรองช่วยกู้คืนข้อมูล แต่ไม่ได้ตรวจสอบไฟล์ที่ดาวน์โหลดมาโดยตัวมันเอง\n- C: Load balancing กระจายภาระงาน ไม่ได้ตรวจจับการเปลี่ยนแปลงไฟล์\n- D: กุญแจล็อกจำกัดการเข้าถึงทางกายภาพ ไม่ได้ตรวจสอบเนื้อหาไฟล์",
+    "explanation_detail": {
+      "correct": {
+        "en": "Comparing a downloaded file's hash with a trusted reference hash helps detect changes to the file. The reference itself must be trustworthy.",
+        "th": "เปรียบเทียบ Hash ช่วยตรวจจับการเปลี่ยนแปลงของไฟล์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A backup provides a recovery copy but does not itself verify the downloaded file.",
+          "text_th": "ข้อมูลสำรองช่วยกู้คืนข้อมูล แต่ไม่ได้ตรวจสอบไฟล์ที่ดาวน์โหลดมาโดยตัวมันเอง"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Availability requires accessible services; encryption alone does not ensure uptime.",
-            "text_th": "Availability ต้องมีบริการที่เข้าถึงได้ การเข้ารหัสเพียงอย่างเดียวไม่ได้รับประกันเวลาทำงาน"
-          },
-          {
-            "letter": "C",
-            "text_en": "Encryption alone does not necessarily detect unauthorized modification; integrity protection may require additional mechanisms.",
-            "text_th": "การเข้ารหัสเพียงอย่างเดียวอาจตรวจไม่พบการแก้ไขโดยไม่ได้รับอนุญาต จึงอาจต้องมีกลไกปกป้อง Integrity เพิ่มเติม"
-          },
-          {
-            "letter": "D",
-            "text_en": "Accountability requires attributable activity records, which storage encryption alone does not provide.",
-            "text_th": "Accountability ต้องมีบันทึกการกระทำที่เชื่อมโยงกับผู้กระทำได้ การเข้ารหัสข้อมูลที่จัดเก็บเพียงอย่างเดียวไม่ได้ให้สิ่งนี้"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1091,
-      "dom": 1,
-      "question": "Which statement BEST describes cybersecurity?",
-      "options": [
-        "Protecting systems and information against threats",
-        "Only installing antivirus software",
-        "Eliminating every possible risk",
-        "Only guarding physical buildings"
-      ],
-      "correct_idx": 0,
-      "explanation": "Cybersecurity uses people, processes, and technology to protect systems and information against threats.\n- B: Antivirus is only one security measure, not the entire discipline.\n- C: Security manages risk but cannot guarantee elimination of every possible risk.\n- D: Physical protection is relevant but does not cover the full scope of cybersecurity.",
-      "short_explanation_en": "Cybersecurity uses people, processes, and technology to protect systems and information against threats.",
-      "question_th": "ข้อความใดอธิบายความมั่นคงปลอดภัยไซเบอร์ได้ดีที่สุด?",
-      "options_th": [
-        "การปกป้องระบบและข้อมูลจากภัยคุกคาม",
-        "การติดตั้งซอฟต์แวร์ป้องกันไวรัสเท่านั้น",
-        "การกำจัดความเสี่ยงที่เป็นไปได้ทั้งหมด",
-        "การเฝ้ารักษาอาคารทางกายภาพเท่านั้น"
-      ],
-      "explanation_th": "Cybersecurity ครอบคลุมคน กระบวนการ และเทคโนโลยีเพื่อปกป้องระบบและข้อมูล\n- B: ซอฟต์แวร์ป้องกันไวรัสเป็นเพียงมาตรการหนึ่ง ไม่ใช่ขอบเขตทั้งหมดของงาน\n- C: การรักษาความปลอดภัยจัดการความเสี่ยง แต่ไม่อาจรับประกันว่าจะกำจัดความเสี่ยงทุกชนิดได้\n- D: การปกป้องทางกายภาพมีความเกี่ยวข้อง แต่ไม่ครอบคลุมงานความมั่นคงปลอดภัยไซเบอร์ทั้งหมด",
-      "explanation_detail": {
-        "correct": {
-          "en": "Cybersecurity uses people, processes, and technology to protect systems and information against threats.",
-          "th": "Cybersecurity ครอบคลุมคน กระบวนการ และเทคโนโลยีเพื่อปกป้องระบบและข้อมูล"
+        {
+          "letter": "C",
+          "text_en": "Load balancing distributes workloads rather than detecting file changes.",
+          "text_th": "Load balancing กระจายภาระงาน ไม่ได้ตรวจจับการเปลี่ยนแปลงไฟล์"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Antivirus is only one security measure, not the entire discipline.",
-            "text_th": "ซอฟต์แวร์ป้องกันไวรัสเป็นเพียงมาตรการหนึ่ง ไม่ใช่ขอบเขตทั้งหมดของงาน"
-          },
-          {
-            "letter": "C",
-            "text_en": "Security manages risk but cannot guarantee elimination of every possible risk.",
-            "text_th": "การรักษาความปลอดภัยจัดการความเสี่ยง แต่ไม่อาจรับประกันว่าจะกำจัดความเสี่ยงทุกชนิดได้"
-          },
-          {
-            "letter": "D",
-            "text_en": "Physical protection is relevant but does not cover the full scope of cybersecurity.",
-            "text_th": "การปกป้องทางกายภาพมีความเกี่ยวข้อง แต่ไม่ครอบคลุมงานความมั่นคงปลอดภัยไซเบอร์ทั้งหมด"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1092,
-      "dom": 1,
-      "question": "A user enters a password and a one-time code. Which AAA function is performed?",
-      "options": [
-        "Authorization",
-        "Authentication",
-        "Accounting",
-        "Classification"
-      ],
-      "correct_idx": 1,
-      "explanation": "Checking a password and one-time code performs authentication by verifying the user's claimed identity.\n- A: Authorization determines permitted actions after identity is established.\n- C: Accounting records activity rather than verifying credentials.\n- D: Classification assigns information to categories rather than checking identity.",
-      "short_explanation_en": "Checking a password and one-time code performs authentication by verifying the user's claimed identity.",
-      "question_th": "ผู้ใช้ป้อนรหัสผ่านและรหัสใช้ครั้งเดียว กำลังดำเนินการตามหน้าที่ใดของ AAA?",
-      "options_th": [
-        "การกำหนดสิทธิ์ (Authorization)",
-        "การพิสูจน์ตัวตน (Authentication)",
-        "การบันทึกกิจกรรม (Accounting)",
-        "การจัดประเภท (Classification)"
-      ],
-      "explanation_th": "Password และ OTP ใช้พิสูจน์ตัวตน\n- A: Authorization กำหนดการกระทำที่อนุญาตหลังจากยืนยันตัวตนแล้ว\n- C: Accounting บันทึกกิจกรรม ไม่ใช่ตรวจสอบข้อมูลรับรอง\n- D: Classification จัดข้อมูลเป็นประเภท ไม่ใช่ตรวจสอบตัวตน",
-      "explanation_detail": {
-        "correct": {
-          "en": "Checking a password and one-time code performs authentication by verifying the user's claimed identity.",
-          "th": "Password และ OTP ใช้พิสูจน์ตัวตน"
+        {
+          "letter": "D",
+          "text_en": "A physical lock restricts physical access rather than verifying file content.",
+          "text_th": "กุญแจล็อกจำกัดการเข้าถึงทางกายภาพ ไม่ได้ตรวจสอบเนื้อหาไฟล์"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1088,
+    "dom": 1,
+    "question": "Which mechanism BEST supports non-repudiation of a digitally signed message?",
+    "options": [
+      "Digital signature",
+      "Shared password",
+      "Data compression",
+      "Redundant power"
+    ],
+    "correct_idx": 0,
+    "explanation": "A digital signature binds the signed content to a signing key and supports integrity and origin verification. Reliable attribution also depends on key protection and trusted identity binding.\n- B: A shared password cannot reliably distinguish which holder performed an action.\n- C: Compression reduces data size and does not establish who signed a message.\n- D: Redundant power supports availability rather than evidence of message origin.",
+    "short_explanation_en": "A digital signature binds the signed content to a signing key and supports integrity and origin verification. Reliable attribution also depends on key protection and trusted identity binding.",
+    "question_th": "กลไกใดสนับสนุนการไม่สามารถปฏิเสธการส่งข้อความที่ลงลายมือชื่อดิจิทัลได้ดีที่สุด?",
+    "options_th": [
+      "ลายมือชื่อดิจิทัล (Digital signature)",
+      "รหัสผ่านที่ใช้ร่วมกัน",
+      "การบีบอัดข้อมูล",
+      "ระบบจ่ายไฟสำรอง"
+    ],
+    "explanation_th": "Digital Signature ช่วยผูกการลงนามกับกุญแจของผู้ลงนามและตรวจสอบความถูกต้อง\n- B: รหัสผ่านที่ใช้ร่วมกันไม่สามารถแยกได้อย่างน่าเชื่อถือว่าผู้ถือรหัสคนใดเป็นผู้กระทำ\n- C: การบีบอัดลดขนาดข้อมูล ไม่ได้ยืนยันว่าใครลงนามในข้อความ\n- D: ระบบจ่ายไฟสำรองสนับสนุน Availability ไม่ใช่หลักฐานแหล่งที่มาของข้อความ",
+    "explanation_detail": {
+      "correct": {
+        "en": "A digital signature binds the signed content to a signing key and supports integrity and origin verification. Reliable attribution also depends on key protection and trusted identity binding.",
+        "th": "Digital Signature ช่วยผูกการลงนามกับกุญแจของผู้ลงนามและตรวจสอบความถูกต้อง"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A shared password cannot reliably distinguish which holder performed an action.",
+          "text_th": "รหัสผ่านที่ใช้ร่วมกันไม่สามารถแยกได้อย่างน่าเชื่อถือว่าผู้ถือรหัสคนใดเป็นผู้กระทำ"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Authorization determines permitted actions after identity is established.",
-            "text_th": "Authorization กำหนดการกระทำที่อนุญาตหลังจากยืนยันตัวตนแล้ว"
-          },
-          {
-            "letter": "C",
-            "text_en": "Accounting records activity rather than verifying credentials.",
-            "text_th": "Accounting บันทึกกิจกรรม ไม่ใช่ตรวจสอบข้อมูลรับรอง"
-          },
-          {
-            "letter": "D",
-            "text_en": "Classification assigns information to categories rather than checking identity.",
-            "text_th": "Classification จัดข้อมูลเป็นประเภท ไม่ใช่ตรวจสอบตัวตน"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1093,
-      "dom": 1,
-      "question": "A user logs in successfully but cannot open the finance folder. Which function denied access?",
-      "options": [
-        "Accounting",
-        "Authentication",
-        "Authorization",
-        "Auditing"
-      ],
-      "correct_idx": 2,
-      "explanation": "Authorization checks whether an authenticated user has permission to access a particular resource. Successful login does not grant access to every folder.\n- A: Accounting records the access attempt but does not decide permissions.\n- B: Authentication has already succeeded in the scenario.\n- D: Auditing reviews evidence and compliance rather than making the immediate access-control decision.",
-      "short_explanation_en": "Authorization checks whether an authenticated user has permission to access a particular resource. Successful login does not grant access to every folder.",
-      "question_th": "ผู้ใช้เข้าสู่ระบบสำเร็จแต่เปิดโฟลเดอร์ฝ่ายการเงินไม่ได้ หน้าที่ใดเป็นผู้ปฏิเสธการเข้าถึง?",
-      "options_th": [
-        "การบันทึกกิจกรรม (Accounting)",
-        "การพิสูจน์ตัวตน (Authentication)",
-        "การกำหนดสิทธิ์ (Authorization)",
-        "การตรวจสอบ (Auditing)"
-      ],
-      "explanation_th": "Authentication ผ่าน แต่ Authorization ไม่ให้สิทธิ์\n- A: Accounting บันทึกความพยายามเข้าถึง แต่ไม่ได้ตัดสินสิทธิ์\n- B: Authentication สำเร็จไปแล้วตามที่โจทย์ระบุ\n- D: Auditing ตรวจสอบหลักฐานและการปฏิบัติตามข้อกำหนด ไม่ใช่ตัดสินสิทธิ์การเข้าถึงในขณะนั้น",
-      "explanation_detail": {
-        "correct": {
-          "en": "Authorization checks whether an authenticated user has permission to access a particular resource. Successful login does not grant access to every folder.",
-          "th": "Authentication ผ่าน แต่ Authorization ไม่ให้สิทธิ์"
+        {
+          "letter": "C",
+          "text_en": "Compression reduces data size and does not establish who signed a message.",
+          "text_th": "การบีบอัดลดขนาดข้อมูล ไม่ได้ยืนยันว่าใครลงนามในข้อความ"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Accounting records the access attempt but does not decide permissions.",
-            "text_th": "Accounting บันทึกความพยายามเข้าถึง แต่ไม่ได้ตัดสินสิทธิ์"
-          },
-          {
-            "letter": "B",
-            "text_en": "Authentication has already succeeded in the scenario.",
-            "text_th": "Authentication สำเร็จไปแล้วตามที่โจทย์ระบุ"
-          },
-          {
-            "letter": "D",
-            "text_en": "Auditing reviews evidence and compliance rather than making the immediate access-control decision.",
-            "text_th": "Auditing ตรวจสอบหลักฐานและการปฏิบัติตามข้อกำหนด ไม่ใช่ตัดสินสิทธิ์การเข้าถึงในขณะนั้น"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1094,
-      "dom": 1,
-      "question": "A server records who accessed a database and when. Which AAA function is this?",
-      "options": [
-        "Accounting",
-        "Authorization",
-        "Authentication",
-        "Provisioning"
-      ],
-      "correct_idx": 0,
-      "explanation": "Accounting records activity, such as the identity associated with database access and its timestamp, to support later review.\n- B: Authorization determines what access is permitted rather than recording completed activity.\n- C: Authentication verifies identity rather than recording the access history.\n- D: Provisioning creates or configures accounts and access rather than logging their use.",
-      "short_explanation_en": "Accounting records activity, such as the identity associated with database access and its timestamp, to support later review.",
-      "question_th": "เซิร์ฟเวอร์บันทึกว่าใครเข้าถึงฐานข้อมูลและเข้าถึงเมื่อใด นี่คือหน้าที่ใดของ AAA?",
-      "options_th": [
-        "การบันทึกกิจกรรม (Accounting)",
-        "การกำหนดสิทธิ์ (Authorization)",
-        "การพิสูจน์ตัวตน (Authentication)",
-        "การจัดเตรียมบัญชีและสิทธิ์ (Provisioning)"
-      ],
-      "explanation_th": "Accounting บันทึกการกระทำและเหตุการณ์\n- B: Authorization กำหนดว่าการเข้าถึงใดได้รับอนุญาต ไม่ใช่บันทึกกิจกรรมที่เกิดขึ้น\n- C: Authentication ตรวจสอบตัวตน ไม่ใช่บันทึกประวัติการเข้าถึง\n- D: Provisioning สร้างหรือตั้งค่าบัญชีและสิทธิ์ ไม่ใช่บันทึกการใช้งานบัญชี",
-      "explanation_detail": {
-        "correct": {
-          "en": "Accounting records activity, such as the identity associated with database access and its timestamp, to support later review.",
-          "th": "Accounting บันทึกการกระทำและเหตุการณ์"
+        {
+          "letter": "D",
+          "text_en": "Redundant power supports availability rather than evidence of message origin.",
+          "text_th": "ระบบจ่ายไฟสำรองสนับสนุน Availability ไม่ใช่หลักฐานแหล่งที่มาของข้อความ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1089,
+    "dom": 1,
+    "question": "Which action MOST directly improves availability during a single server failure?",
+    "options": [
+      "Redundant server",
+      "Stronger password",
+      "Data classification",
+      "Screen privacy filter"
+    ],
+    "correct_idx": 0,
+    "explanation": "A redundant server can take over service when one server fails, reducing a single point of failure when failover is properly configured and tested.\n- B: A stronger password reduces credential attacks but does not replace a failed server.\n- C: Data classification identifies protection needs but provides no failover capacity.\n- D: A screen privacy filter reduces visual disclosure rather than server downtime.",
+    "short_explanation_en": "A redundant server can take over service when one server fails, reducing a single point of failure when failover is properly configured and tested.",
+    "question_th": "การดำเนินการใดช่วยเพิ่มความพร้อมใช้งานโดยตรงมากที่สุดเมื่อเซิร์ฟเวอร์หนึ่งเครื่องขัดข้อง?",
+    "options_th": [
+      "เซิร์ฟเวอร์สำรอง",
+      "รหัสผ่านที่รัดกุมขึ้น",
+      "การจัดประเภทข้อมูล",
+      "แผ่นกรองหน้าจอเพื่อความเป็นส่วนตัว"
+    ],
+    "explanation_th": "ระบบสำรองช่วยลด Single Point of Failure\n- B: รหัสผ่านที่รัดกุมลดการโจมตีบัญชี แต่ไม่สามารถทดแทนเซิร์ฟเวอร์ที่เสียได้\n- C: การจัดประเภทข้อมูลระบุความต้องการในการปกป้อง แต่ไม่ได้เพิ่มระบบสำรอง\n- D: แผ่นกรองหน้าจอลดการมองเห็นข้อมูลจากด้านข้าง ไม่ได้ลดเวลาที่เซิร์ฟเวอร์หยุดทำงาน",
+    "explanation_detail": {
+      "correct": {
+        "en": "A redundant server can take over service when one server fails, reducing a single point of failure when failover is properly configured and tested.",
+        "th": "ระบบสำรองช่วยลด Single Point of Failure"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A stronger password reduces credential attacks but does not replace a failed server.",
+          "text_th": "รหัสผ่านที่รัดกุมลดการโจมตีบัญชี แต่ไม่สามารถทดแทนเซิร์ฟเวอร์ที่เสียได้"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Authorization determines what access is permitted rather than recording completed activity.",
-            "text_th": "Authorization กำหนดว่าการเข้าถึงใดได้รับอนุญาต ไม่ใช่บันทึกกิจกรรมที่เกิดขึ้น"
-          },
-          {
-            "letter": "C",
-            "text_en": "Authentication verifies identity rather than recording the access history.",
-            "text_th": "Authentication ตรวจสอบตัวตน ไม่ใช่บันทึกประวัติการเข้าถึง"
-          },
-          {
-            "letter": "D",
-            "text_en": "Provisioning creates or configures accounts and access rather than logging their use.",
-            "text_th": "Provisioning สร้างหรือตั้งค่าบัญชีและสิทธิ์ ไม่ใช่บันทึกการใช้งานบัญชี"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1095,
-      "dom": 1,
-      "question": "Which example is an authentication factor of something you are?",
-      "options": [
-        "Password",
-        "Security token",
-        "Fingerprint",
-        "PIN"
-      ],
-      "correct_idx": 2,
-      "explanation": "A fingerprint is a biometric characteristic and is categorized as something you are.\n- A: A password is something you know.\n- B: A security token is something you have.\n- D: A PIN is something you know.",
-      "short_explanation_en": "A fingerprint is a biometric characteristic and is categorized as something you are.",
-      "question_th": "ข้อใดเป็นตัวอย่างปัจจัยพิสูจน์ตัวตนประเภทสิ่งที่คุณเป็น (Something you are)?",
-      "options_th": [
-        "รหัสผ่าน",
-        "โทเคนความปลอดภัย",
-        "ลายนิ้วมือ",
-        "รหัส PIN"
-      ],
-      "explanation_th": "Fingerprint เป็น Biometrics หรือ Something You Are\n- A: รหัสผ่านเป็นสิ่งที่คุณรู้ (Something you know)\n- B: โทเคนความปลอดภัยเป็นสิ่งที่คุณมี (Something you have)\n- D: รหัส PIN เป็นสิ่งที่คุณรู้ (Something you know)",
-      "explanation_detail": {
-        "correct": {
-          "en": "A fingerprint is a biometric characteristic and is categorized as something you are.",
-          "th": "Fingerprint เป็น Biometrics หรือ Something You Are"
+        {
+          "letter": "C",
+          "text_en": "Data classification identifies protection needs but provides no failover capacity.",
+          "text_th": "การจัดประเภทข้อมูลระบุความต้องการในการปกป้อง แต่ไม่ได้เพิ่มระบบสำรอง"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "A password is something you know.",
-            "text_th": "รหัสผ่านเป็นสิ่งที่คุณรู้ (Something you know)"
-          },
-          {
-            "letter": "B",
-            "text_en": "A security token is something you have.",
-            "text_th": "โทเคนความปลอดภัยเป็นสิ่งที่คุณมี (Something you have)"
-          },
-          {
-            "letter": "D",
-            "text_en": "A PIN is something you know.",
-            "text_th": "รหัส PIN เป็นสิ่งที่คุณรู้ (Something you know)"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1096,
-      "dom": 1,
-      "question": "Which pair represents two DIFFERENT authentication factor categories?",
-      "options": [
-        "Password and PIN",
-        "Fingerprint and face scan",
-        "Smart card and password",
-        "Two passwords"
-      ],
-      "correct_idx": 2,
-      "explanation": "A smart card is something you have, while a password is something you know. They belong to different authentication factor categories.\n- A: A password and PIN are both knowledge factors.\n- B: A fingerprint and face scan are both biometric factors.\n- D: Two passwords remain in the same knowledge-factor category.",
-      "short_explanation_en": "A smart card is something you have, while a password is something you know. They belong to different authentication factor categories.",
-      "question_th": "คู่ใดเป็นปัจจัยพิสูจน์ตัวตนจากสองประเภทที่แตกต่างกัน?",
-      "options_th": [
-        "รหัสผ่านกับรหัส PIN",
-        "ลายนิ้วมือกับการสแกนใบหน้า",
-        "สมาร์ตการ์ดกับรหัสผ่าน",
-        "รหัสผ่านสองชุด"
-      ],
-      "explanation_th": "Smart card = Have; Password = Know\n- A: รหัสผ่านกับ PIN เป็นปัจจัยประเภทสิ่งที่รู้เหมือนกัน\n- B: ลายนิ้วมือกับการสแกนใบหน้าเป็นปัจจัยชีวมิติเหมือนกัน\n- D: รหัสผ่านสองชุดยังคงเป็นปัจจัยประเภทสิ่งที่รู้ประเภทเดียว",
-      "explanation_detail": {
-        "correct": {
-          "en": "A smart card is something you have, while a password is something you know. They belong to different authentication factor categories.",
-          "th": "Smart card = Have; Password = Know"
+        {
+          "letter": "D",
+          "text_en": "A screen privacy filter reduces visual disclosure rather than server downtime.",
+          "text_th": "แผ่นกรองหน้าจอลดการมองเห็นข้อมูลจากด้านข้าง ไม่ได้ลดเวลาที่เซิร์ฟเวอร์หยุดทำงาน"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1090,
+    "dom": 1,
+    "question": "An organization encrypts customer records stored on laptops. Which objective is PRIMARY?",
+    "options": [
+      "Confidentiality",
+      "Availability",
+      "Integrity",
+      "Accountability"
+    ],
+    "correct_idx": 0,
+    "explanation": "Encryption at rest primarily protects confidentiality by making stored records unreadable without the appropriate decryption key.\n- B: Availability requires accessible services; encryption alone does not ensure uptime.\n- C: Encryption alone does not necessarily detect unauthorized modification; integrity protection may require additional mechanisms.\n- D: Accountability requires attributable activity records, which storage encryption alone does not provide.",
+    "short_explanation_en": "Encryption at rest primarily protects confidentiality by making stored records unreadable without the appropriate decryption key.",
+    "question_th": "องค์กรเข้ารหัสข้อมูลลูกค้าที่จัดเก็บอยู่บนแล็ปท็อป วัตถุประสงค์หลักคือข้อใด?",
+    "options_th": [
+      "การรักษาความลับ (Confidentiality)",
+      "ความพร้อมใช้งาน (Availability)",
+      "ความถูกต้องสมบูรณ์ (Integrity)",
+      "การตรวจสอบความรับผิดชอบ (Accountability)"
+    ],
+    "explanation_th": "Encryption at rest มุ่งป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต\n- B: Availability ต้องมีบริการที่เข้าถึงได้ การเข้ารหัสเพียงอย่างเดียวไม่ได้รับประกันเวลาทำงาน\n- C: การเข้ารหัสเพียงอย่างเดียวอาจตรวจไม่พบการแก้ไขโดยไม่ได้รับอนุญาต จึงอาจต้องมีกลไกปกป้อง Integrity เพิ่มเติม\n- D: Accountability ต้องมีบันทึกการกระทำที่เชื่อมโยงกับผู้กระทำได้ การเข้ารหัสข้อมูลที่จัดเก็บเพียงอย่างเดียวไม่ได้ให้สิ่งนี้",
+    "explanation_detail": {
+      "correct": {
+        "en": "Encryption at rest primarily protects confidentiality by making stored records unreadable without the appropriate decryption key.",
+        "th": "Encryption at rest มุ่งป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Availability requires accessible services; encryption alone does not ensure uptime.",
+          "text_th": "Availability ต้องมีบริการที่เข้าถึงได้ การเข้ารหัสเพียงอย่างเดียวไม่ได้รับประกันเวลาทำงาน"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "A password and PIN are both knowledge factors.",
-            "text_th": "รหัสผ่านกับ PIN เป็นปัจจัยประเภทสิ่งที่รู้เหมือนกัน"
-          },
-          {
-            "letter": "B",
-            "text_en": "A fingerprint and face scan are both biometric factors.",
-            "text_th": "ลายนิ้วมือกับการสแกนใบหน้าเป็นปัจจัยชีวมิติเหมือนกัน"
-          },
-          {
-            "letter": "D",
-            "text_en": "Two passwords remain in the same knowledge-factor category.",
-            "text_th": "รหัสผ่านสองชุดยังคงเป็นปัจจัยประเภทสิ่งที่รู้ประเภทเดียว"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1097,
-      "dom": 1,
-      "question": "Which protocol is commonly used to provide centralized AAA for network access?",
-      "options": [
-        "DNS",
-        "RADIUS",
-        "SMTP",
-        "ARP"
-      ],
-      "correct_idx": 1,
-      "explanation": "RADIUS commonly provides centralized authentication, authorization, and accounting for network access.\n- A: DNS resolves domain names to related records, not centralized AAA.\n- C: SMTP transfers email rather than providing network-access AAA.\n- D: ARP resolves local IPv4 addresses to link-layer addresses rather than providing AAA.",
-      "short_explanation_en": "RADIUS commonly provides centralized authentication, authorization, and accounting for network access.",
-      "question_th": "โพรโทคอลใดใช้กันทั่วไปเพื่อให้บริการ AAA แบบรวมศูนย์สำหรับการเข้าถึงเครือข่าย?",
-      "options_th": [
-        "DNS",
-        "RADIUS",
-        "SMTP",
-        "ARP"
-      ],
-      "explanation_th": "RADIUS รองรับ Authentication Authorization และ Accounting\n- A: DNS ใช้ค้นหาระเบียนที่เกี่ยวข้องกับชื่อโดเมน ไม่ใช่บริการ AAA แบบรวมศูนย์\n- C: SMTP ใช้ส่งอีเมล ไม่ใช่บริการ AAA สำหรับการเข้าถึงเครือข่าย\n- D: ARP ใช้หาแอดเดรสระดับลิงก์จาก IPv4 ในเครือข่ายท้องถิ่น ไม่ใช่บริการ AAA",
-      "explanation_detail": {
-        "correct": {
-          "en": "RADIUS commonly provides centralized authentication, authorization, and accounting for network access.",
-          "th": "RADIUS รองรับ Authentication Authorization และ Accounting"
+        {
+          "letter": "C",
+          "text_en": "Encryption alone does not necessarily detect unauthorized modification; integrity protection may require additional mechanisms.",
+          "text_th": "การเข้ารหัสเพียงอย่างเดียวอาจตรวจไม่พบการแก้ไขโดยไม่ได้รับอนุญาต จึงอาจต้องมีกลไกปกป้อง Integrity เพิ่มเติม"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "DNS resolves domain names to related records, not centralized AAA.",
-            "text_th": "DNS ใช้ค้นหาระเบียนที่เกี่ยวข้องกับชื่อโดเมน ไม่ใช่บริการ AAA แบบรวมศูนย์"
-          },
-          {
-            "letter": "C",
-            "text_en": "SMTP transfers email rather than providing network-access AAA.",
-            "text_th": "SMTP ใช้ส่งอีเมล ไม่ใช่บริการ AAA สำหรับการเข้าถึงเครือข่าย"
-          },
-          {
-            "letter": "D",
-            "text_en": "ARP resolves local IPv4 addresses to link-layer addresses rather than providing AAA.",
-            "text_th": "ARP ใช้หาแอดเดรสระดับลิงก์จาก IPv4 ในเครือข่ายท้องถิ่น ไม่ใช่บริการ AAA"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1098,
-      "dom": 1,
-      "question": "An employee has verified identity but requests a resource outside assigned permissions. What should the system do?",
-      "options": [
-        "Grant access after login",
-        "Deny unauthorized access",
-        "Disable all logging",
-        "Share administrator credentials"
-      ],
-      "correct_idx": 1,
-      "explanation": "Authentication proves an identity claim but does not grant unrestricted permissions. Authorization must deny access outside the employee's assigned rights.\n- A: Successful login alone does not authorize every requested resource.\n- C: Disabling logging removes useful accountability and does not enforce permissions.\n- D: Sharing administrator credentials bypasses access restrictions and weakens accountability.",
-      "short_explanation_en": "Authentication proves an identity claim but does not grant unrestricted permissions. Authorization must deny access outside the employee's assigned rights.",
-      "question_th": "พนักงานพิสูจน์ตัวตนสำเร็จแล้ว แต่ขอเข้าถึงทรัพยากรที่อยู่นอกสิทธิ์ที่ได้รับ ระบบควรทำอย่างไร?",
-      "options_th": [
-        "อนุญาตการเข้าถึงเมื่อเข้าสู่ระบบแล้ว",
-        "ปฏิเสธการเข้าถึงที่ไม่ได้รับอนุญาต",
-        "ปิดการบันทึกเหตุการณ์ทั้งหมด",
-        "แบ่งปันข้อมูลรับรองของผู้ดูแลระบบ"
-      ],
-      "explanation_th": "พิสูจน์ตัวตนสำเร็จไม่ได้แปลว่ามีสิทธิ์ทุกอย่าง\n- A: การเข้าสู่ระบบสำเร็จเพียงอย่างเดียวไม่ได้ให้สิทธิ์ทุกทรัพยากรที่ร้องขอ\n- C: การปิดบันทึกเหตุการณ์ทำให้สูญเสียหลักฐานที่มีประโยชน์ และไม่ได้บังคับใช้สิทธิ์\n- D: การแบ่งปันข้อมูลรับรองผู้ดูแลระบบข้ามข้อจำกัดการเข้าถึงและทำให้ตรวจสอบผู้กระทำได้ยากขึ้น",
-      "explanation_detail": {
-        "correct": {
-          "en": "Authentication proves an identity claim but does not grant unrestricted permissions. Authorization must deny access outside the employee's assigned rights.",
-          "th": "พิสูจน์ตัวตนสำเร็จไม่ได้แปลว่ามีสิทธิ์ทุกอย่าง"
+        {
+          "letter": "D",
+          "text_en": "Accountability requires attributable activity records, which storage encryption alone does not provide.",
+          "text_th": "Accountability ต้องมีบันทึกการกระทำที่เชื่อมโยงกับผู้กระทำได้ การเข้ารหัสข้อมูลที่จัดเก็บเพียงอย่างเดียวไม่ได้ให้สิ่งนี้"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1091,
+    "dom": 1,
+    "question": "Which statement BEST describes cybersecurity?",
+    "options": [
+      "Protecting systems and information against threats",
+      "Only installing antivirus software",
+      "Eliminating every possible risk",
+      "Only guarding physical buildings"
+    ],
+    "correct_idx": 0,
+    "explanation": "Cybersecurity uses people, processes, and technology to protect systems and information against threats.\n- B: Antivirus is only one security measure, not the entire discipline.\n- C: Security manages risk but cannot guarantee elimination of every possible risk.\n- D: Physical protection is relevant but does not cover the full scope of cybersecurity.",
+    "short_explanation_en": "Cybersecurity uses people, processes, and technology to protect systems and information against threats.",
+    "question_th": "ข้อความใดอธิบายความมั่นคงปลอดภัยไซเบอร์ได้ดีที่สุด?",
+    "options_th": [
+      "การปกป้องระบบและข้อมูลจากภัยคุกคาม",
+      "การติดตั้งซอฟต์แวร์ป้องกันไวรัสเท่านั้น",
+      "การกำจัดความเสี่ยงที่เป็นไปได้ทั้งหมด",
+      "การเฝ้ารักษาอาคารทางกายภาพเท่านั้น"
+    ],
+    "explanation_th": "Cybersecurity ครอบคลุมคน กระบวนการ และเทคโนโลยีเพื่อปกป้องระบบและข้อมูล\n- B: ซอฟต์แวร์ป้องกันไวรัสเป็นเพียงมาตรการหนึ่ง ไม่ใช่ขอบเขตทั้งหมดของงาน\n- C: การรักษาความปลอดภัยจัดการความเสี่ยง แต่ไม่อาจรับประกันว่าจะกำจัดความเสี่ยงทุกชนิดได้\n- D: การปกป้องทางกายภาพมีความเกี่ยวข้อง แต่ไม่ครอบคลุมงานความมั่นคงปลอดภัยไซเบอร์ทั้งหมด",
+    "explanation_detail": {
+      "correct": {
+        "en": "Cybersecurity uses people, processes, and technology to protect systems and information against threats.",
+        "th": "Cybersecurity ครอบคลุมคน กระบวนการ และเทคโนโลยีเพื่อปกป้องระบบและข้อมูล"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Antivirus is only one security measure, not the entire discipline.",
+          "text_th": "ซอฟต์แวร์ป้องกันไวรัสเป็นเพียงมาตรการหนึ่ง ไม่ใช่ขอบเขตทั้งหมดของงาน"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Successful login alone does not authorize every requested resource.",
-            "text_th": "การเข้าสู่ระบบสำเร็จเพียงอย่างเดียวไม่ได้ให้สิทธิ์ทุกทรัพยากรที่ร้องขอ"
-          },
-          {
-            "letter": "C",
-            "text_en": "Disabling logging removes useful accountability and does not enforce permissions.",
-            "text_th": "การปิดบันทึกเหตุการณ์ทำให้สูญเสียหลักฐานที่มีประโยชน์ และไม่ได้บังคับใช้สิทธิ์"
-          },
-          {
-            "letter": "D",
-            "text_en": "Sharing administrator credentials bypasses access restrictions and weakens accountability.",
-            "text_th": "การแบ่งปันข้อมูลรับรองผู้ดูแลระบบข้ามข้อจำกัดการเข้าถึงและทำให้ตรวจสอบผู้กระทำได้ยากขึ้น"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1099,
-      "dom": 1,
-      "question": "What is a threat in risk terminology?",
-      "options": [
-        "A potential cause of harm",
-        "A guaranteed financial loss",
-        "A security control",
-        "A completed backup"
-      ],
-      "correct_idx": 0,
-      "explanation": "A threat is a potential cause of harm; its presence does not mean a loss is certain.\n- B: A threat represents potential harm, not a guaranteed financial loss.\n- C: A security control reduces or manages risk rather than defining a threat.\n- D: A completed backup is a recovery resource, not a definition of a threat.",
-      "short_explanation_en": "A threat is a potential cause of harm; its presence does not mean a loss is certain.",
-      "question_th": "ในศัพท์ด้านความเสี่ยง ภัยคุกคาม (Threat) คืออะไร?",
-      "options_th": [
-        "สิ่งที่อาจก่อให้เกิดความเสียหาย",
-        "ความสูญเสียทางการเงินที่เกิดขึ้นแน่นอน",
-        "มาตรการควบคุมความปลอดภัย",
-        "ข้อมูลสำรองที่สร้างเสร็จแล้ว"
-      ],
-      "explanation_th": "Threat คือสิ่งที่อาจก่อความเสียหาย\n- B: ภัยคุกคามหมายถึงความเสียหายที่อาจเกิดขึ้น ไม่ใช่ความสูญเสียทางการเงินที่แน่นอน\n- C: มาตรการควบคุมช่วยลดหรือจัดการความเสี่ยง ไม่ใช่ความหมายของภัยคุกคาม\n- D: ข้อมูลสำรองที่สร้างเสร็จเป็นทรัพยากรสำหรับกู้คืน ไม่ใช่คำจำกัดความของภัยคุกคาม",
-      "explanation_detail": {
-        "correct": {
-          "en": "A threat is a potential cause of harm; its presence does not mean a loss is certain.",
-          "th": "Threat คือสิ่งที่อาจก่อความเสียหาย"
+        {
+          "letter": "C",
+          "text_en": "Security manages risk but cannot guarantee elimination of every possible risk.",
+          "text_th": "การรักษาความปลอดภัยจัดการความเสี่ยง แต่ไม่อาจรับประกันว่าจะกำจัดความเสี่ยงทุกชนิดได้"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A threat represents potential harm, not a guaranteed financial loss.",
-            "text_th": "ภัยคุกคามหมายถึงความเสียหายที่อาจเกิดขึ้น ไม่ใช่ความสูญเสียทางการเงินที่แน่นอน"
-          },
-          {
-            "letter": "C",
-            "text_en": "A security control reduces or manages risk rather than defining a threat.",
-            "text_th": "มาตรการควบคุมช่วยลดหรือจัดการความเสี่ยง ไม่ใช่ความหมายของภัยคุกคาม"
-          },
-          {
-            "letter": "D",
-            "text_en": "A completed backup is a recovery resource, not a definition of a threat.",
-            "text_th": "ข้อมูลสำรองที่สร้างเสร็จเป็นทรัพยากรสำหรับกู้คืน ไม่ใช่คำจำกัดความของภัยคุกคาม"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1100,
-      "dom": 1,
-      "question": "An unpatched software flaw is BEST described as what?",
-      "options": [
-        "Threat actor",
-        "Vulnerability",
-        "Safeguard",
-        "Asset owner"
-      ],
-      "correct_idx": 1,
-      "explanation": "A vulnerability is a weakness that could be exploited. An unpatched software flaw is such a weakness.\n- A: A threat actor is an entity that may cause harm, not the software flaw itself.\n- C: A safeguard protects against risk; an unpatched flaw creates exposure.\n- D: An asset owner is responsible for an asset rather than being a technical weakness.",
-      "short_explanation_en": "A vulnerability is a weakness that could be exploited. An unpatched software flaw is such a weakness.",
-      "question_th": "ข้อบกพร่องของซอฟต์แวร์ที่ยังไม่ได้ติดตั้งแพตช์จัดเป็นสิ่งใดได้เหมาะสมที่สุด?",
-      "options_th": [
-        "ผู้ก่อภัยคุกคาม (Threat actor)",
-        "ช่องโหว่ (Vulnerability)",
-        "มาตรการป้องกัน (Safeguard)",
-        "เจ้าของสินทรัพย์ (Asset owner)"
-      ],
-      "explanation_th": "Vulnerability คือจุดอ่อนที่อาจถูกใช้โจมตี\n- A: Threat actor เป็นบุคคลหรือหน่วยงานที่อาจก่อความเสียหาย ไม่ใช่ข้อบกพร่องของซอฟต์แวร์\n- C: Safeguard ช่วยป้องกันความเสี่ยง แต่ข้อบกพร่องที่ยังไม่แก้ไขทำให้เกิดจุดอ่อน\n- D: Asset owner เป็นผู้รับผิดชอบสินทรัพย์ ไม่ใช่จุดอ่อนทางเทคนิค",
-      "explanation_detail": {
-        "correct": {
-          "en": "A vulnerability is a weakness that could be exploited. An unpatched software flaw is such a weakness.",
-          "th": "Vulnerability คือจุดอ่อนที่อาจถูกใช้โจมตี"
+        {
+          "letter": "D",
+          "text_en": "Physical protection is relevant but does not cover the full scope of cybersecurity.",
+          "text_th": "การปกป้องทางกายภาพมีความเกี่ยวข้อง แต่ไม่ครอบคลุมงานความมั่นคงปลอดภัยไซเบอร์ทั้งหมด"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1092,
+    "dom": 1,
+    "question": "A user enters a password and a one-time code. Which AAA function is performed?",
+    "options": [
+      "Authorization",
+      "Authentication",
+      "Accounting",
+      "Classification"
+    ],
+    "correct_idx": 1,
+    "explanation": "Checking a password and one-time code performs authentication by verifying the user's claimed identity.\n- A: Authorization determines permitted actions after identity is established.\n- C: Accounting records activity rather than verifying credentials.\n- D: Classification assigns information to categories rather than checking identity.",
+    "short_explanation_en": "Checking a password and one-time code performs authentication by verifying the user's claimed identity.",
+    "question_th": "ผู้ใช้ป้อนรหัสผ่านและรหัสใช้ครั้งเดียว กำลังดำเนินการตามหน้าที่ใดของ AAA?",
+    "options_th": [
+      "การกำหนดสิทธิ์ (Authorization)",
+      "การพิสูจน์ตัวตน (Authentication)",
+      "การบันทึกกิจกรรม (Accounting)",
+      "การจัดประเภท (Classification)"
+    ],
+    "explanation_th": "Password และ OTP ใช้พิสูจน์ตัวตน\n- A: Authorization กำหนดการกระทำที่อนุญาตหลังจากยืนยันตัวตนแล้ว\n- C: Accounting บันทึกกิจกรรม ไม่ใช่ตรวจสอบข้อมูลรับรอง\n- D: Classification จัดข้อมูลเป็นประเภท ไม่ใช่ตรวจสอบตัวตน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Checking a password and one-time code performs authentication by verifying the user's claimed identity.",
+        "th": "Password และ OTP ใช้พิสูจน์ตัวตน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Authorization determines permitted actions after identity is established.",
+          "text_th": "Authorization กำหนดการกระทำที่อนุญาตหลังจากยืนยันตัวตนแล้ว"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "A threat actor is an entity that may cause harm, not the software flaw itself.",
-            "text_th": "Threat actor เป็นบุคคลหรือหน่วยงานที่อาจก่อความเสียหาย ไม่ใช่ข้อบกพร่องของซอฟต์แวร์"
-          },
-          {
-            "letter": "C",
-            "text_en": "A safeguard protects against risk; an unpatched flaw creates exposure.",
-            "text_th": "Safeguard ช่วยป้องกันความเสี่ยง แต่ข้อบกพร่องที่ยังไม่แก้ไขทำให้เกิดจุดอ่อน"
-          },
-          {
-            "letter": "D",
-            "text_en": "An asset owner is responsible for an asset rather than being a technical weakness.",
-            "text_th": "Asset owner เป็นผู้รับผิดชอบสินทรัพย์ ไม่ใช่จุดอ่อนทางเทคนิค"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1101,
-      "dom": 1,
-      "question": "Which formula is a common conceptual way to express risk?",
-      "options": [
-        "Threat likelihood × impact",
-        "Password length × users",
-        "Backups ÷ devices",
-        "Revenue + bandwidth"
-      ],
-      "correct_idx": 0,
-      "explanation": "Risk is commonly expressed conceptually as likelihood multiplied by impact. Actual risk assessments may use qualitative or quantitative methods.\n- B: Password length multiplied by users does not express likelihood and impact.\n- C: Backups divided by devices does not represent the likelihood and consequence of harm.\n- D: Adding revenue and bandwidth combines unrelated quantities rather than measuring risk.",
-      "short_explanation_en": "Risk is commonly expressed conceptually as likelihood multiplied by impact. Actual risk assessments may use qualitative or quantitative methods.",
-      "question_th": "สูตรใดเป็นวิธีแสดงความเสี่ยงในเชิงแนวคิดที่ใช้กันทั่วไป?",
-      "options_th": [
-        "โอกาสเกิดภัยคุกคาม × ผลกระทบ",
-        "ความยาวรหัสผ่าน × จำนวนผู้ใช้",
-        "จำนวนข้อมูลสำรอง ÷ จำนวนอุปกรณ์",
-        "รายได้ + แบนด์วิดท์"
-      ],
-      "explanation_th": "ความเสี่ยงมักประเมินจากโอกาสเกิดและผลกระทบ\n- B: ความยาวรหัสผ่านคูณจำนวนผู้ใช้ไม่ได้แสดงโอกาสเกิดและผลกระทบ\n- C: จำนวนข้อมูลสำรองหารจำนวนอุปกรณ์ไม่ได้แสดงโอกาสและผลที่ตามมาของความเสียหาย\n- D: รายได้บวกแบนด์วิดท์เป็นการรวมปริมาณที่ไม่สัมพันธ์กัน ไม่ใช่การวัดความเสี่ยง",
-      "explanation_detail": {
-        "correct": {
-          "en": "Risk is commonly expressed conceptually as likelihood multiplied by impact. Actual risk assessments may use qualitative or quantitative methods.",
-          "th": "ความเสี่ยงมักประเมินจากโอกาสเกิดและผลกระทบ"
+        {
+          "letter": "C",
+          "text_en": "Accounting records activity rather than verifying credentials.",
+          "text_th": "Accounting บันทึกกิจกรรม ไม่ใช่ตรวจสอบข้อมูลรับรอง"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Password length multiplied by users does not express likelihood and impact.",
-            "text_th": "ความยาวรหัสผ่านคูณจำนวนผู้ใช้ไม่ได้แสดงโอกาสเกิดและผลกระทบ"
-          },
-          {
-            "letter": "C",
-            "text_en": "Backups divided by devices does not represent the likelihood and consequence of harm.",
-            "text_th": "จำนวนข้อมูลสำรองหารจำนวนอุปกรณ์ไม่ได้แสดงโอกาสและผลที่ตามมาของความเสียหาย"
-          },
-          {
-            "letter": "D",
-            "text_en": "Adding revenue and bandwidth combines unrelated quantities rather than measuring risk.",
-            "text_th": "รายได้บวกแบนด์วิดท์เป็นการรวมปริมาณที่ไม่สัมพันธ์กัน ไม่ใช่การวัดความเสี่ยง"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1102,
-      "dom": 1,
-      "question": "A company purchases cyber insurance to cover part of a possible loss. Which risk response is this?",
-      "options": [
-        "Avoid",
-        "Transfer",
-        "Accept",
-        "Eliminate"
-      ],
-      "correct_idx": 1,
-      "explanation": "Cyber insurance transfers a defined portion of financial risk to an insurer. The organization retains responsibilities and any risks outside the policy's coverage.\n- A: Avoidance would stop the risk-generating activity rather than insure it.\n- C: Acceptance means retaining the risk; purchasing insurance transfers part of the financial exposure.\n- D: Insurance does not eliminate the underlying threat or every possible loss.",
-      "short_explanation_en": "Cyber insurance transfers a defined portion of financial risk to an insurer. The organization retains responsibilities and any risks outside the policy's coverage.",
-      "question_th": "บริษัทซื้อประกันภัยไซเบอร์เพื่อคุ้มครองความสูญเสียที่อาจเกิดขึ้นบางส่วน นี่คือการตอบสนองความเสี่ยงแบบใด?",
-      "options_th": [
-        "หลีกเลี่ยง (Avoid)",
-        "ถ่ายโอน (Transfer)",
-        "ยอมรับ (Accept)",
-        "กำจัด (Eliminate)"
-      ],
-      "explanation_th": "Insurance เป็น Risk Transfer บางส่วน โดยความรับผิดชอบยังอยู่กับองค์กร\n- A: การหลีกเลี่ยงคือการหยุดกิจกรรมที่สร้างความเสี่ยง ไม่ใช่การทำประกัน\n- C: การยอมรับคือการรับความเสี่ยงไว้ แต่การทำประกันถ่ายโอนความเสียหายทางการเงินบางส่วน\n- D: การทำประกันไม่ได้กำจัดภัยคุกคามต้นเหตุหรือความสูญเสียทุกอย่าง",
-      "explanation_detail": {
-        "correct": {
-          "en": "Cyber insurance transfers a defined portion of financial risk to an insurer. The organization retains responsibilities and any risks outside the policy's coverage.",
-          "th": "Insurance เป็น Risk Transfer บางส่วน โดยความรับผิดชอบยังอยู่กับองค์กร"
+        {
+          "letter": "D",
+          "text_en": "Classification assigns information to categories rather than checking identity.",
+          "text_th": "Classification จัดข้อมูลเป็นประเภท ไม่ใช่ตรวจสอบตัวตน"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1093,
+    "dom": 1,
+    "question": "A user logs in successfully but cannot open the finance folder. Which function denied access?",
+    "options": [
+      "Accounting",
+      "Authentication",
+      "Authorization",
+      "Auditing"
+    ],
+    "correct_idx": 2,
+    "explanation": "Authorization checks whether an authenticated user has permission to access a particular resource. Successful login does not grant access to every folder.\n- A: Accounting records the access attempt but does not decide permissions.\n- B: Authentication has already succeeded in the scenario.\n- D: Auditing reviews evidence and compliance rather than making the immediate access-control decision.",
+    "short_explanation_en": "Authorization checks whether an authenticated user has permission to access a particular resource. Successful login does not grant access to every folder.",
+    "question_th": "ผู้ใช้เข้าสู่ระบบสำเร็จแต่เปิดโฟลเดอร์ฝ่ายการเงินไม่ได้ หน้าที่ใดเป็นผู้ปฏิเสธการเข้าถึง?",
+    "options_th": [
+      "การบันทึกกิจกรรม (Accounting)",
+      "การพิสูจน์ตัวตน (Authentication)",
+      "การกำหนดสิทธิ์ (Authorization)",
+      "การตรวจสอบ (Auditing)"
+    ],
+    "explanation_th": "Authentication ผ่าน แต่ Authorization ไม่ให้สิทธิ์\n- A: Accounting บันทึกความพยายามเข้าถึง แต่ไม่ได้ตัดสินสิทธิ์\n- B: Authentication สำเร็จไปแล้วตามที่โจทย์ระบุ\n- D: Auditing ตรวจสอบหลักฐานและการปฏิบัติตามข้อกำหนด ไม่ใช่ตัดสินสิทธิ์การเข้าถึงในขณะนั้น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Authorization checks whether an authenticated user has permission to access a particular resource. Successful login does not grant access to every folder.",
+        "th": "Authentication ผ่าน แต่ Authorization ไม่ให้สิทธิ์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Accounting records the access attempt but does not decide permissions.",
+          "text_th": "Accounting บันทึกความพยายามเข้าถึง แต่ไม่ได้ตัดสินสิทธิ์"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Avoidance would stop the risk-generating activity rather than insure it.",
-            "text_th": "การหลีกเลี่ยงคือการหยุดกิจกรรมที่สร้างความเสี่ยง ไม่ใช่การทำประกัน"
-          },
-          {
-            "letter": "C",
-            "text_en": "Acceptance means retaining the risk; purchasing insurance transfers part of the financial exposure.",
-            "text_th": "การยอมรับคือการรับความเสี่ยงไว้ แต่การทำประกันถ่ายโอนความเสียหายทางการเงินบางส่วน"
-          },
-          {
-            "letter": "D",
-            "text_en": "Insurance does not eliminate the underlying threat or every possible loss.",
-            "text_th": "การทำประกันไม่ได้กำจัดภัยคุกคามต้นเหตุหรือความสูญเสียทุกอย่าง"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1103,
-      "dom": 1,
-      "question": "A company stops offering a risky online service entirely. Which risk response is used?",
-      "options": [
-        "Mitigate",
-        "Transfer",
-        "Avoid",
-        "Accept"
-      ],
-      "correct_idx": 2,
-      "explanation": "Avoidance stops the activity that creates the risk. Ending the risky service is an example of this response.\n- A: Mitigation reduces risk while the activity continues; the service is stopped here.\n- B: Transfer shifts a defined exposure to another party rather than ending the activity.\n- D: Acceptance retains the activity and its risk rather than discontinuing it.",
-      "short_explanation_en": "Avoidance stops the activity that creates the risk. Ending the risky service is an example of this response.",
-      "question_th": "บริษัทยุติการให้บริการออนไลน์ที่มีความเสี่ยงทั้งหมด ใช้การตอบสนองความเสี่ยงแบบใด?",
-      "options_th": [
-        "ลดความเสี่ยง (Mitigate)",
-        "ถ่ายโอน (Transfer)",
-        "หลีกเลี่ยง (Avoid)",
-        "ยอมรับ (Accept)"
-      ],
-      "explanation_th": "ยุติกิจกรรมที่สร้างความเสี่ยงคือ Avoidance\n- A: การลดความเสี่ยงใช้มาตรการขณะยังดำเนินกิจกรรม แต่โจทย์ยุติบริการแล้ว\n- B: การถ่ายโอนส่งต่อความเสี่ยงบางส่วนให้อีกฝ่าย ไม่ใช่หยุดกิจกรรม\n- D: การยอมรับยังคงกิจกรรมและรับความเสี่ยงไว้ ไม่ใช่เลิกทำกิจกรรมนั้น",
-      "explanation_detail": {
-        "correct": {
-          "en": "Avoidance stops the activity that creates the risk. Ending the risky service is an example of this response.",
-          "th": "ยุติกิจกรรมที่สร้างความเสี่ยงคือ Avoidance"
+        {
+          "letter": "B",
+          "text_en": "Authentication has already succeeded in the scenario.",
+          "text_th": "Authentication สำเร็จไปแล้วตามที่โจทย์ระบุ"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Mitigation reduces risk while the activity continues; the service is stopped here.",
-            "text_th": "การลดความเสี่ยงใช้มาตรการขณะยังดำเนินกิจกรรม แต่โจทย์ยุติบริการแล้ว"
-          },
-          {
-            "letter": "B",
-            "text_en": "Transfer shifts a defined exposure to another party rather than ending the activity.",
-            "text_th": "การถ่ายโอนส่งต่อความเสี่ยงบางส่วนให้อีกฝ่าย ไม่ใช่หยุดกิจกรรม"
-          },
-          {
-            "letter": "D",
-            "text_en": "Acceptance retains the activity and its risk rather than discontinuing it.",
-            "text_th": "การยอมรับยังคงกิจกรรมและรับความเสี่ยงไว้ ไม่ใช่เลิกทำกิจกรรมนั้น"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1104,
-      "dom": 1,
-      "question": "Management knowingly proceeds with a low-risk activity without new controls. Which response is this?",
-      "options": [
-        "Accept",
-        "Transfer",
-        "Avoid",
-        "Mitigate"
-      ],
-      "correct_idx": 0,
-      "explanation": "Risk acceptance is an informed decision by the authorized decision-maker to retain a risk without adding further treatment at that time.\n- B: No insurer or other party is taking on the exposure in this scenario.\n- C: Avoidance would discontinue the activity, but management continues it.\n- D: Mitigation would introduce measures to reduce risk, which the scenario does not describe.",
-      "short_explanation_en": "Risk acceptance is an informed decision by the authorized decision-maker to retain a risk without adding further treatment at that time.",
-      "question_th": "ฝ่ายบริหารรับทราบความเสี่ยงแล้วและดำเนินกิจกรรมที่มีความเสี่ยงต่ำต่อไปโดยไม่เพิ่มมาตรการควบคุม นี่คือการตอบสนองแบบใด?",
-      "options_th": [
-        "ยอมรับ (Accept)",
-        "ถ่ายโอน (Transfer)",
-        "หลีกเลี่ยง (Avoid)",
-        "ลดความเสี่ยง (Mitigate)"
-      ],
-      "explanation_th": "รับความเสี่ยงโดยผู้มีอำนาจตัดสินใจคือ Acceptance\n- B: โจทย์ไม่ได้ระบุว่ามีบริษัทประกันหรือบุคคลอื่นรับความเสี่ยงไป\n- C: การหลีกเลี่ยงต้องยุติกิจกรรม แต่ฝ่ายบริหารยังดำเนินต่อ\n- D: การลดความเสี่ยงต้องมีมาตรการลดความเสี่ยง ซึ่งโจทย์ไม่ได้ระบุว่ามีการเพิ่มมาตรการ",
-      "explanation_detail": {
-        "correct": {
-          "en": "Risk acceptance is an informed decision by the authorized decision-maker to retain a risk without adding further treatment at that time.",
-          "th": "รับความเสี่ยงโดยผู้มีอำนาจตัดสินใจคือ Acceptance"
+        {
+          "letter": "D",
+          "text_en": "Auditing reviews evidence and compliance rather than making the immediate access-control decision.",
+          "text_th": "Auditing ตรวจสอบหลักฐานและการปฏิบัติตามข้อกำหนด ไม่ใช่ตัดสินสิทธิ์การเข้าถึงในขณะนั้น"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1094,
+    "dom": 1,
+    "question": "A server records who accessed a database and when. Which AAA function is this?",
+    "options": [
+      "Accounting",
+      "Authorization",
+      "Authentication",
+      "Provisioning"
+    ],
+    "correct_idx": 0,
+    "explanation": "Accounting records activity, such as the identity associated with database access and its timestamp, to support later review.\n- B: Authorization determines what access is permitted rather than recording completed activity.\n- C: Authentication verifies identity rather than recording the access history.\n- D: Provisioning creates or configures accounts and access rather than logging their use.",
+    "short_explanation_en": "Accounting records activity, such as the identity associated with database access and its timestamp, to support later review.",
+    "question_th": "เซิร์ฟเวอร์บันทึกว่าใครเข้าถึงฐานข้อมูลและเข้าถึงเมื่อใด นี่คือหน้าที่ใดของ AAA?",
+    "options_th": [
+      "การบันทึกกิจกรรม (Accounting)",
+      "การกำหนดสิทธิ์ (Authorization)",
+      "การพิสูจน์ตัวตน (Authentication)",
+      "การจัดเตรียมบัญชีและสิทธิ์ (Provisioning)"
+    ],
+    "explanation_th": "Accounting บันทึกการกระทำและเหตุการณ์\n- B: Authorization กำหนดว่าการเข้าถึงใดได้รับอนุญาต ไม่ใช่บันทึกกิจกรรมที่เกิดขึ้น\n- C: Authentication ตรวจสอบตัวตน ไม่ใช่บันทึกประวัติการเข้าถึง\n- D: Provisioning สร้างหรือตั้งค่าบัญชีและสิทธิ์ ไม่ใช่บันทึกการใช้งานบัญชี",
+    "explanation_detail": {
+      "correct": {
+        "en": "Accounting records activity, such as the identity associated with database access and its timestamp, to support later review.",
+        "th": "Accounting บันทึกการกระทำและเหตุการณ์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Authorization determines what access is permitted rather than recording completed activity.",
+          "text_th": "Authorization กำหนดว่าการเข้าถึงใดได้รับอนุญาต ไม่ใช่บันทึกกิจกรรมที่เกิดขึ้น"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "No insurer or other party is taking on the exposure in this scenario.",
-            "text_th": "โจทย์ไม่ได้ระบุว่ามีบริษัทประกันหรือบุคคลอื่นรับความเสี่ยงไป"
-          },
-          {
-            "letter": "C",
-            "text_en": "Avoidance would discontinue the activity, but management continues it.",
-            "text_th": "การหลีกเลี่ยงต้องยุติกิจกรรม แต่ฝ่ายบริหารยังดำเนินต่อ"
-          },
-          {
-            "letter": "D",
-            "text_en": "Mitigation would introduce measures to reduce risk, which the scenario does not describe.",
-            "text_th": "การลดความเสี่ยงต้องมีมาตรการลดความเสี่ยง ซึ่งโจทย์ไม่ได้ระบุว่ามีการเพิ่มมาตรการ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1105,
-      "dom": 1,
-      "question": "Installing MFA to reduce account takeover risk is an example of what?",
-      "options": [
-        "Risk avoidance",
-        "Risk mitigation",
-        "Risk transfer",
-        "Risk ignorance"
-      ],
-      "correct_idx": 1,
-      "explanation": "MFA mitigates account takeover risk by adding authentication requirements and reducing the likelihood of compromise; it does not eliminate all attacks.\n- A: Avoidance would stop the activity that creates the risk rather than add authentication controls.\n- C: Transfer shifts exposure to another party; MFA directly reduces exposure.\n- D: Deploying a protective measure is an active treatment, not ignoring the risk.",
-      "short_explanation_en": "MFA mitigates account takeover risk by adding authentication requirements and reducing the likelihood of compromise; it does not eliminate all attacks.",
-      "question_th": "การติดตั้ง MFA เพื่อลดความเสี่ยงที่บัญชีจะถูกยึดเป็นตัวอย่างของอะไร?",
-      "options_th": [
-        "การหลีกเลี่ยงความเสี่ยง",
-        "การลดความเสี่ยง",
-        "การถ่ายโอนความเสี่ยง",
-        "การเพิกเฉยต่อความเสี่ยง"
-      ],
-      "explanation_th": "MFA ลดโอกาสการยึดบัญชี จึงเป็น Mitigation\n- A: การหลีกเลี่ยงต้องหยุดกิจกรรมที่สร้างความเสี่ยง ไม่ใช่เพิ่มมาตรการพิสูจน์ตัวตน\n- C: การถ่ายโอนส่งต่อความเสี่ยงให้อีกฝ่าย แต่ MFA ลดโอกาสเกิดโดยตรง\n- D: การติดตั้งมาตรการป้องกันเป็นการจัดการเชิงรุก ไม่ใช่การเพิกเฉยต่อความเสี่ยง",
-      "explanation_detail": {
-        "correct": {
-          "en": "MFA mitigates account takeover risk by adding authentication requirements and reducing the likelihood of compromise; it does not eliminate all attacks.",
-          "th": "MFA ลดโอกาสการยึดบัญชี จึงเป็น Mitigation"
+        {
+          "letter": "C",
+          "text_en": "Authentication verifies identity rather than recording the access history.",
+          "text_th": "Authentication ตรวจสอบตัวตน ไม่ใช่บันทึกประวัติการเข้าถึง"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Avoidance would stop the activity that creates the risk rather than add authentication controls.",
-            "text_th": "การหลีกเลี่ยงต้องหยุดกิจกรรมที่สร้างความเสี่ยง ไม่ใช่เพิ่มมาตรการพิสูจน์ตัวตน"
-          },
-          {
-            "letter": "C",
-            "text_en": "Transfer shifts exposure to another party; MFA directly reduces exposure.",
-            "text_th": "การถ่ายโอนส่งต่อความเสี่ยงให้อีกฝ่าย แต่ MFA ลดโอกาสเกิดโดยตรง"
-          },
-          {
-            "letter": "D",
-            "text_en": "Deploying a protective measure is an active treatment, not ignoring the risk.",
-            "text_th": "การติดตั้งมาตรการป้องกันเป็นการจัดการเชิงรุก ไม่ใช่การเพิกเฉยต่อความเสี่ยง"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1106,
-      "dom": 1,
-      "question": "What is residual risk?",
-      "options": [
-        "Risk remaining after controls",
-        "Risk before any assessment",
-        "Risk with zero impact",
-        "Risk always transferred to a vendor"
-      ],
-      "correct_idx": 0,
-      "explanation": "Residual risk is the risk remaining after controls or other treatments have been applied.\n- B: Risk before treatment is distinct from the risk remaining after controls.\n- C: Residual risk can still have significant impact; it is not defined as zero-impact risk.\n- D: Residual risk may be retained and is not automatically transferred to a vendor.",
-      "short_explanation_en": "Residual risk is the risk remaining after controls or other treatments have been applied.",
-      "question_th": "ความเสี่ยงคงเหลือ (Residual risk) คืออะไร?",
-      "options_th": [
-        "ความเสี่ยงที่ยังเหลือหลังใช้มาตรการควบคุม",
-        "ความเสี่ยงก่อนการประเมินใด ๆ",
-        "ความเสี่ยงที่ไม่มีผลกระทบ",
-        "ความเสี่ยงที่ถ่ายโอนไปยังผู้ให้บริการเสมอ"
-      ],
-      "explanation_th": "Residual Risk คือความเสี่ยงที่เหลือหลังใช้มาตรการ\n- B: ความเสี่ยงก่อนจัดการแตกต่างจากความเสี่ยงที่ยังเหลือหลังใช้มาตรการ\n- C: ความเสี่ยงคงเหลือยังอาจมีผลกระทบมาก ไม่ได้หมายถึงความเสี่ยงที่ไม่มีผลกระทบ\n- D: องค์กรอาจรับความเสี่ยงคงเหลือไว้เอง ไม่ได้ถ่ายโอนไปยังผู้ให้บริการโดยอัตโนมัติ",
-      "explanation_detail": {
-        "correct": {
-          "en": "Residual risk is the risk remaining after controls or other treatments have been applied.",
-          "th": "Residual Risk คือความเสี่ยงที่เหลือหลังใช้มาตรการ"
+        {
+          "letter": "D",
+          "text_en": "Provisioning creates or configures accounts and access rather than logging their use.",
+          "text_th": "Provisioning สร้างหรือตั้งค่าบัญชีและสิทธิ์ ไม่ใช่บันทึกการใช้งานบัญชี"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1095,
+    "dom": 1,
+    "question": "Which example is an authentication factor of something you are?",
+    "options": [
+      "Password",
+      "Security token",
+      "Fingerprint",
+      "PIN"
+    ],
+    "correct_idx": 2,
+    "explanation": "A fingerprint is a biometric characteristic and is categorized as something you are.\n- A: A password is something you know.\n- B: A security token is something you have.\n- D: A PIN is something you know.",
+    "short_explanation_en": "A fingerprint is a biometric characteristic and is categorized as something you are.",
+    "question_th": "ข้อใดเป็นตัวอย่างปัจจัยพิสูจน์ตัวตนประเภทสิ่งที่คุณเป็น (Something you are)?",
+    "options_th": [
+      "รหัสผ่าน",
+      "โทเคนความปลอดภัย",
+      "ลายนิ้วมือ",
+      "รหัส PIN"
+    ],
+    "explanation_th": "Fingerprint เป็น Biometrics หรือ Something You Are\n- A: รหัสผ่านเป็นสิ่งที่คุณรู้ (Something you know)\n- B: โทเคนความปลอดภัยเป็นสิ่งที่คุณมี (Something you have)\n- D: รหัส PIN เป็นสิ่งที่คุณรู้ (Something you know)",
+    "explanation_detail": {
+      "correct": {
+        "en": "A fingerprint is a biometric characteristic and is categorized as something you are.",
+        "th": "Fingerprint เป็น Biometrics หรือ Something You Are"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A password is something you know.",
+          "text_th": "รหัสผ่านเป็นสิ่งที่คุณรู้ (Something you know)"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Risk before treatment is distinct from the risk remaining after controls.",
-            "text_th": "ความเสี่ยงก่อนจัดการแตกต่างจากความเสี่ยงที่ยังเหลือหลังใช้มาตรการ"
-          },
-          {
-            "letter": "C",
-            "text_en": "Residual risk can still have significant impact; it is not defined as zero-impact risk.",
-            "text_th": "ความเสี่ยงคงเหลือยังอาจมีผลกระทบมาก ไม่ได้หมายถึงความเสี่ยงที่ไม่มีผลกระทบ"
-          },
-          {
-            "letter": "D",
-            "text_en": "Residual risk may be retained and is not automatically transferred to a vendor.",
-            "text_th": "องค์กรอาจรับความเสี่ยงคงเหลือไว้เอง ไม่ได้ถ่ายโอนไปยังผู้ให้บริการโดยอัตโนมัติ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1107,
-      "dom": 1,
-      "question": "What should an organization identify FIRST when beginning a risk assessment?",
-      "options": [
-        "Relevant assets and context",
-        "A final insurance claim",
-        "The incident press release",
-        "A new logo"
-      ],
-      "correct_idx": 0,
-      "explanation": "Identifying the relevant assets, scope, and context establishes what needs protection before threats, likelihood, and impacts can be meaningfully assessed.\n- B: An insurance claim concerns an incurred loss rather than establishing assessment scope.\n- C: An incident press release communicates an event rather than identifying the assets and context of a risk assessment.\n- D: A logo does not define the scope or protected assets of a security risk assessment.",
-      "short_explanation_en": "Identifying the relevant assets, scope, and context establishes what needs protection before threats, likelihood, and impacts can be meaningfully assessed.",
-      "question_th": "องค์กรควรระบุสิ่งใดเป็นอันดับแรกเมื่อเริ่มประเมินความเสี่ยง?",
-      "options_th": [
-        "สินทรัพย์และบริบทที่เกี่ยวข้อง",
-        "การเรียกร้องค่าสินไหมขั้นสุดท้าย",
-        "ข่าวประชาสัมพันธ์เหตุการณ์",
-        "โลโก้ใหม่"
-      ],
-      "explanation_th": "ต้องเข้าใจบริบทและสินทรัพย์ก่อนประเมินภัยคุกคามและผลกระทบ\n- B: การเรียกร้องค่าสินไหมเกี่ยวกับความสูญเสียที่เกิดขึ้น ไม่ใช่การกำหนดขอบเขตการประเมิน\n- C: ข่าวประชาสัมพันธ์ใช้สื่อสารเหตุการณ์ ไม่ใช่ระบุสินทรัพย์และบริบทในการประเมินความเสี่ยง\n- D: โลโก้ไม่ได้กำหนดขอบเขตหรือสินทรัพย์ที่ต้องปกป้องในการประเมินความเสี่ยงด้านความปลอดภัย",
-      "explanation_detail": {
-        "correct": {
-          "en": "Identifying the relevant assets, scope, and context establishes what needs protection before threats, likelihood, and impacts can be meaningfully assessed.",
-          "th": "ต้องเข้าใจบริบทและสินทรัพย์ก่อนประเมินภัยคุกคามและผลกระทบ"
+        {
+          "letter": "B",
+          "text_en": "A security token is something you have.",
+          "text_th": "โทเคนความปลอดภัยเป็นสิ่งที่คุณมี (Something you have)"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "An insurance claim concerns an incurred loss rather than establishing assessment scope.",
-            "text_th": "การเรียกร้องค่าสินไหมเกี่ยวกับความสูญเสียที่เกิดขึ้น ไม่ใช่การกำหนดขอบเขตการประเมิน"
-          },
-          {
-            "letter": "C",
-            "text_en": "An incident press release communicates an event rather than identifying the assets and context of a risk assessment.",
-            "text_th": "ข่าวประชาสัมพันธ์ใช้สื่อสารเหตุการณ์ ไม่ใช่ระบุสินทรัพย์และบริบทในการประเมินความเสี่ยง"
-          },
-          {
-            "letter": "D",
-            "text_en": "A logo does not define the scope or protected assets of a security risk assessment.",
-            "text_th": "โลโก้ไม่ได้กำหนดขอบเขตหรือสินทรัพย์ที่ต้องปกป้องในการประเมินความเสี่ยงด้านความปลอดภัย"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1108,
-      "dom": 1,
-      "question": "Which action BEST demonstrates ongoing risk management?",
-      "options": [
-        "Reviewing risks as conditions change",
-        "Assessing risk only once",
-        "Assuming controls never fail",
-        "Ignoring newly discovered threats"
-      ],
-      "correct_idx": 0,
-      "explanation": "Ongoing risk management monitors and reviews risks as assets, threats, controls, and operating conditions change.\n- B: A one-time assessment becomes outdated as conditions change.\n- C: Controls can fail or lose effectiveness, so assuming they never fail prevents meaningful review.\n- D: Newly discovered threats can change exposure and should inform reassessment.",
-      "short_explanation_en": "Ongoing risk management monitors and reviews risks as assets, threats, controls, and operating conditions change.",
-      "question_th": "การดำเนินการใดแสดงถึงการบริหารความเสี่ยงอย่างต่อเนื่องได้ดีที่สุด?",
-      "options_th": [
-        "ทบทวนความเสี่ยงเมื่อสภาวะเปลี่ยนแปลง",
-        "ประเมินความเสี่ยงเพียงครั้งเดียว",
-        "สมมติว่ามาตรการควบคุมไม่มีวันล้มเหลว",
-        "เพิกเฉยต่อภัยคุกคามที่ค้นพบใหม่"
-      ],
-      "explanation_th": "Risk Lifecycle ต้องติดตามและทบทวนอย่างต่อเนื่อง\n- B: การประเมินเพียงครั้งเดียวอาจล้าสมัยเมื่อสภาวะเปลี่ยนไป\n- C: มาตรการอาจล้มเหลวหรือมีประสิทธิผลลดลง การสมมติว่าไม่มีวันล้มเหลวทำให้ขาดการทบทวนที่เหมาะสม\n- D: ภัยคุกคามใหม่อาจเปลี่ยนระดับความเสี่ยง จึงควรนำมาพิจารณาประเมินใหม่",
-      "explanation_detail": {
-        "correct": {
-          "en": "Ongoing risk management monitors and reviews risks as assets, threats, controls, and operating conditions change.",
-          "th": "Risk Lifecycle ต้องติดตามและทบทวนอย่างต่อเนื่อง"
+        {
+          "letter": "D",
+          "text_en": "A PIN is something you know.",
+          "text_th": "รหัส PIN เป็นสิ่งที่คุณรู้ (Something you know)"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1096,
+    "dom": 1,
+    "question": "Which pair represents two DIFFERENT authentication factor categories?",
+    "options": [
+      "Password and PIN",
+      "Fingerprint and face scan",
+      "Smart card and password",
+      "Two passwords"
+    ],
+    "correct_idx": 2,
+    "explanation": "A smart card is something you have, while a password is something you know. They belong to different authentication factor categories.\n- A: A password and PIN are both knowledge factors.\n- B: A fingerprint and face scan are both biometric factors.\n- D: Two passwords remain in the same knowledge-factor category.",
+    "short_explanation_en": "A smart card is something you have, while a password is something you know. They belong to different authentication factor categories.",
+    "question_th": "คู่ใดเป็นปัจจัยพิสูจน์ตัวตนจากสองประเภทที่แตกต่างกัน?",
+    "options_th": [
+      "รหัสผ่านกับรหัส PIN",
+      "ลายนิ้วมือกับการสแกนใบหน้า",
+      "สมาร์ตการ์ดกับรหัสผ่าน",
+      "รหัสผ่านสองชุด"
+    ],
+    "explanation_th": "Smart card = Have; Password = Know\n- A: รหัสผ่านกับ PIN เป็นปัจจัยประเภทสิ่งที่รู้เหมือนกัน\n- B: ลายนิ้วมือกับการสแกนใบหน้าเป็นปัจจัยชีวมิติเหมือนกัน\n- D: รหัสผ่านสองชุดยังคงเป็นปัจจัยประเภทสิ่งที่รู้ประเภทเดียว",
+    "explanation_detail": {
+      "correct": {
+        "en": "A smart card is something you have, while a password is something you know. They belong to different authentication factor categories.",
+        "th": "Smart card = Have; Password = Know"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A password and PIN are both knowledge factors.",
+          "text_th": "รหัสผ่านกับ PIN เป็นปัจจัยประเภทสิ่งที่รู้เหมือนกัน"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A one-time assessment becomes outdated as conditions change.",
-            "text_th": "การประเมินเพียงครั้งเดียวอาจล้าสมัยเมื่อสภาวะเปลี่ยนไป"
-          },
-          {
-            "letter": "C",
-            "text_en": "Controls can fail or lose effectiveness, so assuming they never fail prevents meaningful review.",
-            "text_th": "มาตรการอาจล้มเหลวหรือมีประสิทธิผลลดลง การสมมติว่าไม่มีวันล้มเหลวทำให้ขาดการทบทวนที่เหมาะสม"
-          },
-          {
-            "letter": "D",
-            "text_en": "Newly discovered threats can change exposure and should inform reassessment.",
-            "text_th": "ภัยคุกคามใหม่อาจเปลี่ยนระดับความเสี่ยง จึงควรนำมาพิจารณาประเมินใหม่"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1109,
-      "dom": 1,
-      "question": "A firewall blocks unauthorized connections. What is its PRIMARY control function?",
-      "options": [
-        "Detective",
-        "Preventive",
-        "Recovery",
-        "Compensating"
-      ],
-      "correct_idx": 1,
-      "explanation": "A firewall that blocks unauthorized connections acts primarily as a preventive control because it stops disallowed traffic before access occurs.\n- A: Detection identifies or alerts on activity; the stated action is blocking it.\n- C: Recovery restores service after disruption rather than blocking connections.\n- D: A compensating control substitutes for another required control; no such substitution is described.",
-      "short_explanation_en": "A firewall that blocks unauthorized connections acts primarily as a preventive control because it stops disallowed traffic before access occurs.",
-      "question_th": "ไฟร์วอลล์บล็อกการเชื่อมต่อที่ไม่ได้รับอนุญาต หน้าที่หลักของมาตรการนี้คือข้อใด?",
-      "options_th": [
-        "ตรวจจับ (Detective)",
-        "ป้องกัน (Preventive)",
-        "กู้คืน (Recovery)",
-        "ชดเชย (Compensating)"
-      ],
-      "explanation_th": "Firewall ที่บล็อกก่อนเข้าเป็น Preventive\n- A: การตรวจจับระบุหรือแจ้งเตือนกิจกรรม แต่การกระทำในโจทย์คือการบล็อก\n- C: การกู้คืนฟื้นบริการหลังหยุดชะงัก ไม่ใช่บล็อกการเชื่อมต่อ\n- D: มาตรการชดเชยใช้ทดแทนมาตรการหลักที่ใช้ไม่ได้ แต่โจทย์ไม่ได้ระบุการทดแทน",
-      "explanation_detail": {
-        "correct": {
-          "en": "A firewall that blocks unauthorized connections acts primarily as a preventive control because it stops disallowed traffic before access occurs.",
-          "th": "Firewall ที่บล็อกก่อนเข้าเป็น Preventive"
+        {
+          "letter": "B",
+          "text_en": "A fingerprint and face scan are both biometric factors.",
+          "text_th": "ลายนิ้วมือกับการสแกนใบหน้าเป็นปัจจัยชีวมิติเหมือนกัน"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Detection identifies or alerts on activity; the stated action is blocking it.",
-            "text_th": "การตรวจจับระบุหรือแจ้งเตือนกิจกรรม แต่การกระทำในโจทย์คือการบล็อก"
-          },
-          {
-            "letter": "C",
-            "text_en": "Recovery restores service after disruption rather than blocking connections.",
-            "text_th": "การกู้คืนฟื้นบริการหลังหยุดชะงัก ไม่ใช่บล็อกการเชื่อมต่อ"
-          },
-          {
-            "letter": "D",
-            "text_en": "A compensating control substitutes for another required control; no such substitution is described.",
-            "text_th": "มาตรการชดเชยใช้ทดแทนมาตรการหลักที่ใช้ไม่ได้ แต่โจทย์ไม่ได้ระบุการทดแทน"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1110,
-      "dom": 1,
-      "question": "An intrusion detection system alerts staff about suspicious traffic. Which function is PRIMARY?",
-      "options": [
-        "Detective",
-        "Corrective",
-        "Recovery",
-        "Deterrent"
-      ],
-      "correct_idx": 0,
-      "explanation": "An intrusion detection system primarily detects suspicious activity and alerts staff so it can be investigated.\n- B: A corrective control remedies a problem; an alert alone does not correct it.\n- C: A recovery control restores operations after disruption rather than issuing an alert.\n- D: A deterrent discourages an attempted action; this system is described as detecting traffic.",
-      "short_explanation_en": "An intrusion detection system primarily detects suspicious activity and alerts staff so it can be investigated.",
-      "question_th": "ระบบตรวจจับการบุกรุกแจ้งเตือนเจ้าหน้าที่เกี่ยวกับทราฟฟิกที่น่าสงสัย หน้าที่หลักคือข้อใด?",
-      "options_th": [
-        "ตรวจจับ (Detective)",
-        "แก้ไข (Corrective)",
-        "กู้คืน (Recovery)",
-        "ยับยั้ง (Deterrent)"
-      ],
-      "explanation_th": "IDS เน้นตรวจจับและแจ้งเตือน\n- B: มาตรการแก้ไขทำให้ปัญหาดีขึ้น แต่การแจ้งเตือนเพียงอย่างเดียวยังไม่ได้แก้ปัญหา\n- C: มาตรการกู้คืนฟื้นการดำเนินงานหลังหยุดชะงัก ไม่ใช่แจ้งเตือน\n- D: มาตรการยับยั้งทำให้ไม่อยากลงมือ แต่โจทย์อธิบายระบบที่ตรวจจับทราฟฟิก",
-      "explanation_detail": {
-        "correct": {
-          "en": "An intrusion detection system primarily detects suspicious activity and alerts staff so it can be investigated.",
-          "th": "IDS เน้นตรวจจับและแจ้งเตือน"
+        {
+          "letter": "D",
+          "text_en": "Two passwords remain in the same knowledge-factor category.",
+          "text_th": "รหัสผ่านสองชุดยังคงเป็นปัจจัยประเภทสิ่งที่รู้ประเภทเดียว"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1097,
+    "dom": 1,
+    "question": "Which protocol is commonly used to provide centralized AAA for network access?",
+    "options": [
+      "DNS",
+      "RADIUS",
+      "SMTP",
+      "ARP"
+    ],
+    "correct_idx": 1,
+    "explanation": "RADIUS commonly provides centralized authentication, authorization, and accounting for network access.\n- A: DNS resolves domain names to related records, not centralized AAA.\n- C: SMTP transfers email rather than providing network-access AAA.\n- D: ARP resolves local IPv4 addresses to link-layer addresses rather than providing AAA.",
+    "short_explanation_en": "RADIUS commonly provides centralized authentication, authorization, and accounting for network access.",
+    "question_th": "โพรโทคอลใดใช้กันทั่วไปเพื่อให้บริการ AAA แบบรวมศูนย์สำหรับการเข้าถึงเครือข่าย?",
+    "options_th": [
+      "DNS",
+      "RADIUS",
+      "SMTP",
+      "ARP"
+    ],
+    "explanation_th": "RADIUS รองรับ Authentication Authorization และ Accounting\n- A: DNS ใช้ค้นหาระเบียนที่เกี่ยวข้องกับชื่อโดเมน ไม่ใช่บริการ AAA แบบรวมศูนย์\n- C: SMTP ใช้ส่งอีเมล ไม่ใช่บริการ AAA สำหรับการเข้าถึงเครือข่าย\n- D: ARP ใช้หาแอดเดรสระดับลิงก์จาก IPv4 ในเครือข่ายท้องถิ่น ไม่ใช่บริการ AAA",
+    "explanation_detail": {
+      "correct": {
+        "en": "RADIUS commonly provides centralized authentication, authorization, and accounting for network access.",
+        "th": "RADIUS รองรับ Authentication Authorization และ Accounting"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "DNS resolves domain names to related records, not centralized AAA.",
+          "text_th": "DNS ใช้ค้นหาระเบียนที่เกี่ยวข้องกับชื่อโดเมน ไม่ใช่บริการ AAA แบบรวมศูนย์"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A corrective control remedies a problem; an alert alone does not correct it.",
-            "text_th": "มาตรการแก้ไขทำให้ปัญหาดีขึ้น แต่การแจ้งเตือนเพียงอย่างเดียวยังไม่ได้แก้ปัญหา"
-          },
-          {
-            "letter": "C",
-            "text_en": "A recovery control restores operations after disruption rather than issuing an alert.",
-            "text_th": "มาตรการกู้คืนฟื้นการดำเนินงานหลังหยุดชะงัก ไม่ใช่แจ้งเตือน"
-          },
-          {
-            "letter": "D",
-            "text_en": "A deterrent discourages an attempted action; this system is described as detecting traffic.",
-            "text_th": "มาตรการยับยั้งทำให้ไม่อยากลงมือ แต่โจทย์อธิบายระบบที่ตรวจจับทราฟฟิก"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1111,
-      "dom": 1,
-      "question": "A warning sign says a secure area is monitored. Which function does the sign MOST directly serve?",
-      "options": [
-        "Recovery",
-        "Deterrent",
-        "Corrective",
-        "Accounting"
-      ],
-      "correct_idx": 1,
-      "explanation": "A monitoring warning sign deters misconduct by making people aware that their actions may be observed.\n- A: A sign does not restore systems or data after an incident.\n- C: A warning sign does not repair an existing security problem.\n- D: The sign itself does not record identities or activities, even if monitoring equipment elsewhere does.",
-      "short_explanation_en": "A monitoring warning sign deters misconduct by making people aware that their actions may be observed.",
-      "question_th": "ป้ายเตือนระบุว่ามีการเฝ้าระวังพื้นที่ปลอดภัย ป้ายนี้ทำหน้าที่ใดโดยตรงมากที่สุด?",
-      "options_th": [
-        "กู้คืน (Recovery)",
-        "ยับยั้ง (Deterrent)",
-        "แก้ไข (Corrective)",
-        "บันทึกกิจกรรม (Accounting)"
-      ],
-      "explanation_th": "ป้ายเตือนช่วยยับยั้งการกระทำ\n- A: ป้ายไม่ได้ฟื้นระบบหรือข้อมูลหลังเกิดเหตุการณ์\n- C: ป้ายเตือนไม่ได้แก้ไขปัญหาความปลอดภัยที่เกิดขึ้นแล้ว\n- D: ตัวป้ายไม่ได้บันทึกตัวตนหรือกิจกรรม แม้อุปกรณ์เฝ้าระวังอื่นอาจทำหน้าที่นั้น",
-      "explanation_detail": {
-        "correct": {
-          "en": "A monitoring warning sign deters misconduct by making people aware that their actions may be observed.",
-          "th": "ป้ายเตือนช่วยยับยั้งการกระทำ"
+        {
+          "letter": "C",
+          "text_en": "SMTP transfers email rather than providing network-access AAA.",
+          "text_th": "SMTP ใช้ส่งอีเมล ไม่ใช่บริการ AAA สำหรับการเข้าถึงเครือข่าย"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "A sign does not restore systems or data after an incident.",
-            "text_th": "ป้ายไม่ได้ฟื้นระบบหรือข้อมูลหลังเกิดเหตุการณ์"
-          },
-          {
-            "letter": "C",
-            "text_en": "A warning sign does not repair an existing security problem.",
-            "text_th": "ป้ายเตือนไม่ได้แก้ไขปัญหาความปลอดภัยที่เกิดขึ้นแล้ว"
-          },
-          {
-            "letter": "D",
-            "text_en": "The sign itself does not record identities or activities, even if monitoring equipment elsewhere does.",
-            "text_th": "ตัวป้ายไม่ได้บันทึกตัวตนหรือกิจกรรม แม้อุปกรณ์เฝ้าระวังอื่นอาจทำหน้าที่นั้น"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1112,
-      "dom": 1,
-      "question": "Restoring files from clean backups after an incident is primarily which function?",
-      "options": [
-        "Preventive",
-        "Deterrent",
-        "Recovery",
-        "Directive"
-      ],
-      "correct_idx": 2,
-      "explanation": "Restoring clean backups is a recovery function because it returns data and services to usable operation after an incident.\n- A: Prevention aims to stop an incident before it occurs; this action follows the incident.\n- B: Deterrence discourages an action rather than restoring lost or damaged files.\n- D: Directive controls prescribe required behavior; restoring files performs recovery rather than issuing instructions.",
-      "short_explanation_en": "Restoring clean backups is a recovery function because it returns data and services to usable operation after an incident.",
-      "question_th": "การกู้คืนไฟล์จากข้อมูลสำรองที่สะอาดหลังเกิดเหตุการณ์เป็นหน้าที่ประเภทใดเป็นหลัก?",
-      "options_th": [
-        "ป้องกัน (Preventive)",
-        "ยับยั้ง (Deterrent)",
-        "กู้คืน (Recovery)",
-        "กำหนดแนวทาง (Directive)"
-      ],
-      "explanation_th": "การ Restore ช่วยฟื้นคืนการให้บริการ\n- A: การป้องกันมุ่งหยุดเหตุการณ์ก่อนเกิด แต่การกระทำนี้เกิดหลังเหตุการณ์\n- B: การยับยั้งทำให้ไม่อยากลงมือ ไม่ใช่ฟื้นไฟล์ที่สูญหายหรือเสียหาย\n- D: มาตรการกำหนดแนวทางระบุพฤติกรรมที่ต้องทำ แต่การกู้ไฟล์คือการฟื้นคืนข้อมูล",
-      "explanation_detail": {
-        "correct": {
-          "en": "Restoring clean backups is a recovery function because it returns data and services to usable operation after an incident.",
-          "th": "การ Restore ช่วยฟื้นคืนการให้บริการ"
+        {
+          "letter": "D",
+          "text_en": "ARP resolves local IPv4 addresses to link-layer addresses rather than providing AAA.",
+          "text_th": "ARP ใช้หาแอดเดรสระดับลิงก์จาก IPv4 ในเครือข่ายท้องถิ่น ไม่ใช่บริการ AAA"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1098,
+    "dom": 1,
+    "question": "An employee has verified identity but requests a resource outside assigned permissions. What should the system do?",
+    "options": [
+      "Grant access after login",
+      "Deny unauthorized access",
+      "Disable all logging",
+      "Share administrator credentials"
+    ],
+    "correct_idx": 1,
+    "explanation": "Authentication proves an identity claim but does not grant unrestricted permissions. Authorization must deny access outside the employee's assigned rights.\n- A: Successful login alone does not authorize every requested resource.\n- C: Disabling logging removes useful accountability and does not enforce permissions.\n- D: Sharing administrator credentials bypasses access restrictions and weakens accountability.",
+    "short_explanation_en": "Authentication proves an identity claim but does not grant unrestricted permissions. Authorization must deny access outside the employee's assigned rights.",
+    "question_th": "พนักงานพิสูจน์ตัวตนสำเร็จแล้ว แต่ขอเข้าถึงทรัพยากรที่อยู่นอกสิทธิ์ที่ได้รับ ระบบควรทำอย่างไร?",
+    "options_th": [
+      "อนุญาตการเข้าถึงเมื่อเข้าสู่ระบบแล้ว",
+      "ปฏิเสธการเข้าถึงที่ไม่ได้รับอนุญาต",
+      "ปิดการบันทึกเหตุการณ์ทั้งหมด",
+      "แบ่งปันข้อมูลรับรองของผู้ดูแลระบบ"
+    ],
+    "explanation_th": "พิสูจน์ตัวตนสำเร็จไม่ได้แปลว่ามีสิทธิ์ทุกอย่าง\n- A: การเข้าสู่ระบบสำเร็จเพียงอย่างเดียวไม่ได้ให้สิทธิ์ทุกทรัพยากรที่ร้องขอ\n- C: การปิดบันทึกเหตุการณ์ทำให้สูญเสียหลักฐานที่มีประโยชน์ และไม่ได้บังคับใช้สิทธิ์\n- D: การแบ่งปันข้อมูลรับรองผู้ดูแลระบบข้ามข้อจำกัดการเข้าถึงและทำให้ตรวจสอบผู้กระทำได้ยากขึ้น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Authentication proves an identity claim but does not grant unrestricted permissions. Authorization must deny access outside the employee's assigned rights.",
+        "th": "พิสูจน์ตัวตนสำเร็จไม่ได้แปลว่ามีสิทธิ์ทุกอย่าง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Successful login alone does not authorize every requested resource.",
+          "text_th": "การเข้าสู่ระบบสำเร็จเพียงอย่างเดียวไม่ได้ให้สิทธิ์ทุกทรัพยากรที่ร้องขอ"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Prevention aims to stop an incident before it occurs; this action follows the incident.",
-            "text_th": "การป้องกันมุ่งหยุดเหตุการณ์ก่อนเกิด แต่การกระทำนี้เกิดหลังเหตุการณ์"
-          },
-          {
-            "letter": "B",
-            "text_en": "Deterrence discourages an action rather than restoring lost or damaged files.",
-            "text_th": "การยับยั้งทำให้ไม่อยากลงมือ ไม่ใช่ฟื้นไฟล์ที่สูญหายหรือเสียหาย"
-          },
-          {
-            "letter": "D",
-            "text_en": "Directive controls prescribe required behavior; restoring files performs recovery rather than issuing instructions.",
-            "text_th": "มาตรการกำหนดแนวทางระบุพฤติกรรมที่ต้องทำ แต่การกู้ไฟล์คือการฟื้นคืนข้อมูล"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1113,
-      "dom": 1,
-      "question": "A company requires annual security awareness training. Which control category is this?",
-      "options": [
-        "Physical",
-        "Technical",
-        "Administrative",
-        "Environmental"
-      ],
-      "correct_idx": 2,
-      "explanation": "Security awareness training is an administrative control because it shapes people's knowledge and behavior through an organizational program.\n- A: Physical controls protect facilities or tangible access; training is a people-focused program.\n- B: Using technology to deliver a course does not make its primary control category technical.\n- D: Environmental controls address conditions such as temperature, fire, and humidity rather than staff awareness.",
-      "short_explanation_en": "Security awareness training is an administrative control because it shapes people's knowledge and behavior through an organizational program.",
-      "question_th": "บริษัทกำหนดให้มีการอบรมสร้างความตระหนักด้านความปลอดภัยทุกปี นี่คือมาตรการควบคุมประเภทใด?",
-      "options_th": [
-        "ทางกายภาพ (Physical)",
-        "ทางเทคนิค (Technical)",
-        "ทางการบริหาร (Administrative)",
-        "ด้านสภาพแวดล้อม (Environmental)"
-      ],
-      "explanation_th": "การอบรมเป็นมาตรการด้านการบริหาร\n- A: มาตรการทางกายภาพปกป้องสถานที่หรือการเข้าถึงทางกายภาพ แต่การอบรมมุ่งที่บุคลากร\n- B: แม้ใช้เทคโนโลยีในการสอน ประเภทหลักของมาตรการอบรมก็ไม่ได้กลายเป็นทางเทคนิค\n- D: มาตรการด้านสภาพแวดล้อมดูแลอุณหภูมิ ไฟไหม้ หรือความชื้น ไม่ใช่ความตระหนักของพนักงาน",
-      "explanation_detail": {
-        "correct": {
-          "en": "Security awareness training is an administrative control because it shapes people's knowledge and behavior through an organizational program.",
-          "th": "การอบรมเป็นมาตรการด้านการบริหาร"
+        {
+          "letter": "C",
+          "text_en": "Disabling logging removes useful accountability and does not enforce permissions.",
+          "text_th": "การปิดบันทึกเหตุการณ์ทำให้สูญเสียหลักฐานที่มีประโยชน์ และไม่ได้บังคับใช้สิทธิ์"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Physical controls protect facilities or tangible access; training is a people-focused program.",
-            "text_th": "มาตรการทางกายภาพปกป้องสถานที่หรือการเข้าถึงทางกายภาพ แต่การอบรมมุ่งที่บุคลากร"
-          },
-          {
-            "letter": "B",
-            "text_en": "Using technology to deliver a course does not make its primary control category technical.",
-            "text_th": "แม้ใช้เทคโนโลยีในการสอน ประเภทหลักของมาตรการอบรมก็ไม่ได้กลายเป็นทางเทคนิค"
-          },
-          {
-            "letter": "D",
-            "text_en": "Environmental controls address conditions such as temperature, fire, and humidity rather than staff awareness.",
-            "text_th": "มาตรการด้านสภาพแวดล้อมดูแลอุณหภูมิ ไฟไหม้ หรือความชื้น ไม่ใช่ความตระหนักของพนักงาน"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1114,
-      "dom": 1,
-      "question": "A badge-controlled door to a server room is primarily which control category?",
-      "options": [
-        "Physical",
-        "Administrative",
-        "Cryptographic",
-        "Legal"
-      ],
-      "correct_idx": 0,
-      "explanation": "A badge-controlled door primarily provides physical control over entry to a server room, even though electronic technology may support it.\n- B: Administrative controls include policies and training; this measure directly restricts physical entry.\n- C: A door may use electronic credentials, but its primary described purpose is physical access restriction, not cryptographic protection of information.\n- D: A door is an implemented safeguard rather than a law or legal requirement.",
-      "short_explanation_en": "A badge-controlled door primarily provides physical control over entry to a server room, even though electronic technology may support it.",
-      "question_th": "ประตูห้องเซิร์ฟเวอร์ที่ควบคุมการเปิดด้วยบัตรผ่านจัดเป็นมาตรการควบคุมประเภทใดเป็นหลัก?",
-      "options_th": [
-        "ทางกายภาพ (Physical)",
-        "ทางการบริหาร (Administrative)",
-        "ทางการเข้ารหัสลับ (Cryptographic)",
-        "ทางกฎหมาย (Legal)"
-      ],
-      "explanation_th": "ประตูและระบบควบคุมทางเข้าเป็น Physical Control ในการจำแนกตามสภาพกายภาพ\n- B: มาตรการทางการบริหารรวมถึงนโยบายและการอบรม แต่มาตรการนี้จำกัดการเข้าออกจริง\n- C: ประตูอาจใช้ข้อมูลรับรองอิเล็กทรอนิกส์ แต่จุดประสงค์หลักคือจำกัดการเข้าทางกายภาพ ไม่ใช่ปกป้องข้อมูลด้วยการเข้ารหัส\n- D: ประตูเป็นมาตรการป้องกันที่ติดตั้งใช้งาน ไม่ใช่กฎหมายหรือข้อกำหนดทางกฎหมาย",
-      "explanation_detail": {
-        "correct": {
-          "en": "A badge-controlled door primarily provides physical control over entry to a server room, even though electronic technology may support it.",
-          "th": "ประตูและระบบควบคุมทางเข้าเป็น Physical Control ในการจำแนกตามสภาพกายภาพ"
+        {
+          "letter": "D",
+          "text_en": "Sharing administrator credentials bypasses access restrictions and weakens accountability.",
+          "text_th": "การแบ่งปันข้อมูลรับรองผู้ดูแลระบบข้ามข้อจำกัดการเข้าถึงและทำให้ตรวจสอบผู้กระทำได้ยากขึ้น"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1099,
+    "dom": 1,
+    "question": "What is a threat in risk terminology?",
+    "options": [
+      "A potential cause of harm",
+      "A guaranteed financial loss",
+      "A security control",
+      "A completed backup"
+    ],
+    "correct_idx": 0,
+    "explanation": "A threat is a potential cause of harm; its presence does not mean a loss is certain.\n- B: A threat represents potential harm, not a guaranteed financial loss.\n- C: A security control reduces or manages risk rather than defining a threat.\n- D: A completed backup is a recovery resource, not a definition of a threat.",
+    "short_explanation_en": "A threat is a potential cause of harm; its presence does not mean a loss is certain.",
+    "question_th": "ในศัพท์ด้านความเสี่ยง ภัยคุกคาม (Threat) คืออะไร?",
+    "options_th": [
+      "สิ่งที่อาจก่อให้เกิดความเสียหาย",
+      "ความสูญเสียทางการเงินที่เกิดขึ้นแน่นอน",
+      "มาตรการควบคุมความปลอดภัย",
+      "ข้อมูลสำรองที่สร้างเสร็จแล้ว"
+    ],
+    "explanation_th": "Threat คือสิ่งที่อาจก่อความเสียหาย\n- B: ภัยคุกคามหมายถึงความเสียหายที่อาจเกิดขึ้น ไม่ใช่ความสูญเสียทางการเงินที่แน่นอน\n- C: มาตรการควบคุมช่วยลดหรือจัดการความเสี่ยง ไม่ใช่ความหมายของภัยคุกคาม\n- D: ข้อมูลสำรองที่สร้างเสร็จเป็นทรัพยากรสำหรับกู้คืน ไม่ใช่คำจำกัดความของภัยคุกคาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "A threat is a potential cause of harm; its presence does not mean a loss is certain.",
+        "th": "Threat คือสิ่งที่อาจก่อความเสียหาย"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A threat represents potential harm, not a guaranteed financial loss.",
+          "text_th": "ภัยคุกคามหมายถึงความเสียหายที่อาจเกิดขึ้น ไม่ใช่ความสูญเสียทางการเงินที่แน่นอน"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Administrative controls include policies and training; this measure directly restricts physical entry.",
-            "text_th": "มาตรการทางการบริหารรวมถึงนโยบายและการอบรม แต่มาตรการนี้จำกัดการเข้าออกจริง"
-          },
-          {
-            "letter": "C",
-            "text_en": "A door may use electronic credentials, but its primary described purpose is physical access restriction, not cryptographic protection of information.",
-            "text_th": "ประตูอาจใช้ข้อมูลรับรองอิเล็กทรอนิกส์ แต่จุดประสงค์หลักคือจำกัดการเข้าทางกายภาพ ไม่ใช่ปกป้องข้อมูลด้วยการเข้ารหัส"
-          },
-          {
-            "letter": "D",
-            "text_en": "A door is an implemented safeguard rather than a law or legal requirement.",
-            "text_th": "ประตูเป็นมาตรการป้องกันที่ติดตั้งใช้งาน ไม่ใช่กฎหมายหรือข้อกำหนดทางกฎหมาย"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1115,
-      "dom": 1,
-      "question": "When a required primary control cannot be implemented, an alternative control is introduced to reduce the same risk. What is it?",
-      "options": [
-        "Compensating",
-        "Detective",
-        "Recovery",
-        "Deterrent"
-      ],
-      "correct_idx": 0,
-      "explanation": "A compensating control is an alternative safeguard used to address the same risk when a required primary control cannot be implemented. Its adequacy must be assessed and approved where required.\n- B: Detection describes identifying events, not the reason a substitute control is introduced.\n- C: Recovery describes restoring operations, not replacing an unavailable primary control.\n- D: Deterrence describes discouraging behavior, not the substitute role specified here.",
-      "short_explanation_en": "A compensating control is an alternative safeguard used to address the same risk when a required primary control cannot be implemented. Its adequacy must be assessed and approved where required.",
-      "question_th": "เมื่อไม่สามารถใช้มาตรการหลักที่กำหนดได้ จึงนำมาตรการทางเลือกมาใช้ลดความเสี่ยงเดียวกัน มาตรการนี้เรียกว่าอะไร?",
-      "options_th": [
-        "มาตรการชดเชย (Compensating)",
-        "มาตรการตรวจจับ (Detective)",
-        "มาตรการกู้คืน (Recovery)",
-        "มาตรการยับยั้ง (Deterrent)"
-      ],
-      "explanation_th": "Compensating Control ใช้ชดเชยข้อจำกัดของมาตรการหลัก\n- B: การตรวจจับอธิบายการระบุเหตุการณ์ ไม่ใช่เหตุผลที่ใช้มาตรการทดแทน\n- C: การกู้คืนอธิบายการฟื้นการดำเนินงาน ไม่ใช่บทบาททดแทนมาตรการหลักที่ใช้ไม่ได้\n- D: การยับยั้งอธิบายการทำให้ไม่อยากลงมือ ไม่ใช่บทบาทการทดแทนที่โจทย์ระบุ",
-      "explanation_detail": {
-        "correct": {
-          "en": "A compensating control is an alternative safeguard used to address the same risk when a required primary control cannot be implemented. Its adequacy must be assessed and approved where required.",
-          "th": "Compensating Control ใช้ชดเชยข้อจำกัดของมาตรการหลัก"
+        {
+          "letter": "C",
+          "text_en": "A security control reduces or manages risk rather than defining a threat.",
+          "text_th": "มาตรการควบคุมช่วยลดหรือจัดการความเสี่ยง ไม่ใช่ความหมายของภัยคุกคาม"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Detection describes identifying events, not the reason a substitute control is introduced.",
-            "text_th": "การตรวจจับอธิบายการระบุเหตุการณ์ ไม่ใช่เหตุผลที่ใช้มาตรการทดแทน"
-          },
-          {
-            "letter": "C",
-            "text_en": "Recovery describes restoring operations, not replacing an unavailable primary control.",
-            "text_th": "การกู้คืนอธิบายการฟื้นการดำเนินงาน ไม่ใช่บทบาททดแทนมาตรการหลักที่ใช้ไม่ได้"
-          },
-          {
-            "letter": "D",
-            "text_en": "Deterrence describes discouraging behavior, not the substitute role specified here.",
-            "text_th": "การยับยั้งอธิบายการทำให้ไม่อยากลงมือ ไม่ใช่บทบาทการทดแทนที่โจทย์ระบุ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1116,
-      "dom": 1,
-      "question": "Which document states management’s high-level security expectations?",
-      "options": [
-        "Policy",
-        "Packet capture",
-        "Event log",
-        "Backup image"
-      ],
-      "correct_idx": 0,
-      "explanation": "A policy states management's high-level expectations and direction for organizational security.\n- B: A packet capture records network traffic rather than management direction.\n- C: An event log records events rather than setting organizational expectations.\n- D: A backup image preserves a copy for recovery rather than defining security policy.",
-      "short_explanation_en": "A policy states management's high-level expectations and direction for organizational security.",
-      "question_th": "เอกสารใดระบุความคาดหวังด้านความปลอดภัยระดับสูงของฝ่ายบริหาร?",
-      "options_th": [
-        "นโยบาย (Policy)",
-        "ข้อมูลแพ็กเก็ตที่จับได้ (Packet capture)",
-        "บันทึกเหตุการณ์ (Event log)",
-        "อิมเมจสำรองข้อมูล (Backup image)"
-      ],
-      "explanation_th": "Policy กำหนดทิศทางและข้อกำหนดระดับองค์กร\n- B: Packet capture บันทึกทราฟฟิกเครือข่าย ไม่ใช่ทิศทางที่ฝ่ายบริหารกำหนด\n- C: Event log บันทึกเหตุการณ์ ไม่ใช่กำหนดความคาดหวังขององค์กร\n- D: Backup image เก็บสำเนาสำหรับกู้คืน ไม่ใช่กำหนดนโยบายความปลอดภัย",
-      "explanation_detail": {
-        "correct": {
-          "en": "A policy states management's high-level expectations and direction for organizational security.",
-          "th": "Policy กำหนดทิศทางและข้อกำหนดระดับองค์กร"
+        {
+          "letter": "D",
+          "text_en": "A completed backup is a recovery resource, not a definition of a threat.",
+          "text_th": "ข้อมูลสำรองที่สร้างเสร็จเป็นทรัพยากรสำหรับกู้คืน ไม่ใช่คำจำกัดความของภัยคุกคาม"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1100,
+    "dom": 1,
+    "question": "An unpatched software flaw is BEST described as what?",
+    "options": [
+      "Threat actor",
+      "Vulnerability",
+      "Safeguard",
+      "Asset owner"
+    ],
+    "correct_idx": 1,
+    "explanation": "A vulnerability is a weakness that could be exploited. An unpatched software flaw is such a weakness.\n- A: A threat actor is an entity that may cause harm, not the software flaw itself.\n- C: A safeguard protects against risk; an unpatched flaw creates exposure.\n- D: An asset owner is responsible for an asset rather than being a technical weakness.",
+    "short_explanation_en": "A vulnerability is a weakness that could be exploited. An unpatched software flaw is such a weakness.",
+    "question_th": "ข้อบกพร่องของซอฟต์แวร์ที่ยังไม่ได้ติดตั้งแพตช์จัดเป็นสิ่งใดได้เหมาะสมที่สุด?",
+    "options_th": [
+      "ผู้ก่อภัยคุกคาม (Threat actor)",
+      "ช่องโหว่ (Vulnerability)",
+      "มาตรการป้องกัน (Safeguard)",
+      "เจ้าของสินทรัพย์ (Asset owner)"
+    ],
+    "explanation_th": "Vulnerability คือจุดอ่อนที่อาจถูกใช้โจมตี\n- A: Threat actor เป็นบุคคลหรือหน่วยงานที่อาจก่อความเสียหาย ไม่ใช่ข้อบกพร่องของซอฟต์แวร์\n- C: Safeguard ช่วยป้องกันความเสี่ยง แต่ข้อบกพร่องที่ยังไม่แก้ไขทำให้เกิดจุดอ่อน\n- D: Asset owner เป็นผู้รับผิดชอบสินทรัพย์ ไม่ใช่จุดอ่อนทางเทคนิค",
+    "explanation_detail": {
+      "correct": {
+        "en": "A vulnerability is a weakness that could be exploited. An unpatched software flaw is such a weakness.",
+        "th": "Vulnerability คือจุดอ่อนที่อาจถูกใช้โจมตี"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A threat actor is an entity that may cause harm, not the software flaw itself.",
+          "text_th": "Threat actor เป็นบุคคลหรือหน่วยงานที่อาจก่อความเสียหาย ไม่ใช่ข้อบกพร่องของซอฟต์แวร์"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A packet capture records network traffic rather than management direction.",
-            "text_th": "Packet capture บันทึกทราฟฟิกเครือข่าย ไม่ใช่ทิศทางที่ฝ่ายบริหารกำหนด"
-          },
-          {
-            "letter": "C",
-            "text_en": "An event log records events rather than setting organizational expectations.",
-            "text_th": "Event log บันทึกเหตุการณ์ ไม่ใช่กำหนดความคาดหวังขององค์กร"
-          },
-          {
-            "letter": "D",
-            "text_en": "A backup image preserves a copy for recovery rather than defining security policy.",
-            "text_th": "Backup image เก็บสำเนาสำหรับกู้คืน ไม่ใช่กำหนดนโยบายความปลอดภัย"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1117,
-      "dom": 1,
-      "question": "Which document provides step-by-step instructions for resetting user passwords?",
-      "options": [
-        "Law",
-        "Procedure",
-        "Framework",
-        "Risk appetite"
-      ],
-      "correct_idx": 1,
-      "explanation": "A procedure describes the specific steps to perform a task, such as verifying a user and resetting their password.\n- A: A law creates legal obligations rather than documenting an organization's detailed reset workflow.\n- C: A framework organizes practices at a broader level rather than providing the specific reset steps.\n- D: Risk appetite expresses how much risk an organization is willing to pursue or retain, not task instructions.",
-      "short_explanation_en": "A procedure describes the specific steps to perform a task, such as verifying a user and resetting their password.",
-      "question_th": "เอกสารใดให้คำแนะนำทีละขั้นตอนสำหรับการรีเซ็ตรหัสผ่านผู้ใช้?",
-      "options_th": [
-        "กฎหมาย (Law)",
-        "ขั้นตอนปฏิบัติ (Procedure)",
-        "กรอบแนวทาง (Framework)",
-        "ระดับความเสี่ยงที่ยอมรับได้ (Risk appetite)"
-      ],
-      "explanation_th": "Procedure ระบุขั้นตอนปฏิบัติ\n- A: กฎหมายสร้างหน้าที่ตามกฎหมาย ไม่ใช่บันทึกลำดับขั้นรีเซ็ตรหัสผ่านเฉพาะองค์กร\n- C: Framework จัดโครงสร้างแนวปฏิบัติในภาพรวม ไม่ได้ให้ขั้นตอนรีเซ็ตรหัสผ่านเฉพาะงาน\n- D: Risk appetite แสดงระดับความเสี่ยงที่องค์กรเต็มใจรับ ไม่ใช่คำแนะนำการปฏิบัติงาน",
-      "explanation_detail": {
-        "correct": {
-          "en": "A procedure describes the specific steps to perform a task, such as verifying a user and resetting their password.",
-          "th": "Procedure ระบุขั้นตอนปฏิบัติ"
+        {
+          "letter": "C",
+          "text_en": "A safeguard protects against risk; an unpatched flaw creates exposure.",
+          "text_th": "Safeguard ช่วยป้องกันความเสี่ยง แต่ข้อบกพร่องที่ยังไม่แก้ไขทำให้เกิดจุดอ่อน"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "A law creates legal obligations rather than documenting an organization's detailed reset workflow.",
-            "text_th": "กฎหมายสร้างหน้าที่ตามกฎหมาย ไม่ใช่บันทึกลำดับขั้นรีเซ็ตรหัสผ่านเฉพาะองค์กร"
-          },
-          {
-            "letter": "C",
-            "text_en": "A framework organizes practices at a broader level rather than providing the specific reset steps.",
-            "text_th": "Framework จัดโครงสร้างแนวปฏิบัติในภาพรวม ไม่ได้ให้ขั้นตอนรีเซ็ตรหัสผ่านเฉพาะงาน"
-          },
-          {
-            "letter": "D",
-            "text_en": "Risk appetite expresses how much risk an organization is willing to pursue or retain, not task instructions.",
-            "text_th": "Risk appetite แสดงระดับความเสี่ยงที่องค์กรเต็มใจรับ ไม่ใช่คำแนะนำการปฏิบัติงาน"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1118,
-      "dom": 1,
-      "question": "A mandatory organization-wide password length requirement is BEST described as a what?",
-      "options": [
-        "Standard",
-        "Incident",
-        "Threat",
-        "Audit trail"
-      ],
-      "correct_idx": 0,
-      "explanation": "A standard defines specific mandatory requirements, such as an organization-wide password length requirement, supporting the broader policy.\n- B: An incident is a security event requiring attention, not a documented mandatory setting.\n- C: A threat is a potential cause of harm, not an organizational requirement.\n- D: An audit trail records activity rather than prescribing password requirements.",
-      "short_explanation_en": "A standard defines specific mandatory requirements, such as an organization-wide password length requirement, supporting the broader policy.",
-      "question_th": "ข้อกำหนดความยาวรหัสผ่านที่บังคับใช้ทั่วทั้งองค์กรจัดเป็นสิ่งใดได้เหมาะสมที่สุด?",
-      "options_th": [
-        "มาตรฐาน (Standard)",
-        "เหตุการณ์ความปลอดภัย (Incident)",
-        "ภัยคุกคาม (Threat)",
-        "ร่องรอยการตรวจสอบ (Audit trail)"
-      ],
-      "explanation_th": "Standard กำหนดข้อกำหนดเฉพาะที่ต้องปฏิบัติ\n- B: Incident เป็นเหตุการณ์ด้านความปลอดภัยที่ต้องจัดการ ไม่ใช่ค่าที่กำหนดให้ต้องใช้\n- C: Threat เป็นสิ่งที่อาจก่อความเสียหาย ไม่ใช่ข้อกำหนดขององค์กร\n- D: Audit trail บันทึกกิจกรรม ไม่ใช่กำหนดข้อบังคับเรื่องรหัสผ่าน",
-      "explanation_detail": {
-        "correct": {
-          "en": "A standard defines specific mandatory requirements, such as an organization-wide password length requirement, supporting the broader policy.",
-          "th": "Standard กำหนดข้อกำหนดเฉพาะที่ต้องปฏิบัติ"
+        {
+          "letter": "D",
+          "text_en": "An asset owner is responsible for an asset rather than being a technical weakness.",
+          "text_th": "Asset owner เป็นผู้รับผิดชอบสินทรัพย์ ไม่ใช่จุดอ่อนทางเทคนิค"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1101,
+    "dom": 1,
+    "question": "Which formula is a common conceptual way to express risk?",
+    "options": [
+      "Threat likelihood × impact",
+      "Password length × users",
+      "Backups ÷ devices",
+      "Revenue + bandwidth"
+    ],
+    "correct_idx": 0,
+    "explanation": "Risk is commonly expressed conceptually as likelihood multiplied by impact. Actual risk assessments may use qualitative or quantitative methods.\n- B: Password length multiplied by users does not express likelihood and impact.\n- C: Backups divided by devices does not represent the likelihood and consequence of harm.\n- D: Adding revenue and bandwidth combines unrelated quantities rather than measuring risk.",
+    "short_explanation_en": "Risk is commonly expressed conceptually as likelihood multiplied by impact. Actual risk assessments may use qualitative or quantitative methods.",
+    "question_th": "สูตรใดเป็นวิธีแสดงความเสี่ยงในเชิงแนวคิดที่ใช้กันทั่วไป?",
+    "options_th": [
+      "โอกาสเกิดภัยคุกคาม × ผลกระทบ",
+      "ความยาวรหัสผ่าน × จำนวนผู้ใช้",
+      "จำนวนข้อมูลสำรอง ÷ จำนวนอุปกรณ์",
+      "รายได้ + แบนด์วิดท์"
+    ],
+    "explanation_th": "ความเสี่ยงมักประเมินจากโอกาสเกิดและผลกระทบ\n- B: ความยาวรหัสผ่านคูณจำนวนผู้ใช้ไม่ได้แสดงโอกาสเกิดและผลกระทบ\n- C: จำนวนข้อมูลสำรองหารจำนวนอุปกรณ์ไม่ได้แสดงโอกาสและผลที่ตามมาของความเสียหาย\n- D: รายได้บวกแบนด์วิดท์เป็นการรวมปริมาณที่ไม่สัมพันธ์กัน ไม่ใช่การวัดความเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Risk is commonly expressed conceptually as likelihood multiplied by impact. Actual risk assessments may use qualitative or quantitative methods.",
+        "th": "ความเสี่ยงมักประเมินจากโอกาสเกิดและผลกระทบ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Password length multiplied by users does not express likelihood and impact.",
+          "text_th": "ความยาวรหัสผ่านคูณจำนวนผู้ใช้ไม่ได้แสดงโอกาสเกิดและผลกระทบ"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "An incident is a security event requiring attention, not a documented mandatory setting.",
-            "text_th": "Incident เป็นเหตุการณ์ด้านความปลอดภัยที่ต้องจัดการ ไม่ใช่ค่าที่กำหนดให้ต้องใช้"
-          },
-          {
-            "letter": "C",
-            "text_en": "A threat is a potential cause of harm, not an organizational requirement.",
-            "text_th": "Threat เป็นสิ่งที่อาจก่อความเสียหาย ไม่ใช่ข้อกำหนดขององค์กร"
-          },
-          {
-            "letter": "D",
-            "text_en": "An audit trail records activity rather than prescribing password requirements.",
-            "text_th": "Audit trail บันทึกกิจกรรม ไม่ใช่กำหนดข้อบังคับเรื่องรหัสผ่าน"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1119,
-      "dom": 1,
-      "question": "Which is MOST likely to be legally enforceable by a government?",
-      "options": [
-        "Regulation",
-        "Team checklist",
-        "Optional guideline",
-        "Personal preference"
-      ],
-      "correct_idx": 0,
-      "explanation": "A government regulation can impose legally enforceable obligations within its applicable jurisdiction and scope.\n- B: A team checklist is an internal working aid, not inherently a government-enforceable rule.\n- C: An optional guideline provides advice and is not inherently a binding government requirement.\n- D: Personal preference does not itself create a legal obligation.",
-      "short_explanation_en": "A government regulation can impose legally enforceable obligations within its applicable jurisdiction and scope.",
-      "question_th": "ข้อใดมีแนวโน้มมากที่สุดที่จะมีผลบังคับใช้ทางกฎหมายโดยรัฐบาล?",
-      "options_th": [
-        "กฎระเบียบ (Regulation)",
-        "รายการตรวจสอบของทีม",
-        "แนวทางแนะนำที่เลือกใช้ได้",
-        "ความชอบส่วนบุคคล"
-      ],
-      "explanation_th": "Regulation มีผลบังคับตามกฎหมายในเขตอำนาจที่เกี่ยวข้อง\n- B: รายการตรวจสอบของทีมเป็นเครื่องมือทำงานภายใน ไม่ได้เป็นข้อบังคับของรัฐโดยตัวมันเอง\n- C: แนวทางที่เลือกใช้ได้เป็นคำแนะนำ ไม่ได้เป็นข้อกำหนดของรัฐที่มีผลผูกพันโดยตัวมันเอง\n- D: ความชอบส่วนบุคคลไม่ได้สร้างหน้าที่ตามกฎหมายด้วยตัวมันเอง",
-      "explanation_detail": {
-        "correct": {
-          "en": "A government regulation can impose legally enforceable obligations within its applicable jurisdiction and scope.",
-          "th": "Regulation มีผลบังคับตามกฎหมายในเขตอำนาจที่เกี่ยวข้อง"
+        {
+          "letter": "C",
+          "text_en": "Backups divided by devices does not represent the likelihood and consequence of harm.",
+          "text_th": "จำนวนข้อมูลสำรองหารจำนวนอุปกรณ์ไม่ได้แสดงโอกาสและผลที่ตามมาของความเสียหาย"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A team checklist is an internal working aid, not inherently a government-enforceable rule.",
-            "text_th": "รายการตรวจสอบของทีมเป็นเครื่องมือทำงานภายใน ไม่ได้เป็นข้อบังคับของรัฐโดยตัวมันเอง"
-          },
-          {
-            "letter": "C",
-            "text_en": "An optional guideline provides advice and is not inherently a binding government requirement.",
-            "text_th": "แนวทางที่เลือกใช้ได้เป็นคำแนะนำ ไม่ได้เป็นข้อกำหนดของรัฐที่มีผลผูกพันโดยตัวมันเอง"
-          },
-          {
-            "letter": "D",
-            "text_en": "Personal preference does not itself create a legal obligation.",
-            "text_th": "ความชอบส่วนบุคคลไม่ได้สร้างหน้าที่ตามกฎหมายด้วยตัวมันเอง"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1120,
-      "dom": 1,
-      "question": "Which BEST describes a guideline?",
-      "options": [
-        "Recommended approach allowing discretion",
-        "A criminal statute",
-        "A mandatory technical setting in all cases",
-        "A completed incident ticket"
-      ],
-      "correct_idx": 0,
-      "explanation": "A guideline recommends an approach and generally allows discretion in how it is applied, within any mandatory constraints.\n- B: A criminal statute is a law rather than discretionary guidance.\n- C: A setting mandatory in every case is a requirement or standard, not a discretionary guideline.\n- D: A completed incident ticket is an operational record rather than recommended guidance.",
-      "short_explanation_en": "A guideline recommends an approach and generally allows discretion in how it is applied, within any mandatory constraints.",
-      "question_th": "ข้อใดอธิบายแนวทางแนะนำ (Guideline) ได้ดีที่สุด?",
-      "options_th": [
-        "วิธีที่แนะนำซึ่งเปิดให้ใช้ดุลยพินิจได้",
-        "บทบัญญัติกฎหมายอาญา",
-        "ค่าทางเทคนิคที่ต้องบังคับใช้ในทุกกรณี",
-        "ใบงานเหตุการณ์ที่ดำเนินการเสร็จแล้ว"
-      ],
-      "explanation_th": "Guideline เป็นแนวทางแนะนำและมักยืดหยุ่น\n- B: บทบัญญัติกฎหมายอาญาเป็นกฎหมาย ไม่ใช่คำแนะนำที่ใช้ดุลยพินิจได้\n- C: ค่าที่ต้องใช้ทุกกรณีเป็นข้อกำหนดหรือมาตรฐาน ไม่ใช่แนวทางที่ยืดหยุ่น\n- D: ใบงานเหตุการณ์ที่เสร็จแล้วเป็นบันทึกการทำงาน ไม่ใช่คำแนะนำแนวปฏิบัติ",
-      "explanation_detail": {
-        "correct": {
-          "en": "A guideline recommends an approach and generally allows discretion in how it is applied, within any mandatory constraints.",
-          "th": "Guideline เป็นแนวทางแนะนำและมักยืดหยุ่น"
+        {
+          "letter": "D",
+          "text_en": "Adding revenue and bandwidth combines unrelated quantities rather than measuring risk.",
+          "text_th": "รายได้บวกแบนด์วิดท์เป็นการรวมปริมาณที่ไม่สัมพันธ์กัน ไม่ใช่การวัดความเสี่ยง"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1102,
+    "dom": 1,
+    "question": "A company purchases cyber insurance to cover part of a possible loss. Which risk response is this?",
+    "options": [
+      "Avoid",
+      "Transfer",
+      "Accept",
+      "Eliminate"
+    ],
+    "correct_idx": 1,
+    "explanation": "Cyber insurance transfers a defined portion of financial risk to an insurer. The organization retains responsibilities and any risks outside the policy's coverage.\n- A: Avoidance would stop the risk-generating activity rather than insure it.\n- C: Acceptance means retaining the risk; purchasing insurance transfers part of the financial exposure.\n- D: Insurance does not eliminate the underlying threat or every possible loss.",
+    "short_explanation_en": "Cyber insurance transfers a defined portion of financial risk to an insurer. The organization retains responsibilities and any risks outside the policy's coverage.",
+    "question_th": "บริษัทซื้อประกันภัยไซเบอร์เพื่อคุ้มครองความสูญเสียที่อาจเกิดขึ้นบางส่วน นี่คือการตอบสนองความเสี่ยงแบบใด?",
+    "options_th": [
+      "หลีกเลี่ยง (Avoid)",
+      "ถ่ายโอน (Transfer)",
+      "ยอมรับ (Accept)",
+      "กำจัด (Eliminate)"
+    ],
+    "explanation_th": "Insurance เป็น Risk Transfer บางส่วน โดยความรับผิดชอบยังอยู่กับองค์กร\n- A: การหลีกเลี่ยงคือการหยุดกิจกรรมที่สร้างความเสี่ยง ไม่ใช่การทำประกัน\n- C: การยอมรับคือการรับความเสี่ยงไว้ แต่การทำประกันถ่ายโอนความเสียหายทางการเงินบางส่วน\n- D: การทำประกันไม่ได้กำจัดภัยคุกคามต้นเหตุหรือความสูญเสียทุกอย่าง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Cyber insurance transfers a defined portion of financial risk to an insurer. The organization retains responsibilities and any risks outside the policy's coverage.",
+        "th": "Insurance เป็น Risk Transfer บางส่วน โดยความรับผิดชอบยังอยู่กับองค์กร"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Avoidance would stop the risk-generating activity rather than insure it.",
+          "text_th": "การหลีกเลี่ยงคือการหยุดกิจกรรมที่สร้างความเสี่ยง ไม่ใช่การทำประกัน"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A criminal statute is a law rather than discretionary guidance.",
-            "text_th": "บทบัญญัติกฎหมายอาญาเป็นกฎหมาย ไม่ใช่คำแนะนำที่ใช้ดุลยพินิจได้"
-          },
-          {
-            "letter": "C",
-            "text_en": "A setting mandatory in every case is a requirement or standard, not a discretionary guideline.",
-            "text_th": "ค่าที่ต้องใช้ทุกกรณีเป็นข้อกำหนดหรือมาตรฐาน ไม่ใช่แนวทางที่ยืดหยุ่น"
-          },
-          {
-            "letter": "D",
-            "text_en": "A completed incident ticket is an operational record rather than recommended guidance.",
-            "text_th": "ใบงานเหตุการณ์ที่เสร็จแล้วเป็นบันทึกการทำงาน ไม่ใช่คำแนะนำแนวปฏิบัติ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1121,
-      "dom": 1,
-      "question": "What is a security framework primarily used for?",
-      "options": [
-        "Structuring and organizing security practices",
-        "Replacing all laws",
-        "Guaranteeing zero breaches",
-        "Eliminating the need for management"
-      ],
-      "correct_idx": 0,
-      "explanation": "A security framework structures and organizes security practices to help an organization plan, assess, and improve its program.\n- B: A framework does not replace applicable laws.\n- C: Following a framework cannot guarantee that no breach will occur.\n- D: Management still needs to set direction, allocate resources, and oversee risk.",
-      "short_explanation_en": "A security framework structures and organizes security practices to help an organization plan, assess, and improve its program.",
-      "question_th": "กรอบแนวทางด้านความปลอดภัย (Security framework) มีจุดประสงค์หลักเพื่ออะไร?",
-      "options_th": [
-        "จัดโครงสร้างและระเบียบของแนวปฏิบัติด้านความปลอดภัย",
-        "ใช้แทนกฎหมายทั้งหมด",
-        "รับประกันว่าจะไม่มีการละเมิดความปลอดภัย",
-        "ทำให้ไม่จำเป็นต้องมีฝ่ายบริหาร"
-      ],
-      "explanation_th": "Framework เป็นโครงสร้างช่วยจัดการและพัฒนาแนวปฏิบัติ\n- B: Framework ไม่ได้ใช้แทนกฎหมายที่เกี่ยวข้อง\n- C: การทำตาม Framework ไม่อาจรับประกันว่าจะไม่มีการละเมิดความปลอดภัยเกิดขึ้น\n- D: ฝ่ายบริหารยังต้องกำหนดทิศทาง จัดสรรทรัพยากร และกำกับดูแลความเสี่ยง",
-      "explanation_detail": {
-        "correct": {
-          "en": "A security framework structures and organizes security practices to help an organization plan, assess, and improve its program.",
-          "th": "Framework เป็นโครงสร้างช่วยจัดการและพัฒนาแนวปฏิบัติ"
+        {
+          "letter": "C",
+          "text_en": "Acceptance means retaining the risk; purchasing insurance transfers part of the financial exposure.",
+          "text_th": "การยอมรับคือการรับความเสี่ยงไว้ แต่การทำประกันถ่ายโอนความเสียหายทางการเงินบางส่วน"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A framework does not replace applicable laws.",
-            "text_th": "Framework ไม่ได้ใช้แทนกฎหมายที่เกี่ยวข้อง"
-          },
-          {
-            "letter": "C",
-            "text_en": "Following a framework cannot guarantee that no breach will occur.",
-            "text_th": "การทำตาม Framework ไม่อาจรับประกันว่าจะไม่มีการละเมิดความปลอดภัยเกิดขึ้น"
-          },
-          {
-            "letter": "D",
-            "text_en": "Management still needs to set direction, allocate resources, and oversee risk.",
-            "text_th": "ฝ่ายบริหารยังต้องกำหนดทิศทาง จัดสรรทรัพยากร และกำกับดูแลความเสี่ยง"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1122,
-      "dom": 1,
-      "question": "Who is ultimately accountable for establishing organizational security direction?",
-      "options": [
-        "Organizational leadership/governance",
-        "Only the help desk",
-        "Only external auditors",
-        "Every visitor equally"
-      ],
-      "correct_idx": 0,
-      "explanation": "Organizational leadership and governance are ultimately accountable for establishing security direction, even when implementation duties are delegated.\n- B: The help desk performs operational support but does not alone own organizational security direction.\n- C: External auditors assess evidence and controls; they do not replace leadership's accountability.\n- D: Visitors must follow applicable rules but do not share leadership's responsibility for setting direction.",
-      "short_explanation_en": "Organizational leadership and governance are ultimately accountable for establishing security direction, even when implementation duties are delegated.",
-      "question_th": "ใครเป็นผู้รับผิดชอบสูงสุดในการกำหนดทิศทางความปลอดภัยขององค์กร?",
-      "options_th": [
-        "ผู้นำองค์กรหรือฝ่ายกำกับดูแล",
-        "ฝ่ายช่วยเหลือผู้ใช้เท่านั้น",
-        "ผู้ตรวจสอบภายนอกเท่านั้น",
-        "ผู้มาเยือนทุกคนอย่างเท่าเทียมกัน"
-      ],
-      "explanation_th": "ผู้บริหารและธรรมาภิบาลองค์กรรับผิดชอบทิศทางและการกำกับดูแล\n- B: ฝ่ายช่วยเหลือผู้ใช้ทำงานสนับสนุน แต่ไม่ได้รับผิดชอบทิศทางความปลอดภัยขององค์กรเพียงฝ่ายเดียว\n- C: ผู้ตรวจสอบภายนอกประเมินหลักฐานและมาตรการ ไม่ได้รับผิดชอบแทนผู้นำองค์กร\n- D: ผู้มาเยือนต้องทำตามกฎที่เกี่ยวข้อง แต่ไม่ได้มีความรับผิดชอบในการกำหนดทิศทางเทียบเท่าผู้นำ",
-      "explanation_detail": {
-        "correct": {
-          "en": "Organizational leadership and governance are ultimately accountable for establishing security direction, even when implementation duties are delegated.",
-          "th": "ผู้บริหารและธรรมาภิบาลองค์กรรับผิดชอบทิศทางและการกำกับดูแล"
+        {
+          "letter": "D",
+          "text_en": "Insurance does not eliminate the underlying threat or every possible loss.",
+          "text_th": "การทำประกันไม่ได้กำจัดภัยคุกคามต้นเหตุหรือความสูญเสียทุกอย่าง"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1103,
+    "dom": 1,
+    "question": "A company stops offering a risky online service entirely. Which risk response is used?",
+    "options": [
+      "Mitigate",
+      "Transfer",
+      "Avoid",
+      "Accept"
+    ],
+    "correct_idx": 2,
+    "explanation": "Avoidance stops the activity that creates the risk. Ending the risky service is an example of this response.\n- A: Mitigation reduces risk while the activity continues; the service is stopped here.\n- B: Transfer shifts a defined exposure to another party rather than ending the activity.\n- D: Acceptance retains the activity and its risk rather than discontinuing it.",
+    "short_explanation_en": "Avoidance stops the activity that creates the risk. Ending the risky service is an example of this response.",
+    "question_th": "บริษัทยุติการให้บริการออนไลน์ที่มีความเสี่ยงทั้งหมด ใช้การตอบสนองความเสี่ยงแบบใด?",
+    "options_th": [
+      "ลดความเสี่ยง (Mitigate)",
+      "ถ่ายโอน (Transfer)",
+      "หลีกเลี่ยง (Avoid)",
+      "ยอมรับ (Accept)"
+    ],
+    "explanation_th": "ยุติกิจกรรมที่สร้างความเสี่ยงคือ Avoidance\n- A: การลดความเสี่ยงใช้มาตรการขณะยังดำเนินกิจกรรม แต่โจทย์ยุติบริการแล้ว\n- B: การถ่ายโอนส่งต่อความเสี่ยงบางส่วนให้อีกฝ่าย ไม่ใช่หยุดกิจกรรม\n- D: การยอมรับยังคงกิจกรรมและรับความเสี่ยงไว้ ไม่ใช่เลิกทำกิจกรรมนั้น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Avoidance stops the activity that creates the risk. Ending the risky service is an example of this response.",
+        "th": "ยุติกิจกรรมที่สร้างความเสี่ยงคือ Avoidance"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Mitigation reduces risk while the activity continues; the service is stopped here.",
+          "text_th": "การลดความเสี่ยงใช้มาตรการขณะยังดำเนินกิจกรรม แต่โจทย์ยุติบริการแล้ว"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "The help desk performs operational support but does not alone own organizational security direction.",
-            "text_th": "ฝ่ายช่วยเหลือผู้ใช้ทำงานสนับสนุน แต่ไม่ได้รับผิดชอบทิศทางความปลอดภัยขององค์กรเพียงฝ่ายเดียว"
-          },
-          {
-            "letter": "C",
-            "text_en": "External auditors assess evidence and controls; they do not replace leadership's accountability.",
-            "text_th": "ผู้ตรวจสอบภายนอกประเมินหลักฐานและมาตรการ ไม่ได้รับผิดชอบแทนผู้นำองค์กร"
-          },
-          {
-            "letter": "D",
-            "text_en": "Visitors must follow applicable rules but do not share leadership's responsibility for setting direction.",
-            "text_th": "ผู้มาเยือนต้องทำตามกฎที่เกี่ยวข้อง แต่ไม่ได้มีความรับผิดชอบในการกำหนดทิศทางเทียบเท่าผู้นำ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1123,
-      "dom": 1,
-      "question": "Which sequence BEST reflects the relationship between governance documents?",
-      "options": [
-        "Policy sets direction; standards specify requirements; procedures detail steps",
-        "Procedures create laws; logs create policies",
-        "Guidelines replace all regulations",
-        "A framework automatically overrides legislation"
-      ],
-      "correct_idx": 0,
-      "explanation": "Policy sets direction, standards define specific mandatory requirements, and procedures explain the steps for carrying out work.\n- B: Organizational procedures do not enact laws, and logs do not themselves establish policy.\n- C: Guidelines cannot replace applicable regulations.\n- D: Adopting a framework does not automatically override legislation.",
-      "short_explanation_en": "Policy sets direction, standards define specific mandatory requirements, and procedures explain the steps for carrying out work.",
-      "question_th": "ลำดับใดสะท้อนความสัมพันธ์ระหว่างเอกสารกำกับดูแลได้ดีที่สุด?",
-      "options_th": [
-        "นโยบายกำหนดทิศทาง มาตรฐานระบุข้อกำหนด และขั้นตอนปฏิบัติระบุลำดับการทำงาน",
-        "ขั้นตอนปฏิบัติสร้างกฎหมาย และบันทึกเหตุการณ์สร้างนโยบาย",
-        "แนวทางแนะนำใช้แทนกฎระเบียบทั้งหมด",
-        "กรอบแนวทางมีอำนาจเหนือกฎหมายโดยอัตโนมัติ"
-      ],
-      "explanation_th": "Policy บอกสิ่งที่ต้องทำ Standards กำหนดข้อบังคับเฉพาะ Procedures บอกวิธีทำ\n- B: ขั้นตอนปฏิบัติขององค์กรไม่ได้ตรากฎหมาย และบันทึกเหตุการณ์ไม่ได้กำหนดนโยบายด้วยตัวมันเอง\n- C: แนวทางแนะนำไม่สามารถใช้แทนกฎระเบียบที่เกี่ยวข้องได้\n- D: การใช้ Framework ไม่ได้ทำให้มีอำนาจเหนือกฎหมายโดยอัตโนมัติ",
-      "explanation_detail": {
-        "correct": {
-          "en": "Policy sets direction, standards define specific mandatory requirements, and procedures explain the steps for carrying out work.",
-          "th": "Policy บอกสิ่งที่ต้องทำ Standards กำหนดข้อบังคับเฉพาะ Procedures บอกวิธีทำ"
+        {
+          "letter": "B",
+          "text_en": "Transfer shifts a defined exposure to another party rather than ending the activity.",
+          "text_th": "การถ่ายโอนส่งต่อความเสี่ยงบางส่วนให้อีกฝ่าย ไม่ใช่หยุดกิจกรรม"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Organizational procedures do not enact laws, and logs do not themselves establish policy.",
-            "text_th": "ขั้นตอนปฏิบัติขององค์กรไม่ได้ตรากฎหมาย และบันทึกเหตุการณ์ไม่ได้กำหนดนโยบายด้วยตัวมันเอง"
-          },
-          {
-            "letter": "C",
-            "text_en": "Guidelines cannot replace applicable regulations.",
-            "text_th": "แนวทางแนะนำไม่สามารถใช้แทนกฎระเบียบที่เกี่ยวข้องได้"
-          },
-          {
-            "letter": "D",
-            "text_en": "Adopting a framework does not automatically override legislation.",
-            "text_th": "การใช้ Framework ไม่ได้ทำให้มีอำนาจเหนือกฎหมายโดยอัตโนมัติ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1124,
-      "dom": 1,
-      "question": "Which ISC2 ethics canon has the HIGHEST priority in the published order?",
-      "options": [
-        "Advance and protect the profession",
-        "Protect society, the common good, necessary public trust and confidence, and the infrastructure",
-        "Provide diligent and competent service to principals",
-        "Act honorably, honestly, justly, responsibly, and legally"
-      ],
-      "correct_idx": 1,
-      "explanation": "The first ISC2 ethics canon prioritizes protecting society, the common good, necessary public trust and confidence, and the infrastructure. Real cases also require attention to facts, applicable law, and proper reporting.\n- A: Advancing and protecting the profession is the fourth canon.\n- C: Diligent and competent service to principals is the third canon.\n- D: Acting honorably, honestly, justly, responsibly, and legally is the second canon.",
-      "short_explanation_en": "The first ISC2 ethics canon prioritizes protecting society, the common good, necessary public trust and confidence, and the infrastructure. Real cases also require attention to facts, applicable law, and proper reporting.",
-      "question_th": "หลักจรรยาบรรณ ISC2 ข้อใดมีลำดับความสำคัญสูงสุดตามลำดับที่เผยแพร่?",
-      "options_th": [
-        "ส่งเสริมและปกป้องวิชาชีพ",
-        "ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและความเชื่อมั่นของสาธารณชนที่จำเป็น รวมถึงโครงสร้างพื้นฐาน",
-        "ให้บริการแก่ผู้ว่าจ้างและผู้รับบริการด้วยความรอบคอบและความสามารถ",
-        "ประพฤติอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย"
-      ],
-      "explanation_th": "Canon 1 ให้ความสำคัญกับสังคม ประโยชน์ส่วนรวม ความไว้วางใจ และโครงสร้างพื้นฐาน\n- A: การส่งเสริมและปกป้องวิชาชีพเป็นหลักข้อที่สี่\n- C: การให้บริการอย่างรอบคอบและมีความสามารถแก่ผู้ว่าจ้างหรือผู้รับบริการเป็นหลักข้อที่สาม\n- D: การประพฤติอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมายเป็นหลักข้อที่สอง",
-      "explanation_detail": {
-        "correct": {
-          "en": "The first ISC2 ethics canon prioritizes protecting society, the common good, necessary public trust and confidence, and the infrastructure. Real cases also require attention to facts, applicable law, and proper reporting.",
-          "th": "Canon 1 ให้ความสำคัญกับสังคม ประโยชน์ส่วนรวม ความไว้วางใจ และโครงสร้างพื้นฐาน"
+        {
+          "letter": "D",
+          "text_en": "Acceptance retains the activity and its risk rather than discontinuing it.",
+          "text_th": "การยอมรับยังคงกิจกรรมและรับความเสี่ยงไว้ ไม่ใช่เลิกทำกิจกรรมนั้น"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1104,
+    "dom": 1,
+    "question": "Management knowingly proceeds with a low-risk activity without new controls. Which response is this?",
+    "options": [
+      "Accept",
+      "Transfer",
+      "Avoid",
+      "Mitigate"
+    ],
+    "correct_idx": 0,
+    "explanation": "Risk acceptance is an informed decision by the authorized decision-maker to retain a risk without adding further treatment at that time.\n- B: No insurer or other party is taking on the exposure in this scenario.\n- C: Avoidance would discontinue the activity, but management continues it.\n- D: Mitigation would introduce measures to reduce risk, which the scenario does not describe.",
+    "short_explanation_en": "Risk acceptance is an informed decision by the authorized decision-maker to retain a risk without adding further treatment at that time.",
+    "question_th": "ฝ่ายบริหารรับทราบความเสี่ยงแล้วและดำเนินกิจกรรมที่มีความเสี่ยงต่ำต่อไปโดยไม่เพิ่มมาตรการควบคุม นี่คือการตอบสนองแบบใด?",
+    "options_th": [
+      "ยอมรับ (Accept)",
+      "ถ่ายโอน (Transfer)",
+      "หลีกเลี่ยง (Avoid)",
+      "ลดความเสี่ยง (Mitigate)"
+    ],
+    "explanation_th": "รับความเสี่ยงโดยผู้มีอำนาจตัดสินใจคือ Acceptance\n- B: โจทย์ไม่ได้ระบุว่ามีบริษัทประกันหรือบุคคลอื่นรับความเสี่ยงไป\n- C: การหลีกเลี่ยงต้องยุติกิจกรรม แต่ฝ่ายบริหารยังดำเนินต่อ\n- D: การลดความเสี่ยงต้องมีมาตรการลดความเสี่ยง ซึ่งโจทย์ไม่ได้ระบุว่ามีการเพิ่มมาตรการ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Risk acceptance is an informed decision by the authorized decision-maker to retain a risk without adding further treatment at that time.",
+        "th": "รับความเสี่ยงโดยผู้มีอำนาจตัดสินใจคือ Acceptance"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "No insurer or other party is taking on the exposure in this scenario.",
+          "text_th": "โจทย์ไม่ได้ระบุว่ามีบริษัทประกันหรือบุคคลอื่นรับความเสี่ยงไป"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Advancing and protecting the profession is the fourth canon.",
-            "text_th": "การส่งเสริมและปกป้องวิชาชีพเป็นหลักข้อที่สี่"
-          },
-          {
-            "letter": "C",
-            "text_en": "Diligent and competent service to principals is the third canon.",
-            "text_th": "การให้บริการอย่างรอบคอบและมีความสามารถแก่ผู้ว่าจ้างหรือผู้รับบริการเป็นหลักข้อที่สาม"
-          },
-          {
-            "letter": "D",
-            "text_en": "Acting honorably, honestly, justly, responsibly, and legally is the second canon.",
-            "text_th": "การประพฤติอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมายเป็นหลักข้อที่สอง"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1125,
-      "dom": 1,
-      "question": "A professional discovers a serious risk to public safety. Which ethical consideration should take precedence?",
-      "options": [
-        "Protecting public safety and trust",
-        "Avoiding any inconvenience to management",
-        "Protecting personal reputation first",
-        "Concealing the issue permanently"
-      ],
-      "correct_idx": 0,
-      "explanation": "Protecting public safety and trust follows the first ISC2 ethics canon's emphasis on society and the common good. Response should use appropriate lawful channels.\n- B: Management convenience does not take precedence over a serious public safety risk.\n- C: Personal reputation does not override the duty to protect the public.\n- D: Permanent concealment leaves the public exposed and prevents appropriate action.",
-      "short_explanation_en": "Protecting public safety and trust follows the first ISC2 ethics canon's emphasis on society and the common good. Response should use appropriate lawful channels.",
-      "question_th": "ผู้ประกอบวิชาชีพพบความเสี่ยงร้ายแรงต่อความปลอดภัยของประชาชน ควรให้ความสำคัญกับข้อพิจารณาทางจริยธรรมใดก่อน?",
-      "options_th": [
-        "ปกป้องความปลอดภัยและความไว้วางใจของสาธารณชน",
-        "หลีกเลี่ยงความไม่สะดวกทุกอย่างที่จะเกิดแก่ฝ่ายบริหาร",
-        "ปกป้องชื่อเสียงส่วนตัวก่อน",
-        "ปกปิดปัญหาไว้อย่างถาวร"
-      ],
-      "explanation_th": "Canon 1 เน้นปกป้องสังคมและประโยชน์ส่วนรวม\n- B: ความสะดวกของฝ่ายบริหารไม่ได้สำคัญกว่าความเสี่ยงร้ายแรงต่อประชาชน\n- C: ชื่อเสียงส่วนตัวไม่ได้อยู่เหนือหน้าที่ปกป้องสาธารณชน\n- D: การปกปิดถาวรทำให้ประชาชนยังเสี่ยงและขัดขวางการจัดการที่เหมาะสม",
-      "explanation_detail": {
-        "correct": {
-          "en": "Protecting public safety and trust follows the first ISC2 ethics canon's emphasis on society and the common good. Response should use appropriate lawful channels.",
-          "th": "Canon 1 เน้นปกป้องสังคมและประโยชน์ส่วนรวม"
+        {
+          "letter": "C",
+          "text_en": "Avoidance would discontinue the activity, but management continues it.",
+          "text_th": "การหลีกเลี่ยงต้องยุติกิจกรรม แต่ฝ่ายบริหารยังดำเนินต่อ"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Management convenience does not take precedence over a serious public safety risk.",
-            "text_th": "ความสะดวกของฝ่ายบริหารไม่ได้สำคัญกว่าความเสี่ยงร้ายแรงต่อประชาชน"
-          },
-          {
-            "letter": "C",
-            "text_en": "Personal reputation does not override the duty to protect the public.",
-            "text_th": "ชื่อเสียงส่วนตัวไม่ได้อยู่เหนือหน้าที่ปกป้องสาธารณชน"
-          },
-          {
-            "letter": "D",
-            "text_en": "Permanent concealment leaves the public exposed and prevents appropriate action.",
-            "text_th": "การปกปิดถาวรทำให้ประชาชนยังเสี่ยงและขัดขวางการจัดการที่เหมาะสม"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1126,
-      "dom": 1,
-      "question": "A security analyst falsifies audit evidence to satisfy a manager. Which canon is MOST directly violated?",
-      "options": [
-        "Act honorably, honestly, justly, responsibly, and legally",
-        "Advance and protect the profession",
-        "Provide diligent and competent service to principals",
-        "Improve network throughput"
-      ],
-      "correct_idx": 0,
-      "explanation": "Falsifying audit evidence most directly violates the canon requiring honorable, honest, just, responsible, and lawful conduct because the evidence is deliberately dishonest.\n- B: The profession may also be harmed, but the direct conduct described is dishonesty.\n- C: Competent service may also be undermined, but deliberate falsification most directly breaches the honesty requirement.\n- D: Improving network throughput is not an ISC2 ethics canon.",
-      "short_explanation_en": "Falsifying audit evidence most directly violates the canon requiring honorable, honest, just, responsible, and lawful conduct because the evidence is deliberately dishonest.",
-      "question_th": "นักวิเคราะห์ความปลอดภัยปลอมหลักฐานการตรวจสอบเพื่อให้ผู้จัดการพอใจ เป็นการละเมิดหลักจรรยาบรรณข้อใดโดยตรงมากที่สุด?",
-      "options_th": [
-        "ประพฤติอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย",
-        "ส่งเสริมและปกป้องวิชาชีพ",
-        "ให้บริการแก่ผู้ว่าจ้างและผู้รับบริการด้วยความรอบคอบและความสามารถ",
-        "เพิ่มอัตราการรับส่งข้อมูลของเครือข่าย"
-      ],
-      "explanation_th": "การปลอมหลักฐานขัดต่อความซื่อสัตย์และความรับผิดชอบ\n- B: วิชาชีพอาจเสียหายด้วย แต่พฤติกรรมโดยตรงในโจทย์คือความไม่ซื่อสัตย์\n- C: คุณภาพการให้บริการอาจได้รับผลกระทบ แต่การปลอมหลักฐานละเมิดข้อกำหนดเรื่องความซื่อสัตย์โดยตรงที่สุด\n- D: การเพิ่มอัตรารับส่งข้อมูลไม่ใช่หลักจรรยาบรรณ ISC2",
-      "explanation_detail": {
-        "correct": {
-          "en": "Falsifying audit evidence most directly violates the canon requiring honorable, honest, just, responsible, and lawful conduct because the evidence is deliberately dishonest.",
-          "th": "การปลอมหลักฐานขัดต่อความซื่อสัตย์และความรับผิดชอบ"
+        {
+          "letter": "D",
+          "text_en": "Mitigation would introduce measures to reduce risk, which the scenario does not describe.",
+          "text_th": "การลดความเสี่ยงต้องมีมาตรการลดความเสี่ยง ซึ่งโจทย์ไม่ได้ระบุว่ามีการเพิ่มมาตรการ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1105,
+    "dom": 1,
+    "question": "Installing MFA to reduce account takeover risk is an example of what?",
+    "options": [
+      "Risk avoidance",
+      "Risk mitigation",
+      "Risk transfer",
+      "Risk ignorance"
+    ],
+    "correct_idx": 1,
+    "explanation": "MFA mitigates account takeover risk by adding authentication requirements and reducing the likelihood of compromise; it does not eliminate all attacks.\n- A: Avoidance would stop the activity that creates the risk rather than add authentication controls.\n- C: Transfer shifts exposure to another party; MFA directly reduces exposure.\n- D: Deploying a protective measure is an active treatment, not ignoring the risk.",
+    "short_explanation_en": "MFA mitigates account takeover risk by adding authentication requirements and reducing the likelihood of compromise; it does not eliminate all attacks.",
+    "question_th": "การติดตั้ง MFA เพื่อลดความเสี่ยงที่บัญชีจะถูกยึดเป็นตัวอย่างของอะไร?",
+    "options_th": [
+      "การหลีกเลี่ยงความเสี่ยง",
+      "การลดความเสี่ยง",
+      "การถ่ายโอนความเสี่ยง",
+      "การเพิกเฉยต่อความเสี่ยง"
+    ],
+    "explanation_th": "MFA ลดโอกาสการยึดบัญชี จึงเป็น Mitigation\n- A: การหลีกเลี่ยงต้องหยุดกิจกรรมที่สร้างความเสี่ยง ไม่ใช่เพิ่มมาตรการพิสูจน์ตัวตน\n- C: การถ่ายโอนส่งต่อความเสี่ยงให้อีกฝ่าย แต่ MFA ลดโอกาสเกิดโดยตรง\n- D: การติดตั้งมาตรการป้องกันเป็นการจัดการเชิงรุก ไม่ใช่การเพิกเฉยต่อความเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "MFA mitigates account takeover risk by adding authentication requirements and reducing the likelihood of compromise; it does not eliminate all attacks.",
+        "th": "MFA ลดโอกาสการยึดบัญชี จึงเป็น Mitigation"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Avoidance would stop the activity that creates the risk rather than add authentication controls.",
+          "text_th": "การหลีกเลี่ยงต้องหยุดกิจกรรมที่สร้างความเสี่ยง ไม่ใช่เพิ่มมาตรการพิสูจน์ตัวตน"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "The profession may also be harmed, but the direct conduct described is dishonesty.",
-            "text_th": "วิชาชีพอาจเสียหายด้วย แต่พฤติกรรมโดยตรงในโจทย์คือความไม่ซื่อสัตย์"
-          },
-          {
-            "letter": "C",
-            "text_en": "Competent service may also be undermined, but deliberate falsification most directly breaches the honesty requirement.",
-            "text_th": "คุณภาพการให้บริการอาจได้รับผลกระทบ แต่การปลอมหลักฐานละเมิดข้อกำหนดเรื่องความซื่อสัตย์โดยตรงที่สุด"
-          },
-          {
-            "letter": "D",
-            "text_en": "Improving network throughput is not an ISC2 ethics canon.",
-            "text_th": "การเพิ่มอัตรารับส่งข้อมูลไม่ใช่หลักจรรยาบรรณ ISC2"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1127,
-      "dom": 1,
-      "question": "A consultant accepts work requiring expertise they do not possess and hides the limitation. What is the BEST ethical response?",
-      "options": [
-        "Disclose limitations and seek qualified assistance",
-        "Pretend to be qualified",
-        "Delete project records",
-        "Ignore the client’s risk"
-      ],
-      "correct_idx": 0,
-      "explanation": "Competent and diligent service requires acknowledging limitations and obtaining qualified help rather than concealing a lack of expertise.\n- B: Pretending to be qualified is dishonest and exposes the client to avoidable risk.\n- C: Deleting records conceals information rather than addressing the competence gap.\n- D: Ignoring the client's risk conflicts with diligent and competent service.",
-      "short_explanation_en": "Competent and diligent service requires acknowledging limitations and obtaining qualified help rather than concealing a lack of expertise.",
-      "question_th": "ที่ปรึกษารับงานที่ต้องใช้ความเชี่ยวชาญซึ่งตนไม่มีและปกปิดข้อจำกัดนั้น การตอบสนองทางจริยธรรมที่ดีที่สุดคืออะไร?",
-      "options_th": [
-        "เปิดเผยข้อจำกัดและขอความช่วยเหลือจากผู้มีคุณสมบัติเหมาะสม",
-        "แสร้งว่ามีคุณสมบัติครบ",
-        "ลบบันทึกโครงการ",
-        "เพิกเฉยต่อความเสี่ยงของลูกค้า"
-      ],
-      "explanation_th": "การให้บริการอย่างมีความสามารถและขยันรอบคอบต้องยอมรับข้อจำกัดของตน\n- B: การแสร้งว่ามีคุณสมบัติเป็นความไม่ซื่อสัตย์และเพิ่มความเสี่ยงที่หลีกเลี่ยงได้ให้ลูกค้า\n- C: การลบบันทึกเป็นการปกปิดข้อมูล ไม่ได้แก้ข้อจำกัดด้านความสามารถ\n- D: การเพิกเฉยต่อความเสี่ยงลูกค้าขัดกับการให้บริการอย่างรอบคอบและมีความสามารถ",
-      "explanation_detail": {
-        "correct": {
-          "en": "Competent and diligent service requires acknowledging limitations and obtaining qualified help rather than concealing a lack of expertise.",
-          "th": "การให้บริการอย่างมีความสามารถและขยันรอบคอบต้องยอมรับข้อจำกัดของตน"
+        {
+          "letter": "C",
+          "text_en": "Transfer shifts exposure to another party; MFA directly reduces exposure.",
+          "text_th": "การถ่ายโอนส่งต่อความเสี่ยงให้อีกฝ่าย แต่ MFA ลดโอกาสเกิดโดยตรง"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Pretending to be qualified is dishonest and exposes the client to avoidable risk.",
-            "text_th": "การแสร้งว่ามีคุณสมบัติเป็นความไม่ซื่อสัตย์และเพิ่มความเสี่ยงที่หลีกเลี่ยงได้ให้ลูกค้า"
-          },
-          {
-            "letter": "C",
-            "text_en": "Deleting records conceals information rather than addressing the competence gap.",
-            "text_th": "การลบบันทึกเป็นการปกปิดข้อมูล ไม่ได้แก้ข้อจำกัดด้านความสามารถ"
-          },
-          {
-            "letter": "D",
-            "text_en": "Ignoring the client's risk conflicts with diligent and competent service.",
-            "text_th": "การเพิกเฉยต่อความเสี่ยงลูกค้าขัดกับการให้บริการอย่างรอบคอบและมีความสามารถ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1128,
-      "dom": 1,
-      "question": "Which canon MOST directly addresses serving employers and clients competently?",
-      "options": [
-        "Protect society",
-        "Act legally",
-        "Provide diligent and competent service to principals",
-        "Advance and protect the profession"
-      ],
-      "correct_idx": 2,
-      "explanation": "The third canon requires diligent and competent service to principals, including the employers or clients to whom professional service is owed.\n- A: Protecting society is the first canon and has a broader public-interest focus.\n- B: Lawful conduct belongs to the second canon; the question specifically asks about competent service.\n- D: The fourth canon focuses on advancing and protecting the profession rather than directly stating the duty of competent service to principals.",
-      "short_explanation_en": "The third canon requires diligent and competent service to principals, including the employers or clients to whom professional service is owed.",
-      "question_th": "หลักจรรยาบรรณข้อใดกล่าวถึงการให้บริการแก่นายจ้างและลูกค้าอย่างมีความสามารถโดยตรงมากที่สุด?",
-      "options_th": [
-        "ปกป้องสังคม",
-        "ประพฤติอย่างถูกกฎหมาย",
-        "ให้บริการแก่ผู้ว่าจ้างและผู้รับบริการด้วยความรอบคอบและความสามารถ",
-        "ส่งเสริมและปกป้องวิชาชีพ"
-      ],
-      "explanation_th": "Canon 3 ระบุให้บริการแก่ผู้ว่าจ้างหรือผู้รับบริการอย่างขยันรอบคอบและมีความสามารถ\n- A: การปกป้องสังคมเป็นหลักข้อแรกและมุ่งประโยชน์สาธารณะในวงกว้าง\n- B: การประพฤติถูกกฎหมายอยู่ในหลักข้อสอง แต่โจทย์ถามเรื่องการให้บริการอย่างมีความสามารถโดยเฉพาะ\n- D: หลักข้อสี่เน้นส่งเสริมและปกป้องวิชาชีพ ไม่ได้ระบุหน้าที่ให้บริการแก่ผู้ว่าจ้างอย่างมีความสามารถโดยตรง",
-      "explanation_detail": {
-        "correct": {
-          "en": "The third canon requires diligent and competent service to principals, including the employers or clients to whom professional service is owed.",
-          "th": "Canon 3 ระบุให้บริการแก่ผู้ว่าจ้างหรือผู้รับบริการอย่างขยันรอบคอบและมีความสามารถ"
+        {
+          "letter": "D",
+          "text_en": "Deploying a protective measure is an active treatment, not ignoring the risk.",
+          "text_th": "การติดตั้งมาตรการป้องกันเป็นการจัดการเชิงรุก ไม่ใช่การเพิกเฉยต่อความเสี่ยง"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1106,
+    "dom": 1,
+    "question": "What is residual risk?",
+    "options": [
+      "Risk remaining after controls",
+      "Risk before any assessment",
+      "Risk with zero impact",
+      "Risk always transferred to a vendor"
+    ],
+    "correct_idx": 0,
+    "explanation": "Residual risk is the risk remaining after controls or other treatments have been applied.\n- B: Risk before treatment is distinct from the risk remaining after controls.\n- C: Residual risk can still have significant impact; it is not defined as zero-impact risk.\n- D: Residual risk may be retained and is not automatically transferred to a vendor.",
+    "short_explanation_en": "Residual risk is the risk remaining after controls or other treatments have been applied.",
+    "question_th": "ความเสี่ยงคงเหลือ (Residual risk) คืออะไร?",
+    "options_th": [
+      "ความเสี่ยงที่ยังเหลือหลังใช้มาตรการควบคุม",
+      "ความเสี่ยงก่อนการประเมินใด ๆ",
+      "ความเสี่ยงที่ไม่มีผลกระทบ",
+      "ความเสี่ยงที่ถ่ายโอนไปยังผู้ให้บริการเสมอ"
+    ],
+    "explanation_th": "Residual Risk คือความเสี่ยงที่เหลือหลังใช้มาตรการ\n- B: ความเสี่ยงก่อนจัดการแตกต่างจากความเสี่ยงที่ยังเหลือหลังใช้มาตรการ\n- C: ความเสี่ยงคงเหลือยังอาจมีผลกระทบมาก ไม่ได้หมายถึงความเสี่ยงที่ไม่มีผลกระทบ\n- D: องค์กรอาจรับความเสี่ยงคงเหลือไว้เอง ไม่ได้ถ่ายโอนไปยังผู้ให้บริการโดยอัตโนมัติ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Residual risk is the risk remaining after controls or other treatments have been applied.",
+        "th": "Residual Risk คือความเสี่ยงที่เหลือหลังใช้มาตรการ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Risk before treatment is distinct from the risk remaining after controls.",
+          "text_th": "ความเสี่ยงก่อนจัดการแตกต่างจากความเสี่ยงที่ยังเหลือหลังใช้มาตรการ"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Protecting society is the first canon and has a broader public-interest focus.",
-            "text_th": "การปกป้องสังคมเป็นหลักข้อแรกและมุ่งประโยชน์สาธารณะในวงกว้าง"
-          },
-          {
-            "letter": "B",
-            "text_en": "Lawful conduct belongs to the second canon; the question specifically asks about competent service.",
-            "text_th": "การประพฤติถูกกฎหมายอยู่ในหลักข้อสอง แต่โจทย์ถามเรื่องการให้บริการอย่างมีความสามารถโดยเฉพาะ"
-          },
-          {
-            "letter": "D",
-            "text_en": "The fourth canon focuses on advancing and protecting the profession rather than directly stating the duty of competent service to principals.",
-            "text_th": "หลักข้อสี่เน้นส่งเสริมและปกป้องวิชาชีพ ไม่ได้ระบุหน้าที่ให้บริการแก่ผู้ว่าจ้างอย่างมีความสามารถโดยตรง"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1129,
-      "dom": 1,
-      "question": "A professional mentors newcomers and shares accurate security knowledge. Which canon is MOST directly supported?",
-      "options": [
-        "Advance and protect the profession",
-        "Conceal all mistakes",
-        "Avoid risk assessments",
-        "Grant unrestricted access"
-      ],
-      "correct_idx": 0,
-      "explanation": "Mentoring and sharing accurate security knowledge develop professional capability and directly support advancing and protecting the profession.\n- B: Concealing mistakes does not develop trustworthy professional practice.\n- C: Avoiding risk assessments undermines informed security decisions and is not an ethics canon.\n- D: Unrestricted access conflicts with appropriate authorization and does not promote professional competence.",
-      "short_explanation_en": "Mentoring and sharing accurate security knowledge develop professional capability and directly support advancing and protecting the profession.",
-      "question_th": "ผู้ประกอบวิชาชีพเป็นพี่เลี้ยงให้ผู้เริ่มต้นและแบ่งปันความรู้ด้านความปลอดภัยที่ถูกต้อง เป็นการสนับสนุนหลักจรรยาบรรณข้อใดโดยตรงมากที่สุด?",
-      "options_th": [
-        "ส่งเสริมและปกป้องวิชาชีพ",
-        "ปกปิดข้อผิดพลาดทั้งหมด",
-        "หลีกเลี่ยงการประเมินความเสี่ยง",
-        "ให้สิทธิ์เข้าถึงอย่างไม่มีข้อจำกัด"
-      ],
-      "explanation_th": "Canon 4 เน้นพัฒนาและปกป้องวิชาชีพ\n- B: การปกปิดข้อผิดพลาดไม่ได้พัฒนาแนวปฏิบัติวิชาชีพที่น่าเชื่อถือ\n- C: การหลีกเลี่ยงการประเมินความเสี่ยงบั่นทอนการตัดสินใจและไม่ใช่หลักจรรยาบรรณ\n- D: การให้สิทธิ์ไม่จำกัดขัดกับการกำหนดสิทธิ์ที่เหมาะสมและไม่ได้ส่งเสริมความสามารถทางวิชาชีพ",
-      "explanation_detail": {
-        "correct": {
-          "en": "Mentoring and sharing accurate security knowledge develop professional capability and directly support advancing and protecting the profession.",
-          "th": "Canon 4 เน้นพัฒนาและปกป้องวิชาชีพ"
+        {
+          "letter": "C",
+          "text_en": "Residual risk can still have significant impact; it is not defined as zero-impact risk.",
+          "text_th": "ความเสี่ยงคงเหลือยังอาจมีผลกระทบมาก ไม่ได้หมายถึงความเสี่ยงที่ไม่มีผลกระทบ"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Concealing mistakes does not develop trustworthy professional practice.",
-            "text_th": "การปกปิดข้อผิดพลาดไม่ได้พัฒนาแนวปฏิบัติวิชาชีพที่น่าเชื่อถือ"
-          },
-          {
-            "letter": "C",
-            "text_en": "Avoiding risk assessments undermines informed security decisions and is not an ethics canon.",
-            "text_th": "การหลีกเลี่ยงการประเมินความเสี่ยงบั่นทอนการตัดสินใจและไม่ใช่หลักจรรยาบรรณ"
-          },
-          {
-            "letter": "D",
-            "text_en": "Unrestricted access conflicts with appropriate authorization and does not promote professional competence.",
-            "text_th": "การให้สิทธิ์ไม่จำกัดขัดกับการกำหนดสิทธิ์ที่เหมาะสมและไม่ได้ส่งเสริมความสามารถทางวิชาชีพ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1130,
-      "dom": 1,
-      "question": "Which BEST illustrates due care?",
-      "options": [
-        "Establishing reasonable safeguards to protect sensitive information",
-        "Assuming a vendor is always secure",
-        "Ignoring known hazards",
-        "Removing every audit record"
-      ],
-      "correct_idx": 0,
-      "explanation": "Due care includes taking reasonable precautions and implementing appropriate safeguards to protect sensitive information. What is reasonable depends on the circumstances.\n- B: Assuming a vendor is always secure substitutes an assumption for reasonable precautions.\n- C: Ignoring known hazards fails to take reasonable protective action.\n- D: Deleting all audit records removes evidence and is not a reasonable protective safeguard.",
-      "short_explanation_en": "Due care includes taking reasonable precautions and implementing appropriate safeguards to protect sensitive information. What is reasonable depends on the circumstances.",
-      "question_th": "ข้อใดเป็นตัวอย่างที่ดีที่สุดของการใช้ความระมัดระวังอย่างเหมาะสม (Due care)?",
-      "options_th": [
-        "จัดให้มีมาตรการป้องกันที่สมเหตุสมผลเพื่อปกป้องข้อมูลอ่อนไหว",
-        "สมมติว่าผู้ให้บริการปลอดภัยเสมอ",
-        "เพิกเฉยต่ออันตรายที่ทราบแล้ว",
-        "ลบบันทึกการตรวจสอบทั้งหมด"
-      ],
-      "explanation_th": "Due Care คือการใช้ความระมัดระวังอย่างสมเหตุสมผลและจัดมาตรการที่เหมาะสม\n- B: การสมมติว่าผู้ให้บริการปลอดภัยเสมอใช้ข้อสันนิษฐานแทนการระมัดระวังที่เหมาะสม\n- C: การเพิกเฉยต่ออันตรายที่ทราบแล้วไม่ใช่การดำเนินการป้องกันอย่างสมเหตุสมผล\n- D: การลบบันทึกตรวจสอบทั้งหมดทำให้สูญเสียหลักฐาน ไม่ใช่มาตรการปกป้องที่เหมาะสม",
-      "explanation_detail": {
-        "correct": {
-          "en": "Due care includes taking reasonable precautions and implementing appropriate safeguards to protect sensitive information. What is reasonable depends on the circumstances.",
-          "th": "Due Care คือการใช้ความระมัดระวังอย่างสมเหตุสมผลและจัดมาตรการที่เหมาะสม"
+        {
+          "letter": "D",
+          "text_en": "Residual risk may be retained and is not automatically transferred to a vendor.",
+          "text_th": "องค์กรอาจรับความเสี่ยงคงเหลือไว้เอง ไม่ได้ถ่ายโอนไปยังผู้ให้บริการโดยอัตโนมัติ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1107,
+    "dom": 1,
+    "question": "What should an organization identify FIRST when beginning a risk assessment?",
+    "options": [
+      "Relevant assets and context",
+      "A final insurance claim",
+      "The incident press release",
+      "A new logo"
+    ],
+    "correct_idx": 0,
+    "explanation": "Identifying the relevant assets, scope, and context establishes what needs protection before threats, likelihood, and impacts can be meaningfully assessed.\n- B: An insurance claim concerns an incurred loss rather than establishing assessment scope.\n- C: An incident press release communicates an event rather than identifying the assets and context of a risk assessment.\n- D: A logo does not define the scope or protected assets of a security risk assessment.",
+    "short_explanation_en": "Identifying the relevant assets, scope, and context establishes what needs protection before threats, likelihood, and impacts can be meaningfully assessed.",
+    "question_th": "องค์กรควรระบุสิ่งใดเป็นอันดับแรกเมื่อเริ่มประเมินความเสี่ยง?",
+    "options_th": [
+      "สินทรัพย์และบริบทที่เกี่ยวข้อง",
+      "การเรียกร้องค่าสินไหมขั้นสุดท้าย",
+      "ข่าวประชาสัมพันธ์เหตุการณ์",
+      "โลโก้ใหม่"
+    ],
+    "explanation_th": "ต้องเข้าใจบริบทและสินทรัพย์ก่อนประเมินภัยคุกคามและผลกระทบ\n- B: การเรียกร้องค่าสินไหมเกี่ยวกับความสูญเสียที่เกิดขึ้น ไม่ใช่การกำหนดขอบเขตการประเมิน\n- C: ข่าวประชาสัมพันธ์ใช้สื่อสารเหตุการณ์ ไม่ใช่ระบุสินทรัพย์และบริบทในการประเมินความเสี่ยง\n- D: โลโก้ไม่ได้กำหนดขอบเขตหรือสินทรัพย์ที่ต้องปกป้องในการประเมินความเสี่ยงด้านความปลอดภัย",
+    "explanation_detail": {
+      "correct": {
+        "en": "Identifying the relevant assets, scope, and context establishes what needs protection before threats, likelihood, and impacts can be meaningfully assessed.",
+        "th": "ต้องเข้าใจบริบทและสินทรัพย์ก่อนประเมินภัยคุกคามและผลกระทบ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "An insurance claim concerns an incurred loss rather than establishing assessment scope.",
+          "text_th": "การเรียกร้องค่าสินไหมเกี่ยวกับความสูญเสียที่เกิดขึ้น ไม่ใช่การกำหนดขอบเขตการประเมิน"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Assuming a vendor is always secure substitutes an assumption for reasonable precautions.",
-            "text_th": "การสมมติว่าผู้ให้บริการปลอดภัยเสมอใช้ข้อสันนิษฐานแทนการระมัดระวังที่เหมาะสม"
-          },
-          {
-            "letter": "C",
-            "text_en": "Ignoring known hazards fails to take reasonable protective action.",
-            "text_th": "การเพิกเฉยต่ออันตรายที่ทราบแล้วไม่ใช่การดำเนินการป้องกันอย่างสมเหตุสมผล"
-          },
-          {
-            "letter": "D",
-            "text_en": "Deleting all audit records removes evidence and is not a reasonable protective safeguard.",
-            "text_th": "การลบบันทึกตรวจสอบทั้งหมดทำให้สูญเสียหลักฐาน ไม่ใช่มาตรการปกป้องที่เหมาะสม"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1131,
-      "dom": 1,
-      "question": "Which BEST illustrates due diligence?",
-      "options": [
-        "Regularly checking whether safeguards remain effective",
-        "Writing a policy and never reviewing it",
-        "Assuming a control works without evidence",
-        "Giving everyone administrator access"
-      ],
-      "correct_idx": 0,
-      "explanation": "Due diligence includes careful investigation, monitoring, and evaluation. Regularly verifying safeguard effectiveness illustrates this ongoing responsibility.\n- B: A policy that is never reviewed may become outdated and does not show continuing evaluation.\n- C: Assuming effectiveness without evidence omits the verification central to due diligence.\n- D: Granting everyone administrator access is excessive privilege, not careful evaluation of safeguards.",
-      "short_explanation_en": "Due diligence includes careful investigation, monitoring, and evaluation. Regularly verifying safeguard effectiveness illustrates this ongoing responsibility.",
-      "question_th": "ข้อใดเป็นตัวอย่างที่ดีที่สุดของการตรวจสอบอย่างรอบคอบ (Due diligence)?",
-      "options_th": [
-        "ตรวจสอบเป็นประจำว่ามาตรการป้องกันยังมีประสิทธิผลหรือไม่",
-        "เขียนนโยบายแล้วไม่ทบทวนอีกเลย",
-        "สมมติว่ามาตรการทำงานได้โดยไม่มีหลักฐาน",
-        "ให้สิทธิ์ผู้ดูแลระบบแก่ทุกคน"
-      ],
-      "explanation_th": "Due Diligence คือการตรวจสอบ ติดตาม และประเมินอย่างรอบคอบต่อเนื่อง\n- B: นโยบายที่ไม่เคยทบทวนอาจล้าสมัยและไม่ได้แสดงการประเมินอย่างต่อเนื่อง\n- C: การสมมติว่ามาตรการได้ผลโดยไม่มีหลักฐานขาดการตรวจสอบที่เป็นหัวใจของ Due diligence\n- D: การให้สิทธิ์ผู้ดูแลระบบแก่ทุกคนเป็นการให้สิทธิ์เกินจำเป็น ไม่ใช่การประเมินมาตรการอย่างรอบคอบ",
-      "explanation_detail": {
-        "correct": {
-          "en": "Due diligence includes careful investigation, monitoring, and evaluation. Regularly verifying safeguard effectiveness illustrates this ongoing responsibility.",
-          "th": "Due Diligence คือการตรวจสอบ ติดตาม และประเมินอย่างรอบคอบต่อเนื่อง"
+        {
+          "letter": "C",
+          "text_en": "An incident press release communicates an event rather than identifying the assets and context of a risk assessment.",
+          "text_th": "ข่าวประชาสัมพันธ์ใช้สื่อสารเหตุการณ์ ไม่ใช่ระบุสินทรัพย์และบริบทในการประเมินความเสี่ยง"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "A policy that is never reviewed may become outdated and does not show continuing evaluation.",
-            "text_th": "นโยบายที่ไม่เคยทบทวนอาจล้าสมัยและไม่ได้แสดงการประเมินอย่างต่อเนื่อง"
-          },
-          {
-            "letter": "C",
-            "text_en": "Assuming effectiveness without evidence omits the verification central to due diligence.",
-            "text_th": "การสมมติว่ามาตรการได้ผลโดยไม่มีหลักฐานขาดการตรวจสอบที่เป็นหัวใจของ Due diligence"
-          },
-          {
-            "letter": "D",
-            "text_en": "Granting everyone administrator access is excessive privilege, not careful evaluation of safeguards.",
-            "text_th": "การให้สิทธิ์ผู้ดูแลระบบแก่ทุกคนเป็นการให้สิทธิ์เกินจำเป็น ไม่ใช่การประเมินมาตรการอย่างรอบคอบ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1132,
-      "dom": 1,
-      "question": "An employee is asked to conceal a confirmed breach from authorized incident responders. What is the BEST action?",
-      "options": [
-        "Follow lawful reporting and escalation procedures",
-        "Destroy evidence",
-        "Publicly publish all customer records",
-        "Obey the request without question"
-      ],
-      "correct_idx": 0,
-      "explanation": "The employee should follow lawful reporting and escalation procedures, preserve evidence, and involve authorized responders through appropriate channels.\n- B: Destroying evidence impedes investigation and accountability.\n- C: Publishing customer records creates further unauthorized disclosure rather than responsible reporting.\n- D: Blindly concealing a confirmed breach obstructs the authorized response and conflicts with responsible conduct.",
-      "short_explanation_en": "The employee should follow lawful reporting and escalation procedures, preserve evidence, and involve authorized responders through appropriate channels.",
-      "question_th": "พนักงานถูกขอให้ปกปิดการละเมิดความปลอดภัยที่ยืนยันแล้วจากทีมตอบสนองเหตุการณ์ที่มีอำนาจหน้าที่ ควรทำอย่างไรจึงจะเหมาะสมที่สุด?",
-      "options_th": [
-        "ปฏิบัติตามขั้นตอนการรายงานและส่งต่อเรื่องที่ถูกกฎหมาย",
-        "ทำลายหลักฐาน",
-        "เผยแพร่ข้อมูลลูกค้าทั้งหมดต่อสาธารณะ",
-        "ทำตามคำขอโดยไม่ตั้งคำถาม"
-      ],
-      "explanation_th": "ควรปฏิบัติตามหน้าที่ทางกฎหมาย นโยบาย และช่องทางรายงานที่เหมาะสม ไม่ทำลายหลักฐาน\n- B: การทำลายหลักฐานขัดขวางการสืบสวนและการตรวจสอบความรับผิดชอบ\n- C: การเผยแพร่ข้อมูลลูกค้าทำให้เกิดการเปิดเผยโดยไม่ได้รับอนุญาตเพิ่ม ไม่ใช่การรายงานอย่างรับผิดชอบ\n- D: การปกปิดเหตุการณ์ที่ยืนยันแล้วตามคำสั่งโดยไม่พิจารณาขัดขวางการตอบสนองที่มีอำนาจหน้าที่และขัดกับความรับผิดชอบ",
-      "explanation_detail": {
-        "correct": {
-          "en": "The employee should follow lawful reporting and escalation procedures, preserve evidence, and involve authorized responders through appropriate channels.",
-          "th": "ควรปฏิบัติตามหน้าที่ทางกฎหมาย นโยบาย และช่องทางรายงานที่เหมาะสม ไม่ทำลายหลักฐาน"
+        {
+          "letter": "D",
+          "text_en": "A logo does not define the scope or protected assets of a security risk assessment.",
+          "text_th": "โลโก้ไม่ได้กำหนดขอบเขตหรือสินทรัพย์ที่ต้องปกป้องในการประเมินความเสี่ยงด้านความปลอดภัย"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1108,
+    "dom": 1,
+    "question": "Which action BEST demonstrates ongoing risk management?",
+    "options": [
+      "Reviewing risks as conditions change",
+      "Assessing risk only once",
+      "Assuming controls never fail",
+      "Ignoring newly discovered threats"
+    ],
+    "correct_idx": 0,
+    "explanation": "Ongoing risk management monitors and reviews risks as assets, threats, controls, and operating conditions change.\n- B: A one-time assessment becomes outdated as conditions change.\n- C: Controls can fail or lose effectiveness, so assuming they never fail prevents meaningful review.\n- D: Newly discovered threats can change exposure and should inform reassessment.",
+    "short_explanation_en": "Ongoing risk management monitors and reviews risks as assets, threats, controls, and operating conditions change.",
+    "question_th": "การดำเนินการใดแสดงถึงการบริหารความเสี่ยงอย่างต่อเนื่องได้ดีที่สุด?",
+    "options_th": [
+      "ทบทวนความเสี่ยงเมื่อสภาวะเปลี่ยนแปลง",
+      "ประเมินความเสี่ยงเพียงครั้งเดียว",
+      "สมมติว่ามาตรการควบคุมไม่มีวันล้มเหลว",
+      "เพิกเฉยต่อภัยคุกคามที่ค้นพบใหม่"
+    ],
+    "explanation_th": "Risk Lifecycle ต้องติดตามและทบทวนอย่างต่อเนื่อง\n- B: การประเมินเพียงครั้งเดียวอาจล้าสมัยเมื่อสภาวะเปลี่ยนไป\n- C: มาตรการอาจล้มเหลวหรือมีประสิทธิผลลดลง การสมมติว่าไม่มีวันล้มเหลวทำให้ขาดการทบทวนที่เหมาะสม\n- D: ภัยคุกคามใหม่อาจเปลี่ยนระดับความเสี่ยง จึงควรนำมาพิจารณาประเมินใหม่",
+    "explanation_detail": {
+      "correct": {
+        "en": "Ongoing risk management monitors and reviews risks as assets, threats, controls, and operating conditions change.",
+        "th": "Risk Lifecycle ต้องติดตามและทบทวนอย่างต่อเนื่อง"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A one-time assessment becomes outdated as conditions change.",
+          "text_th": "การประเมินเพียงครั้งเดียวอาจล้าสมัยเมื่อสภาวะเปลี่ยนไป"
         },
-        "incorrect": [
-          {
-            "letter": "B",
-            "text_en": "Destroying evidence impedes investigation and accountability.",
-            "text_th": "การทำลายหลักฐานขัดขวางการสืบสวนและการตรวจสอบความรับผิดชอบ"
-          },
-          {
-            "letter": "C",
-            "text_en": "Publishing customer records creates further unauthorized disclosure rather than responsible reporting.",
-            "text_th": "การเผยแพร่ข้อมูลลูกค้าทำให้เกิดการเปิดเผยโดยไม่ได้รับอนุญาตเพิ่ม ไม่ใช่การรายงานอย่างรับผิดชอบ"
-          },
-          {
-            "letter": "D",
-            "text_en": "Blindly concealing a confirmed breach obstructs the authorized response and conflicts with responsible conduct.",
-            "text_th": "การปกปิดเหตุการณ์ที่ยืนยันแล้วตามคำสั่งโดยไม่พิจารณาขัดขวางการตอบสนองที่มีอำนาจหน้าที่และขัดกับความรับผิดชอบ"
-          }
-        ]
-      }
-    },
-    {
-      "id": 1133,
-      "dom": 1,
-      "question": "Which statement BEST reflects professional ethical responsibility?",
-      "options": [
-        "Legal compliance alone always resolves every ethical issue",
-        "Protect public interest, act honestly, serve competently, and support the profession",
-        "Employer convenience always overrides public safety",
-        "Security professionals should never report concerns"
-      ],
-      "correct_idx": 1,
-      "explanation": "Professional ethical responsibility combines protecting the public interest, acting honestly and responsibly, serving competently, and supporting the profession. Legal compliance alone does not exhaust these duties.\n- A: Legal compliance is essential, but ethical duties also include honesty, competence, and the public interest.\n- C: Employer convenience does not automatically override public safety.\n- D: Responsible practice includes raising concerns through appropriate lawful reporting channels.",
-      "short_explanation_en": "Professional ethical responsibility combines protecting the public interest, acting honestly and responsibly, serving competently, and supporting the profession. Legal compliance alone does not exhaust these duties.",
-      "question_th": "ข้อความใดสะท้อนความรับผิดชอบทางจริยธรรมของผู้ประกอบวิชาชีพได้ดีที่สุด?",
-      "options_th": [
-        "การปฏิบัติตามกฎหมายเพียงอย่างเดียวแก้ปัญหาจริยธรรมทุกกรณีได้เสมอ",
-        "ปกป้องประโยชน์สาธารณะ ประพฤติซื่อสัตย์ ให้บริการอย่างมีความสามารถ และสนับสนุนวิชาชีพ",
-        "ความสะดวกของนายจ้างสำคัญกว่าความปลอดภัยของประชาชนเสมอ",
-        "ผู้ประกอบวิชาชีพด้านความปลอดภัยไม่ควรรายงานข้อกังวลใด ๆ เลย"
-      ],
-      "explanation_th": "สรุปหลักจรรยาบรรณ ISC2 ทั้งสี่ข้อ โดยไม่ลดทอนให้เหลือเพียงการทำตามกฎหมาย\n- A: การปฏิบัติตามกฎหมายจำเป็น แต่หน้าที่ทางจริยธรรมยังรวมความซื่อสัตย์ ความสามารถ และประโยชน์สาธารณะ\n- C: ความสะดวกของนายจ้างไม่ได้มีความสำคัญเหนือความปลอดภัยของประชาชนโดยอัตโนมัติ\n- D: การประกอบวิชาชีพอย่างรับผิดชอบรวมถึงการแจ้งข้อกังวลผ่านช่องทางที่เหมาะสมและถูกกฎหมาย",
-      "explanation_detail": {
-        "correct": {
-          "en": "Professional ethical responsibility combines protecting the public interest, acting honestly and responsibly, serving competently, and supporting the profession. Legal compliance alone does not exhaust these duties.",
-          "th": "สรุปหลักจรรยาบรรณ ISC2 ทั้งสี่ข้อ โดยไม่ลดทอนให้เหลือเพียงการทำตามกฎหมาย"
+        {
+          "letter": "C",
+          "text_en": "Controls can fail or lose effectiveness, so assuming they never fail prevents meaningful review.",
+          "text_th": "มาตรการอาจล้มเหลวหรือมีประสิทธิผลลดลง การสมมติว่าไม่มีวันล้มเหลวทำให้ขาดการทบทวนที่เหมาะสม"
         },
-        "incorrect": [
-          {
-            "letter": "A",
-            "text_en": "Legal compliance is essential, but ethical duties also include honesty, competence, and the public interest.",
-            "text_th": "การปฏิบัติตามกฎหมายจำเป็น แต่หน้าที่ทางจริยธรรมยังรวมความซื่อสัตย์ ความสามารถ และประโยชน์สาธารณะ"
-          },
-          {
-            "letter": "C",
-            "text_en": "Employer convenience does not automatically override public safety.",
-            "text_th": "ความสะดวกของนายจ้างไม่ได้มีความสำคัญเหนือความปลอดภัยของประชาชนโดยอัตโนมัติ"
-          },
-          {
-            "letter": "D",
-            "text_en": "Responsible practice includes raising concerns through appropriate lawful reporting channels.",
-            "text_th": "การประกอบวิชาชีพอย่างรับผิดชอบรวมถึงการแจ้งข้อกังวลผ่านช่องทางที่เหมาะสมและถูกกฎหมาย"
-          }
-        ]
+        {
+          "letter": "D",
+          "text_en": "Newly discovered threats can change exposure and should inform reassessment.",
+          "text_th": "ภัยคุกคามใหม่อาจเปลี่ยนระดับความเสี่ยง จึงควรนำมาพิจารณาประเมินใหม่"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1109,
+    "dom": 1,
+    "question": "A firewall blocks unauthorized connections. What is its PRIMARY control function?",
+    "options": [
+      "Detective",
+      "Preventive",
+      "Recovery",
+      "Compensating"
+    ],
+    "correct_idx": 1,
+    "explanation": "A firewall that blocks unauthorized connections acts primarily as a preventive control because it stops disallowed traffic before access occurs.\n- A: Detection identifies or alerts on activity; the stated action is blocking it.\n- C: Recovery restores service after disruption rather than blocking connections.\n- D: A compensating control substitutes for another required control; no such substitution is described.",
+    "short_explanation_en": "A firewall that blocks unauthorized connections acts primarily as a preventive control because it stops disallowed traffic before access occurs.",
+    "question_th": "ไฟร์วอลล์บล็อกการเชื่อมต่อที่ไม่ได้รับอนุญาต หน้าที่หลักของมาตรการนี้คือข้อใด?",
+    "options_th": [
+      "ตรวจจับ (Detective)",
+      "ป้องกัน (Preventive)",
+      "กู้คืน (Recovery)",
+      "ชดเชย (Compensating)"
+    ],
+    "explanation_th": "Firewall ที่บล็อกก่อนเข้าเป็น Preventive\n- A: การตรวจจับระบุหรือแจ้งเตือนกิจกรรม แต่การกระทำในโจทย์คือการบล็อก\n- C: การกู้คืนฟื้นบริการหลังหยุดชะงัก ไม่ใช่บล็อกการเชื่อมต่อ\n- D: มาตรการชดเชยใช้ทดแทนมาตรการหลักที่ใช้ไม่ได้ แต่โจทย์ไม่ได้ระบุการทดแทน",
+    "explanation_detail": {
+      "correct": {
+        "en": "A firewall that blocks unauthorized connections acts primarily as a preventive control because it stops disallowed traffic before access occurs.",
+        "th": "Firewall ที่บล็อกก่อนเข้าเป็น Preventive"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Detection identifies or alerts on activity; the stated action is blocking it.",
+          "text_th": "การตรวจจับระบุหรือแจ้งเตือนกิจกรรม แต่การกระทำในโจทย์คือการบล็อก"
+        },
+        {
+          "letter": "C",
+          "text_en": "Recovery restores service after disruption rather than blocking connections.",
+          "text_th": "การกู้คืนฟื้นบริการหลังหยุดชะงัก ไม่ใช่บล็อกการเชื่อมต่อ"
+        },
+        {
+          "letter": "D",
+          "text_en": "A compensating control substitutes for another required control; no such substitution is described.",
+          "text_th": "มาตรการชดเชยใช้ทดแทนมาตรการหลักที่ใช้ไม่ได้ แต่โจทย์ไม่ได้ระบุการทดแทน"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1110,
+    "dom": 1,
+    "question": "An intrusion detection system alerts staff about suspicious traffic. Which function is PRIMARY?",
+    "options": [
+      "Detective",
+      "Corrective",
+      "Recovery",
+      "Deterrent"
+    ],
+    "correct_idx": 0,
+    "explanation": "An intrusion detection system primarily detects suspicious activity and alerts staff so it can be investigated.\n- B: A corrective control remedies a problem; an alert alone does not correct it.\n- C: A recovery control restores operations after disruption rather than issuing an alert.\n- D: A deterrent discourages an attempted action; this system is described as detecting traffic.",
+    "short_explanation_en": "An intrusion detection system primarily detects suspicious activity and alerts staff so it can be investigated.",
+    "question_th": "ระบบตรวจจับการบุกรุกแจ้งเตือนเจ้าหน้าที่เกี่ยวกับทราฟฟิกที่น่าสงสัย หน้าที่หลักคือข้อใด?",
+    "options_th": [
+      "ตรวจจับ (Detective)",
+      "แก้ไข (Corrective)",
+      "กู้คืน (Recovery)",
+      "ยับยั้ง (Deterrent)"
+    ],
+    "explanation_th": "IDS เน้นตรวจจับและแจ้งเตือน\n- B: มาตรการแก้ไขทำให้ปัญหาดีขึ้น แต่การแจ้งเตือนเพียงอย่างเดียวยังไม่ได้แก้ปัญหา\n- C: มาตรการกู้คืนฟื้นการดำเนินงานหลังหยุดชะงัก ไม่ใช่แจ้งเตือน\n- D: มาตรการยับยั้งทำให้ไม่อยากลงมือ แต่โจทย์อธิบายระบบที่ตรวจจับทราฟฟิก",
+    "explanation_detail": {
+      "correct": {
+        "en": "An intrusion detection system primarily detects suspicious activity and alerts staff so it can be investigated.",
+        "th": "IDS เน้นตรวจจับและแจ้งเตือน"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A corrective control remedies a problem; an alert alone does not correct it.",
+          "text_th": "มาตรการแก้ไขทำให้ปัญหาดีขึ้น แต่การแจ้งเตือนเพียงอย่างเดียวยังไม่ได้แก้ปัญหา"
+        },
+        {
+          "letter": "C",
+          "text_en": "A recovery control restores operations after disruption rather than issuing an alert.",
+          "text_th": "มาตรการกู้คืนฟื้นการดำเนินงานหลังหยุดชะงัก ไม่ใช่แจ้งเตือน"
+        },
+        {
+          "letter": "D",
+          "text_en": "A deterrent discourages an attempted action; this system is described as detecting traffic.",
+          "text_th": "มาตรการยับยั้งทำให้ไม่อยากลงมือ แต่โจทย์อธิบายระบบที่ตรวจจับทราฟฟิก"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1111,
+    "dom": 1,
+    "question": "A warning sign says a secure area is monitored. Which function does the sign MOST directly serve?",
+    "options": [
+      "Recovery",
+      "Deterrent",
+      "Corrective",
+      "Accounting"
+    ],
+    "correct_idx": 1,
+    "explanation": "A monitoring warning sign deters misconduct by making people aware that their actions may be observed.\n- A: A sign does not restore systems or data after an incident.\n- C: A warning sign does not repair an existing security problem.\n- D: The sign itself does not record identities or activities, even if monitoring equipment elsewhere does.",
+    "short_explanation_en": "A monitoring warning sign deters misconduct by making people aware that their actions may be observed.",
+    "question_th": "ป้ายเตือนระบุว่ามีการเฝ้าระวังพื้นที่ปลอดภัย ป้ายนี้ทำหน้าที่ใดโดยตรงมากที่สุด?",
+    "options_th": [
+      "กู้คืน (Recovery)",
+      "ยับยั้ง (Deterrent)",
+      "แก้ไข (Corrective)",
+      "บันทึกกิจกรรม (Accounting)"
+    ],
+    "explanation_th": "ป้ายเตือนช่วยยับยั้งการกระทำ\n- A: ป้ายไม่ได้ฟื้นระบบหรือข้อมูลหลังเกิดเหตุการณ์\n- C: ป้ายเตือนไม่ได้แก้ไขปัญหาความปลอดภัยที่เกิดขึ้นแล้ว\n- D: ตัวป้ายไม่ได้บันทึกตัวตนหรือกิจกรรม แม้อุปกรณ์เฝ้าระวังอื่นอาจทำหน้าที่นั้น",
+    "explanation_detail": {
+      "correct": {
+        "en": "A monitoring warning sign deters misconduct by making people aware that their actions may be observed.",
+        "th": "ป้ายเตือนช่วยยับยั้งการกระทำ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A sign does not restore systems or data after an incident.",
+          "text_th": "ป้ายไม่ได้ฟื้นระบบหรือข้อมูลหลังเกิดเหตุการณ์"
+        },
+        {
+          "letter": "C",
+          "text_en": "A warning sign does not repair an existing security problem.",
+          "text_th": "ป้ายเตือนไม่ได้แก้ไขปัญหาความปลอดภัยที่เกิดขึ้นแล้ว"
+        },
+        {
+          "letter": "D",
+          "text_en": "The sign itself does not record identities or activities, even if monitoring equipment elsewhere does.",
+          "text_th": "ตัวป้ายไม่ได้บันทึกตัวตนหรือกิจกรรม แม้อุปกรณ์เฝ้าระวังอื่นอาจทำหน้าที่นั้น"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1112,
+    "dom": 1,
+    "question": "Restoring files from clean backups after an incident is primarily which function?",
+    "options": [
+      "Preventive",
+      "Deterrent",
+      "Recovery",
+      "Directive"
+    ],
+    "correct_idx": 2,
+    "explanation": "Restoring clean backups is a recovery function because it returns data and services to usable operation after an incident.\n- A: Prevention aims to stop an incident before it occurs; this action follows the incident.\n- B: Deterrence discourages an action rather than restoring lost or damaged files.\n- D: Directive controls prescribe required behavior; restoring files performs recovery rather than issuing instructions.",
+    "short_explanation_en": "Restoring clean backups is a recovery function because it returns data and services to usable operation after an incident.",
+    "question_th": "การกู้คืนไฟล์จากข้อมูลสำรองที่สะอาดหลังเกิดเหตุการณ์เป็นหน้าที่ประเภทใดเป็นหลัก?",
+    "options_th": [
+      "ป้องกัน (Preventive)",
+      "ยับยั้ง (Deterrent)",
+      "กู้คืน (Recovery)",
+      "กำหนดแนวทาง (Directive)"
+    ],
+    "explanation_th": "การ Restore ช่วยฟื้นคืนการให้บริการ\n- A: การป้องกันมุ่งหยุดเหตุการณ์ก่อนเกิด แต่การกระทำนี้เกิดหลังเหตุการณ์\n- B: การยับยั้งทำให้ไม่อยากลงมือ ไม่ใช่ฟื้นไฟล์ที่สูญหายหรือเสียหาย\n- D: มาตรการกำหนดแนวทางระบุพฤติกรรมที่ต้องทำ แต่การกู้ไฟล์คือการฟื้นคืนข้อมูล",
+    "explanation_detail": {
+      "correct": {
+        "en": "Restoring clean backups is a recovery function because it returns data and services to usable operation after an incident.",
+        "th": "การ Restore ช่วยฟื้นคืนการให้บริการ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Prevention aims to stop an incident before it occurs; this action follows the incident.",
+          "text_th": "การป้องกันมุ่งหยุดเหตุการณ์ก่อนเกิด แต่การกระทำนี้เกิดหลังเหตุการณ์"
+        },
+        {
+          "letter": "B",
+          "text_en": "Deterrence discourages an action rather than restoring lost or damaged files.",
+          "text_th": "การยับยั้งทำให้ไม่อยากลงมือ ไม่ใช่ฟื้นไฟล์ที่สูญหายหรือเสียหาย"
+        },
+        {
+          "letter": "D",
+          "text_en": "Directive controls prescribe required behavior; restoring files performs recovery rather than issuing instructions.",
+          "text_th": "มาตรการกำหนดแนวทางระบุพฤติกรรมที่ต้องทำ แต่การกู้ไฟล์คือการฟื้นคืนข้อมูล"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1113,
+    "dom": 1,
+    "question": "A company requires annual security awareness training. Which control category is this?",
+    "options": [
+      "Physical",
+      "Technical",
+      "Administrative",
+      "Environmental"
+    ],
+    "correct_idx": 2,
+    "explanation": "Security awareness training is an administrative control because it shapes people's knowledge and behavior through an organizational program.\n- A: Physical controls protect facilities or tangible access; training is a people-focused program.\n- B: Using technology to deliver a course does not make its primary control category technical.\n- D: Environmental controls address conditions such as temperature, fire, and humidity rather than staff awareness.",
+    "short_explanation_en": "Security awareness training is an administrative control because it shapes people's knowledge and behavior through an organizational program.",
+    "question_th": "บริษัทกำหนดให้มีการอบรมสร้างความตระหนักด้านความปลอดภัยทุกปี นี่คือมาตรการควบคุมประเภทใด?",
+    "options_th": [
+      "ทางกายภาพ (Physical)",
+      "ทางเทคนิค (Technical)",
+      "ทางการบริหาร (Administrative)",
+      "ด้านสภาพแวดล้อม (Environmental)"
+    ],
+    "explanation_th": "การอบรมเป็นมาตรการด้านการบริหาร\n- A: มาตรการทางกายภาพปกป้องสถานที่หรือการเข้าถึงทางกายภาพ แต่การอบรมมุ่งที่บุคลากร\n- B: แม้ใช้เทคโนโลยีในการสอน ประเภทหลักของมาตรการอบรมก็ไม่ได้กลายเป็นทางเทคนิค\n- D: มาตรการด้านสภาพแวดล้อมดูแลอุณหภูมิ ไฟไหม้ หรือความชื้น ไม่ใช่ความตระหนักของพนักงาน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Security awareness training is an administrative control because it shapes people's knowledge and behavior through an organizational program.",
+        "th": "การอบรมเป็นมาตรการด้านการบริหาร"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Physical controls protect facilities or tangible access; training is a people-focused program.",
+          "text_th": "มาตรการทางกายภาพปกป้องสถานที่หรือการเข้าถึงทางกายภาพ แต่การอบรมมุ่งที่บุคลากร"
+        },
+        {
+          "letter": "B",
+          "text_en": "Using technology to deliver a course does not make its primary control category technical.",
+          "text_th": "แม้ใช้เทคโนโลยีในการสอน ประเภทหลักของมาตรการอบรมก็ไม่ได้กลายเป็นทางเทคนิค"
+        },
+        {
+          "letter": "D",
+          "text_en": "Environmental controls address conditions such as temperature, fire, and humidity rather than staff awareness.",
+          "text_th": "มาตรการด้านสภาพแวดล้อมดูแลอุณหภูมิ ไฟไหม้ หรือความชื้น ไม่ใช่ความตระหนักของพนักงาน"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1114,
+    "dom": 1,
+    "question": "A badge-controlled door to a server room is primarily which control category?",
+    "options": [
+      "Physical",
+      "Administrative",
+      "Cryptographic",
+      "Legal"
+    ],
+    "correct_idx": 0,
+    "explanation": "A badge-controlled door primarily provides physical control over entry to a server room, even though electronic technology may support it.\n- B: Administrative controls include policies and training; this measure directly restricts physical entry.\n- C: A door may use electronic credentials, but its primary described purpose is physical access restriction, not cryptographic protection of information.\n- D: A door is an implemented safeguard rather than a law or legal requirement.",
+    "short_explanation_en": "A badge-controlled door primarily provides physical control over entry to a server room, even though electronic technology may support it.",
+    "question_th": "ประตูห้องเซิร์ฟเวอร์ที่ควบคุมการเปิดด้วยบัตรผ่านจัดเป็นมาตรการควบคุมประเภทใดเป็นหลัก?",
+    "options_th": [
+      "ทางกายภาพ (Physical)",
+      "ทางการบริหาร (Administrative)",
+      "ทางการเข้ารหัสลับ (Cryptographic)",
+      "ทางกฎหมาย (Legal)"
+    ],
+    "explanation_th": "ประตูและระบบควบคุมทางเข้าเป็น Physical Control ในการจำแนกตามสภาพกายภาพ\n- B: มาตรการทางการบริหารรวมถึงนโยบายและการอบรม แต่มาตรการนี้จำกัดการเข้าออกจริง\n- C: ประตูอาจใช้ข้อมูลรับรองอิเล็กทรอนิกส์ แต่จุดประสงค์หลักคือจำกัดการเข้าทางกายภาพ ไม่ใช่ปกป้องข้อมูลด้วยการเข้ารหัส\n- D: ประตูเป็นมาตรการป้องกันที่ติดตั้งใช้งาน ไม่ใช่กฎหมายหรือข้อกำหนดทางกฎหมาย",
+    "explanation_detail": {
+      "correct": {
+        "en": "A badge-controlled door primarily provides physical control over entry to a server room, even though electronic technology may support it.",
+        "th": "ประตูและระบบควบคุมทางเข้าเป็น Physical Control ในการจำแนกตามสภาพกายภาพ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Administrative controls include policies and training; this measure directly restricts physical entry.",
+          "text_th": "มาตรการทางการบริหารรวมถึงนโยบายและการอบรม แต่มาตรการนี้จำกัดการเข้าออกจริง"
+        },
+        {
+          "letter": "C",
+          "text_en": "A door may use electronic credentials, but its primary described purpose is physical access restriction, not cryptographic protection of information.",
+          "text_th": "ประตูอาจใช้ข้อมูลรับรองอิเล็กทรอนิกส์ แต่จุดประสงค์หลักคือจำกัดการเข้าทางกายภาพ ไม่ใช่ปกป้องข้อมูลด้วยการเข้ารหัส"
+        },
+        {
+          "letter": "D",
+          "text_en": "A door is an implemented safeguard rather than a law or legal requirement.",
+          "text_th": "ประตูเป็นมาตรการป้องกันที่ติดตั้งใช้งาน ไม่ใช่กฎหมายหรือข้อกำหนดทางกฎหมาย"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1115,
+    "dom": 1,
+    "question": "When a required primary control cannot be implemented, an alternative control is introduced to reduce the same risk. What is it?",
+    "options": [
+      "Compensating",
+      "Detective",
+      "Recovery",
+      "Deterrent"
+    ],
+    "correct_idx": 0,
+    "explanation": "A compensating control is an alternative safeguard used to address the same risk when a required primary control cannot be implemented. Its adequacy must be assessed and approved where required.\n- B: Detection describes identifying events, not the reason a substitute control is introduced.\n- C: Recovery describes restoring operations, not replacing an unavailable primary control.\n- D: Deterrence describes discouraging behavior, not the substitute role specified here.",
+    "short_explanation_en": "A compensating control is an alternative safeguard used to address the same risk when a required primary control cannot be implemented. Its adequacy must be assessed and approved where required.",
+    "question_th": "เมื่อไม่สามารถใช้มาตรการหลักที่กำหนดได้ จึงนำมาตรการทางเลือกมาใช้ลดความเสี่ยงเดียวกัน มาตรการนี้เรียกว่าอะไร?",
+    "options_th": [
+      "มาตรการชดเชย (Compensating)",
+      "มาตรการตรวจจับ (Detective)",
+      "มาตรการกู้คืน (Recovery)",
+      "มาตรการยับยั้ง (Deterrent)"
+    ],
+    "explanation_th": "Compensating Control ใช้ชดเชยข้อจำกัดของมาตรการหลัก\n- B: การตรวจจับอธิบายการระบุเหตุการณ์ ไม่ใช่เหตุผลที่ใช้มาตรการทดแทน\n- C: การกู้คืนอธิบายการฟื้นการดำเนินงาน ไม่ใช่บทบาททดแทนมาตรการหลักที่ใช้ไม่ได้\n- D: การยับยั้งอธิบายการทำให้ไม่อยากลงมือ ไม่ใช่บทบาทการทดแทนที่โจทย์ระบุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "A compensating control is an alternative safeguard used to address the same risk when a required primary control cannot be implemented. Its adequacy must be assessed and approved where required.",
+        "th": "Compensating Control ใช้ชดเชยข้อจำกัดของมาตรการหลัก"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Detection describes identifying events, not the reason a substitute control is introduced.",
+          "text_th": "การตรวจจับอธิบายการระบุเหตุการณ์ ไม่ใช่เหตุผลที่ใช้มาตรการทดแทน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Recovery describes restoring operations, not replacing an unavailable primary control.",
+          "text_th": "การกู้คืนอธิบายการฟื้นการดำเนินงาน ไม่ใช่บทบาททดแทนมาตรการหลักที่ใช้ไม่ได้"
+        },
+        {
+          "letter": "D",
+          "text_en": "Deterrence describes discouraging behavior, not the substitute role specified here.",
+          "text_th": "การยับยั้งอธิบายการทำให้ไม่อยากลงมือ ไม่ใช่บทบาทการทดแทนที่โจทย์ระบุ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1116,
+    "dom": 1,
+    "question": "Which document states management’s high-level security expectations?",
+    "options": [
+      "Policy",
+      "Packet capture",
+      "Event log",
+      "Backup image"
+    ],
+    "correct_idx": 0,
+    "explanation": "A policy states management's high-level expectations and direction for organizational security.\n- B: A packet capture records network traffic rather than management direction.\n- C: An event log records events rather than setting organizational expectations.\n- D: A backup image preserves a copy for recovery rather than defining security policy.",
+    "short_explanation_en": "A policy states management's high-level expectations and direction for organizational security.",
+    "question_th": "เอกสารใดระบุความคาดหวังด้านความปลอดภัยระดับสูงของฝ่ายบริหาร?",
+    "options_th": [
+      "นโยบาย (Policy)",
+      "ข้อมูลแพ็กเก็ตที่จับได้ (Packet capture)",
+      "บันทึกเหตุการณ์ (Event log)",
+      "อิมเมจสำรองข้อมูล (Backup image)"
+    ],
+    "explanation_th": "Policy กำหนดทิศทางและข้อกำหนดระดับองค์กร\n- B: Packet capture บันทึกทราฟฟิกเครือข่าย ไม่ใช่ทิศทางที่ฝ่ายบริหารกำหนด\n- C: Event log บันทึกเหตุการณ์ ไม่ใช่กำหนดความคาดหวังขององค์กร\n- D: Backup image เก็บสำเนาสำหรับกู้คืน ไม่ใช่กำหนดนโยบายความปลอดภัย",
+    "explanation_detail": {
+      "correct": {
+        "en": "A policy states management's high-level expectations and direction for organizational security.",
+        "th": "Policy กำหนดทิศทางและข้อกำหนดระดับองค์กร"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A packet capture records network traffic rather than management direction.",
+          "text_th": "Packet capture บันทึกทราฟฟิกเครือข่าย ไม่ใช่ทิศทางที่ฝ่ายบริหารกำหนด"
+        },
+        {
+          "letter": "C",
+          "text_en": "An event log records events rather than setting organizational expectations.",
+          "text_th": "Event log บันทึกเหตุการณ์ ไม่ใช่กำหนดความคาดหวังขององค์กร"
+        },
+        {
+          "letter": "D",
+          "text_en": "A backup image preserves a copy for recovery rather than defining security policy.",
+          "text_th": "Backup image เก็บสำเนาสำหรับกู้คืน ไม่ใช่กำหนดนโยบายความปลอดภัย"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1117,
+    "dom": 1,
+    "question": "Which document provides step-by-step instructions for resetting user passwords?",
+    "options": [
+      "Law",
+      "Procedure",
+      "Framework",
+      "Risk appetite"
+    ],
+    "correct_idx": 1,
+    "explanation": "A procedure describes the specific steps to perform a task, such as verifying a user and resetting their password.\n- A: A law creates legal obligations rather than documenting an organization's detailed reset workflow.\n- C: A framework organizes practices at a broader level rather than providing the specific reset steps.\n- D: Risk appetite expresses how much risk an organization is willing to pursue or retain, not task instructions.",
+    "short_explanation_en": "A procedure describes the specific steps to perform a task, such as verifying a user and resetting their password.",
+    "question_th": "เอกสารใดให้คำแนะนำทีละขั้นตอนสำหรับการรีเซ็ตรหัสผ่านผู้ใช้?",
+    "options_th": [
+      "กฎหมาย (Law)",
+      "ขั้นตอนปฏิบัติ (Procedure)",
+      "กรอบแนวทาง (Framework)",
+      "ระดับความเสี่ยงที่ยอมรับได้ (Risk appetite)"
+    ],
+    "explanation_th": "Procedure ระบุขั้นตอนปฏิบัติ\n- A: กฎหมายสร้างหน้าที่ตามกฎหมาย ไม่ใช่บันทึกลำดับขั้นรีเซ็ตรหัสผ่านเฉพาะองค์กร\n- C: Framework จัดโครงสร้างแนวปฏิบัติในภาพรวม ไม่ได้ให้ขั้นตอนรีเซ็ตรหัสผ่านเฉพาะงาน\n- D: Risk appetite แสดงระดับความเสี่ยงที่องค์กรเต็มใจรับ ไม่ใช่คำแนะนำการปฏิบัติงาน",
+    "explanation_detail": {
+      "correct": {
+        "en": "A procedure describes the specific steps to perform a task, such as verifying a user and resetting their password.",
+        "th": "Procedure ระบุขั้นตอนปฏิบัติ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A law creates legal obligations rather than documenting an organization's detailed reset workflow.",
+          "text_th": "กฎหมายสร้างหน้าที่ตามกฎหมาย ไม่ใช่บันทึกลำดับขั้นรีเซ็ตรหัสผ่านเฉพาะองค์กร"
+        },
+        {
+          "letter": "C",
+          "text_en": "A framework organizes practices at a broader level rather than providing the specific reset steps.",
+          "text_th": "Framework จัดโครงสร้างแนวปฏิบัติในภาพรวม ไม่ได้ให้ขั้นตอนรีเซ็ตรหัสผ่านเฉพาะงาน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk appetite expresses how much risk an organization is willing to pursue or retain, not task instructions.",
+          "text_th": "Risk appetite แสดงระดับความเสี่ยงที่องค์กรเต็มใจรับ ไม่ใช่คำแนะนำการปฏิบัติงาน"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1118,
+    "dom": 1,
+    "question": "A mandatory organization-wide password length requirement is BEST described as a what?",
+    "options": [
+      "Standard",
+      "Incident",
+      "Threat",
+      "Audit trail"
+    ],
+    "correct_idx": 0,
+    "explanation": "A standard defines specific mandatory requirements, such as an organization-wide password length requirement, supporting the broader policy.\n- B: An incident is a security event requiring attention, not a documented mandatory setting.\n- C: A threat is a potential cause of harm, not an organizational requirement.\n- D: An audit trail records activity rather than prescribing password requirements.",
+    "short_explanation_en": "A standard defines specific mandatory requirements, such as an organization-wide password length requirement, supporting the broader policy.",
+    "question_th": "ข้อกำหนดความยาวรหัสผ่านที่บังคับใช้ทั่วทั้งองค์กรจัดเป็นสิ่งใดได้เหมาะสมที่สุด?",
+    "options_th": [
+      "มาตรฐาน (Standard)",
+      "เหตุการณ์ความปลอดภัย (Incident)",
+      "ภัยคุกคาม (Threat)",
+      "ร่องรอยการตรวจสอบ (Audit trail)"
+    ],
+    "explanation_th": "Standard กำหนดข้อกำหนดเฉพาะที่ต้องปฏิบัติ\n- B: Incident เป็นเหตุการณ์ด้านความปลอดภัยที่ต้องจัดการ ไม่ใช่ค่าที่กำหนดให้ต้องใช้\n- C: Threat เป็นสิ่งที่อาจก่อความเสียหาย ไม่ใช่ข้อกำหนดขององค์กร\n- D: Audit trail บันทึกกิจกรรม ไม่ใช่กำหนดข้อบังคับเรื่องรหัสผ่าน",
+    "explanation_detail": {
+      "correct": {
+        "en": "A standard defines specific mandatory requirements, such as an organization-wide password length requirement, supporting the broader policy.",
+        "th": "Standard กำหนดข้อกำหนดเฉพาะที่ต้องปฏิบัติ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "An incident is a security event requiring attention, not a documented mandatory setting.",
+          "text_th": "Incident เป็นเหตุการณ์ด้านความปลอดภัยที่ต้องจัดการ ไม่ใช่ค่าที่กำหนดให้ต้องใช้"
+        },
+        {
+          "letter": "C",
+          "text_en": "A threat is a potential cause of harm, not an organizational requirement.",
+          "text_th": "Threat เป็นสิ่งที่อาจก่อความเสียหาย ไม่ใช่ข้อกำหนดขององค์กร"
+        },
+        {
+          "letter": "D",
+          "text_en": "An audit trail records activity rather than prescribing password requirements.",
+          "text_th": "Audit trail บันทึกกิจกรรม ไม่ใช่กำหนดข้อบังคับเรื่องรหัสผ่าน"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1119,
+    "dom": 1,
+    "question": "Which is MOST likely to be legally enforceable by a government?",
+    "options": [
+      "Regulation",
+      "Team checklist",
+      "Optional guideline",
+      "Personal preference"
+    ],
+    "correct_idx": 0,
+    "explanation": "A government regulation can impose legally enforceable obligations within its applicable jurisdiction and scope.\n- B: A team checklist is an internal working aid, not inherently a government-enforceable rule.\n- C: An optional guideline provides advice and is not inherently a binding government requirement.\n- D: Personal preference does not itself create a legal obligation.",
+    "short_explanation_en": "A government regulation can impose legally enforceable obligations within its applicable jurisdiction and scope.",
+    "question_th": "ข้อใดมีแนวโน้มมากที่สุดที่จะมีผลบังคับใช้ทางกฎหมายโดยรัฐบาล?",
+    "options_th": [
+      "กฎระเบียบ (Regulation)",
+      "รายการตรวจสอบของทีม",
+      "แนวทางแนะนำที่เลือกใช้ได้",
+      "ความชอบส่วนบุคคล"
+    ],
+    "explanation_th": "Regulation มีผลบังคับตามกฎหมายในเขตอำนาจที่เกี่ยวข้อง\n- B: รายการตรวจสอบของทีมเป็นเครื่องมือทำงานภายใน ไม่ได้เป็นข้อบังคับของรัฐโดยตัวมันเอง\n- C: แนวทางที่เลือกใช้ได้เป็นคำแนะนำ ไม่ได้เป็นข้อกำหนดของรัฐที่มีผลผูกพันโดยตัวมันเอง\n- D: ความชอบส่วนบุคคลไม่ได้สร้างหน้าที่ตามกฎหมายด้วยตัวมันเอง",
+    "explanation_detail": {
+      "correct": {
+        "en": "A government regulation can impose legally enforceable obligations within its applicable jurisdiction and scope.",
+        "th": "Regulation มีผลบังคับตามกฎหมายในเขตอำนาจที่เกี่ยวข้อง"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A team checklist is an internal working aid, not inherently a government-enforceable rule.",
+          "text_th": "รายการตรวจสอบของทีมเป็นเครื่องมือทำงานภายใน ไม่ได้เป็นข้อบังคับของรัฐโดยตัวมันเอง"
+        },
+        {
+          "letter": "C",
+          "text_en": "An optional guideline provides advice and is not inherently a binding government requirement.",
+          "text_th": "แนวทางที่เลือกใช้ได้เป็นคำแนะนำ ไม่ได้เป็นข้อกำหนดของรัฐที่มีผลผูกพันโดยตัวมันเอง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Personal preference does not itself create a legal obligation.",
+          "text_th": "ความชอบส่วนบุคคลไม่ได้สร้างหน้าที่ตามกฎหมายด้วยตัวมันเอง"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1120,
+    "dom": 1,
+    "question": "Which BEST describes a guideline?",
+    "options": [
+      "Recommended approach allowing discretion",
+      "A criminal statute",
+      "A mandatory technical setting in all cases",
+      "A completed incident ticket"
+    ],
+    "correct_idx": 0,
+    "explanation": "A guideline recommends an approach and generally allows discretion in how it is applied, within any mandatory constraints.\n- B: A criminal statute is a law rather than discretionary guidance.\n- C: A setting mandatory in every case is a requirement or standard, not a discretionary guideline.\n- D: A completed incident ticket is an operational record rather than recommended guidance.",
+    "short_explanation_en": "A guideline recommends an approach and generally allows discretion in how it is applied, within any mandatory constraints.",
+    "question_th": "ข้อใดอธิบายแนวทางแนะนำ (Guideline) ได้ดีที่สุด?",
+    "options_th": [
+      "วิธีที่แนะนำซึ่งเปิดให้ใช้ดุลยพินิจได้",
+      "บทบัญญัติกฎหมายอาญา",
+      "ค่าทางเทคนิคที่ต้องบังคับใช้ในทุกกรณี",
+      "ใบงานเหตุการณ์ที่ดำเนินการเสร็จแล้ว"
+    ],
+    "explanation_th": "Guideline เป็นแนวทางแนะนำและมักยืดหยุ่น\n- B: บทบัญญัติกฎหมายอาญาเป็นกฎหมาย ไม่ใช่คำแนะนำที่ใช้ดุลยพินิจได้\n- C: ค่าที่ต้องใช้ทุกกรณีเป็นข้อกำหนดหรือมาตรฐาน ไม่ใช่แนวทางที่ยืดหยุ่น\n- D: ใบงานเหตุการณ์ที่เสร็จแล้วเป็นบันทึกการทำงาน ไม่ใช่คำแนะนำแนวปฏิบัติ",
+    "explanation_detail": {
+      "correct": {
+        "en": "A guideline recommends an approach and generally allows discretion in how it is applied, within any mandatory constraints.",
+        "th": "Guideline เป็นแนวทางแนะนำและมักยืดหยุ่น"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A criminal statute is a law rather than discretionary guidance.",
+          "text_th": "บทบัญญัติกฎหมายอาญาเป็นกฎหมาย ไม่ใช่คำแนะนำที่ใช้ดุลยพินิจได้"
+        },
+        {
+          "letter": "C",
+          "text_en": "A setting mandatory in every case is a requirement or standard, not a discretionary guideline.",
+          "text_th": "ค่าที่ต้องใช้ทุกกรณีเป็นข้อกำหนดหรือมาตรฐาน ไม่ใช่แนวทางที่ยืดหยุ่น"
+        },
+        {
+          "letter": "D",
+          "text_en": "A completed incident ticket is an operational record rather than recommended guidance.",
+          "text_th": "ใบงานเหตุการณ์ที่เสร็จแล้วเป็นบันทึกการทำงาน ไม่ใช่คำแนะนำแนวปฏิบัติ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1121,
+    "dom": 1,
+    "question": "What is a security framework primarily used for?",
+    "options": [
+      "Structuring and organizing security practices",
+      "Replacing all laws",
+      "Guaranteeing zero breaches",
+      "Eliminating the need for management"
+    ],
+    "correct_idx": 0,
+    "explanation": "A security framework structures and organizes security practices to help an organization plan, assess, and improve its program.\n- B: A framework does not replace applicable laws.\n- C: Following a framework cannot guarantee that no breach will occur.\n- D: Management still needs to set direction, allocate resources, and oversee risk.",
+    "short_explanation_en": "A security framework structures and organizes security practices to help an organization plan, assess, and improve its program.",
+    "question_th": "กรอบแนวทางด้านความปลอดภัย (Security framework) มีจุดประสงค์หลักเพื่ออะไร?",
+    "options_th": [
+      "จัดโครงสร้างและระเบียบของแนวปฏิบัติด้านความปลอดภัย",
+      "ใช้แทนกฎหมายทั้งหมด",
+      "รับประกันว่าจะไม่มีการละเมิดความปลอดภัย",
+      "ทำให้ไม่จำเป็นต้องมีฝ่ายบริหาร"
+    ],
+    "explanation_th": "Framework เป็นโครงสร้างช่วยจัดการและพัฒนาแนวปฏิบัติ\n- B: Framework ไม่ได้ใช้แทนกฎหมายที่เกี่ยวข้อง\n- C: การทำตาม Framework ไม่อาจรับประกันว่าจะไม่มีการละเมิดความปลอดภัยเกิดขึ้น\n- D: ฝ่ายบริหารยังต้องกำหนดทิศทาง จัดสรรทรัพยากร และกำกับดูแลความเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "A security framework structures and organizes security practices to help an organization plan, assess, and improve its program.",
+        "th": "Framework เป็นโครงสร้างช่วยจัดการและพัฒนาแนวปฏิบัติ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A framework does not replace applicable laws.",
+          "text_th": "Framework ไม่ได้ใช้แทนกฎหมายที่เกี่ยวข้อง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Following a framework cannot guarantee that no breach will occur.",
+          "text_th": "การทำตาม Framework ไม่อาจรับประกันว่าจะไม่มีการละเมิดความปลอดภัยเกิดขึ้น"
+        },
+        {
+          "letter": "D",
+          "text_en": "Management still needs to set direction, allocate resources, and oversee risk.",
+          "text_th": "ฝ่ายบริหารยังต้องกำหนดทิศทาง จัดสรรทรัพยากร และกำกับดูแลความเสี่ยง"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1122,
+    "dom": 1,
+    "question": "Who is ultimately accountable for establishing organizational security direction?",
+    "options": [
+      "Organizational leadership/governance",
+      "Only the help desk",
+      "Only external auditors",
+      "Every visitor equally"
+    ],
+    "correct_idx": 0,
+    "explanation": "Organizational leadership and governance are ultimately accountable for establishing security direction, even when implementation duties are delegated.\n- B: The help desk performs operational support but does not alone own organizational security direction.\n- C: External auditors assess evidence and controls; they do not replace leadership's accountability.\n- D: Visitors must follow applicable rules but do not share leadership's responsibility for setting direction.",
+    "short_explanation_en": "Organizational leadership and governance are ultimately accountable for establishing security direction, even when implementation duties are delegated.",
+    "question_th": "ใครเป็นผู้รับผิดชอบสูงสุดในการกำหนดทิศทางความปลอดภัยขององค์กร?",
+    "options_th": [
+      "ผู้นำองค์กรหรือฝ่ายกำกับดูแล",
+      "ฝ่ายช่วยเหลือผู้ใช้เท่านั้น",
+      "ผู้ตรวจสอบภายนอกเท่านั้น",
+      "ผู้มาเยือนทุกคนอย่างเท่าเทียมกัน"
+    ],
+    "explanation_th": "ผู้บริหารและธรรมาภิบาลองค์กรรับผิดชอบทิศทางและการกำกับดูแล\n- B: ฝ่ายช่วยเหลือผู้ใช้ทำงานสนับสนุน แต่ไม่ได้รับผิดชอบทิศทางความปลอดภัยขององค์กรเพียงฝ่ายเดียว\n- C: ผู้ตรวจสอบภายนอกประเมินหลักฐานและมาตรการ ไม่ได้รับผิดชอบแทนผู้นำองค์กร\n- D: ผู้มาเยือนต้องทำตามกฎที่เกี่ยวข้อง แต่ไม่ได้มีความรับผิดชอบในการกำหนดทิศทางเทียบเท่าผู้นำ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Organizational leadership and governance are ultimately accountable for establishing security direction, even when implementation duties are delegated.",
+        "th": "ผู้บริหารและธรรมาภิบาลองค์กรรับผิดชอบทิศทางและการกำกับดูแล"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "The help desk performs operational support but does not alone own organizational security direction.",
+          "text_th": "ฝ่ายช่วยเหลือผู้ใช้ทำงานสนับสนุน แต่ไม่ได้รับผิดชอบทิศทางความปลอดภัยขององค์กรเพียงฝ่ายเดียว"
+        },
+        {
+          "letter": "C",
+          "text_en": "External auditors assess evidence and controls; they do not replace leadership's accountability.",
+          "text_th": "ผู้ตรวจสอบภายนอกประเมินหลักฐานและมาตรการ ไม่ได้รับผิดชอบแทนผู้นำองค์กร"
+        },
+        {
+          "letter": "D",
+          "text_en": "Visitors must follow applicable rules but do not share leadership's responsibility for setting direction.",
+          "text_th": "ผู้มาเยือนต้องทำตามกฎที่เกี่ยวข้อง แต่ไม่ได้มีความรับผิดชอบในการกำหนดทิศทางเทียบเท่าผู้นำ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1123,
+    "dom": 1,
+    "question": "Which sequence BEST reflects the relationship between governance documents?",
+    "options": [
+      "Policy sets direction; standards specify requirements; procedures detail steps",
+      "Procedures create laws; logs create policies",
+      "Guidelines replace all regulations",
+      "A framework automatically overrides legislation"
+    ],
+    "correct_idx": 0,
+    "explanation": "Policy sets direction, standards define specific mandatory requirements, and procedures explain the steps for carrying out work.\n- B: Organizational procedures do not enact laws, and logs do not themselves establish policy.\n- C: Guidelines cannot replace applicable regulations.\n- D: Adopting a framework does not automatically override legislation.",
+    "short_explanation_en": "Policy sets direction, standards define specific mandatory requirements, and procedures explain the steps for carrying out work.",
+    "question_th": "ลำดับใดสะท้อนความสัมพันธ์ระหว่างเอกสารกำกับดูแลได้ดีที่สุด?",
+    "options_th": [
+      "นโยบายกำหนดทิศทาง มาตรฐานระบุข้อกำหนด และขั้นตอนปฏิบัติระบุลำดับการทำงาน",
+      "ขั้นตอนปฏิบัติสร้างกฎหมาย และบันทึกเหตุการณ์สร้างนโยบาย",
+      "แนวทางแนะนำใช้แทนกฎระเบียบทั้งหมด",
+      "กรอบแนวทางมีอำนาจเหนือกฎหมายโดยอัตโนมัติ"
+    ],
+    "explanation_th": "Policy บอกสิ่งที่ต้องทำ Standards กำหนดข้อบังคับเฉพาะ Procedures บอกวิธีทำ\n- B: ขั้นตอนปฏิบัติขององค์กรไม่ได้ตรากฎหมาย และบันทึกเหตุการณ์ไม่ได้กำหนดนโยบายด้วยตัวมันเอง\n- C: แนวทางแนะนำไม่สามารถใช้แทนกฎระเบียบที่เกี่ยวข้องได้\n- D: การใช้ Framework ไม่ได้ทำให้มีอำนาจเหนือกฎหมายโดยอัตโนมัติ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Policy sets direction, standards define specific mandatory requirements, and procedures explain the steps for carrying out work.",
+        "th": "Policy บอกสิ่งที่ต้องทำ Standards กำหนดข้อบังคับเฉพาะ Procedures บอกวิธีทำ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Organizational procedures do not enact laws, and logs do not themselves establish policy.",
+          "text_th": "ขั้นตอนปฏิบัติขององค์กรไม่ได้ตรากฎหมาย และบันทึกเหตุการณ์ไม่ได้กำหนดนโยบายด้วยตัวมันเอง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Guidelines cannot replace applicable regulations.",
+          "text_th": "แนวทางแนะนำไม่สามารถใช้แทนกฎระเบียบที่เกี่ยวข้องได้"
+        },
+        {
+          "letter": "D",
+          "text_en": "Adopting a framework does not automatically override legislation.",
+          "text_th": "การใช้ Framework ไม่ได้ทำให้มีอำนาจเหนือกฎหมายโดยอัตโนมัติ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1124,
+    "dom": 1,
+    "question": "Which ISC2 ethics canon has the HIGHEST priority in the published order?",
+    "options": [
+      "Advance and protect the profession",
+      "Protect society, the common good, necessary public trust and confidence, and the infrastructure",
+      "Provide diligent and competent service to principals",
+      "Act honorably, honestly, justly, responsibly, and legally"
+    ],
+    "correct_idx": 1,
+    "explanation": "The first ISC2 ethics canon prioritizes protecting society, the common good, necessary public trust and confidence, and the infrastructure. Real cases also require attention to facts, applicable law, and proper reporting.\n- A: Advancing and protecting the profession is the fourth canon.\n- C: Diligent and competent service to principals is the third canon.\n- D: Acting honorably, honestly, justly, responsibly, and legally is the second canon.",
+    "short_explanation_en": "The first ISC2 ethics canon prioritizes protecting society, the common good, necessary public trust and confidence, and the infrastructure. Real cases also require attention to facts, applicable law, and proper reporting.",
+    "question_th": "หลักจรรยาบรรณ ISC2 ข้อใดมีลำดับความสำคัญสูงสุดตามลำดับที่เผยแพร่?",
+    "options_th": [
+      "ส่งเสริมและปกป้องวิชาชีพ",
+      "ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและความเชื่อมั่นของสาธารณชนที่จำเป็น รวมถึงโครงสร้างพื้นฐาน",
+      "ให้บริการแก่ผู้ว่าจ้างและผู้รับบริการด้วยความรอบคอบและความสามารถ",
+      "ประพฤติอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย"
+    ],
+    "explanation_th": "Canon 1 ให้ความสำคัญกับสังคม ประโยชน์ส่วนรวม ความไว้วางใจ และโครงสร้างพื้นฐาน\n- A: การส่งเสริมและปกป้องวิชาชีพเป็นหลักข้อที่สี่\n- C: การให้บริการอย่างรอบคอบและมีความสามารถแก่ผู้ว่าจ้างหรือผู้รับบริการเป็นหลักข้อที่สาม\n- D: การประพฤติอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมายเป็นหลักข้อที่สอง",
+    "explanation_detail": {
+      "correct": {
+        "en": "The first ISC2 ethics canon prioritizes protecting society, the common good, necessary public trust and confidence, and the infrastructure. Real cases also require attention to facts, applicable law, and proper reporting.",
+        "th": "Canon 1 ให้ความสำคัญกับสังคม ประโยชน์ส่วนรวม ความไว้วางใจ และโครงสร้างพื้นฐาน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Advancing and protecting the profession is the fourth canon.",
+          "text_th": "การส่งเสริมและปกป้องวิชาชีพเป็นหลักข้อที่สี่"
+        },
+        {
+          "letter": "C",
+          "text_en": "Diligent and competent service to principals is the third canon.",
+          "text_th": "การให้บริการอย่างรอบคอบและมีความสามารถแก่ผู้ว่าจ้างหรือผู้รับบริการเป็นหลักข้อที่สาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Acting honorably, honestly, justly, responsibly, and legally is the second canon.",
+          "text_th": "การประพฤติอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมายเป็นหลักข้อที่สอง"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1125,
+    "dom": 1,
+    "question": "A professional discovers a serious risk to public safety. Which ethical consideration should take precedence?",
+    "options": [
+      "Protecting public safety and trust",
+      "Avoiding any inconvenience to management",
+      "Protecting personal reputation first",
+      "Concealing the issue permanently"
+    ],
+    "correct_idx": 0,
+    "explanation": "Protecting public safety and trust follows the first ISC2 ethics canon's emphasis on society and the common good. Response should use appropriate lawful channels.\n- B: Management convenience does not take precedence over a serious public safety risk.\n- C: Personal reputation does not override the duty to protect the public.\n- D: Permanent concealment leaves the public exposed and prevents appropriate action.",
+    "short_explanation_en": "Protecting public safety and trust follows the first ISC2 ethics canon's emphasis on society and the common good. Response should use appropriate lawful channels.",
+    "question_th": "ผู้ประกอบวิชาชีพพบความเสี่ยงร้ายแรงต่อความปลอดภัยของประชาชน ควรให้ความสำคัญกับข้อพิจารณาทางจริยธรรมใดก่อน?",
+    "options_th": [
+      "ปกป้องความปลอดภัยและความไว้วางใจของสาธารณชน",
+      "หลีกเลี่ยงความไม่สะดวกทุกอย่างที่จะเกิดแก่ฝ่ายบริหาร",
+      "ปกป้องชื่อเสียงส่วนตัวก่อน",
+      "ปกปิดปัญหาไว้อย่างถาวร"
+    ],
+    "explanation_th": "Canon 1 เน้นปกป้องสังคมและประโยชน์ส่วนรวม\n- B: ความสะดวกของฝ่ายบริหารไม่ได้สำคัญกว่าความเสี่ยงร้ายแรงต่อประชาชน\n- C: ชื่อเสียงส่วนตัวไม่ได้อยู่เหนือหน้าที่ปกป้องสาธารณชน\n- D: การปกปิดถาวรทำให้ประชาชนยังเสี่ยงและขัดขวางการจัดการที่เหมาะสม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Protecting public safety and trust follows the first ISC2 ethics canon's emphasis on society and the common good. Response should use appropriate lawful channels.",
+        "th": "Canon 1 เน้นปกป้องสังคมและประโยชน์ส่วนรวม"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Management convenience does not take precedence over a serious public safety risk.",
+          "text_th": "ความสะดวกของฝ่ายบริหารไม่ได้สำคัญกว่าความเสี่ยงร้ายแรงต่อประชาชน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Personal reputation does not override the duty to protect the public.",
+          "text_th": "ชื่อเสียงส่วนตัวไม่ได้อยู่เหนือหน้าที่ปกป้องสาธารณชน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Permanent concealment leaves the public exposed and prevents appropriate action.",
+          "text_th": "การปกปิดถาวรทำให้ประชาชนยังเสี่ยงและขัดขวางการจัดการที่เหมาะสม"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1126,
+    "dom": 1,
+    "question": "A security analyst falsifies audit evidence to satisfy a manager. Which canon is MOST directly violated?",
+    "options": [
+      "Act honorably, honestly, justly, responsibly, and legally",
+      "Advance and protect the profession",
+      "Provide diligent and competent service to principals",
+      "Improve network throughput"
+    ],
+    "correct_idx": 0,
+    "explanation": "Falsifying audit evidence most directly violates the canon requiring honorable, honest, just, responsible, and lawful conduct because the evidence is deliberately dishonest.\n- B: The profession may also be harmed, but the direct conduct described is dishonesty.\n- C: Competent service may also be undermined, but deliberate falsification most directly breaches the honesty requirement.\n- D: Improving network throughput is not an ISC2 ethics canon.",
+    "short_explanation_en": "Falsifying audit evidence most directly violates the canon requiring honorable, honest, just, responsible, and lawful conduct because the evidence is deliberately dishonest.",
+    "question_th": "นักวิเคราะห์ความปลอดภัยปลอมหลักฐานการตรวจสอบเพื่อให้ผู้จัดการพอใจ เป็นการละเมิดหลักจรรยาบรรณข้อใดโดยตรงมากที่สุด?",
+    "options_th": [
+      "ประพฤติอย่างมีเกียรติ ซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย",
+      "ส่งเสริมและปกป้องวิชาชีพ",
+      "ให้บริการแก่ผู้ว่าจ้างและผู้รับบริการด้วยความรอบคอบและความสามารถ",
+      "เพิ่มอัตราการรับส่งข้อมูลของเครือข่าย"
+    ],
+    "explanation_th": "การปลอมหลักฐานขัดต่อความซื่อสัตย์และความรับผิดชอบ\n- B: วิชาชีพอาจเสียหายด้วย แต่พฤติกรรมโดยตรงในโจทย์คือความไม่ซื่อสัตย์\n- C: คุณภาพการให้บริการอาจได้รับผลกระทบ แต่การปลอมหลักฐานละเมิดข้อกำหนดเรื่องความซื่อสัตย์โดยตรงที่สุด\n- D: การเพิ่มอัตรารับส่งข้อมูลไม่ใช่หลักจรรยาบรรณ ISC2",
+    "explanation_detail": {
+      "correct": {
+        "en": "Falsifying audit evidence most directly violates the canon requiring honorable, honest, just, responsible, and lawful conduct because the evidence is deliberately dishonest.",
+        "th": "การปลอมหลักฐานขัดต่อความซื่อสัตย์และความรับผิดชอบ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "The profession may also be harmed, but the direct conduct described is dishonesty.",
+          "text_th": "วิชาชีพอาจเสียหายด้วย แต่พฤติกรรมโดยตรงในโจทย์คือความไม่ซื่อสัตย์"
+        },
+        {
+          "letter": "C",
+          "text_en": "Competent service may also be undermined, but deliberate falsification most directly breaches the honesty requirement.",
+          "text_th": "คุณภาพการให้บริการอาจได้รับผลกระทบ แต่การปลอมหลักฐานละเมิดข้อกำหนดเรื่องความซื่อสัตย์โดยตรงที่สุด"
+        },
+        {
+          "letter": "D",
+          "text_en": "Improving network throughput is not an ISC2 ethics canon.",
+          "text_th": "การเพิ่มอัตรารับส่งข้อมูลไม่ใช่หลักจรรยาบรรณ ISC2"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1127,
+    "dom": 1,
+    "question": "A consultant accepts work requiring expertise they do not possess and hides the limitation. What is the BEST ethical response?",
+    "options": [
+      "Disclose limitations and seek qualified assistance",
+      "Pretend to be qualified",
+      "Delete project records",
+      "Ignore the client’s risk"
+    ],
+    "correct_idx": 0,
+    "explanation": "Competent and diligent service requires acknowledging limitations and obtaining qualified help rather than concealing a lack of expertise.\n- B: Pretending to be qualified is dishonest and exposes the client to avoidable risk.\n- C: Deleting records conceals information rather than addressing the competence gap.\n- D: Ignoring the client's risk conflicts with diligent and competent service.",
+    "short_explanation_en": "Competent and diligent service requires acknowledging limitations and obtaining qualified help rather than concealing a lack of expertise.",
+    "question_th": "ที่ปรึกษารับงานที่ต้องใช้ความเชี่ยวชาญซึ่งตนไม่มีและปกปิดข้อจำกัดนั้น การตอบสนองทางจริยธรรมที่ดีที่สุดคืออะไร?",
+    "options_th": [
+      "เปิดเผยข้อจำกัดและขอความช่วยเหลือจากผู้มีคุณสมบัติเหมาะสม",
+      "แสร้งว่ามีคุณสมบัติครบ",
+      "ลบบันทึกโครงการ",
+      "เพิกเฉยต่อความเสี่ยงของลูกค้า"
+    ],
+    "explanation_th": "การให้บริการอย่างมีความสามารถและขยันรอบคอบต้องยอมรับข้อจำกัดของตน\n- B: การแสร้งว่ามีคุณสมบัติเป็นความไม่ซื่อสัตย์และเพิ่มความเสี่ยงที่หลีกเลี่ยงได้ให้ลูกค้า\n- C: การลบบันทึกเป็นการปกปิดข้อมูล ไม่ได้แก้ข้อจำกัดด้านความสามารถ\n- D: การเพิกเฉยต่อความเสี่ยงลูกค้าขัดกับการให้บริการอย่างรอบคอบและมีความสามารถ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Competent and diligent service requires acknowledging limitations and obtaining qualified help rather than concealing a lack of expertise.",
+        "th": "การให้บริการอย่างมีความสามารถและขยันรอบคอบต้องยอมรับข้อจำกัดของตน"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Pretending to be qualified is dishonest and exposes the client to avoidable risk.",
+          "text_th": "การแสร้งว่ามีคุณสมบัติเป็นความไม่ซื่อสัตย์และเพิ่มความเสี่ยงที่หลีกเลี่ยงได้ให้ลูกค้า"
+        },
+        {
+          "letter": "C",
+          "text_en": "Deleting records conceals information rather than addressing the competence gap.",
+          "text_th": "การลบบันทึกเป็นการปกปิดข้อมูล ไม่ได้แก้ข้อจำกัดด้านความสามารถ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Ignoring the client's risk conflicts with diligent and competent service.",
+          "text_th": "การเพิกเฉยต่อความเสี่ยงลูกค้าขัดกับการให้บริการอย่างรอบคอบและมีความสามารถ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1128,
+    "dom": 1,
+    "question": "Which canon MOST directly addresses serving employers and clients competently?",
+    "options": [
+      "Protect society",
+      "Act legally",
+      "Provide diligent and competent service to principals",
+      "Advance and protect the profession"
+    ],
+    "correct_idx": 2,
+    "explanation": "The third canon requires diligent and competent service to principals, including the employers or clients to whom professional service is owed.\n- A: Protecting society is the first canon and has a broader public-interest focus.\n- B: Lawful conduct belongs to the second canon; the question specifically asks about competent service.\n- D: The fourth canon focuses on advancing and protecting the profession rather than directly stating the duty of competent service to principals.",
+    "short_explanation_en": "The third canon requires diligent and competent service to principals, including the employers or clients to whom professional service is owed.",
+    "question_th": "หลักจรรยาบรรณข้อใดกล่าวถึงการให้บริการแก่นายจ้างและลูกค้าอย่างมีความสามารถโดยตรงมากที่สุด?",
+    "options_th": [
+      "ปกป้องสังคม",
+      "ประพฤติอย่างถูกกฎหมาย",
+      "ให้บริการแก่ผู้ว่าจ้างและผู้รับบริการด้วยความรอบคอบและความสามารถ",
+      "ส่งเสริมและปกป้องวิชาชีพ"
+    ],
+    "explanation_th": "Canon 3 ระบุให้บริการแก่ผู้ว่าจ้างหรือผู้รับบริการอย่างขยันรอบคอบและมีความสามารถ\n- A: การปกป้องสังคมเป็นหลักข้อแรกและมุ่งประโยชน์สาธารณะในวงกว้าง\n- B: การประพฤติถูกกฎหมายอยู่ในหลักข้อสอง แต่โจทย์ถามเรื่องการให้บริการอย่างมีความสามารถโดยเฉพาะ\n- D: หลักข้อสี่เน้นส่งเสริมและปกป้องวิชาชีพ ไม่ได้ระบุหน้าที่ให้บริการแก่ผู้ว่าจ้างอย่างมีความสามารถโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "The third canon requires diligent and competent service to principals, including the employers or clients to whom professional service is owed.",
+        "th": "Canon 3 ระบุให้บริการแก่ผู้ว่าจ้างหรือผู้รับบริการอย่างขยันรอบคอบและมีความสามารถ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Protecting society is the first canon and has a broader public-interest focus.",
+          "text_th": "การปกป้องสังคมเป็นหลักข้อแรกและมุ่งประโยชน์สาธารณะในวงกว้าง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Lawful conduct belongs to the second canon; the question specifically asks about competent service.",
+          "text_th": "การประพฤติถูกกฎหมายอยู่ในหลักข้อสอง แต่โจทย์ถามเรื่องการให้บริการอย่างมีความสามารถโดยเฉพาะ"
+        },
+        {
+          "letter": "D",
+          "text_en": "The fourth canon focuses on advancing and protecting the profession rather than directly stating the duty of competent service to principals.",
+          "text_th": "หลักข้อสี่เน้นส่งเสริมและปกป้องวิชาชีพ ไม่ได้ระบุหน้าที่ให้บริการแก่ผู้ว่าจ้างอย่างมีความสามารถโดยตรง"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1129,
+    "dom": 1,
+    "question": "A professional mentors newcomers and shares accurate security knowledge. Which canon is MOST directly supported?",
+    "options": [
+      "Advance and protect the profession",
+      "Conceal all mistakes",
+      "Avoid risk assessments",
+      "Grant unrestricted access"
+    ],
+    "correct_idx": 0,
+    "explanation": "Mentoring and sharing accurate security knowledge develop professional capability and directly support advancing and protecting the profession.\n- B: Concealing mistakes does not develop trustworthy professional practice.\n- C: Avoiding risk assessments undermines informed security decisions and is not an ethics canon.\n- D: Unrestricted access conflicts with appropriate authorization and does not promote professional competence.",
+    "short_explanation_en": "Mentoring and sharing accurate security knowledge develop professional capability and directly support advancing and protecting the profession.",
+    "question_th": "ผู้ประกอบวิชาชีพเป็นพี่เลี้ยงให้ผู้เริ่มต้นและแบ่งปันความรู้ด้านความปลอดภัยที่ถูกต้อง เป็นการสนับสนุนหลักจรรยาบรรณข้อใดโดยตรงมากที่สุด?",
+    "options_th": [
+      "ส่งเสริมและปกป้องวิชาชีพ",
+      "ปกปิดข้อผิดพลาดทั้งหมด",
+      "หลีกเลี่ยงการประเมินความเสี่ยง",
+      "ให้สิทธิ์เข้าถึงอย่างไม่มีข้อจำกัด"
+    ],
+    "explanation_th": "Canon 4 เน้นพัฒนาและปกป้องวิชาชีพ\n- B: การปกปิดข้อผิดพลาดไม่ได้พัฒนาแนวปฏิบัติวิชาชีพที่น่าเชื่อถือ\n- C: การหลีกเลี่ยงการประเมินความเสี่ยงบั่นทอนการตัดสินใจและไม่ใช่หลักจรรยาบรรณ\n- D: การให้สิทธิ์ไม่จำกัดขัดกับการกำหนดสิทธิ์ที่เหมาะสมและไม่ได้ส่งเสริมความสามารถทางวิชาชีพ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Mentoring and sharing accurate security knowledge develop professional capability and directly support advancing and protecting the profession.",
+        "th": "Canon 4 เน้นพัฒนาและปกป้องวิชาชีพ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Concealing mistakes does not develop trustworthy professional practice.",
+          "text_th": "การปกปิดข้อผิดพลาดไม่ได้พัฒนาแนวปฏิบัติวิชาชีพที่น่าเชื่อถือ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Avoiding risk assessments undermines informed security decisions and is not an ethics canon.",
+          "text_th": "การหลีกเลี่ยงการประเมินความเสี่ยงบั่นทอนการตัดสินใจและไม่ใช่หลักจรรยาบรรณ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Unrestricted access conflicts with appropriate authorization and does not promote professional competence.",
+          "text_th": "การให้สิทธิ์ไม่จำกัดขัดกับการกำหนดสิทธิ์ที่เหมาะสมและไม่ได้ส่งเสริมความสามารถทางวิชาชีพ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1130,
+    "dom": 1,
+    "question": "Which BEST illustrates due care?",
+    "options": [
+      "Establishing reasonable safeguards to protect sensitive information",
+      "Assuming a vendor is always secure",
+      "Ignoring known hazards",
+      "Removing every audit record"
+    ],
+    "correct_idx": 0,
+    "explanation": "Due care includes taking reasonable precautions and implementing appropriate safeguards to protect sensitive information. What is reasonable depends on the circumstances.\n- B: Assuming a vendor is always secure substitutes an assumption for reasonable precautions.\n- C: Ignoring known hazards fails to take reasonable protective action.\n- D: Deleting all audit records removes evidence and is not a reasonable protective safeguard.",
+    "short_explanation_en": "Due care includes taking reasonable precautions and implementing appropriate safeguards to protect sensitive information. What is reasonable depends on the circumstances.",
+    "question_th": "ข้อใดเป็นตัวอย่างที่ดีที่สุดของการใช้ความระมัดระวังอย่างเหมาะสม (Due care)?",
+    "options_th": [
+      "จัดให้มีมาตรการป้องกันที่สมเหตุสมผลเพื่อปกป้องข้อมูลอ่อนไหว",
+      "สมมติว่าผู้ให้บริการปลอดภัยเสมอ",
+      "เพิกเฉยต่ออันตรายที่ทราบแล้ว",
+      "ลบบันทึกการตรวจสอบทั้งหมด"
+    ],
+    "explanation_th": "Due Care คือการใช้ความระมัดระวังอย่างสมเหตุสมผลและจัดมาตรการที่เหมาะสม\n- B: การสมมติว่าผู้ให้บริการปลอดภัยเสมอใช้ข้อสันนิษฐานแทนการระมัดระวังที่เหมาะสม\n- C: การเพิกเฉยต่ออันตรายที่ทราบแล้วไม่ใช่การดำเนินการป้องกันอย่างสมเหตุสมผล\n- D: การลบบันทึกตรวจสอบทั้งหมดทำให้สูญเสียหลักฐาน ไม่ใช่มาตรการปกป้องที่เหมาะสม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Due care includes taking reasonable precautions and implementing appropriate safeguards to protect sensitive information. What is reasonable depends on the circumstances.",
+        "th": "Due Care คือการใช้ความระมัดระวังอย่างสมเหตุสมผลและจัดมาตรการที่เหมาะสม"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Assuming a vendor is always secure substitutes an assumption for reasonable precautions.",
+          "text_th": "การสมมติว่าผู้ให้บริการปลอดภัยเสมอใช้ข้อสันนิษฐานแทนการระมัดระวังที่เหมาะสม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Ignoring known hazards fails to take reasonable protective action.",
+          "text_th": "การเพิกเฉยต่ออันตรายที่ทราบแล้วไม่ใช่การดำเนินการป้องกันอย่างสมเหตุสมผล"
+        },
+        {
+          "letter": "D",
+          "text_en": "Deleting all audit records removes evidence and is not a reasonable protective safeguard.",
+          "text_th": "การลบบันทึกตรวจสอบทั้งหมดทำให้สูญเสียหลักฐาน ไม่ใช่มาตรการปกป้องที่เหมาะสม"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1131,
+    "dom": 1,
+    "question": "Which BEST illustrates due diligence?",
+    "options": [
+      "Regularly checking whether safeguards remain effective",
+      "Writing a policy and never reviewing it",
+      "Assuming a control works without evidence",
+      "Giving everyone administrator access"
+    ],
+    "correct_idx": 0,
+    "explanation": "Due diligence includes careful investigation, monitoring, and evaluation. Regularly verifying safeguard effectiveness illustrates this ongoing responsibility.\n- B: A policy that is never reviewed may become outdated and does not show continuing evaluation.\n- C: Assuming effectiveness without evidence omits the verification central to due diligence.\n- D: Granting everyone administrator access is excessive privilege, not careful evaluation of safeguards.",
+    "short_explanation_en": "Due diligence includes careful investigation, monitoring, and evaluation. Regularly verifying safeguard effectiveness illustrates this ongoing responsibility.",
+    "question_th": "ข้อใดเป็นตัวอย่างที่ดีที่สุดของการตรวจสอบอย่างรอบคอบ (Due diligence)?",
+    "options_th": [
+      "ตรวจสอบเป็นประจำว่ามาตรการป้องกันยังมีประสิทธิผลหรือไม่",
+      "เขียนนโยบายแล้วไม่ทบทวนอีกเลย",
+      "สมมติว่ามาตรการทำงานได้โดยไม่มีหลักฐาน",
+      "ให้สิทธิ์ผู้ดูแลระบบแก่ทุกคน"
+    ],
+    "explanation_th": "Due Diligence คือการตรวจสอบ ติดตาม และประเมินอย่างรอบคอบต่อเนื่อง\n- B: นโยบายที่ไม่เคยทบทวนอาจล้าสมัยและไม่ได้แสดงการประเมินอย่างต่อเนื่อง\n- C: การสมมติว่ามาตรการได้ผลโดยไม่มีหลักฐานขาดการตรวจสอบที่เป็นหัวใจของ Due diligence\n- D: การให้สิทธิ์ผู้ดูแลระบบแก่ทุกคนเป็นการให้สิทธิ์เกินจำเป็น ไม่ใช่การประเมินมาตรการอย่างรอบคอบ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Due diligence includes careful investigation, monitoring, and evaluation. Regularly verifying safeguard effectiveness illustrates this ongoing responsibility.",
+        "th": "Due Diligence คือการตรวจสอบ ติดตาม และประเมินอย่างรอบคอบต่อเนื่อง"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A policy that is never reviewed may become outdated and does not show continuing evaluation.",
+          "text_th": "นโยบายที่ไม่เคยทบทวนอาจล้าสมัยและไม่ได้แสดงการประเมินอย่างต่อเนื่อง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Assuming effectiveness without evidence omits the verification central to due diligence.",
+          "text_th": "การสมมติว่ามาตรการได้ผลโดยไม่มีหลักฐานขาดการตรวจสอบที่เป็นหัวใจของ Due diligence"
+        },
+        {
+          "letter": "D",
+          "text_en": "Granting everyone administrator access is excessive privilege, not careful evaluation of safeguards.",
+          "text_th": "การให้สิทธิ์ผู้ดูแลระบบแก่ทุกคนเป็นการให้สิทธิ์เกินจำเป็น ไม่ใช่การประเมินมาตรการอย่างรอบคอบ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1132,
+    "dom": 1,
+    "question": "An employee is asked to conceal a confirmed breach from authorized incident responders. What is the BEST action?",
+    "options": [
+      "Follow lawful reporting and escalation procedures",
+      "Destroy evidence",
+      "Publicly publish all customer records",
+      "Obey the request without question"
+    ],
+    "correct_idx": 0,
+    "explanation": "The employee should follow lawful reporting and escalation procedures, preserve evidence, and involve authorized responders through appropriate channels.\n- B: Destroying evidence impedes investigation and accountability.\n- C: Publishing customer records creates further unauthorized disclosure rather than responsible reporting.\n- D: Blindly concealing a confirmed breach obstructs the authorized response and conflicts with responsible conduct.",
+    "short_explanation_en": "The employee should follow lawful reporting and escalation procedures, preserve evidence, and involve authorized responders through appropriate channels.",
+    "question_th": "พนักงานถูกขอให้ปกปิดการละเมิดความปลอดภัยที่ยืนยันแล้วจากทีมตอบสนองเหตุการณ์ที่มีอำนาจหน้าที่ ควรทำอย่างไรจึงจะเหมาะสมที่สุด?",
+    "options_th": [
+      "ปฏิบัติตามขั้นตอนการรายงานและส่งต่อเรื่องที่ถูกกฎหมาย",
+      "ทำลายหลักฐาน",
+      "เผยแพร่ข้อมูลลูกค้าทั้งหมดต่อสาธารณะ",
+      "ทำตามคำขอโดยไม่ตั้งคำถาม"
+    ],
+    "explanation_th": "ควรปฏิบัติตามหน้าที่ทางกฎหมาย นโยบาย และช่องทางรายงานที่เหมาะสม ไม่ทำลายหลักฐาน\n- B: การทำลายหลักฐานขัดขวางการสืบสวนและการตรวจสอบความรับผิดชอบ\n- C: การเผยแพร่ข้อมูลลูกค้าทำให้เกิดการเปิดเผยโดยไม่ได้รับอนุญาตเพิ่ม ไม่ใช่การรายงานอย่างรับผิดชอบ\n- D: การปกปิดเหตุการณ์ที่ยืนยันแล้วตามคำสั่งโดยไม่พิจารณาขัดขวางการตอบสนองที่มีอำนาจหน้าที่และขัดกับความรับผิดชอบ",
+    "explanation_detail": {
+      "correct": {
+        "en": "The employee should follow lawful reporting and escalation procedures, preserve evidence, and involve authorized responders through appropriate channels.",
+        "th": "ควรปฏิบัติตามหน้าที่ทางกฎหมาย นโยบาย และช่องทางรายงานที่เหมาะสม ไม่ทำลายหลักฐาน"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Destroying evidence impedes investigation and accountability.",
+          "text_th": "การทำลายหลักฐานขัดขวางการสืบสวนและการตรวจสอบความรับผิดชอบ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Publishing customer records creates further unauthorized disclosure rather than responsible reporting.",
+          "text_th": "การเผยแพร่ข้อมูลลูกค้าทำให้เกิดการเปิดเผยโดยไม่ได้รับอนุญาตเพิ่ม ไม่ใช่การรายงานอย่างรับผิดชอบ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Blindly concealing a confirmed breach obstructs the authorized response and conflicts with responsible conduct.",
+          "text_th": "การปกปิดเหตุการณ์ที่ยืนยันแล้วตามคำสั่งโดยไม่พิจารณาขัดขวางการตอบสนองที่มีอำนาจหน้าที่และขัดกับความรับผิดชอบ"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1133,
+    "dom": 1,
+    "question": "Which statement BEST reflects professional ethical responsibility?",
+    "options": [
+      "Legal compliance alone always resolves every ethical issue",
+      "Protect public interest, act honestly, serve competently, and support the profession",
+      "Employer convenience always overrides public safety",
+      "Security professionals should never report concerns"
+    ],
+    "correct_idx": 1,
+    "explanation": "Professional ethical responsibility combines protecting the public interest, acting honestly and responsibly, serving competently, and supporting the profession. Legal compliance alone does not exhaust these duties.\n- A: Legal compliance is essential, but ethical duties also include honesty, competence, and the public interest.\n- C: Employer convenience does not automatically override public safety.\n- D: Responsible practice includes raising concerns through appropriate lawful reporting channels.",
+    "short_explanation_en": "Professional ethical responsibility combines protecting the public interest, acting honestly and responsibly, serving competently, and supporting the profession. Legal compliance alone does not exhaust these duties.",
+    "question_th": "ข้อความใดสะท้อนความรับผิดชอบทางจริยธรรมของผู้ประกอบวิชาชีพได้ดีที่สุด?",
+    "options_th": [
+      "การปฏิบัติตามกฎหมายเพียงอย่างเดียวแก้ปัญหาจริยธรรมทุกกรณีได้เสมอ",
+      "ปกป้องประโยชน์สาธารณะ ประพฤติซื่อสัตย์ ให้บริการอย่างมีความสามารถ และสนับสนุนวิชาชีพ",
+      "ความสะดวกของนายจ้างสำคัญกว่าความปลอดภัยของประชาชนเสมอ",
+      "ผู้ประกอบวิชาชีพด้านความปลอดภัยไม่ควรรายงานข้อกังวลใด ๆ เลย"
+    ],
+    "explanation_th": "สรุปหลักจรรยาบรรณ ISC2 ทั้งสี่ข้อ โดยไม่ลดทอนให้เหลือเพียงการทำตามกฎหมาย\n- A: การปฏิบัติตามกฎหมายจำเป็น แต่หน้าที่ทางจริยธรรมยังรวมความซื่อสัตย์ ความสามารถ และประโยชน์สาธารณะ\n- C: ความสะดวกของนายจ้างไม่ได้มีความสำคัญเหนือความปลอดภัยของประชาชนโดยอัตโนมัติ\n- D: การประกอบวิชาชีพอย่างรับผิดชอบรวมถึงการแจ้งข้อกังวลผ่านช่องทางที่เหมาะสมและถูกกฎหมาย",
+    "explanation_detail": {
+      "correct": {
+        "en": "Professional ethical responsibility combines protecting the public interest, acting honestly and responsibly, serving competently, and supporting the profession. Legal compliance alone does not exhaust these duties.",
+        "th": "สรุปหลักจรรยาบรรณ ISC2 ทั้งสี่ข้อ โดยไม่ลดทอนให้เหลือเพียงการทำตามกฎหมาย"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Legal compliance is essential, but ethical duties also include honesty, competence, and the public interest.",
+          "text_th": "การปฏิบัติตามกฎหมายจำเป็น แต่หน้าที่ทางจริยธรรมยังรวมความซื่อสัตย์ ความสามารถ และประโยชน์สาธารณะ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Employer convenience does not automatically override public safety.",
+          "text_th": "ความสะดวกของนายจ้างไม่ได้มีความสำคัญเหนือความปลอดภัยของประชาชนโดยอัตโนมัติ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Responsible practice includes raising concerns through appropriate lawful reporting channels.",
+          "text_th": "การประกอบวิชาชีพอย่างรับผิดชอบรวมถึงการแจ้งข้อกังวลผ่านช่องทางที่เหมาะสมและถูกกฎหมาย"
+        }
+      ]
+    }
+  },
+  {
+    "id": 1264,
+    "dom": 1,
+    "question": "A user successfully logs into a corporate application but is denied access to financial records. Which component of AAA is responsible for this restriction?",
+    "options": [
+      "Authentication",
+      "Accounting",
+      "Authorization",
+      "Identification"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Authentication verifies identity; the successful login has already satisfied that check.\nB. Incorrect: Accounting records activity for later review; it does not decide permission to view financial records.\nC. Correct: Authorization evaluates access rights, so it can deny financial records to an authenticated user.\nD. Incorrect: Identification states the claimed identity, such as a username; it does not determine access rights.",
+    "short_explanation_en": "Authorization evaluates access rights, so it can deny financial records to an authenticated user.",
+    "question_th": "ผู้ใช้เข้าสู่แอปพลิเคชันขององค์กรสำเร็จ แต่ถูกปฏิเสธการเข้าถึงข้อมูลทางการเงิน องค์ประกอบใดของ AAA รับผิดชอบข้อจำกัดนี้?",
+    "options_th": [
+      "การพิสูจน์ตัวตน",
+      "การบันทึกกิจกรรม",
+      "การกำหนดสิทธิ์",
+      "การระบุตัวตน"
+    ],
+    "explanation_th": "A. ผิด — Authentication ใช้พิสูจน์ตัวตน ซึ่งผู้ใช้ผ่านขั้นตอนนี้แล้วเมื่อเข้าสู่ระบบสำเร็จ\nB. ผิด — Accounting บันทึกกิจกรรมเพื่อการตรวจสอบย้อนหลัง ไม่ได้ตัดสินสิทธิ์ในการดูข้อมูลทางการเงิน\nC. ถูก — Authorization ตรวจสอบสิทธิ์การเข้าถึง จึงปฏิเสธการดูข้อมูลทางการเงินได้แม้ผู้ใช้พิสูจน์ตัวตนสำเร็จแล้ว\nD. ผิด — Identification คือการระบุตัวตนที่อ้าง เช่น ชื่อผู้ใช้ ไม่ได้กำหนดสิทธิ์การเข้าถึง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Authorization evaluates access rights, so it can deny financial records to an authenticated user.",
+        "th": "Authorization ตรวจสอบสิทธิ์การเข้าถึง จึงปฏิเสธการดูข้อมูลทางการเงินได้แม้ผู้ใช้พิสูจน์ตัวตนสำเร็จแล้ว"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Authentication verifies identity; the successful login has already satisfied that check.",
+          "text_th": "Authentication ใช้พิสูจน์ตัวตน ซึ่งผู้ใช้ผ่านขั้นตอนนี้แล้วเมื่อเข้าสู่ระบบสำเร็จ"
+        },
+        {
+          "letter": "B",
+          "text_en": "Accounting records activity for later review; it does not decide permission to view financial records.",
+          "text_th": "Accounting บันทึกกิจกรรมเพื่อการตรวจสอบย้อนหลัง ไม่ได้ตัดสินสิทธิ์ในการดูข้อมูลทางการเงิน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Identification states the claimed identity, such as a username; it does not determine access rights.",
+          "text_th": "Identification คือการระบุตัวตนที่อ้าง เช่น ชื่อผู้ใช้ ไม่ได้กำหนดสิทธิ์การเข้าถึง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Separate identity verification from permission decisions: a successful login does not grant access to every resource.",
+        "th": "แยกการพิสูจน์ตัวตนออกจากการตัดสินสิทธิ์ การเข้าสู่ระบบสำเร็จไม่ได้ให้สิทธิ์เข้าถึงทรัพยากรทุกอย่าง"
       }
     }
+  },
+  {
+    "id": 1265,
+    "dom": 1,
+    "question": "An organization regularly reviews whether previously implemented security controls remain effective. Which risk management activity does this represent?",
+    "options": [
+      "Risk monitoring",
+      "Risk avoidance",
+      "Risk identification",
+      "Risk transfer"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Risk monitoring checks changes in risk and whether implemented controls continue to work as intended.\nB. Incorrect: Risk avoidance stops or avoids the activity causing the risk; reviewing controls does not stop that activity.\nC. Incorrect: Risk identification discovers and describes risks; this scenario emphasizes reviewing controls already in use.\nD. Incorrect: Risk transfer allocates specified consequences to another party, such as through insurance; no such arrangement is described.",
+    "short_explanation_en": "Risk monitoring checks changes in risk and whether implemented controls continue to work as intended.",
+    "question_th": "องค์กรตรวจสอบเป็นประจำว่ามาตรการรักษาความปลอดภัยที่นำมาใช้ก่อนหน้านี้ยังมีประสิทธิผลหรือไม่ นี่คือกิจกรรมใดในการบริหารความเสี่ยง?",
+    "options_th": [
+      "การติดตามความเสี่ยง",
+      "การหลีกเลี่ยงความเสี่ยง",
+      "การระบุความเสี่ยง",
+      "การถ่ายโอนความเสี่ยง"
+    ],
+    "explanation_th": "A. ถูก — การติดตามความเสี่ยงตรวจสอบการเปลี่ยนแปลงของความเสี่ยงและดูว่ามาตรการที่ใช้ยังทำงานได้ตามที่ตั้งใจหรือไม่\nB. ผิด — การหลีกเลี่ยงความเสี่ยงคือการหยุดหรือไม่ทำกิจกรรมที่ก่อความเสี่ยง การทบทวนมาตรการไม่ได้หยุดกิจกรรมนั้น\nC. ผิด — การระบุความเสี่ยงคือการค้นหาและอธิบายความเสี่ยง แต่สถานการณ์นี้เน้นทบทวนมาตรการที่ใช้อยู่แล้ว\nD. ผิด — การถ่ายโอนความเสี่ยงคือการให้บุคคลอื่นรับผลกระทบบางส่วน เช่น ผ่านประกันภัย โจทย์ไม่ได้กล่าวถึงข้อตกลงเช่นนั้น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Risk monitoring checks changes in risk and whether implemented controls continue to work as intended.",
+        "th": "การติดตามความเสี่ยงตรวจสอบการเปลี่ยนแปลงของความเสี่ยงและดูว่ามาตรการที่ใช้ยังทำงานได้ตามที่ตั้งใจหรือไม่"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Risk avoidance stops or avoids the activity causing the risk; reviewing controls does not stop that activity.",
+          "text_th": "การหลีกเลี่ยงความเสี่ยงคือการหยุดหรือไม่ทำกิจกรรมที่ก่อความเสี่ยง การทบทวนมาตรการไม่ได้หยุดกิจกรรมนั้น"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk identification discovers and describes risks; this scenario emphasizes reviewing controls already in use.",
+          "text_th": "การระบุความเสี่ยงคือการค้นหาและอธิบายความเสี่ยง แต่สถานการณ์นี้เน้นทบทวนมาตรการที่ใช้อยู่แล้ว"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk transfer allocates specified consequences to another party, such as through insurance; no such arrangement is described.",
+          "text_th": "การถ่ายโอนความเสี่ยงคือการให้บุคคลอื่นรับผลกระทบบางส่วน เช่น ผ่านประกันภัย โจทย์ไม่ได้กล่าวถึงข้อตกลงเช่นนั้น"
+        }
+      ],
+      "exam_tip": {
+        "en": "When controls already exist, checking their continuing effectiveness points to monitoring.",
+        "th": "เมื่อมีมาตรการอยู่แล้ว การตรวจว่ายังมีประสิทธิผลต่อไปหรือไม่ชี้ไปที่การติดตาม"
+      }
+    }
+  },
+  {
+    "id": 1266,
+    "dom": 1,
+    "question": "Before selecting a cloud service provider, a security professional investigates its security practices, audit reports, and compliance history. What does this demonstrate?",
+    "options": [
+      "Due care",
+      "Risk acceptance",
+      "Accounting",
+      "Due diligence"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Due care concerns reasonable protection overall and overlaps with diligence, but investigation before selection is best characterized as due diligence.\nB. Incorrect: Risk acceptance is an informed decision to retain a risk; collecting vendor evidence does not itself show acceptance.\nC. Incorrect: Accounting records system or user activity; reviewing a supplier's audit reports is an investigation into the supplier.\nD. Correct: Due diligence involves investigating relevant evidence to support an informed decision about a prospective provider.",
+    "short_explanation_en": "Due diligence involves investigating relevant evidence to support an informed decision about a prospective provider.",
+    "question_th": "ก่อนเลือกผู้ให้บริการคลาวด์ ผู้เชี่ยวชาญด้านความปลอดภัยตรวจสอบแนวปฏิบัติด้านความปลอดภัย รายงานการตรวจประเมิน และประวัติการปฏิบัติตามข้อกำหนด สิ่งนี้แสดงถึงอะไร?",
+    "options_th": [
+      "การใช้ความระมัดระวังและลงมือป้องกันอย่างเหมาะสม",
+      "การยอมรับความเสี่ยง",
+      "การบันทึกกิจกรรม",
+      "การตรวจสอบอย่างรอบคอบ"
+    ],
+    "explanation_th": "A. ผิด — Due care เกี่ยวกับการปกป้องอย่างสมเหตุสมผลโดยรวมและเกี่ยวข้องกับ due diligence แต่การตรวจสอบก่อนเลือกผู้ให้บริการตรงกับ due diligence มากที่สุด\nB. ผิด — การยอมรับความเสี่ยงคือการตัดสินใจคงความเสี่ยงไว้โดยมีข้อมูลประกอบ การรวบรวมหลักฐานผู้ให้บริการยังไม่แสดงว่าตัดสินใจยอมรับแล้ว\nC. ผิด — Accounting บันทึกกิจกรรมของระบบหรือผู้ใช้ ส่วนการอ่านรายงานตรวจประเมินผู้ให้บริการเป็นการตรวจสอบผู้ให้บริการ\nD. ถูก — Due diligence คือการตรวจสอบหลักฐานที่เกี่ยวข้องอย่างรอบคอบ เพื่อให้ตัดสินใจเลือกผู้ให้บริการได้โดยมีข้อมูลเพียงพอ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Due diligence involves investigating relevant evidence to support an informed decision about a prospective provider.",
+        "th": "Due diligence คือการตรวจสอบหลักฐานที่เกี่ยวข้องอย่างรอบคอบ เพื่อให้ตัดสินใจเลือกผู้ให้บริการได้โดยมีข้อมูลเพียงพอ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Due care concerns reasonable protection overall and overlaps with diligence, but investigation before selection is best characterized as due diligence.",
+          "text_th": "Due care เกี่ยวกับการปกป้องอย่างสมเหตุสมผลโดยรวมและเกี่ยวข้องกับ due diligence แต่การตรวจสอบก่อนเลือกผู้ให้บริการตรงกับ due diligence มากที่สุด"
+        },
+        {
+          "letter": "B",
+          "text_en": "Risk acceptance is an informed decision to retain a risk; collecting vendor evidence does not itself show acceptance.",
+          "text_th": "การยอมรับความเสี่ยงคือการตัดสินใจคงความเสี่ยงไว้โดยมีข้อมูลประกอบ การรวบรวมหลักฐานผู้ให้บริการยังไม่แสดงว่าตัดสินใจยอมรับแล้ว"
+        },
+        {
+          "letter": "C",
+          "text_en": "Accounting records system or user activity; reviewing a supplier's audit reports is an investigation into the supplier.",
+          "text_th": "Accounting บันทึกกิจกรรมของระบบหรือผู้ใช้ ส่วนการอ่านรายงานตรวจประเมินผู้ให้บริการเป็นการตรวจสอบผู้ให้บริการ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Match the emphasized action: researching and verifying evidence usually signals due diligence, which can support due care.",
+        "th": "พิจารณาการกระทำที่โจทย์เน้น การค้นคว้าและตรวจสอบหลักฐานมักสื่อถึง due diligence ซึ่งช่วยสนับสนุน due care ได้"
+      }
+    }
+  },
+  {
+    "id": 1267,
+    "dom": 1,
+    "question": "Which governance element provides recommended practices that allow flexibility based on organizational circumstances?",
+    "options": [
+      "Regulations",
+      "Guidelines",
+      "Mandatory standards",
+      "Procedures"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Applicable regulations impose obligations rather than merely suggesting flexible practices.\nB. Correct: Guidelines offer recommended approaches that can be adapted while still meeting applicable mandatory requirements.\nC. Incorrect: Mandatory standards specify requirements that must be met within their scope; they are not optional recommendations.\nD. Incorrect: Procedures explain detailed steps for performing a task; flexibility in recommended practices is the distinguishing clue here.",
+    "short_explanation_en": "Guidelines offer recommended approaches that can be adapted while still meeting applicable mandatory requirements.",
+    "question_th": "องค์ประกอบด้านการกำกับดูแลใดให้แนวปฏิบัติที่แนะนำและสามารถปรับเปลี่ยนได้ตามสถานการณ์ขององค์กร?",
+    "options_th": [
+      "กฎระเบียบ",
+      "แนวทางปฏิบัติ",
+      "มาตรฐานที่บังคับใช้",
+      "ขั้นตอนปฏิบัติ"
+    ],
+    "explanation_th": "A. ผิด — กฎระเบียบที่มีผลใช้บังคับกำหนดหน้าที่ที่ต้องปฏิบัติ ไม่ใช่เพียงแนะนำแนวปฏิบัติที่ยืดหยุ่น\nB. ถูก — แนวทางปฏิบัติให้คำแนะนำที่ปรับใช้ได้ โดยยังต้องเป็นไปตามข้อกำหนดที่บังคับใช้\nC. ผิด — มาตรฐานที่บังคับใช้ระบุข้อกำหนดที่ต้องปฏิบัติตามภายในขอบเขตของมาตรฐาน ไม่ใช่คำแนะนำให้เลือกทำ\nD. ผิด — ขั้นตอนปฏิบัติอธิบายวิธีทำงานเป็นลำดับขั้น แต่จุดชี้ขาดในโจทย์คือคำแนะนำที่ปรับใช้ได้",
+    "explanation_detail": {
+      "correct": {
+        "en": "Guidelines offer recommended approaches that can be adapted while still meeting applicable mandatory requirements.",
+        "th": "แนวทางปฏิบัติให้คำแนะนำที่ปรับใช้ได้ โดยยังต้องเป็นไปตามข้อกำหนดที่บังคับใช้"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Applicable regulations impose obligations rather than merely suggesting flexible practices.",
+          "text_th": "กฎระเบียบที่มีผลใช้บังคับกำหนดหน้าที่ที่ต้องปฏิบัติ ไม่ใช่เพียงแนะนำแนวปฏิบัติที่ยืดหยุ่น"
+        },
+        {
+          "letter": "C",
+          "text_en": "Mandatory standards specify requirements that must be met within their scope; they are not optional recommendations.",
+          "text_th": "มาตรฐานที่บังคับใช้ระบุข้อกำหนดที่ต้องปฏิบัติตามภายในขอบเขตของมาตรฐาน ไม่ใช่คำแนะนำให้เลือกทำ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Procedures explain detailed steps for performing a task; flexibility in recommended practices is the distinguishing clue here.",
+          "text_th": "ขั้นตอนปฏิบัติอธิบายวิธีทำงานเป็นลำดับขั้น แต่จุดชี้ขาดในโจทย์คือคำแนะนำที่ปรับใช้ได้"
+        }
+      ],
+      "exam_tip": {
+        "en": "Classify the content by its force and purpose: recommended approaches indicate guidelines; required criteria indicate mandatory standards.",
+        "th": "จำแนกจากสถานะและวัตถุประสงค์ของเนื้อหา คำแนะนำสื่อถึงแนวทางปฏิบัติ ส่วนเกณฑ์ที่ต้องทำตามสื่อถึงมาตรฐานที่บังคับใช้"
+      }
+    }
+  },
+  {
+    "id": 1268,
+    "dom": 1,
+    "question": "A security team uses a structured collection of cybersecurity outcomes to organize its security program. What is it using?",
+    "options": [
+      "A procedure",
+      "An audit log",
+      "A framework",
+      "A regulation"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A procedure describes how to complete a particular task through detailed steps, rather than organizing program outcomes.\nB. Incorrect: An audit log records events that occurred; it does not organize desired cybersecurity outcomes.\nC. Correct: A framework supplies an organizing structure; an outcome-based framework helps a team arrange and communicate its security goals.\nD. Incorrect: A regulation establishes applicable obligations; the defining feature here is an organized collection of outcomes.",
+    "short_explanation_en": "A framework supplies an organizing structure; an outcome-based framework helps a team arrange and communicate its security goals.",
+    "question_th": "ทีมรักษาความปลอดภัยใช้ชุดผลลัพธ์ด้านความมั่นคงปลอดภัยไซเบอร์ที่จัดไว้อย่างเป็นระบบเพื่อจัดระเบียบแผนงานด้านความปลอดภัย ทีมกำลังใช้อะไร?",
+    "options_th": [
+      "ขั้นตอนปฏิบัติ",
+      "บันทึกการตรวจสอบ",
+      "กรอบการดำเนินงาน",
+      "กฎระเบียบ"
+    ],
+    "explanation_th": "A. ผิด — ขั้นตอนปฏิบัติระบุวิธีทำงานเฉพาะเรื่องเป็นลำดับขั้น ไม่ใช่โครงสร้างจัดระเบียบผลลัพธ์ของแผนงาน\nB. ผิด — บันทึกการตรวจสอบเก็บเหตุการณ์ที่เกิดขึ้น ไม่ได้จัดระเบียบผลลัพธ์ด้านไซเบอร์ที่ต้องการ\nC. ถูก — กรอบการดำเนินงานให้โครงสร้างในการจัดระเบียบ กรอบที่มุ่งผลลัพธ์ช่วยให้ทีมจัดและสื่อสารเป้าหมายด้านความปลอดภัย\nD. ผิด — กฎระเบียบกำหนดหน้าที่ที่มีผลบังคับใช้ แต่ลักษณะสำคัญในโจทย์คือชุดผลลัพธ์ที่จัดไว้อย่างเป็นระบบ",
+    "explanation_detail": {
+      "correct": {
+        "en": "A framework supplies an organizing structure; an outcome-based framework helps a team arrange and communicate its security goals.",
+        "th": "กรอบการดำเนินงานให้โครงสร้างในการจัดระเบียบ กรอบที่มุ่งผลลัพธ์ช่วยให้ทีมจัดและสื่อสารเป้าหมายด้านความปลอดภัย"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A procedure describes how to complete a particular task through detailed steps, rather than organizing program outcomes.",
+          "text_th": "ขั้นตอนปฏิบัติระบุวิธีทำงานเฉพาะเรื่องเป็นลำดับขั้น ไม่ใช่โครงสร้างจัดระเบียบผลลัพธ์ของแผนงาน"
+        },
+        {
+          "letter": "B",
+          "text_en": "An audit log records events that occurred; it does not organize desired cybersecurity outcomes.",
+          "text_th": "บันทึกการตรวจสอบเก็บเหตุการณ์ที่เกิดขึ้น ไม่ได้จัดระเบียบผลลัพธ์ด้านไซเบอร์ที่ต้องการ"
+        },
+        {
+          "letter": "D",
+          "text_en": "A regulation establishes applicable obligations; the defining feature here is an organized collection of outcomes.",
+          "text_th": "กฎระเบียบกำหนดหน้าที่ที่มีผลบังคับใช้ แต่ลักษณะสำคัญในโจทย์คือชุดผลลัพธ์ที่จัดไว้อย่างเป็นระบบ"
+        }
+      ],
+      "exam_tip": {
+        "en": "An organizing structure of outcomes suggests a framework; detailed task instructions suggest a procedure.",
+        "th": "โครงสร้างที่จัดระเบียบผลลัพธ์สื่อถึงกรอบการดำเนินงาน ส่วนคำสั่งทำงานทีละขั้นสื่อถึงขั้นตอนปฏิบัติ"
+      }
+    }
+  },
+  {
+    "id": 1269,
+    "dom": 1,
+    "question": "An administrator records which users accessed a sensitive system, when they logged in, and what actions they performed. Which AAA component is being implemented?",
+    "options": [
+      "Authorization",
+      "Authentication",
+      "Identification",
+      "Accounting"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Authorization grants or denies requested actions; it does not supply the activity history described.\nB. Incorrect: Authentication verifies a claimed identity; logging what users did after access is a different function.\nC. Incorrect: Identification supplies an identity claim, such as an account name; it does not record a session's actions.\nD. Correct: Accounting records access and activity, providing a history that supports auditing and accountability.",
+    "short_explanation_en": "Accounting records access and activity, providing a history that supports auditing and accountability.",
+    "question_th": "ผู้ดูแลระบบบันทึกว่าผู้ใช้คนใดเข้าถึงระบบที่มีความอ่อนไหว เข้าสู่ระบบเมื่อใด และทำกิจกรรมอะไร นี่คือองค์ประกอบใดของ AAA?",
+    "options_th": [
+      "การกำหนดสิทธิ์",
+      "การพิสูจน์ตัวตน",
+      "การระบุตัวตน",
+      "การบันทึกกิจกรรม"
+    ],
+    "explanation_th": "A. ผิด — Authorization อนุญาตหรือปฏิเสธการกระทำที่ร้องขอ ไม่ใช่การจัดทำประวัติกิจกรรมตามที่โจทย์ระบุ\nB. ผิด — Authentication พิสูจน์ตัวตนที่อ้าง ส่วนการบันทึกสิ่งที่ผู้ใช้ทำหลังเข้าถึงระบบเป็นอีกหน้าที่หนึ่ง\nC. ผิด — Identification ระบุตัวตนที่อ้าง เช่น ชื่อบัญชี ไม่ใช่การบันทึกกิจกรรมตลอดเซสชัน\nD. ถูก — Accounting บันทึกการเข้าถึงและกิจกรรม เพื่อให้มีประวัติที่ช่วยตรวจสอบย้อนหลังและระบุความรับผิดชอบ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Accounting records access and activity, providing a history that supports auditing and accountability.",
+        "th": "Accounting บันทึกการเข้าถึงและกิจกรรม เพื่อให้มีประวัติที่ช่วยตรวจสอบย้อนหลังและระบุความรับผิดชอบ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Authorization grants or denies requested actions; it does not supply the activity history described.",
+          "text_th": "Authorization อนุญาตหรือปฏิเสธการกระทำที่ร้องขอ ไม่ใช่การจัดทำประวัติกิจกรรมตามที่โจทย์ระบุ"
+        },
+        {
+          "letter": "B",
+          "text_en": "Authentication verifies a claimed identity; logging what users did after access is a different function.",
+          "text_th": "Authentication พิสูจน์ตัวตนที่อ้าง ส่วนการบันทึกสิ่งที่ผู้ใช้ทำหลังเข้าถึงระบบเป็นอีกหน้าที่หนึ่ง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Identification supplies an identity claim, such as an account name; it does not record a session's actions.",
+          "text_th": "Identification ระบุตัวตนที่อ้าง เช่น ชื่อบัญชี ไม่ใช่การบันทึกกิจกรรมตลอดเซสชัน"
+        }
+      ],
+      "exam_tip": {
+        "en": "For AAA questions, records of who did what and when point to accounting.",
+        "th": "ในคำถาม AAA หลักฐานว่าใครทำอะไรและเมื่อใดชี้ไปที่ accounting"
+      }
+    }
+  },
+  {
+    "id": 1270,
+    "dom": 1,
+    "question": "Management implements appropriate security controls after discovering a significant vulnerability. Which professional responsibility is best demonstrated?",
+    "options": [
+      "Due care",
+      "Due diligence",
+      "Risk transfer",
+      "Risk avoidance"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Due care is best demonstrated by taking reasonable protective action, here implementing appropriate controls for a known vulnerability.\nB. Incorrect: Due diligence includes careful investigation and review and can overlap with due care; the action emphasized here is deploying safeguards.\nC. Incorrect: Risk transfer shifts specified consequences to another party; deploying the organization's own controls does not describe that.\nD. Incorrect: Risk avoidance removes the risky activity or exposure; adding controls generally reduces risk while the activity continues.",
+    "short_explanation_en": "Due care is best demonstrated by taking reasonable protective action, here implementing appropriate controls for a known vulnerability.",
+    "question_th": "ฝ่ายบริหารนำมาตรการรักษาความปลอดภัยที่เหมาะสมมาใช้หลังพบช่องโหว่สำคัญ การกระทำนี้แสดงถึงความรับผิดชอบทางวิชาชีพข้อใดมากที่สุด?",
+    "options_th": [
+      "การใช้ความระมัดระวังและลงมือป้องกันอย่างเหมาะสม",
+      "การตรวจสอบอย่างรอบคอบ",
+      "การถ่ายโอนความเสี่ยง",
+      "การหลีกเลี่ยงความเสี่ยง"
+    ],
+    "explanation_th": "A. ถูก — การนำมาตรการที่เหมาะสมมาใช้รับมือช่องโหว่ที่ทราบแล้วเป็นการปกป้องอย่างสมเหตุสมผล จึงแสดงถึง due care ได้ชัดที่สุด\nB. ผิด — Due diligence รวมถึงการตรวจสอบและทบทวนอย่างรอบคอบ และอาจเกี่ยวข้องกับ due care แต่โจทย์นี้เน้นการนำมาตรการป้องกันมาใช้\nC. ผิด — การถ่ายโอนความเสี่ยงให้บุคคลอื่นรับผลกระทบบางส่วน แต่การใช้มาตรการขององค์กรเองไม่ได้แสดงถึงการถ่ายโอน\nD. ผิด — การหลีกเลี่ยงความเสี่ยงคือการยกเลิกกิจกรรมหรือการเผชิญความเสี่ยง ส่วนการเพิ่มมาตรการมักลดความเสี่ยงขณะยังทำกิจกรรมนั้นต่อ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Due care is best demonstrated by taking reasonable protective action, here implementing appropriate controls for a known vulnerability.",
+        "th": "การนำมาตรการที่เหมาะสมมาใช้รับมือช่องโหว่ที่ทราบแล้วเป็นการปกป้องอย่างสมเหตุสมผล จึงแสดงถึง due care ได้ชัดที่สุด"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Due diligence includes careful investigation and review and can overlap with due care; the action emphasized here is deploying safeguards.",
+          "text_th": "Due diligence รวมถึงการตรวจสอบและทบทวนอย่างรอบคอบ และอาจเกี่ยวข้องกับ due care แต่โจทย์นี้เน้นการนำมาตรการป้องกันมาใช้"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk transfer shifts specified consequences to another party; deploying the organization's own controls does not describe that.",
+          "text_th": "การถ่ายโอนความเสี่ยงให้บุคคลอื่นรับผลกระทบบางส่วน แต่การใช้มาตรการขององค์กรเองไม่ได้แสดงถึงการถ่ายโอน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk avoidance removes the risky activity or exposure; adding controls generally reduces risk while the activity continues.",
+          "text_th": "การหลีกเลี่ยงความเสี่ยงคือการยกเลิกกิจกรรมหรือการเผชิญความเสี่ยง ส่วนการเพิ่มมาตรการมักลดความเสี่ยงขณะยังทำกิจกรรมนั้นต่อ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Choose the best characterization of the stated action; reasonable safeguards demonstrate due care, supported by ongoing diligence.",
+        "th": "เลือกแนวคิดที่ตรงกับการกระทำมากที่สุด การป้องกันอย่างสมเหตุสมผลแสดงถึง due care และอาศัย due diligence อย่างต่อเนื่องได้"
+      }
+    }
+  },
+  {
+    "id": 1271,
+    "dom": 1,
+    "question": "Which statement best describes the risk management lifecycle?",
+    "options": [
+      "It ends once a security control is implemented.",
+      "It focuses exclusively on financial losses.",
+      "It is a continuous process that adapts to changing risks.",
+      "It is performed only after a security incident."
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Controls can lose effectiveness as systems and threats change, so implementation does not end risk management.\nB. Incorrect: Security risk also affects operations, people, reputation, and assets; financial loss is only one possible impact.\nC. Correct: Risk management is ongoing: organizations assess, respond to, and monitor risks as conditions change.\nD. Incorrect: Risk management includes proactive assessment and treatment before incidents, as well as learning from incidents afterward.",
+    "short_explanation_en": "Risk management is ongoing: organizations assess, respond to, and monitor risks as conditions change.",
+    "question_th": "ข้อความใดอธิบายวงจรการบริหารความเสี่ยงได้ดีที่สุด?",
+    "options_th": [
+      "สิ้นสุดเมื่อนำมาตรการรักษาความปลอดภัยมาใช้",
+      "มุ่งเน้นเฉพาะความสูญเสียทางการเงิน",
+      "เป็นกระบวนการต่อเนื่องที่ปรับตามความเสี่ยงที่เปลี่ยนแปลง",
+      "ดำเนินการเฉพาะหลังเกิดเหตุการณ์ด้านความปลอดภัย"
+    ],
+    "explanation_th": "A. ผิด — มาตรการอาจมีประสิทธิผลลดลงเมื่อระบบและภัยคุกคามเปลี่ยนไป การนำมาตรการมาใช้จึงไม่ใช่จุดสิ้นสุดของการบริหารความเสี่ยง\nB. ผิด — ความเสี่ยงด้านความปลอดภัยยังกระทบการดำเนินงาน บุคคล ชื่อเสียง และทรัพย์สิน ความเสียหายทางการเงินเป็นเพียงผลกระทบหนึ่ง\nC. ถูก — การบริหารความเสี่ยงดำเนินไปอย่างต่อเนื่อง องค์กรประเมิน ตอบสนอง และติดตามความเสี่ยงตามสภาพการณ์ที่เปลี่ยนแปลง\nD. ผิด — การบริหารความเสี่ยงมีทั้งการประเมินและจัดการเชิงรุกก่อนเกิดเหตุ และการเรียนรู้หลังเกิดเหตุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Risk management is ongoing: organizations assess, respond to, and monitor risks as conditions change.",
+        "th": "การบริหารความเสี่ยงดำเนินไปอย่างต่อเนื่อง องค์กรประเมิน ตอบสนอง และติดตามความเสี่ยงตามสภาพการณ์ที่เปลี่ยนแปลง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Controls can lose effectiveness as systems and threats change, so implementation does not end risk management.",
+          "text_th": "มาตรการอาจมีประสิทธิผลลดลงเมื่อระบบและภัยคุกคามเปลี่ยนไป การนำมาตรการมาใช้จึงไม่ใช่จุดสิ้นสุดของการบริหารความเสี่ยง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Security risk also affects operations, people, reputation, and assets; financial loss is only one possible impact.",
+          "text_th": "ความเสี่ยงด้านความปลอดภัยยังกระทบการดำเนินงาน บุคคล ชื่อเสียง และทรัพย์สิน ความเสียหายทางการเงินเป็นเพียงผลกระทบหนึ่ง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk management includes proactive assessment and treatment before incidents, as well as learning from incidents afterward.",
+          "text_th": "การบริหารความเสี่ยงมีทั้งการประเมินและจัดการเชิงรุกก่อนเกิดเหตุ และการเรียนรู้หลังเกิดเหตุ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Treat risk management as a recurring feedback process rather than a task completed by installing a control.",
+        "th": "มองการบริหารความเสี่ยงเป็นกระบวนการวนทบทวนจากข้อมูลใหม่ ไม่ใช่งานที่เสร็จเพียงติดตั้งมาตรการ"
+      }
+    }
+  },
+  {
+    "id": 1272,
+    "dom": 1,
+    "question": "Which framework is specifically designed to help organizations understand and manage cybersecurity risk?",
+    "options": [
+      "HIPAA",
+      "NIST Cybersecurity Framework",
+      "GDPR",
+      "Acceptable Use Policy"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: HIPAA is U.S. legislation associated with health information protections, not the named cybersecurity risk framework.\nB. Correct: The NIST Cybersecurity Framework organizes cybersecurity outcomes to help organizations understand, assess, prioritize, and communicate risk.\nC. Incorrect: GDPR is an EU data protection regulation, rather than a framework for organizing cybersecurity risk outcomes.\nD. Incorrect: An acceptable use policy defines permitted and prohibited use of organizational resources, rather than providing a broad cybersecurity framework.",
+    "short_explanation_en": "The NIST Cybersecurity Framework organizes cybersecurity outcomes to help organizations understand, assess, prioritize, and communicate risk.",
+    "question_th": "กรอบการดำเนินงานใดได้รับการออกแบบโดยเฉพาะเพื่อช่วยให้องค์กรเข้าใจและบริหารความเสี่ยงด้านความมั่นคงปลอดภัยไซเบอร์?",
+    "options_th": [
+      "กฎหมายคุ้มครองข้อมูลสุขภาพของสหรัฐฯ (HIPAA)",
+      "กรอบความมั่นคงปลอดภัยไซเบอร์ของ NIST",
+      "กฎระเบียบคุ้มครองข้อมูลส่วนบุคคลของสหภาพยุโรป (GDPR)",
+      "นโยบายการใช้งานที่ยอมรับได้"
+    ],
+    "explanation_th": "A. ผิด — HIPAA เป็นกฎหมายสหรัฐฯ ที่เกี่ยวข้องกับการคุ้มครองข้อมูลสุขภาพ ไม่ใช่กรอบการบริหารความเสี่ยงไซเบอร์ที่ถาม\nB. ถูก — กรอบความมั่นคงปลอดภัยไซเบอร์ของ NIST จัดระเบียบผลลัพธ์เพื่อช่วยให้องค์กรเข้าใจ ประเมิน จัดลำดับความสำคัญ และสื่อสารความเสี่ยง\nC. ผิด — GDPR เป็นกฎระเบียบคุ้มครองข้อมูลส่วนบุคคลของสหภาพยุโรป ไม่ใช่กรอบจัดระเบียบผลลัพธ์การบริหารความเสี่ยงไซเบอร์\nD. ผิด — นโยบายการใช้งานที่ยอมรับได้กำหนดการใช้ทรัพยากรองค์กรที่อนุญาตและห้าม ไม่ใช่กรอบด้านไซเบอร์ในภาพรวม",
+    "explanation_detail": {
+      "correct": {
+        "en": "The NIST Cybersecurity Framework organizes cybersecurity outcomes to help organizations understand, assess, prioritize, and communicate risk.",
+        "th": "กรอบความมั่นคงปลอดภัยไซเบอร์ของ NIST จัดระเบียบผลลัพธ์เพื่อช่วยให้องค์กรเข้าใจ ประเมิน จัดลำดับความสำคัญ และสื่อสารความเสี่ยง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "HIPAA is U.S. legislation associated with health information protections, not the named cybersecurity risk framework.",
+          "text_th": "HIPAA เป็นกฎหมายสหรัฐฯ ที่เกี่ยวข้องกับการคุ้มครองข้อมูลสุขภาพ ไม่ใช่กรอบการบริหารความเสี่ยงไซเบอร์ที่ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "GDPR is an EU data protection regulation, rather than a framework for organizing cybersecurity risk outcomes.",
+          "text_th": "GDPR เป็นกฎระเบียบคุ้มครองข้อมูลส่วนบุคคลของสหภาพยุโรป ไม่ใช่กรอบจัดระเบียบผลลัพธ์การบริหารความเสี่ยงไซเบอร์"
+        },
+        {
+          "letter": "D",
+          "text_en": "An acceptable use policy defines permitted and prohibited use of organizational resources, rather than providing a broad cybersecurity framework.",
+          "text_th": "นโยบายการใช้งานที่ยอมรับได้กำหนดการใช้ทรัพยากรองค์กรที่อนุญาตและห้าม ไม่ใช่กรอบด้านไซเบอร์ในภาพรวม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Distinguish an outcome-based cybersecurity framework from legislation, regulations, and an organization's use policy.",
+        "th": "แยกกรอบด้านไซเบอร์ที่มุ่งผลลัพธ์ออกจากกฎหมาย กฎระเบียบ และนโยบายการใช้ทรัพยากรขององค์กร"
+      }
+    }
+  },
+  {
+    "id": 1273,
+    "dom": 1,
+    "question": "An employee enters a username and then provides a fingerprint to prove their identity. What is the purpose of the fingerprint?",
+    "options": [
+      "Accounting",
+      "Authorization",
+      "Risk assessment",
+      "Authentication"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Accounting records activity, such as login events; the fingerprint's stated purpose is proving identity.\nB. Incorrect: Authorization decides which resources or actions the employee may access, rather than verifying the claimed identity.\nC. Incorrect: Risk assessment analyzes risk, including likelihood and impact; matching a fingerprint is an identity check.\nD. Correct: Authentication verifies the employee's claimed identity; the fingerprint is biometric evidence, commonly classified as something you are.",
+    "short_explanation_en": "Authentication verifies the employee's claimed identity; the fingerprint is biometric evidence, commonly classified as something you are.",
+    "question_th": "พนักงานกรอกชื่อผู้ใช้แล้วใช้ลายนิ้วมือเพื่อพิสูจน์ตัวตน ลายนิ้วมือมีวัตถุประสงค์อะไร?",
+    "options_th": [
+      "การบันทึกกิจกรรม",
+      "การกำหนดสิทธิ์",
+      "การประเมินความเสี่ยง",
+      "การพิสูจน์ตัวตน"
+    ],
+    "explanation_th": "A. ผิด — Accounting บันทึกกิจกรรม เช่น เหตุการณ์เข้าสู่ระบบ แต่โจทย์ระบุว่าใช้ลายนิ้วมือเพื่อพิสูจน์ตัวตน\nB. ผิด — Authorization ตัดสินว่าพนักงานเข้าถึงทรัพยากรหรือทำสิ่งใดได้ ไม่ใช่พิสูจน์ตัวตนที่อ้าง\nC. ผิด — การประเมินความเสี่ยงวิเคราะห์ความเสี่ยง รวมถึงโอกาสเกิดและผลกระทบ ส่วนการตรวจลายนิ้วมือเป็นการตรวจตัวตน\nD. ถูก — Authentication พิสูจน์ตัวตนที่พนักงานอ้าง ลายนิ้วมือเป็นหลักฐานชีวมิติซึ่งจัดเป็นปัจจัยประเภทสิ่งที่คุณเป็น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Authentication verifies the employee's claimed identity; the fingerprint is biometric evidence, commonly classified as something you are.",
+        "th": "Authentication พิสูจน์ตัวตนที่พนักงานอ้าง ลายนิ้วมือเป็นหลักฐานชีวมิติซึ่งจัดเป็นปัจจัยประเภทสิ่งที่คุณเป็น"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Accounting records activity, such as login events; the fingerprint's stated purpose is proving identity.",
+          "text_th": "Accounting บันทึกกิจกรรม เช่น เหตุการณ์เข้าสู่ระบบ แต่โจทย์ระบุว่าใช้ลายนิ้วมือเพื่อพิสูจน์ตัวตน"
+        },
+        {
+          "letter": "B",
+          "text_en": "Authorization decides which resources or actions the employee may access, rather than verifying the claimed identity.",
+          "text_th": "Authorization ตัดสินว่าพนักงานเข้าถึงทรัพยากรหรือทำสิ่งใดได้ ไม่ใช่พิสูจน์ตัวตนที่อ้าง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk assessment analyzes risk, including likelihood and impact; matching a fingerprint is an identity check.",
+          "text_th": "การประเมินความเสี่ยงวิเคราะห์ความเสี่ยง รวมถึงโอกาสเกิดและผลกระทบ ส่วนการตรวจลายนิ้วมือเป็นการตรวจตัวตน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Identify the purpose of the evidence: proving an identity is authentication; checking permissions is authorization.",
+        "th": "พิจารณาว่าใช้หลักฐานเพื่ออะไร การพิสูจน์ตัวตนคือ authentication ส่วนการตรวจสิทธิ์คือ authorization"
+      }
+    }
+  },
+  {
+    "id": 1274,
+    "dom": 1,
+    "question": "An organization recommends using long passphrases but permits alternative approaches that meet its mandatory security requirements. What type of document contains this recommendation?",
+    "options": [
+      "A guideline",
+      "A regulation",
+      "A mandatory standard",
+      "A procedure"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: A guideline fits because the passphrase approach is recommended and other compliant approaches are permitted.\nB. Incorrect: A regulation imposes applicable obligations; this statement describes an organizational recommendation with permitted alternatives.\nC. Incorrect: A mandatory standard sets required criteria; the recommended method here is optional although the underlying security requirements remain mandatory.\nD. Incorrect: A procedure provides ordered instructions for completing a task; the question instead describes a flexible recommendation.",
+    "short_explanation_en": "A guideline fits because the passphrase approach is recommended and other compliant approaches are permitted.",
+    "question_th": "องค์กรแนะนำให้ใช้วลีรหัสผ่านที่ยาว แต่อนุญาตวิธีอื่นที่ตรงตามข้อกำหนดด้านความปลอดภัยที่บังคับใช้ คำแนะนำนี้อยู่ในเอกสารประเภทใด?",
+    "options_th": [
+      "แนวทางปฏิบัติ",
+      "กฎระเบียบ",
+      "มาตรฐานที่บังคับใช้",
+      "ขั้นตอนปฏิบัติ"
+    ],
+    "explanation_th": "A. ถูก — แนวทางปฏิบัติตรงกับโจทย์ เพราะเป็นการแนะนำให้ใช้วลีรหัสผ่านและยังอนุญาตวิธีอื่นที่เป็นไปตามข้อกำหนด\nB. ผิด — กฎระเบียบกำหนดหน้าที่ที่มีผลบังคับใช้ แต่ข้อความนี้เป็นคำแนะนำขององค์กรที่ยอมให้เลือกวิธีอื่นได้\nC. ผิด — มาตรฐานที่บังคับใช้กำหนดเกณฑ์ที่ต้องทำตาม แต่วิธีที่แนะนำในโจทย์เลือกใช้ได้ ขณะที่ข้อกำหนดด้านความปลอดภัยยังต้องปฏิบัติตาม\nD. ผิด — ขั้นตอนปฏิบัติให้คำสั่งตามลำดับเพื่อทำงานให้สำเร็จ แต่โจทย์นี้เป็นคำแนะนำที่ยืดหยุ่น",
+    "explanation_detail": {
+      "correct": {
+        "en": "A guideline fits because the passphrase approach is recommended and other compliant approaches are permitted.",
+        "th": "แนวทางปฏิบัติตรงกับโจทย์ เพราะเป็นการแนะนำให้ใช้วลีรหัสผ่านและยังอนุญาตวิธีอื่นที่เป็นไปตามข้อกำหนด"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A regulation imposes applicable obligations; this statement describes an organizational recommendation with permitted alternatives.",
+          "text_th": "กฎระเบียบกำหนดหน้าที่ที่มีผลบังคับใช้ แต่ข้อความนี้เป็นคำแนะนำขององค์กรที่ยอมให้เลือกวิธีอื่นได้"
+        },
+        {
+          "letter": "C",
+          "text_en": "A mandatory standard sets required criteria; the recommended method here is optional although the underlying security requirements remain mandatory.",
+          "text_th": "มาตรฐานที่บังคับใช้กำหนดเกณฑ์ที่ต้องทำตาม แต่วิธีที่แนะนำในโจทย์เลือกใช้ได้ ขณะที่ข้อกำหนดด้านความปลอดภัยยังต้องปฏิบัติตาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "A procedure provides ordered instructions for completing a task; the question instead describes a flexible recommendation.",
+          "text_th": "ขั้นตอนปฏิบัติให้คำสั่งตามลำดับเพื่อทำงานให้สำเร็จ แต่โจทย์นี้เป็นคำแนะนำที่ยืดหยุ่น"
+        }
+      ],
+      "exam_tip": {
+        "en": "An optional method can support a mandatory objective; distinguish the recommendation from the requirement it helps satisfy.",
+        "th": "วิธีที่เลือกใช้ได้อาจช่วยให้บรรลุข้อกำหนดที่บังคับ จึงต้องแยกคำแนะนำออกจากข้อกำหนดที่คำแนะนำนั้นสนับสนุน"
+      }
+    }
+  },
+  {
+    "id": 1275,
+    "dom": 1,
+    "question": "A company implements MFA to reduce the risk of unauthorized access. What is the risk that remains after MFA has been implemented?",
+    "options": [
+      "Inherent risk",
+      "Transferred risk",
+      "Residual risk",
+      "Avoided risk"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Inherent risk is considered before accounting for controls; the question explicitly asks about risk after MFA.\nB. Incorrect: Transferred risk concerns allocating specified consequences to another party; MFA is a technical control used to reduce risk.\nC. Correct: Residual risk is the risk remaining after controls or other risk responses have been applied; MFA does not remove every access risk.\nD. Incorrect: Avoided risk would involve not undertaking the risk-producing activity; using MFA permits access with additional protection.",
+    "short_explanation_en": "Residual risk is the risk remaining after controls or other risk responses have been applied; MFA does not remove every access risk.",
+    "question_th": "บริษัทนำ MFA มาใช้เพื่อลดความเสี่ยงจากการเข้าถึงโดยไม่ได้รับอนุญาต ความเสี่ยงที่ยังเหลือหลังใช้ MFA เรียกว่าอะไร?",
+    "options_th": [
+      "ความเสี่ยงโดยธรรมชาติก่อนพิจารณามาตรการควบคุม",
+      "ความเสี่ยงที่ถ่ายโอน",
+      "ความเสี่ยงคงเหลือ",
+      "ความเสี่ยงที่หลีกเลี่ยง"
+    ],
+    "explanation_th": "A. ผิด — ความเสี่ยงโดยธรรมชาติพิจารณาก่อนคำนึงถึงมาตรการควบคุม แต่โจทย์ถามถึงความเสี่ยงหลังนำ MFA มาใช้แล้ว\nB. ผิด — ความเสี่ยงที่ถ่ายโอนเกี่ยวกับการให้บุคคลอื่นรับผลกระทบบางส่วน ส่วน MFA เป็นมาตรการทางเทคนิคเพื่อลดความเสี่ยง\nC. ถูก — ความเสี่ยงคงเหลือคือความเสี่ยงที่ยังอยู่หลังใช้มาตรการหรือวิธีตอบสนองความเสี่ยงอื่นแล้ว MFA ไม่ได้กำจัดความเสี่ยงด้านการเข้าถึงทั้งหมด\nD. ผิด — การหลีกเลี่ยงความเสี่ยงหมายถึงไม่ทำกิจกรรมที่ก่อความเสี่ยง แต่การใช้ MFA ยังอนุญาตให้เข้าถึงโดยเพิ่มการป้องกัน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Residual risk is the risk remaining after controls or other risk responses have been applied; MFA does not remove every access risk.",
+        "th": "ความเสี่ยงคงเหลือคือความเสี่ยงที่ยังอยู่หลังใช้มาตรการหรือวิธีตอบสนองความเสี่ยงอื่นแล้ว MFA ไม่ได้กำจัดความเสี่ยงด้านการเข้าถึงทั้งหมด"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Inherent risk is considered before accounting for controls; the question explicitly asks about risk after MFA.",
+          "text_th": "ความเสี่ยงโดยธรรมชาติพิจารณาก่อนคำนึงถึงมาตรการควบคุม แต่โจทย์ถามถึงความเสี่ยงหลังนำ MFA มาใช้แล้ว"
+        },
+        {
+          "letter": "B",
+          "text_en": "Transferred risk concerns allocating specified consequences to another party; MFA is a technical control used to reduce risk.",
+          "text_th": "ความเสี่ยงที่ถ่ายโอนเกี่ยวกับการให้บุคคลอื่นรับผลกระทบบางส่วน ส่วน MFA เป็นมาตรการทางเทคนิคเพื่อลดความเสี่ยง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Avoided risk would involve not undertaking the risk-producing activity; using MFA permits access with additional protection.",
+          "text_th": "การหลีกเลี่ยงความเสี่ยงหมายถึงไม่ทำกิจกรรมที่ก่อความเสี่ยง แต่การใช้ MFA ยังอนุญาตให้เข้าถึงโดยเพิ่มการป้องกัน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Locate the reference point: before controls suggests inherent risk; after controls suggests residual risk.",
+        "th": "ดูจุดอ้างอิงของโจทย์ ก่อนพิจารณามาตรการคือความเสี่ยงโดยธรรมชาติ หลังใช้มาตรการคือความเสี่ยงคงเหลือ"
+      }
+    }
+  },
+  {
+    "id": 1276,
+    "dom": 1,
+    "question": "A security professional periodically investigates emerging threats and evaluates whether existing safeguards remain adequate. Which concept is most closely associated with this activity?",
+    "options": [
+      "Authorization",
+      "Due diligence",
+      "Risk avoidance",
+      "Authentication"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Authorization decides what a user or process may access; it does not describe researching threats or evaluating safeguards.\nB. Correct: Due diligence includes ongoing investigation and review to judge whether protections remain adequate as threats change.\nC. Incorrect: Risk avoidance involves discontinuing or avoiding a risky activity; investigating new threats does not itself do that.\nD. Incorrect: Authentication verifies identity, whereas this activity evaluates threats and the adequacy of safeguards.",
+    "short_explanation_en": "Due diligence includes ongoing investigation and review to judge whether protections remain adequate as threats change.",
+    "question_th": "ผู้เชี่ยวชาญด้านความปลอดภัยตรวจสอบภัยคุกคามใหม่เป็นระยะและประเมินว่ามาตรการป้องกันเดิมยังเพียงพอหรือไม่ กิจกรรมนี้เกี่ยวข้องกับแนวคิดใดมากที่สุด?",
+    "options_th": [
+      "การกำหนดสิทธิ์",
+      "การตรวจสอบอย่างรอบคอบ",
+      "การหลีกเลี่ยงความเสี่ยง",
+      "การพิสูจน์ตัวตน"
+    ],
+    "explanation_th": "A. ผิด — Authorization ตัดสินสิทธิ์เข้าถึงของผู้ใช้หรือกระบวนการ ไม่ใช่การศึกษาภัยคุกคามและประเมินมาตรการป้องกัน\nB. ถูก — Due diligence รวมถึงการตรวจสอบและทบทวนอย่างต่อเนื่อง เพื่อประเมินว่าการป้องกันยังเพียงพอเมื่อภัยคุกคามเปลี่ยนไปหรือไม่\nC. ผิด — การหลีกเลี่ยงความเสี่ยงคือการหยุดหรือไม่ทำกิจกรรมที่ก่อความเสี่ยง การตรวจสอบภัยคุกคามใหม่เพียงอย่างเดียวยังไม่ใช่การหลีกเลี่ยง\nD. ผิด — Authentication พิสูจน์ตัวตน แต่กิจกรรมในโจทย์ประเมินภัยคุกคามและความเพียงพอของมาตรการป้องกัน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Due diligence includes ongoing investigation and review to judge whether protections remain adequate as threats change.",
+        "th": "Due diligence รวมถึงการตรวจสอบและทบทวนอย่างต่อเนื่อง เพื่อประเมินว่าการป้องกันยังเพียงพอเมื่อภัยคุกคามเปลี่ยนไปหรือไม่"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Authorization decides what a user or process may access; it does not describe researching threats or evaluating safeguards.",
+          "text_th": "Authorization ตัดสินสิทธิ์เข้าถึงของผู้ใช้หรือกระบวนการ ไม่ใช่การศึกษาภัยคุกคามและประเมินมาตรการป้องกัน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk avoidance involves discontinuing or avoiding a risky activity; investigating new threats does not itself do that.",
+          "text_th": "การหลีกเลี่ยงความเสี่ยงคือการหยุดหรือไม่ทำกิจกรรมที่ก่อความเสี่ยง การตรวจสอบภัยคุกคามใหม่เพียงอย่างเดียวยังไม่ใช่การหลีกเลี่ยง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Authentication verifies identity, whereas this activity evaluates threats and the adequacy of safeguards.",
+          "text_th": "Authentication พิสูจน์ตัวตน แต่กิจกรรมในโจทย์ประเมินภัยคุกคามและความเพียงพอของมาตรการป้องกัน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Due diligence can continue after an initial decision; periodic evidence-based review helps keep protection appropriate.",
+        "th": "Due diligence ทำต่อเนื่องหลังตัดสินใจครั้งแรกได้ การทบทวนหลักฐานเป็นระยะช่วยให้การป้องกันยังเหมาะสม"
+      }
+    }
+  },
+  {
+    "id": 1277,
+    "dom": 1,
+    "question": "Which statement best distinguishes a framework from a procedure?",
+    "options": [
+      "A framework is always legally mandatory.",
+      "A procedure defines the organization's overall strategic objectives.",
+      "A framework records individual user activities.",
+      "A framework provides an organizing structure, while a procedure provides detailed steps."
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: A framework is not automatically legally mandatory; an obligation may arise from a separate law, contract, or policy.\nB. Incorrect: Overall strategic objectives are set through governance and policy; a procedure describes how to perform a task.\nC. Incorrect: Individual activity records belong in logs; a framework supplies a structure for organizing a program.\nD. Correct: A framework organizes related outcomes or activities at a broader level, while a procedure specifies the steps for a particular task.",
+    "short_explanation_en": "A framework organizes related outcomes or activities at a broader level, while a procedure specifies the steps for a particular task.",
+    "question_th": "ข้อความใดแยกความแตกต่างระหว่างกรอบการดำเนินงานกับขั้นตอนปฏิบัติได้ดีที่สุด?",
+    "options_th": [
+      "กรอบการดำเนินงานมีผลบังคับตามกฎหมายเสมอ",
+      "ขั้นตอนปฏิบัติกำหนดเป้าหมายเชิงกลยุทธ์โดยรวมขององค์กร",
+      "กรอบการดำเนินงานบันทึกกิจกรรมของผู้ใช้แต่ละคน",
+      "กรอบการดำเนินงานให้โครงสร้างในการจัดระเบียบ ส่วนขั้นตอนปฏิบัติให้รายละเอียดทีละขั้น"
+    ],
+    "explanation_th": "A. ผิด — กรอบการดำเนินงานไม่ได้มีผลบังคับตามกฎหมายโดยอัตโนมัติ หน้าที่ในการใช้กรอบอาจเกิดจากกฎหมาย สัญญา หรือนโยบายอื่น\nB. ผิด — เป้าหมายเชิงกลยุทธ์โดยรวมมาจากการกำกับดูแลและนโยบาย ส่วนขั้นตอนปฏิบัติอธิบายวิธีทำงาน\nC. ผิด — กิจกรรมของผู้ใช้แต่ละคนจัดเก็บในบันทึก ส่วนกรอบการดำเนินงานให้โครงสร้างสำหรับจัดระเบียบแผนงาน\nD. ถูก — กรอบการดำเนินงานจัดระเบียบผลลัพธ์หรือกิจกรรมที่เกี่ยวข้องในภาพรวม ส่วนขั้นตอนปฏิบัติระบุลำดับขั้นสำหรับงานเฉพาะ",
+    "explanation_detail": {
+      "correct": {
+        "en": "A framework organizes related outcomes or activities at a broader level, while a procedure specifies the steps for a particular task.",
+        "th": "กรอบการดำเนินงานจัดระเบียบผลลัพธ์หรือกิจกรรมที่เกี่ยวข้องในภาพรวม ส่วนขั้นตอนปฏิบัติระบุลำดับขั้นสำหรับงานเฉพาะ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A framework is not automatically legally mandatory; an obligation may arise from a separate law, contract, or policy.",
+          "text_th": "กรอบการดำเนินงานไม่ได้มีผลบังคับตามกฎหมายโดยอัตโนมัติ หน้าที่ในการใช้กรอบอาจเกิดจากกฎหมาย สัญญา หรือนโยบายอื่น"
+        },
+        {
+          "letter": "B",
+          "text_en": "Overall strategic objectives are set through governance and policy; a procedure describes how to perform a task.",
+          "text_th": "เป้าหมายเชิงกลยุทธ์โดยรวมมาจากการกำกับดูแลและนโยบาย ส่วนขั้นตอนปฏิบัติอธิบายวิธีทำงาน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Individual activity records belong in logs; a framework supplies a structure for organizing a program.",
+          "text_th": "กิจกรรมของผู้ใช้แต่ละคนจัดเก็บในบันทึก ส่วนกรอบการดำเนินงานให้โครงสร้างสำหรับจัดระเบียบแผนงาน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Distinguish organizational structure from task execution: a framework organizes; a procedure explains how to carry out a task.",
+        "th": "แยกโครงสร้างของงานออกจากวิธีลงมือทำ กรอบการดำเนินงานช่วยจัดระเบียบ ส่วนขั้นตอนปฏิบัติอธิบายวิธีทำงาน"
+      }
+    }
+  },
+  {
+    "id": 1278,
+    "dom": 1,
+    "question": "Which option correctly expands the acronym AAA?",
+    "options": [
+      "Authentication, Authorization, Accounting",
+      "Authorization, Availability, Authentication",
+      "Authentication, Accountability, Availability",
+      "Accounting, Assessment, Authorization"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: AAA expands to Authentication, Authorization, and Accounting: identity verification, permission decisions, and activity records.\nB. Incorrect: Availability is a security objective, but it is not one of the three terms in AAA; this option omits accounting.\nC. Incorrect: Accountability is supported by reliable activity records, but it does not replace accounting in AAA; availability is also outside the acronym.\nD. Incorrect: Assessment evaluates something such as risk or controls, but it is not an AAA component; authentication is missing.",
+    "short_explanation_en": "AAA expands to Authentication, Authorization, and Accounting: identity verification, permission decisions, and activity records.",
+    "question_th": "ข้อใดระบุคำเต็มของ AAA ได้ถูกต้อง?",
+    "options_th": [
+      "การพิสูจน์ตัวตน การกำหนดสิทธิ์ การบันทึกกิจกรรม",
+      "การกำหนดสิทธิ์ ความพร้อมใช้งาน การพิสูจน์ตัวตน",
+      "การพิสูจน์ตัวตน ความรับผิดชอบที่ตรวจสอบได้ ความพร้อมใช้งาน",
+      "การบันทึกกิจกรรม การประเมิน การกำหนดสิทธิ์"
+    ],
+    "explanation_th": "A. ถูก — AAA ย่อมาจาก Authentication, Authorization และ Accounting คือการพิสูจน์ตัวตน การตัดสินสิทธิ์ และการบันทึกกิจกรรม\nB. ผิด — Availability หรือความพร้อมใช้งานเป็นเป้าหมายด้านความปลอดภัย แต่ไม่ใช่คำหนึ่งใน AAA และตัวเลือกนี้ขาด accounting\nC. ผิด — Accountability อาศัยบันทึกกิจกรรมที่เชื่อถือได้ช่วยระบุความรับผิดชอบ แต่ไม่ใช้แทน accounting ใน AAA และ availability ก็ไม่ใช่องค์ประกอบของคำย่อนี้\nD. ผิด — Assessment คือการประเมิน เช่น ความเสี่ยงหรือมาตรการ แต่ไม่ใช่องค์ประกอบ AAA และตัวเลือกนี้ขาด authentication",
+    "explanation_detail": {
+      "correct": {
+        "en": "AAA expands to Authentication, Authorization, and Accounting: identity verification, permission decisions, and activity records.",
+        "th": "AAA ย่อมาจาก Authentication, Authorization และ Accounting คือการพิสูจน์ตัวตน การตัดสินสิทธิ์ และการบันทึกกิจกรรม"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Availability is a security objective, but it is not one of the three terms in AAA; this option omits accounting.",
+          "text_th": "Availability หรือความพร้อมใช้งานเป็นเป้าหมายด้านความปลอดภัย แต่ไม่ใช่คำหนึ่งใน AAA และตัวเลือกนี้ขาด accounting"
+        },
+        {
+          "letter": "C",
+          "text_en": "Accountability is supported by reliable activity records, but it does not replace accounting in AAA; availability is also outside the acronym.",
+          "text_th": "Accountability อาศัยบันทึกกิจกรรมที่เชื่อถือได้ช่วยระบุความรับผิดชอบ แต่ไม่ใช้แทน accounting ใน AAA และ availability ก็ไม่ใช่องค์ประกอบของคำย่อนี้"
+        },
+        {
+          "letter": "D",
+          "text_en": "Assessment evaluates something such as risk or controls, but it is not an AAA component; authentication is missing.",
+          "text_th": "Assessment คือการประเมิน เช่น ความเสี่ยงหรือมาตรการ แต่ไม่ใช่องค์ประกอบ AAA และตัวเลือกนี้ขาด authentication"
+        }
+      ],
+      "exam_tip": {
+        "en": "Remember the acronym's expansion without assuming it mandates a universal chronological sequence in every system.",
+        "th": "จำคำเต็มของ AAA โดยไม่ตีความว่าทุกระบบต้องทำตามลำดับเวลาเดียวกันเสมอ"
+      }
+    }
+  },
+  {
+    "id": 1279,
+    "dom": 1,
+    "question": "An organization knows that a critical security patch is available but fails to apply it or implement alternative safeguards without justification. Which responsibility has it most clearly failed to demonstrate?",
+    "options": [
+      "Accounting",
+      "Risk transfer",
+      "Due care",
+      "Identification"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Accounting concerns recording activity; the stated failure is leaving a known vulnerability without justified protection.\nB. Incorrect: Risk transfer requires an arrangement assigning specified consequences to another party; leaving a patch unapplied is not such an arrangement.\nC. Correct: Due care calls for reasonable protective action. Failing to patch or use alternative safeguards without justification most clearly falls short of that responsibility.\nD. Incorrect: Identification states a claimed identity, such as an account name; it does not address patch management responsibilities.",
+    "short_explanation_en": "Due care calls for reasonable protective action. Failing to patch or use alternative safeguards without justification most clearly falls short of that responsibility.",
+    "question_th": "องค์กรทราบว่ามีแพตช์ความปลอดภัยที่สำคัญ แต่ไม่ติดตั้งหรือใช้มาตรการป้องกันทดแทนโดยไม่มีเหตุผลอันสมควร องค์กรบกพร่องต่อความรับผิดชอบใดชัดเจนที่สุด?",
+    "options_th": [
+      "การบันทึกกิจกรรม",
+      "การถ่ายโอนความเสี่ยง",
+      "การใช้ความระมัดระวังและลงมือป้องกันอย่างเหมาะสม",
+      "การระบุตัวตน"
+    ],
+    "explanation_th": "A. ผิด — Accounting เกี่ยวกับการบันทึกกิจกรรม แต่ความบกพร่องที่ระบุคือการปล่อยช่องโหว่ที่ทราบแล้วไว้โดยไม่มีการป้องกันหรือเหตุผลอันสมควร\nB. ผิด — การถ่ายโอนความเสี่ยงต้องมีข้อตกลงให้บุคคลอื่นรับผลกระทบบางส่วน การไม่ติดตั้งแพตช์ไม่ได้เป็นข้อตกลงเช่นนั้น\nC. ถูก — Due care ต้องอาศัยการปกป้องอย่างสมเหตุสมผล การไม่ติดตั้งแพตช์หรือใช้มาตรการทดแทนโดยไม่มีเหตุผลอันสมควรจึงบกพร่องต่อความรับผิดชอบนี้ชัดที่สุด\nD. ผิด — Identification ระบุตัวตนที่อ้าง เช่น ชื่อบัญชี ไม่ใช่ความรับผิดชอบในการจัดการแพตช์",
+    "explanation_detail": {
+      "correct": {
+        "en": "Due care calls for reasonable protective action. Failing to patch or use alternative safeguards without justification most clearly falls short of that responsibility.",
+        "th": "Due care ต้องอาศัยการปกป้องอย่างสมเหตุสมผล การไม่ติดตั้งแพตช์หรือใช้มาตรการทดแทนโดยไม่มีเหตุผลอันสมควรจึงบกพร่องต่อความรับผิดชอบนี้ชัดที่สุด"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Accounting concerns recording activity; the stated failure is leaving a known vulnerability without justified protection.",
+          "text_th": "Accounting เกี่ยวกับการบันทึกกิจกรรม แต่ความบกพร่องที่ระบุคือการปล่อยช่องโหว่ที่ทราบแล้วไว้โดยไม่มีการป้องกันหรือเหตุผลอันสมควร"
+        },
+        {
+          "letter": "B",
+          "text_en": "Risk transfer requires an arrangement assigning specified consequences to another party; leaving a patch unapplied is not such an arrangement.",
+          "text_th": "การถ่ายโอนความเสี่ยงต้องมีข้อตกลงให้บุคคลอื่นรับผลกระทบบางส่วน การไม่ติดตั้งแพตช์ไม่ได้เป็นข้อตกลงเช่นนั้น"
+        },
+        {
+          "letter": "D",
+          "text_en": "Identification states a claimed identity, such as an account name; it does not address patch management responsibilities.",
+          "text_th": "Identification ระบุตัวตนที่อ้าง เช่น ชื่อบัญชี ไม่ใช่ความรับผิดชอบในการจัดการแพตช์"
+        }
+      ],
+      "exam_tip": {
+        "en": "Assess reasonableness in context: a justified alternative safeguard differs from simply ignoring a known vulnerability.",
+        "th": "พิจารณาความสมเหตุสมผลตามบริบท การใช้มาตรการทดแทนที่มีเหตุผลรองรับต่างจากการเพิกเฉยต่อช่องโหว่ที่ทราบแล้ว"
+      }
+    }
+  },
+  {
+    "id": 1280,
+    "dom": 1,
+    "question": "After a risk has been assessed, what should an organization generally do next?",
+    "options": [
+      "Assume the risk has been eliminated.",
+      "Select an appropriate risk treatment based on the assessment.",
+      "Delete all records of the risk.",
+      "Automatically purchase insurance."
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Assessment informs decisions but does not itself eliminate risk; suitable responses still need to be chosen.\nB. Correct: The assessment should inform a suitable risk response, considering impact, likelihood, organizational priorities, and risk tolerance.\nC. Incorrect: Risk records support decisions, accountability, and subsequent monitoring; deleting them does not treat the risk.\nD. Incorrect: Insurance can transfer some financial consequences, but it is only one possible response and should not be selected automatically.",
+    "short_explanation_en": "The assessment should inform a suitable risk response, considering impact, likelihood, organizational priorities, and risk tolerance.",
+    "question_th": "หลังจากประเมินความเสี่ยงแล้ว โดยทั่วไปองค์กรควรทำอะไรต่อไป?",
+    "options_th": [
+      "สันนิษฐานว่าความเสี่ยงถูกกำจัดแล้ว",
+      "เลือกวิธีจัดการความเสี่ยงที่เหมาะสมตามผลการประเมิน",
+      "ลบบันทึกทั้งหมดเกี่ยวกับความเสี่ยง",
+      "ซื้อประกันโดยอัตโนมัติ"
+    ],
+    "explanation_th": "A. ผิด — การประเมินให้ข้อมูลเพื่อการตัดสินใจ แต่ไม่ได้กำจัดความเสี่ยงด้วยตัวเอง ยังต้องเลือกวิธีตอบสนองที่เหมาะสม\nB. ถูก — ควรใช้ผลประเมินเลือกวิธีตอบสนองที่เหมาะสม โดยคำนึงถึงผลกระทบ โอกาสเกิด ลำดับความสำคัญ และระดับความเสี่ยงที่องค์กรยอมรับได้\nC. ผิด — บันทึกความเสี่ยงช่วยในการตัดสินใจ ระบุความรับผิดชอบ และติดตามภายหลัง การลบบันทึกไม่ได้จัดการความเสี่ยง\nD. ผิด — ประกันภัยอาจถ่ายโอนผลกระทบทางการเงินบางส่วน แต่เป็นเพียงทางเลือกหนึ่งและไม่ควรเลือกโดยอัตโนมัติ",
+    "explanation_detail": {
+      "correct": {
+        "en": "The assessment should inform a suitable risk response, considering impact, likelihood, organizational priorities, and risk tolerance.",
+        "th": "ควรใช้ผลประเมินเลือกวิธีตอบสนองที่เหมาะสม โดยคำนึงถึงผลกระทบ โอกาสเกิด ลำดับความสำคัญ และระดับความเสี่ยงที่องค์กรยอมรับได้"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Assessment informs decisions but does not itself eliminate risk; suitable responses still need to be chosen.",
+          "text_th": "การประเมินให้ข้อมูลเพื่อการตัดสินใจ แต่ไม่ได้กำจัดความเสี่ยงด้วยตัวเอง ยังต้องเลือกวิธีตอบสนองที่เหมาะสม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk records support decisions, accountability, and subsequent monitoring; deleting them does not treat the risk.",
+          "text_th": "บันทึกความเสี่ยงช่วยในการตัดสินใจ ระบุความรับผิดชอบ และติดตามภายหลัง การลบบันทึกไม่ได้จัดการความเสี่ยง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Insurance can transfer some financial consequences, but it is only one possible response and should not be selected automatically.",
+          "text_th": "ประกันภัยอาจถ่ายโอนผลกระทบทางการเงินบางส่วน แต่เป็นเพียงทางเลือกหนึ่งและไม่ควรเลือกโดยอัตโนมัติ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Use assessment results to choose a response: mitigate, accept, avoid, or share/transfer, as appropriate.",
+        "th": "ใช้ผลประเมินเลือกการตอบสนองที่เหมาะสม เช่น ลด ยอมรับ หลีกเลี่ยง หรือแบ่งปัน/ถ่ายโอนความเสี่ยง"
+      }
+    }
+  },
+  {
+    "id": 1281,
+    "dom": 1,
+    "question": "Which statement about security guidelines is most accurate?",
+    "options": [
+      "They always carry criminal penalties.",
+      "They replace applicable laws.",
+      "They must always contain detailed operational steps.",
+      "They provide recommended practices but cannot override mandatory requirements."
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Guidelines do not inherently create criminal penalties; penalties depend on applicable legal obligations.\nB. Incorrect: An organizational recommendation cannot replace an applicable law; both must be interpreted within the governing requirements.\nC. Incorrect: Detailed operational steps characterize procedures; guidelines can provide recommendations without a complete step-by-step workflow.\nD. Correct: Guidelines recommend ways to achieve security objectives while remaining subordinate to applicable mandatory requirements.",
+    "short_explanation_en": "Guidelines recommend ways to achieve security objectives while remaining subordinate to applicable mandatory requirements.",
+    "question_th": "ข้อความใดเกี่ยวกับแนวทางปฏิบัติด้านความปลอดภัยถูกต้องที่สุด?",
+    "options_th": [
+      "มีบทลงโทษทางอาญาเสมอ",
+      "ใช้แทนกฎหมายที่บังคับใช้ได้",
+      "ต้องมีขั้นตอนการปฏิบัติงานโดยละเอียดเสมอ",
+      "ให้แนวปฏิบัติที่แนะนำ แต่ไม่สามารถอยู่เหนือข้อกำหนดที่บังคับใช้ได้"
+    ],
+    "explanation_th": "A. ผิด — แนวทางปฏิบัติไม่ได้ก่อให้เกิดโทษทางอาญาโดยตัวมันเอง บทลงโทษขึ้นกับข้อกำหนดทางกฎหมายที่มีผลใช้บังคับ\nB. ผิด — คำแนะนำขององค์กรใช้แทนกฎหมายที่มีผลบังคับไม่ได้ ต้องตีความและใช้ให้สอดคล้องกับข้อกำหนดที่เกี่ยวข้อง\nC. ผิด — ลำดับขั้นการทำงานโดยละเอียดเป็นลักษณะของขั้นตอนปฏิบัติ แนวทางปฏิบัติอาจให้คำแนะนำโดยไม่มีลำดับงานครบทุกขั้น\nD. ถูก — แนวทางปฏิบัติแนะนำวิธีบรรลุเป้าหมายด้านความปลอดภัย โดยยังต้องอยู่ภายใต้ข้อกำหนดที่บังคับใช้",
+    "explanation_detail": {
+      "correct": {
+        "en": "Guidelines recommend ways to achieve security objectives while remaining subordinate to applicable mandatory requirements.",
+        "th": "แนวทางปฏิบัติแนะนำวิธีบรรลุเป้าหมายด้านความปลอดภัย โดยยังต้องอยู่ภายใต้ข้อกำหนดที่บังคับใช้"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Guidelines do not inherently create criminal penalties; penalties depend on applicable legal obligations.",
+          "text_th": "แนวทางปฏิบัติไม่ได้ก่อให้เกิดโทษทางอาญาโดยตัวมันเอง บทลงโทษขึ้นกับข้อกำหนดทางกฎหมายที่มีผลใช้บังคับ"
+        },
+        {
+          "letter": "B",
+          "text_en": "An organizational recommendation cannot replace an applicable law; both must be interpreted within the governing requirements.",
+          "text_th": "คำแนะนำขององค์กรใช้แทนกฎหมายที่มีผลบังคับไม่ได้ ต้องตีความและใช้ให้สอดคล้องกับข้อกำหนดที่เกี่ยวข้อง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Detailed operational steps characterize procedures; guidelines can provide recommendations without a complete step-by-step workflow.",
+          "text_th": "ลำดับขั้นการทำงานโดยละเอียดเป็นลักษณะของขั้นตอนปฏิบัติ แนวทางปฏิบัติอาจให้คำแนะนำโดยไม่มีลำดับงานครบทุกขั้น"
+        }
+      ],
+      "exam_tip": {
+        "en": "Flexible guidance does not authorize exceptions to mandatory requirements; check the authority behind each requirement.",
+        "th": "คำแนะนำที่ยืดหยุ่นไม่ได้ให้อำนาจยกเว้นข้อกำหนดที่บังคับใช้ ต้องดูอำนาจหรือแหล่งที่มาของข้อกำหนดแต่ละข้อ"
+      }
+    }
+  },
+  {
+    "id": 1282,
+    "dom": 1,
+    "question": "A company evaluates a vendor's security controls before signing a contract and continues reviewing the vendor throughout the relationship. What does this demonstrate?",
+    "options": [
+      "Due diligence",
+      "Risk elimination",
+      "Authorization",
+      "Risk avoidance"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Due diligence investigates a vendor before selection and continues reviewing relevant evidence during the relationship.\nB. Incorrect: Vendor reviews can uncover or help reduce risk, but they do not demonstrate that every risk has been eliminated.\nC. Incorrect: Authorization grants or denies access rights; evaluating a vendor's controls is a broader investigative activity.\nD. Incorrect: Risk avoidance would mean not entering or discontinuing the risky activity; this company maintains and reviews the relationship.",
+    "short_explanation_en": "Due diligence investigates a vendor before selection and continues reviewing relevant evidence during the relationship.",
+    "question_th": "บริษัทประเมินมาตรการรักษาความปลอดภัยของผู้ให้บริการก่อนลงนามในสัญญา และตรวจสอบต่อเนื่องตลอดความสัมพันธ์ทางธุรกิจ สิ่งนี้แสดงถึงอะไร?",
+    "options_th": [
+      "การตรวจสอบอย่างรอบคอบ",
+      "การกำจัดความเสี่ยง",
+      "การกำหนดสิทธิ์",
+      "การหลีกเลี่ยงความเสี่ยง"
+    ],
+    "explanation_th": "A. ถูก — Due diligence ตรวจสอบผู้ให้บริการก่อนเลือกใช้ และทบทวนหลักฐานที่เกี่ยวข้องต่อเนื่องระหว่างความสัมพันธ์ทางธุรกิจ\nB. ผิด — การทบทวนผู้ให้บริการอาจค้นพบหรือช่วยลดความเสี่ยง แต่ไม่ได้แสดงว่าความเสี่ยงทุกอย่างหมดไป\nC. ผิด — Authorization อนุญาตหรือปฏิเสธสิทธิ์เข้าถึง ส่วนการประเมินมาตรการของผู้ให้บริการเป็นกิจกรรมตรวจสอบในขอบเขตที่กว้างกว่า\nD. ผิด — การหลีกเลี่ยงความเสี่ยงหมายถึงไม่เริ่มหรือเลิกกิจกรรมที่เสี่ยง แต่บริษัทนี้ยังรักษาความสัมพันธ์และทบทวนผู้ให้บริการ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Due diligence investigates a vendor before selection and continues reviewing relevant evidence during the relationship.",
+        "th": "Due diligence ตรวจสอบผู้ให้บริการก่อนเลือกใช้ และทบทวนหลักฐานที่เกี่ยวข้องต่อเนื่องระหว่างความสัมพันธ์ทางธุรกิจ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Vendor reviews can uncover or help reduce risk, but they do not demonstrate that every risk has been eliminated.",
+          "text_th": "การทบทวนผู้ให้บริการอาจค้นพบหรือช่วยลดความเสี่ยง แต่ไม่ได้แสดงว่าความเสี่ยงทุกอย่างหมดไป"
+        },
+        {
+          "letter": "C",
+          "text_en": "Authorization grants or denies access rights; evaluating a vendor's controls is a broader investigative activity.",
+          "text_th": "Authorization อนุญาตหรือปฏิเสธสิทธิ์เข้าถึง ส่วนการประเมินมาตรการของผู้ให้บริการเป็นกิจกรรมตรวจสอบในขอบเขตที่กว้างกว่า"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk avoidance would mean not entering or discontinuing the risky activity; this company maintains and reviews the relationship.",
+          "text_th": "การหลีกเลี่ยงความเสี่ยงหมายถึงไม่เริ่มหรือเลิกกิจกรรมที่เสี่ยง แต่บริษัทนี้ยังรักษาความสัมพันธ์และทบทวนผู้ให้บริการ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Supplier due diligence is a lifecycle activity; a pre-contract review does not remove the need for later reviews.",
+        "th": "Due diligence ของผู้ให้บริการเป็นกิจกรรมตลอดวงจรความสัมพันธ์ การตรวจสอบก่อนทำสัญญาไม่ได้ทำให้ไม่ต้องทบทวนภายหลัง"
+      }
+    }
+  },
+  {
+    "id": 1283,
+    "dom": 1,
+    "question": "Which AAA component provides the records needed to investigate whether a privileged user misused their access?",
+    "options": [
+      "Authentication",
+      "Authorization",
+      "Accounting",
+      "Identification"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Authentication verifies identity; it does not by itself supply a detailed record of privileged actions.\nB. Incorrect: Authorization defines permitted access; knowing what was allowed is different from recording what was actually done.\nC. Correct: Accounting supplies activity records for investigating possible misuse; useful evidence also depends on adequate logging and protection of those records.\nD. Incorrect: Identification supplies the claimed identity; it does not document subsequent use of privileges.",
+    "short_explanation_en": "Accounting supplies activity records for investigating possible misuse; useful evidence also depends on adequate logging and protection of those records.",
+    "question_th": "องค์ประกอบใดของ AAA ให้บันทึกที่จำเป็นต่อการตรวจสอบว่าผู้ใช้ที่มีสิทธิ์ระดับสูงใช้สิทธิ์ในทางที่ผิดหรือไม่?",
+    "options_th": [
+      "การพิสูจน์ตัวตน",
+      "การกำหนดสิทธิ์",
+      "การบันทึกกิจกรรม",
+      "การระบุตัวตน"
+    ],
+    "explanation_th": "A. ผิด — Authentication พิสูจน์ตัวตน แต่เพียงอย่างเดียวไม่ได้ให้บันทึกรายละเอียดการกระทำของผู้มีสิทธิ์ระดับสูง\nB. ผิด — Authorization กำหนดสิทธิ์ที่อนุญาต การรู้ว่าทำอะไรได้ต่างจากการบันทึกว่าทำอะไรไปจริง\nC. ถูก — Accounting ให้บันทึกกิจกรรมเพื่อสืบสวนการใช้สิทธิ์ในทางที่ผิด ทั้งนี้หลักฐานจะมีประโยชน์เพียงใดขึ้นกับความครบถ้วนและการปกป้องบันทึกด้วย\nD. ผิด — Identification ระบุตัวตนที่อ้าง ไม่ได้บันทึกการใช้สิทธิ์ที่เกิดขึ้นหลังจากนั้น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Accounting supplies activity records for investigating possible misuse; useful evidence also depends on adequate logging and protection of those records.",
+        "th": "Accounting ให้บันทึกกิจกรรมเพื่อสืบสวนการใช้สิทธิ์ในทางที่ผิด ทั้งนี้หลักฐานจะมีประโยชน์เพียงใดขึ้นกับความครบถ้วนและการปกป้องบันทึกด้วย"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Authentication verifies identity; it does not by itself supply a detailed record of privileged actions.",
+          "text_th": "Authentication พิสูจน์ตัวตน แต่เพียงอย่างเดียวไม่ได้ให้บันทึกรายละเอียดการกระทำของผู้มีสิทธิ์ระดับสูง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Authorization defines permitted access; knowing what was allowed is different from recording what was actually done.",
+          "text_th": "Authorization กำหนดสิทธิ์ที่อนุญาต การรู้ว่าทำอะไรได้ต่างจากการบันทึกว่าทำอะไรไปจริง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Identification supplies the claimed identity; it does not document subsequent use of privileges.",
+          "text_th": "Identification ระบุตัวตนที่อ้าง ไม่ได้บันทึกการใช้สิทธิ์ที่เกิดขึ้นหลังจากนั้น"
+        }
+      ],
+      "exam_tip": {
+        "en": "Accounting supports accountability, but reliable attribution also needs trustworthy identities and protected, sufficiently detailed logs.",
+        "th": "Accounting ช่วยให้ระบุความรับผิดชอบได้ แต่การเชื่อมโยงกิจกรรมกับผู้กระทำยังต้องอาศัยตัวตนที่เชื่อถือได้และบันทึกที่ละเอียดเพียงพอและได้รับการปกป้อง"
+      }
+    }
+  },
+  {
+    "id": 1284,
+    "dom": 1,
+    "question": "An organization introduces a new AI-powered application after completing its annual risk assessment. What should the security team do?",
+    "options": [
+      "Wait until next year's scheduled assessment.",
+      "Identify and assess the new risks introduced by the application.",
+      "Assume existing controls eliminate all AI-related risks.",
+      "Transfer all responsibility to the application vendor."
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Waiting for the annual review may leave newly introduced risks unassessed; significant changes call for timely reassessment.\nB. Correct: Introducing a new application changes the risk context, so the team should identify and assess the resulting risks and review control adequacy.\nC. Incorrect: Existing controls must be evaluated against the new application's threats and exposure; their presence does not prove all AI risks are eliminated.\nD. Incorrect: A vendor can take agreed duties, but the organization still must understand and manage the risks of its use of the application.",
+    "short_explanation_en": "Introducing a new application changes the risk context, so the team should identify and assess the resulting risks and review control adequacy.",
+    "question_th": "องค์กรนำแอปพลิเคชันที่ขับเคลื่อนด้วย AI มาใช้หลังเสร็จสิ้นการประเมินความเสี่ยงประจำปี ทีมรักษาความปลอดภัยควรทำอะไร?",
+    "options_th": [
+      "รอการประเมินตามกำหนดในปีหน้า",
+      "ระบุและประเมินความเสี่ยงใหม่ที่เกิดจากแอปพลิเคชัน",
+      "สันนิษฐานว่ามาตรการเดิมกำจัดความเสี่ยงเกี่ยวกับ AI ทั้งหมด",
+      "ถ่ายโอนความรับผิดชอบทั้งหมดให้ผู้ให้บริการแอปพลิเคชัน"
+    ],
+    "explanation_th": "A. ผิด — การรอทบทวนประจำปีอาจทำให้ความเสี่ยงใหม่ยังไม่ได้รับการประเมิน การเปลี่ยนแปลงสำคัญควรกระตุ้นให้ประเมินใหม่อย่างทันท่วงที\nB. ถูก — แอปพลิเคชันใหม่เปลี่ยนบริบทความเสี่ยง ทีมจึงควรระบุและประเมินความเสี่ยงที่เกิดขึ้น พร้อมทบทวนความเพียงพอของมาตรการ\nC. ผิด — ต้องประเมินมาตรการเดิมเทียบกับภัยคุกคามและการเผชิญความเสี่ยงของแอปพลิเคชันใหม่ การมีมาตรการไม่ได้ยืนยันว่าความเสี่ยง AI หมดไป\nD. ผิด — ผู้ให้บริการอาจรับหน้าที่ตามที่ตกลง แต่องค์กรยังต้องเข้าใจและบริหารความเสี่ยงจากการใช้แอปพลิเคชันของตน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Introducing a new application changes the risk context, so the team should identify and assess the resulting risks and review control adequacy.",
+        "th": "แอปพลิเคชันใหม่เปลี่ยนบริบทความเสี่ยง ทีมจึงควรระบุและประเมินความเสี่ยงที่เกิดขึ้น พร้อมทบทวนความเพียงพอของมาตรการ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Waiting for the annual review may leave newly introduced risks unassessed; significant changes call for timely reassessment.",
+          "text_th": "การรอทบทวนประจำปีอาจทำให้ความเสี่ยงใหม่ยังไม่ได้รับการประเมิน การเปลี่ยนแปลงสำคัญควรกระตุ้นให้ประเมินใหม่อย่างทันท่วงที"
+        },
+        {
+          "letter": "C",
+          "text_en": "Existing controls must be evaluated against the new application's threats and exposure; their presence does not prove all AI risks are eliminated.",
+          "text_th": "ต้องประเมินมาตรการเดิมเทียบกับภัยคุกคามและการเผชิญความเสี่ยงของแอปพลิเคชันใหม่ การมีมาตรการไม่ได้ยืนยันว่าความเสี่ยง AI หมดไป"
+        },
+        {
+          "letter": "D",
+          "text_en": "A vendor can take agreed duties, but the organization still must understand and manage the risks of its use of the application.",
+          "text_th": "ผู้ให้บริการอาจรับหน้าที่ตามที่ตกลง แต่องค์กรยังต้องเข้าใจและบริหารความเสี่ยงจากการใช้แอปพลิเคชันของตน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Reassess after material changes as well as on a schedule; a calendar-based review cannot anticipate every new exposure.",
+        "th": "ประเมินใหม่เมื่อมีการเปลี่ยนแปลงสำคัญควบคู่กับการทบทวนตามกำหนด การทบทวนตามปฏิทินไม่อาจครอบคลุมความเสี่ยงใหม่ทุกอย่างล่วงหน้า"
+      }
+    }
+  },
+  {
+    "id": 1285,
+    "dom": 1,
+    "question": "A security manager investigates a known threat and then implements reasonable safeguards to protect organizational assets. Which statement best characterizes the primary emphasis of these actions?",
+    "options": [
+      "Both actions represent accounting.",
+      "Investigation is due care, and implementation is due diligence.",
+      "Both actions represent risk acceptance.",
+      "Investigation is due diligence, and implementation is due care."
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Accounting concerns activity records; neither threat investigation nor safeguard deployment is best described by that AAA function.\nB. Incorrect: This reverses the usual emphasis: investigation supports informed decisions through diligence, while reasonable protective action demonstrates care. The concepts overlap.\nC. Incorrect: Risk acceptance is a decision to retain a risk; investigating a threat and implementing safeguards instead describes evaluation and protective action.\nD. Correct: Investigation is best characterized as due diligence, and reasonable safeguard implementation as due care; these are complementary responsibilities rather than mutually exclusive categories.",
+    "short_explanation_en": "Investigation is best characterized as due diligence, and reasonable safeguard implementation as due care; these are complementary responsibilities rather than mutually exclusive categories.",
+    "question_th": "ผู้จัดการด้านความปลอดภัยตรวจสอบภัยคุกคามที่ทราบแล้ว จากนั้นนำมาตรการป้องกันที่สมเหตุสมผลมาใช้เพื่อปกป้องทรัพย์สินขององค์กร ข้อใดอธิบายจุดเน้นหลักของการกระทำแต่ละอย่างได้เหมาะสมที่สุด?",
+    "options_th": [
+      "ทั้งสองการกระทำคือการบันทึกกิจกรรม",
+      "การตรวจสอบคือ Due Care และการนำมาตรการมาใช้คือ Due Diligence",
+      "ทั้งสองการกระทำคือการยอมรับความเสี่ยง",
+      "การตรวจสอบคือ Due Diligence และการนำมาตรการมาใช้คือ Due Care"
+    ],
+    "explanation_th": "A. ผิด — Accounting เกี่ยวกับบันทึกกิจกรรม การตรวจสอบภัยคุกคามและนำมาตรการมาใช้ไม่ตรงกับหน้าที่ AAA นี้มากที่สุด\nB. ผิด — ตัวเลือกนี้สลับจุดเน้นโดยทั่วไป การตรวจสอบเพื่อให้ตัดสินใจอย่างมีข้อมูลตรงกับ diligence ส่วนการปกป้องอย่างสมเหตุสมผลแสดงถึง care ทั้งสองแนวคิดเกี่ยวข้องกันได้\nC. ผิด — การยอมรับความเสี่ยงคือการตัดสินใจคงความเสี่ยงไว้ แต่โจทย์กล่าวถึงการประเมินภัยคุกคามและลงมือป้องกัน\nD. ถูก — การตรวจสอบตรงกับ due diligence มากที่สุด ส่วนการนำมาตรการที่สมเหตุสมผลมาใช้ตรงกับ due care ทั้งสองเป็นความรับผิดชอบที่สนับสนุนกัน ไม่ใช่หมวดที่แยกขาดจากกัน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Investigation is best characterized as due diligence, and reasonable safeguard implementation as due care; these are complementary responsibilities rather than mutually exclusive categories.",
+        "th": "การตรวจสอบตรงกับ due diligence มากที่สุด ส่วนการนำมาตรการที่สมเหตุสมผลมาใช้ตรงกับ due care ทั้งสองเป็นความรับผิดชอบที่สนับสนุนกัน ไม่ใช่หมวดที่แยกขาดจากกัน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Accounting concerns activity records; neither threat investigation nor safeguard deployment is best described by that AAA function.",
+          "text_th": "Accounting เกี่ยวกับบันทึกกิจกรรม การตรวจสอบภัยคุกคามและนำมาตรการมาใช้ไม่ตรงกับหน้าที่ AAA นี้มากที่สุด"
+        },
+        {
+          "letter": "B",
+          "text_en": "This reverses the usual emphasis: investigation supports informed decisions through diligence, while reasonable protective action demonstrates care. The concepts overlap.",
+          "text_th": "ตัวเลือกนี้สลับจุดเน้นโดยทั่วไป การตรวจสอบเพื่อให้ตัดสินใจอย่างมีข้อมูลตรงกับ diligence ส่วนการปกป้องอย่างสมเหตุสมผลแสดงถึง care ทั้งสองแนวคิดเกี่ยวข้องกันได้"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk acceptance is a decision to retain a risk; investigating a threat and implementing safeguards instead describes evaluation and protective action.",
+          "text_th": "การยอมรับความเสี่ยงคือการตัดสินใจคงความเสี่ยงไว้ แต่โจทย์กล่าวถึงการประเมินภัยคุกคามและลงมือป้องกัน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Use the action emphasized to select the best answer, while remembering that investigation, implementation, and ongoing review can support both responsibilities.",
+        "th": "ใช้การกระทำที่โจทย์เน้นเพื่อเลือกคำตอบที่ดีที่สุด และจำไว้ว่าการตรวจสอบ ลงมือทำ และทบทวนต่อเนื่องช่วยสนับสนุนความรับผิดชอบทั้งสองด้านได้"
+      }
+    }
+  }
 ];
 export default questions;

@@ -68,7 +68,7 @@ test('all 200 existing records and metadata remain unchanged', () => {
   const previous = JSON.parse(execFileSync('git', ['show', `HEAD:${path}`], { encoding: 'utf8' }));
   const metadata = JSON.parse(readFileSync(path, 'utf8'));
   assert.deepEqual(metadata.filter(m => m.id < 1084), previous.filter(m => m.id < 1084));
-  assert.equal(metadata.length, 250);
+  assert.equal(metadata.length, config.totalQuestions);
   for (const q of added) {
     const m = metadata.find(m => m.id === q.id);
     assert.equal(m.domain, 1);
@@ -80,15 +80,15 @@ test('all 200 existing records and metadata remain unchanged', () => {
 });
 
 test('loader, version card, Practice, Study Answers and Exam expose the expanded bank', async () => {
-  assert.deepEqual(config.domains.map(d => d.questionCount), [98, 40, 31, 41, 40]);
-  assert.equal(config.domains[0].questionThCount, 98);
-  assert.equal(config.totalQuestions, 250);
-  assert.equal(config.defaultQuestionCount, 250);
-  assert.equal(versions.find(v => v.id === 'next-bank').questionCount, 250);
+  assert.deepEqual(config.domains.map(d => d.questionCount), [120, 40, 31, 171, 40]);
+  assert.equal(config.domains[0].questionThCount, 120);
+  assert.equal(config.totalQuestions, 402);
+  assert.equal(config.defaultQuestionCount, 402);
+  assert.equal(versions.find(v => v.id === 'next-bank').questionCount, 402);
   const all = Object.values(bank).flat();
-  assert.equal(new Set(all.map(q => q.id)).size, 250);
+  assert.equal(new Set(all.map(q => q.id)).size, 402);
   const normalize = s => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  for (const field of ['question', 'question_th']) assert.equal(new Set(all.map(q => normalize(q[field]))).size, 250);
+  for (const field of ['question', 'question_th']) assert.equal(new Set(all.map(q => normalize(q[field]))).size, 402);
   const practice = createPracticeSession({ questionsByDomain: bank, selectedDomainIds: [1], order: 'all', questionCount: 999 });
   assert.deepEqual(practice, questions);
   const cert = certifications.find(c => c.id === 'isc2-cc');
