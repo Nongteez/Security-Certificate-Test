@@ -17,6 +17,8 @@ const staticPaths = [
   'assets/images/reading/yubikey-5-nfc-token.png',
   'assets/learning/cia-editorial-document.svg',
   'assets/logos/LOGO.png',
+  'assets/logos/apple-touch-icon.png',
+  'assets/og-cover.png',
   'css/base.css',
   'css/components.css',
   'css/learning-aaa-presentations.css',
@@ -159,6 +161,10 @@ const staticPaths = [
   'js/ui/screen-study-answers.js',
   'js/ui/screen-versions.js',
   'js/ui/screen-vocabulary.js',
+  'llms.txt',
+  'robots.txt',
+  'site.webmanifest',
+  'sitemap.xml',
 ];
 
 export function requiredSourceFile(root, path) {

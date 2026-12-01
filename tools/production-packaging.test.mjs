@@ -26,7 +26,8 @@ function fixture(t) {
     rmSync(project, { recursive: true });
   });
   for (const path of [
-    'index.html', 'vercel.json', 'js', 'css', 'data', 'assets/images/reading',
+    'index.html', 'llms.txt', 'robots.txt', 'site.webmanifest', 'sitemap.xml', 'vercel.json',
+    'js', 'css', 'data', 'assets/og-cover.png', 'assets/images/reading',
     'assets/logos', 'assets/learning', 'content/isc2-cc-2026'
   ]) cpSync(join(root, path), join(project, path), { recursive: true });
   mkdirSync(join(project, 'tools'));
