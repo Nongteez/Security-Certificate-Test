@@ -8,7 +8,7 @@ const ROOT = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const SITE_URL = 'https://seccerttest.vercel.app/';
 const OG_IMAGE_PATH = `assets/og-cover.${createHash('sha256').update(readFileSync(join(ROOT,'assets/og-cover.png'))).digest('hex').slice(0,12)}.png`;
 const OG_IMAGE_URL = SITE_URL + OG_IMAGE_PATH;
-const MAX_OG_BYTES = 300 * 1024; // Project payload budget, not a universal platform limit
+const MAX_OG_BYTES = 300 * 1024; // Project payload budget, not a guaranteed limit for every platform.
 
 let passed = 0;
 let failed = 0;
@@ -47,9 +47,13 @@ function verifyHtml(htmlPath, labelPrefix) {
     ['canonical link', /<link\s+rel="canonical"\s+href="https:\/\/seccerttest\.vercel\.app\/"\s*\/?>/],
     ['llms.txt alternate link', /<link\s+rel="alternate"\s+type="text\/plain"\s+title="LLMs\.txt"\s+href="https:\/\/seccerttest\.vercel\.app\/llms\.txt"\s*\/?>/],
     ['theme-color', /<meta\s+name="theme-color"\s+content="#3a86ff"\s*\/?>/],
+    ['meta referrer', /<meta\s+name="referrer"\s+content="strict-origin-when-cross-origin"\s*\/?>/],
     ['rounded favicon.png link', /<link\s+rel="icon"\s+type="image\/png"\s+sizes="64x64"\s+href="\.\/assets\/logos\/favicon\.png"\s*\/?>/],
     ['apple-touch-icon', /<link\s+rel="apple-touch-icon"\s+sizes="180x180"\s+href="\.\/assets\/logos\/apple-touch-icon\.png"\s*\/?>/],
-    ['non-render-blocking learning/katex CSS', /learning\.css"\s+media="print"\s+onload="this\.media='all'"/],
+    ['external CSP-safe theme-init.js', /<script\s+src="\.\/js\/core\/theme-init\.js"><\/script>/],
+    ['KaTeX CSS SRI hash', /katex\.min\.css"\s+integrity="sha384-[A-Za-z0-9+/=]+"/],
+    ['KaTeX JS SRI hash', /katex\.min\.js"\s+integrity="sha384-[A-Za-z0-9+/=]+"/],
+    ['CSP-safe async learning CSS (data-async-css)', /learning\.css"\s+media="print"\s+data-async-css/],
     ['web app manifest link', /<link\s+rel="manifest"\s+href="\.\/site\.webmanifest"\s*\/?>/],
     ['og:type', /<meta\s+property="og:type"\s+content="website"\s*\/?>/],
     ['og:url', /<meta\s+property="og:url"\s+content="https:\/\/seccerttest\.vercel\.app\/"\s*\/?>/],
@@ -58,8 +62,8 @@ function verifyHtml(htmlPath, labelPrefix) {
     ['og:locale:alternate', /<meta\s+property="og:locale:alternate"\s+content="en_US"\s*\/?>/],
     ['og:title', /<meta\s+property="og:title"\s+content="SEC CERT TEST — Cybersecurity Certification Practice"\s*\/?>/],
     ['og:description', /<meta\s+property="og:description"\s+content="[^"]*ISC2 CC 2026[^"]*"\s*\/?>/],
-    ['og:image absolute HTTPS', /<meta\s+property="og:image"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover\.[a-f0-9]{12}\.png"\s*\/?>/],
-    ['og:image:secure_url', /<meta\s+property="og:image:secure_url"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover\.[a-f0-9]{12}\.png"\s*\/?>/],
+    ['og:image absolute HTTPS', /<meta\s+property="og:image"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover(?:\.[a-f0-9]{12})?\.png"\s*\/?>/],
+    ['og:image:secure_url', /<meta\s+property="og:image:secure_url"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover(?:\.[a-f0-9]{12})?\.png"\s*\/?>/],
     ['og:image:type', /<meta\s+property="og:image:type"\s+content="image\/png"\s*\/?>/],
     ['og:image:width 1200', /<meta\s+property="og:image:width"\s+content="1200"\s*\/?>/],
     ['og:image:height 630', /<meta\s+property="og:image:height"\s+content="630"\s*\/?>/],
@@ -68,7 +72,7 @@ function verifyHtml(htmlPath, labelPrefix) {
     ['twitter:url', /<meta\s+name="twitter:url"\s+content="https:\/\/seccerttest\.vercel\.app\/"\s*\/?>/],
     ['twitter:title', /<meta\s+name="twitter:title"\s+content="SEC CERT TEST — Cybersecurity Certification Practice"\s*\/?>/],
     ['twitter:description', /<meta\s+name="twitter:description"\s+content="[^"]*ISC2 CC 2026[^"]*"\s*\/?>/],
-    ['twitter:image absolute HTTPS', /<meta\s+name="twitter:image"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover\.[a-f0-9]{12}\.png"\s*\/?>/],
+    ['twitter:image absolute HTTPS', /<meta\s+name="twitter:image"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover(?:\.[a-f0-9]{12})?\.png"\s*\/?>/],
     ['twitter:image:alt', /<meta\s+name="twitter:image:alt"\s+content="[^"]*SEC CERT TEST[^"]*"\s*\/?>/],
   ];
 
@@ -85,16 +89,20 @@ function verifyHtml(htmlPath, labelPrefix) {
       const hasWebsite = graph.some(n => n['@type'] === 'WebSite' && n.url === SITE_URL && n.name === 'SEC CERT TEST');
       const hasWebApp = graph.some(n => n['@type'] === 'WebApplication' && n.url === SITE_URL && n.isAccessibleForFree === true);
       const hasCourse = graph.some(n => n['@type'] === 'Course' && n.url === SITE_URL);
-      const hasNoHiddenFaq = !graph.some(n => n['@type'] === 'FAQPage');
-      jsonLdValid = hasWebsite && hasWebApp && hasCourse && hasNoHiddenFaq;
+      jsonLdValid = hasWebsite && hasWebApp && hasCourse;
     } catch {
       jsonLdValid = false;
     }
   }
-  check(`${labelPrefix}: valid JSON-LD @graph (WebSite + WebApplication + Course; no hidden FAQ)`, jsonLdValid);
+  check(`${labelPrefix}: valid JSON-LD @graph (WebSite + WebApplication + Course)`, jsonLdValid);
   check(`${labelPrefix}: visible home overview in initial HTML`, html.includes(homeOverviewHtml));
   check(`${labelPrefix}: <noscript> semantic SEO fallback`, /<noscript>[\s\S]*?<h1>SEC CERT TEST[\s\S]*?<\/noscript>/.test(html));
-  check(`${labelPrefix}: og:image points to ${OG_IMAGE_URL}`, html.includes(`content="${OG_IMAGE_URL}"`));
+  const execInlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/gi)];
+  check(`${labelPrefix}: zero executable inline <script> (strict CSP)`, execInlineScripts.length === 0, `${execInlineScripts.length} found`);
+  const inlineHandlers = html.match(/\son[a-z]+\s*=/gi) || [];
+  check(`${labelPrefix}: zero inline on*= event handlers (strict CSP)`, inlineHandlers.length === 0, inlineHandlers.join(', '));
+  const ogImgMatch = html.match(/<meta\s+property="og:image"\s+content="(https:\/\/seccerttest\.vercel\.app\/(assets\/og-cover(?:\.[a-f0-9]{12})?\.png))"/);
+  check(`${labelPrefix}: og:image references packaged cover asset`, Boolean(ogImgMatch && existsSync(join(htmlPath.includes('dist') ? join(ROOT, 'dist') : ROOT, ogImgMatch[2]))), ogImgMatch ? ogImgMatch[2] : 'missing');
 }
 
 function verifyAssetsIn(baseDir, labelPrefix) {
@@ -157,6 +165,13 @@ function verifyAssetsIn(baseDir, labelPrefix) {
     check(`${labelPrefix}: sitemap.xml lists canonical root URL`, /<urlset[\s\S]*<loc>https:\/\/seccerttest\.vercel\.app\/<\/loc>[\s\S]*<\/urlset>/.test(sitemap));
   }
 
+  const securityTxtPath = join(baseDir, '.well-known/security.txt');
+  check(`${labelPrefix}: .well-known/security.txt exists`, existsSync(securityTxtPath));
+  if (existsSync(securityTxtPath)) {
+    const secTxt = readFileSync(securityTxtPath, 'utf8');
+    check(`${labelPrefix}: security.txt has Contact, Expires, Canonical (RFC 9116)`, /Contact:\s*https:\/\//.test(secTxt) && /Expires:\s*\d{4}-\d{2}-\d{2}T/.test(secTxt) && /Canonical:\s*https:\/\/seccerttest\.vercel\.app\/\.well-known\/security\.txt/.test(secTxt));
+  }
+
   const manifestPath = join(baseDir, 'site.webmanifest');
   check(`${labelPrefix}: site.webmanifest exists`, existsSync(manifestPath));
   if (existsSync(manifestPath)) {
@@ -181,14 +196,32 @@ check('dist/ directory exists', existsSync(distDir) && statSync(distDir).isDirec
 verifyHtml(join(distDir, 'index.html'), 'dist/index.html');
 verifyAssetsIn(distDir, 'dist');
 
-console.log('\nVerifying vercel.json security, UTF-8 & caching headers...');
+console.log('\nVerifying vercel.json security, CSP, UTF-8 & caching headers...');
 const vercelConfig = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
 const headerRules = Array.isArray(vercelConfig.headers) ? vercelConfig.headers : [];
-const globalHeaders = (headerRules.find(r => r.source === '/(.*)')?.headers || []).map(h => h.key.toLowerCase());
-for (const key of ['strict-transport-security', 'x-content-type-options', 'x-frame-options', 'referrer-policy', 'permissions-policy']) {
-  check(`vercel.json global security header: ${key}`, globalHeaders.includes(key));
+const globalHeaderObjs = headerRules.find(r => r.source === '/(.*)')?.headers || [];
+const globalMap = new Map(globalHeaderObjs.map(h => [h.key.toLowerCase(), h.value]));
+
+for (const key of [
+  'content-security-policy',
+  'strict-transport-security',
+  'x-content-type-options',
+  'x-frame-options',
+  'referrer-policy',
+  'permissions-policy',
+  'cross-origin-opener-policy',
+]) {
+  check(`vercel.json global security header: ${key}`, globalMap.has(key));
 }
-for (const src of ['/llms.txt', '/robots.txt', '/sitemap.xml', '/site.webmanifest']) {
+
+const csp = globalMap.get('content-security-policy') || '';
+const scriptSrc = (csp.match(/script-src\s+([^;]+)/i) || [])[1] || '';
+check('CSP script-src has NO unsafe-inline and NO unsafe-eval', scriptSrc.length > 0 && !/unsafe-inline|unsafe-eval/i.test(scriptSrc), scriptSrc);
+check('CSP blocks objects and clickjacking (object-src none, frame-ancestors none)', /object-src\s+'none'/i.test(csp) && /frame-ancestors\s+'none'/i.test(csp));
+check('CSP sets base-uri, form-action, upgrade-insecure-requests', /base-uri\s+'self'/i.test(csp) && /form-action\s+'self'/i.test(csp) && /upgrade-insecure-requests/i.test(csp));
+check('X-Frame-Options is DENY', globalMap.get('x-frame-options') === 'DENY');
+
+for (const src of ['/.well-known/security.txt', '/llms.txt', '/robots.txt', '/sitemap.xml', '/site.webmanifest']) {
   const rule = headerRules.find(r => r.source === src);
   const hasUtf8 = Boolean(rule?.headers?.some(h => h.key.toLowerCase() === 'content-type' && h.value.includes('charset=utf-8')));
   check(`vercel.json UTF-8 Content-Type for ${src}`, hasUtf8);

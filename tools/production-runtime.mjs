@@ -9,7 +9,7 @@ const published = `${content}/learning/published`;
 // Reviewed runtime paths. Add new modules, styles and static media here when
 // wiring them into the site. Files elsewhere in these directories stay private.
 const staticPaths = [
-  'js/ui/components/home-overview.js',
+  '.well-known/security.txt',
   'assets/images/reading/datacenter-biometric-scanner.jpg',
   'assets/images/reading/fiber-optic-connectors.jpg',
   'assets/images/reading/optical-access-turnstiles.jpg',
@@ -96,10 +96,12 @@ const staticPaths = [
   'js/core/state.js',
   'js/core/storage.js',
   'js/core/study-answers.js',
+  'js/core/theme-init.js',
   'js/core/theme.js',
   'js/core/vocabulary-loader.js',
   'js/ui/components/explanation-2026.js',
   'js/ui/components/theme-toggle.js',
+  'js/ui/components/home-overview.js',
   'js/ui/learning/aaa-presentations.js',
   'js/ui/learning/assessment-presentations.js',
   'js/ui/learning/business-continuity-bcp-presentations.js',

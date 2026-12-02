@@ -11,6 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="SEC CERT TEST">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#3a86ff">
   <link rel="canonical" href="https://seccerttest.vercel.app/">
   <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://seccerttest.vercel.app/llms.txt">
@@ -106,19 +107,13 @@
   ]
 }
   </script>
-  <script>
-    try {
-      const t = localStorage.getItem('sec_cert_test_theme');
-      if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
-      else document.documentElement.setAttribute('data-theme', 'dark');
-    } catch (e) {}
-  </script>
+  <script src="./js/core/theme-init.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" media="print" onload="this.media='all'">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" media="print" data-async-css>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="./css/base.css">
   <link rel="stylesheet" href="./css/components.css">
   <link rel="stylesheet" href="./css/versions.css">
@@ -126,37 +121,37 @@
   <link rel="stylesheet" href="./css/results.css">
   <link rel="stylesheet" href="./css/vocabulary.css">
   <link rel="stylesheet" href="./css/reading.css">
-  <!-- Non-critical Learning Slides stylesheets (non-render-blocking for faster First Contentful Paint) -->
-  <link rel="stylesheet" href="./css/learning.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-presentation.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-editorial-intro.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-cia-presentations.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-aaa-presentations.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-non-repudiation.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-privacy.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-risk-foundations.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-assessment.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-risk-response.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-governance.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-frameworks.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-control-categories.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-control-functions.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-professional-conduct.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-grc-foundations.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-grc-tools-risk-register.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-domain2-lesson-shell.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-security-reporting.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-security-metrics.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-iam-roles-provisioning.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-iam-review-deprovisioning.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-iam-frameworks-tools.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-domain3-lesson-shell.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-domain4-presentations.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-social-passwords.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-security-awareness.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-business-continuity-bcp.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="./css/learning-disaster-recovery-drp.css" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="css/learning-domain5-presentations.css" media="print" onload="this.media='all'">
+  <!-- Non-critical Learning Slides stylesheets (activated via js/core/theme-init.js for strict CSP + fast FCP) -->
+  <link rel="stylesheet" href="./css/learning.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-presentation.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-editorial-intro.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-cia-presentations.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-aaa-presentations.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-non-repudiation.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-privacy.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-risk-foundations.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-assessment.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-risk-response.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-governance.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-frameworks.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-control-categories.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-control-functions.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-professional-conduct.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-grc-foundations.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-grc-tools-risk-register.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-domain2-lesson-shell.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-security-reporting.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-security-metrics.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-iam-roles-provisioning.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-iam-review-deprovisioning.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-iam-frameworks-tools.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-domain3-lesson-shell.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-domain4-presentations.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-social-passwords.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-security-awareness.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-business-continuity-bcp.css" media="print" data-async-css>
+  <link rel="stylesheet" href="./css/learning-disaster-recovery-drp.css" media="print" data-async-css>
+  <link rel="stylesheet" href="css/learning-domain5-presentations.css" media="print" data-async-css>
 </head>
 <body>
   <div id="app" class="app">
