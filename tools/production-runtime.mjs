@@ -9,6 +9,7 @@ const published = `${content}/learning/published`;
 // Reviewed runtime paths. Add new modules, styles and static media here when
 // wiring them into the site. Files elsewhere in these directories stay private.
 const staticPaths = [
+  'js/ui/components/home-overview.js',
   'assets/images/reading/datacenter-biometric-scanner.jpg',
   'assets/images/reading/fiber-optic-connectors.jpg',
   'assets/images/reading/optical-access-turnstiles.jpg',
@@ -20,6 +21,7 @@ const staticPaths = [
   'assets/logos/apple-touch-icon.png',
   'assets/logos/favicon.png',
   'assets/og-cover.png',
+  'assets/og-cover.a01e7c096880.png',
   'css/base.css',
   'css/components.css',
   'css/learning-aaa-presentations.css',

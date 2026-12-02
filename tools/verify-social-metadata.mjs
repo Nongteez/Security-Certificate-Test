@@ -1,11 +1,14 @@
+import { createHash } from 'node:crypto';
+import { homeOverviewHtml } from '../js/ui/components/home-overview.js';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const SITE_URL = 'https://seccerttest.vercel.app/';
-const OG_IMAGE_URL = 'https://seccerttest.vercel.app/assets/og-cover.png';
-const MAX_OG_BYTES = 300 * 1024; // WhatsApp / LINE safe threshold (300 KB)
+const OG_IMAGE_PATH = `assets/og-cover.${createHash('sha256').update(readFileSync(join(ROOT,'assets/og-cover.png'))).digest('hex').slice(0,12)}.png`;
+const OG_IMAGE_URL = SITE_URL + OG_IMAGE_PATH;
+const MAX_OG_BYTES = 300 * 1024; // Project payload budget, not a universal platform limit
 
 let passed = 0;
 let failed = 0;
@@ -55,8 +58,8 @@ function verifyHtml(htmlPath, labelPrefix) {
     ['og:locale:alternate', /<meta\s+property="og:locale:alternate"\s+content="en_US"\s*\/?>/],
     ['og:title', /<meta\s+property="og:title"\s+content="SEC CERT TEST — Cybersecurity Certification Practice"\s*\/?>/],
     ['og:description', /<meta\s+property="og:description"\s+content="[^"]*ISC2 CC 2026[^"]*"\s*\/?>/],
-    ['og:image absolute HTTPS', /<meta\s+property="og:image"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover\.png"\s*\/?>/],
-    ['og:image:secure_url', /<meta\s+property="og:image:secure_url"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover\.png"\s*\/?>/],
+    ['og:image absolute HTTPS', /<meta\s+property="og:image"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover\.[a-f0-9]{12}\.png"\s*\/?>/],
+    ['og:image:secure_url', /<meta\s+property="og:image:secure_url"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover\.[a-f0-9]{12}\.png"\s*\/?>/],
     ['og:image:type', /<meta\s+property="og:image:type"\s+content="image\/png"\s*\/?>/],
     ['og:image:width 1200', /<meta\s+property="og:image:width"\s+content="1200"\s*\/?>/],
     ['og:image:height 630', /<meta\s+property="og:image:height"\s+content="630"\s*\/?>/],
@@ -65,7 +68,7 @@ function verifyHtml(htmlPath, labelPrefix) {
     ['twitter:url', /<meta\s+name="twitter:url"\s+content="https:\/\/seccerttest\.vercel\.app\/"\s*\/?>/],
     ['twitter:title', /<meta\s+name="twitter:title"\s+content="SEC CERT TEST — Cybersecurity Certification Practice"\s*\/?>/],
     ['twitter:description', /<meta\s+name="twitter:description"\s+content="[^"]*ISC2 CC 2026[^"]*"\s*\/?>/],
-    ['twitter:image absolute HTTPS', /<meta\s+name="twitter:image"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover\.png"\s*\/?>/],
+    ['twitter:image absolute HTTPS', /<meta\s+name="twitter:image"\s+content="https:\/\/seccerttest\.vercel\.app\/assets\/og-cover\.[a-f0-9]{12}\.png"\s*\/?>/],
     ['twitter:image:alt', /<meta\s+name="twitter:image:alt"\s+content="[^"]*SEC CERT TEST[^"]*"\s*\/?>/],
   ];
 
@@ -82,19 +85,20 @@ function verifyHtml(htmlPath, labelPrefix) {
       const hasWebsite = graph.some(n => n['@type'] === 'WebSite' && n.url === SITE_URL && n.name === 'SEC CERT TEST');
       const hasWebApp = graph.some(n => n['@type'] === 'WebApplication' && n.url === SITE_URL && n.isAccessibleForFree === true);
       const hasCourse = graph.some(n => n['@type'] === 'Course' && n.url === SITE_URL);
-      const hasFaq = graph.some(n => n['@type'] === 'FAQPage' && Array.isArray(n.mainEntity) && n.mainEntity.length >= 3);
-      jsonLdValid = hasWebsite && hasWebApp && hasCourse && hasFaq;
+      const hasNoHiddenFaq = !graph.some(n => n['@type'] === 'FAQPage');
+      jsonLdValid = hasWebsite && hasWebApp && hasCourse && hasNoHiddenFaq;
     } catch {
       jsonLdValid = false;
     }
   }
-  check(`${labelPrefix}: valid JSON-LD @graph (WebSite + WebApplication + Course + FAQPage)`, jsonLdValid);
+  check(`${labelPrefix}: valid JSON-LD @graph (WebSite + WebApplication + Course; no hidden FAQ)`, jsonLdValid);
+  check(`${labelPrefix}: visible home overview in initial HTML`, html.includes(homeOverviewHtml));
   check(`${labelPrefix}: <noscript> semantic SEO fallback`, /<noscript>[\s\S]*?<h1>SEC CERT TEST[\s\S]*?<\/noscript>/.test(html));
   check(`${labelPrefix}: og:image points to ${OG_IMAGE_URL}`, html.includes(`content="${OG_IMAGE_URL}"`));
 }
 
 function verifyAssetsIn(baseDir, labelPrefix) {
-  const ogPath = join(baseDir, 'assets/og-cover.png');
+  const ogPath = join(baseDir, OG_IMAGE_PATH);
   check(`${labelPrefix}: assets/og-cover.png exists`, existsSync(ogPath));
   if (existsSync(ogPath)) {
     const info = readPngDimensions(ogPath);

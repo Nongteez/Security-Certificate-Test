@@ -27,7 +27,7 @@ function fixture(t) {
   });
   for (const path of [
     'index.html', 'llms.txt', 'robots.txt', 'site.webmanifest', 'sitemap.xml', 'vercel.json',
-    'js', 'css', 'data', 'assets/og-cover.png', 'assets/images/reading',
+    'js', 'css', 'data', 'assets/og-cover.png', 'assets/og-cover.a01e7c096880.png', 'assets/images/reading',
     'assets/logos', 'assets/learning', 'content/isc2-cc-2026'
   ]) cpSync(join(root, path), join(project, path), { recursive: true });
   mkdirSync(join(project, 'tools'));

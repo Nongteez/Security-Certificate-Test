@@ -1,3 +1,4 @@
+import { homeOverviewHtml } from './components/home-overview.js';
 /**
  * Home screen UI.
  * Renders SEC CERT TEST Home page displaying available and roadmap certifications
@@ -128,6 +129,8 @@ export function renderHomeScreen(container, certifications, onSelectCert, onResu
         ${availableCardsHtml}
       </div>
     </section>
+
+    ${homeOverviewHtml}
 
     <section class="cert-section" style="margin-top: 44px;">
       <div class="section-label">Coming Soon</div>
