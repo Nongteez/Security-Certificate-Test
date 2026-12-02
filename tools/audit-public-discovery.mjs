@@ -12,7 +12,7 @@ for(const [name,ua]of Object.entries(agents)){
   const imageResponse=image?await fetch(image,{headers:{'user-agent':ua},signal:AbortSignal.timeout(20000)}):null;
   const bytes=imageResponse?Buffer.from(await imageResponse.arrayBuffer()):null;
   const png=bytes?.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
-  checks.push({name,pageStatus:page.status,imageStatus:imageResponse?.status,imageType:imageResponse?.headers.get('content-type'),image,width:png?bytes.readUInt32BE(16):null,height:png?bytes.readUInt32BE(20):null,initialOverview:html.includes('home-overview:start'),robotsHeader:page.headers.get('x-robots-tag'),passed:page.status===200&&imageResponse?.status===200&&png&&html.includes('property="og:title"')&&html.includes('property="og:description"')&&!/noindex/i.test(page.headers.get('x-robots-tag')||'')});
+  checks.push({name,pageStatus:page.status,imageStatus:imageResponse?.status,imageType:imageResponse?.headers.get('content-type'),image,width:png?bytes.readUInt32BE(16):null,height:png?bytes.readUInt32BE(20):null,initialOverview:html.includes('home-footer:start'),robotsHeader:page.headers.get('x-robots-tag'),passed:page.status===200&&imageResponse?.status===200&&png&&html.includes('property="og:title"')&&html.includes('property="og:description"')&&!/noindex/i.test(page.headers.get('x-robots-tag')||'')});
  }catch(error){checks.push({name,passed:false,error:String(error)});}
 }
 for(const [path,type]of [['robots.txt','text/plain'],['sitemap.xml','xml'],['site.webmanifest','manifest+json']]){

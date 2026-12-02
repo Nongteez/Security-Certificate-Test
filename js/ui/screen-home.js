@@ -1,4 +1,4 @@
-import { homeOverviewHtml } from './components/home-overview.js';
+import { homeFooterHtml } from './components/home-footer.js';
 /**
  * Home screen UI.
  * Renders SEC CERT TEST Home page displaying available and roadmap certifications
@@ -130,14 +130,14 @@ export function renderHomeScreen(container, certifications, onSelectCert, onResu
       </div>
     </section>
 
-    ${homeOverviewHtml}
-
     <section class="cert-section" style="margin-top: 44px;">
       <div class="section-label">Coming Soon</div>
       <div class="cert-grid cert-grid-coming-soon">
         ${comingSoonCardsHtml}
       </div>
     </section>
+
+    ${homeFooterHtml}
   `;
 
   // Attach event listeners to available certification cards & buttons

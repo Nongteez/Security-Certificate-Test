@@ -71,20 +71,20 @@ try {
   await send('Emulation.setScriptExecutionDisabled',{value:true});
   await send('Page.navigate',{url:`http://127.0.0.1:${port}/`});
 
-  await waitFor("!!document.querySelector('#study-overview-title')");
-  const initial=await evaluate("document.querySelector('.home-overview').textContent.trim()");
-  check('useful landing content exists before JavaScript executes',initial.includes('ISC2 CC 2026')&&initial.includes('402')&&initial.includes('654'));
+  await waitFor("!!document.querySelector('footer.home-footer')");
+  const initial=await evaluate("document.querySelector('.home-footer').textContent.trim()");
+  check('initial home footer describes the multi-certification platform',initial.includes('Cybersecurity')&&initial.includes('Networking')&&!initial.includes('ISC2'));
   await send('Emulation.setScriptExecutionDisabled',{value:false});
   await send('Page.addScriptToEvaluateOnNewDocument',{source:"window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push({directive:e.effectiveDirective,url:e.blockedURI}));"});
   await send('Page.reload');
   await waitFor("!!document.querySelector('.cert-card')");
-  check('rendered home retains identical visible overview',await evaluate("document.querySelector('.home-overview').textContent.trim()")===initial);
-  check('exactly one main title and one overview',await evaluate("document.querySelectorAll('h1').length===1&&document.querySelectorAll('.home-overview').length===1"));
+  check('rendered home retains identical footer',await evaluate("document.querySelector('.home-footer').textContent.trim()")===initial);
+  check('footer is last on home and the old overview is absent',await evaluate("document.querySelector('#app').lastElementChild.matches('footer.home-footer')&&!document.querySelector('.home-overview,#study-overview-title')"));
   for(const [width,height]of [[390,844],[1440,1000]]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390});
     for(const theme of ['light','dark']){
       await evaluate(`document.documentElement.dataset.theme='${theme}'`);
-      await sleep(150);
+      await sleep(350);
       check(`home ${width} ${theme} has no horizontal overflow`,await evaluate('document.documentElement.scrollWidth<=innerWidth'));
       await capture(`home-${width}-${theme}`);
     }
@@ -95,6 +95,7 @@ try {
   await click('.btn-open-cert[data-cert-id="isc2-cc"]');
   await waitFor("!!document.querySelector('[data-version-id=\"next-bank\"]')");
   check('certification navigation still opens the version selector',true);
+  check('footer does not appear on the certification page',await evaluate("!document.querySelector('.home-footer')"));
   check('no JavaScript exceptions',exceptions.length===0);
   fs.writeFileSync(path.join(out,'browser-results.json'),JSON.stringify({checks,exceptions,consoleErrors},null,2));
   console.log(`PASS: ${checks.length} browser checks, initial HTML + rendered content parity, mobile/desktop light/dark, configured delivery headers.`);

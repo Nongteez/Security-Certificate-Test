@@ -4,20 +4,25 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import config from '../data/certs/isc2/cc/versions/next-bank/exam.config.js';
 import {vocabularyCount} from '../data/vocabulary-count.js';
-import {homeOverviewHtml} from '../js/ui/components/home-overview.js';
+import {homeFooterHtml} from '../js/ui/components/home-footer.js';
 
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const html=read('index.html'),robots=read('robots.txt');
 const body=html.split('<body>')[1].replace(/<noscript>[\s\S]*?<\/noscript>/g,'');
 const site='https://seccerttest.vercel.app/';
 
-test('initial HTML contains useful public content without scripts or noscript-only text',()=>{
- assert.ok(body.includes(homeOverviewHtml));
+test('home has a compact multi-certification footer instead of the ISC2 overview',()=>{
+ assert.ok(body.includes(homeFooterHtml));
  assert.match(body,/<h1[^>]*>SEC CERT TEST<\/h1>/);
- assert.ok(body.includes(`${config.totalQuestions}`)&&body.includes(`${vocabularyCount}`));
- for(const subject of ['Security Principles','Security Governance','Identity and Access Management','Networking and Cloud Security','Security Operations and Incident Response'])assert.ok(body.includes(subject));
+ assert.match(homeFooterHtml,/<footer\b/);
+ assert.ok(!/ISC2|402|654|<h2|<details/.test(homeFooterHtml));
+ assert.ok(!body.includes('ฝึกสอบ ISC2 CC 2026 ฟรี'));
+ assert.ok(!body.includes('home-overview'));
+ assert.match(homeFooterHtml,/Cybersecurity.*Networking/);
  assert.match(body,/lang="th"/);assert.match(body,/lang="en"/);
- assert.match(read('js/ui/screen-home.js'),/\$\{homeOverviewHtml\}/,'same visible content survives client rendering');
+ const home=read('js/ui/screen-home.js');
+ assert.match(home,/\$\{homeFooterHtml\}/,'same visible footer survives client rendering');
+ assert.ok(home.indexOf('${homeFooterHtml}')>home.indexOf('${comingSoonCardsHtml}'));
 });
 
 test('all share metadata references the same cache-versioned accessible PNG resource',()=>{

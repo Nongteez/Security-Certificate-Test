@@ -1,7 +1,7 @@
 // Explicit source preparation. Production build still copies exact reviewed source bytes.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
-import { homeOverviewHtml } from '../js/ui/components/home-overview.js';
+import { homeFooterHtml } from '../js/ui/components/home-footer.js';
 import updatedExam from '../data/certs/isc2/cc/versions/next-bank/exam.config.js';
 import { vocabularyCount } from '../data/vocabulary-count.js';
 
@@ -10,9 +10,11 @@ const imageName = `assets/og-cover.${createHash('sha256').update(sourceImage).di
 fs.writeFileSync(imageName, sourceImage);
 const imageUrl = `https://seccerttest.vercel.app/${imageName}`;
 let html = fs.readFileSync('index.html', 'utf8');
-const overview = `<!-- home-overview:start -->${homeOverviewHtml}\n<!-- home-overview:end -->`;
+const overview = `<!-- home-footer:start -->${homeFooterHtml}\n<!-- home-footer:end -->`;
 if (html.includes('<!-- home-overview:start -->')) {
   html = html.replace(/<!-- home-overview:start -->[\s\S]*?<!-- home-overview:end -->/, overview);
+} else if (html.includes('<!-- home-footer:start -->')) {
+  html = html.replace(/<!-- home-footer:start -->[\s\S]*?<!-- home-footer:end -->/, overview);
 } else {
   html = html.replace('<div id="app" class="app"></div>', `<div id="app" class="app">\n<header class="home-header"><div class="home-title-group"><h1 class="home-title">SEC CERT TEST</h1><p class="home-tagline">Cybersecurity Certification Practice</p></div></header>\n${overview}\n</div>`);
 }
@@ -31,4 +33,4 @@ fs.writeFileSync('index.html', html);
 let runtime = fs.readFileSync('tools/production-runtime.mjs','utf8');
 if (!runtime.includes(`'${imageName}'`)) runtime = runtime.replace("  'assets/og-cover.png',", `  'assets/og-cover.png',\n  '${imageName}',`);
 fs.writeFileSync('tools/production-runtime.mjs', runtime);
-console.log(`Synchronized visible landing content, structured data, and share image: ${imageName}`);
+console.log(`Synchronized home footer, structured data, and share image: ${imageName}`);

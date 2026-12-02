@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { homeOverviewHtml } from '../js/ui/components/home-overview.js';
+import { homeFooterHtml } from '../js/ui/components/home-footer.js';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -95,7 +95,7 @@ function verifyHtml(htmlPath, labelPrefix) {
     }
   }
   check(`${labelPrefix}: valid JSON-LD @graph (WebSite + WebApplication + Course)`, jsonLdValid);
-  check(`${labelPrefix}: visible home overview in initial HTML`, html.includes(homeOverviewHtml));
+  check(`${labelPrefix}: visible home overview in initial HTML`, html.includes(homeFooterHtml));
   check(`${labelPrefix}: <noscript> semantic SEO fallback`, /<noscript>[\s\S]*?<h1>SEC CERT TEST[\s\S]*?<\/noscript>/.test(html));
   const execInlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/gi)];
   check(`${labelPrefix}: zero executable inline <script> (strict CSP)`, execInlineScripts.length === 0, `${execInlineScripts.length} found`);

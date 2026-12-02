@@ -2,7 +2,7 @@
 
 ## Implemented
 
-The existing single public landing page now includes the same useful bilingual overview in its HTML response and rendered home screen. The available certification action stays above the overview. Current bank and vocabulary counts are derived from published data (402 questions and 654 terms at this review). No fake lesson URLs, alternate-language URLs, reviews, app IDs, or unavailable certifications are added.
+The user requested replacing the visible ISC2 overview with a short multi-certification footer. The same footer is present in the initial home HTML and at the very bottom of the rendered home screen, below all certification cards. It is removed when navigating to other app screens. No question/vocabulary counts, domain lists or expandable overview are shown in the footer. No fake lesson URLs, alternate-language URLs, reviews, app IDs, or unavailable certifications are added.
 
 OG and Twitter Card metadata use a real 1200×630 PNG under 300 KB (a project payload budget, not a universal platform limit). A content-hashed image filename avoids reusing an old image URL when artwork changes. Existing `assets/og-cover.png` remains available for older links. `tools/sync-site-seo.mjs` prepares the source snapshot, structured data and versioned image; builds continue to package exact source bytes. FAQ structured data was removed because those questions were not visibly present. No Google FAQ rich-result benefit is claimed.
 

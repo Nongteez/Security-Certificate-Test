@@ -101,7 +101,7 @@ const staticPaths = [
   'js/core/vocabulary-loader.js',
   'js/ui/components/explanation-2026.js',
   'js/ui/components/theme-toggle.js',
-  'js/ui/components/home-overview.js',
+  'js/ui/components/home-footer.js',
   'js/ui/learning/aaa-presentations.js',
   'js/ui/learning/assessment-presentations.js',
   'js/ui/learning/business-continuity-bcp-presentations.js',
