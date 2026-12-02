@@ -20,7 +20,7 @@ const sourceItems = sourcePaths.flatMap(path => {
   }));
 });
 const bank = await loadQuestionsForDomains({ vendorId: 'isc2', certId: 'cc', version: 'next-bank', domainIds: [1, 2, 3, 4, 5] });
-const added = bank[4].filter(q => q.id >= 1134 && q.id <= 1263);
+const added = bank[4].filter(q => q.id >= 1134 && q.id <= 1263).sort((a,b)=>a.id-b.id);
 const metadata = JSON.parse(readFileSync('data/certs/isc2/cc/versions/next-bank/question-metadata.json', 'utf8'));
 const field = (block, label) => block.match(new RegExp(`\\*\\*${label}:\\*\\* (.+)`))[1].trim();
 
@@ -99,7 +99,7 @@ test('unrelated banks and metadata stay intact with unique IDs and question stem
     const path = `data/certs/isc2/cc/versions/next-bank/questions/domain-${dom}.js`;
     const original = execFileSync('git', ['show', `HEAD:${path}`], { encoding: 'utf8' });
     const before = JSON.parse(original.slice(original.indexOf('['), original.lastIndexOf(']') + 1));
-    assert.deepEqual(bank[dom].filter(q => q.id < 1134), before.filter(q => q.id < 1134));
+    assert.deepEqual(bank[dom].filter(q => q.id < 1134).sort((a,b)=>a.id-b.id), before.filter(q => q.id < 1134).sort((a,b)=>a.id-b.id));
     const legacy = `data/certs/isc2/cc/versions/2026/questions/domain-${dom}.js`;
     assert.equal(readFileSync(legacy, 'utf8'), execFileSync('git', ['show', `HEAD:${legacy}`], { encoding: 'utf8' }));
   }

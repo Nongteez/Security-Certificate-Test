@@ -62,7 +62,9 @@ const bankText = fs.readFileSync(bankPath, 'utf8');
 const previousBank = JSON.parse(bankText.slice(bankText.indexOf('['), bankText.lastIndexOf(']') + 1));
 const retained = previousBank.filter(q => q.id < 1134 || q.id > 1263);
 assert.equal(retained.length, 41, 'Unexpected existing Domain 4 items: avoid dropping concurrent work');
-const finalBank = [...retained, ...records.map(r => r.question)];
+const publishedPositions = new Map(previousBank.map((q, index) => [q.id, index]));
+const finalBank = [...retained, ...records.map(r => r.question)]
+  .sort((a, b) => (publishedPositions.get(a.id) ?? Infinity) - (publishedPositions.get(b.id) ?? Infinity));
 const header = `/**
  * ISC2 CC September 2026 - Domain 4: Networking and Cloud Security Concepts
  * 171 original practice questions: 41 existing plus 130 user-supplied V2 items.

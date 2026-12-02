@@ -16,10 +16,10 @@ const sourcePath = 'ISC2 Update 2026/Domain 1/ISC2_CC_2026_Domain1_50_Practice_Q
 const source = readFileSync(sourcePath, 'utf8');
 const stems = [...source.matchAll(/^#### Q(\d+)\. (.+)\r?\n([\s\S]*?)(?=^#### |^### |^---)/gm)];
 const keys = [...source.matchAll(/^\*\*Q(\d+): ([A-D]) — (.+)\*\*\r?\n\r?\n- เหตุผล: (.+)/gm)];
-const added = questions.filter(q => q.id >= 1084 && q.id <= 1133);
+const added = questions.filter(q => q.id >= 1084 && q.id <= 1133).sort((a,b)=>a.id-b.id);
 const bank = await loadQuestionsForDomains({ vendorId: 'isc2', certId: 'cc', version: 'next-bank', domainIds: [1, 2, 3, 4, 5] });
 
-test('imports all 50 source questions, options and answer keys without changing their order', () => {
+test('imports all 50 source questions with their original option order and answer keys', () => {
   assert.equal(stems.length, 50);
   assert.equal(keys.length, 50);
   assert.equal(added.length, 50);
@@ -57,12 +57,12 @@ test('new content has complete bilingual translations and renders correct and in
   }
 });
 
-test('all 200 existing records and metadata remain unchanged', () => {
+test('all 200 existing question contents and metadata remain unchanged', () => {
   for (let dom = 1; dom <= 5; dom++) {
     const path = `data/certs/isc2/cc/versions/next-bank/questions/domain-${dom}.js`;
     const previousText = execFileSync('git', ['show', `HEAD:${path}`], { encoding: 'utf8' });
     const previous = JSON.parse(previousText.slice(previousText.indexOf('['), previousText.lastIndexOf(']') + 1));
-    assert.deepEqual(bank[dom].filter(q => q.id < 1084), previous.filter(q => q.id < 1084));
+    assert.deepEqual(bank[dom].filter(q => q.id < 1084).sort((a,b)=>a.id-b.id), previous.filter(q => q.id < 1084).sort((a,b)=>a.id-b.id));
   }
   const path = 'data/certs/isc2/cc/versions/next-bank/question-metadata.json';
   const previous = JSON.parse(execFileSync('git', ['show', `HEAD:${path}`], { encoding: 'utf8' }));

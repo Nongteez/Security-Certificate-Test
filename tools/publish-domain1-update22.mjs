@@ -50,7 +50,9 @@ const reviewedMetadata=records.map((r,i)=>{
   review_status:'Model-assisted technical and bilingual desk review with primary-source references; independent qualified human acceptance not claimed.',
   review:{date:'2026-12-02',record:reviewPath,...a}};
 });
-const finalBank=[...existing,...records.map(r=>r.question)];
+const publishedPositions=new Map(previous.map((q,index)=>[q.id,index]));
+const finalBank=[...existing,...records.map(r=>r.question)]
+ .sort((a,b)=>(publishedPositions.get(a.id)??Infinity)-(publishedPositions.get(b.id)??Infinity));
 assert.equal(new Set(finalBank.map(q=>q.id)).size,120);
 // Insert before the D4 review block so its publisher can retain the unrelated prefix verbatim.
 const unrelated=metadata.filter(m=>m.id<1264||m.id>1285);

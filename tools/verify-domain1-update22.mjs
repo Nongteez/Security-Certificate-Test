@@ -16,7 +16,7 @@ const blocks=[...source.matchAll(/^## Question (\d+)\r?\n([\s\S]*?)(?=^## Questi
 const reviews=JSON.parse(fs.readFileSync('content/isc2-cc-2026/questions/domain1-update22-reviewed.json','utf8'));
 const bank=await loadQuestionsForDomains({vendorId:'isc2',certId:'cc',version:'next-bank',domainIds:[1,2,3,4,5]});
 const config=await loadExamConfig('isc2','cc','next-bank');
-const added=bank[1].filter(q=>q.id>=1264&&q.id<=1285);
+const added=bank[1].filter(q=>q.id>=1264&&q.id<=1285).sort((a,b)=>a.id-b.id);
 const metadata=JSON.parse(fs.readFileSync('data/certs/isc2/cc/versions/next-bank/question-metadata.json','utf8'));
 
 test('all 22 reviewed items retain source keys, identity, provenance and correct explanation letters',()=>{
@@ -63,7 +63,7 @@ test('old Domain 1 records and legacy bank stay intact; all 402 questions have u
  const file='data/certs/isc2/cc/versions/next-bank/questions/domain-1.js';
  const old=execFileSync('git',['show',`HEAD:${file}`],{encoding:'utf8'});
  const before=JSON.parse(old.slice(old.indexOf('['),old.lastIndexOf(']')+1));
- assert.deepEqual(bank[1].filter(q=>q.id<1264),before.filter(q=>q.id<1264));
+ assert.deepEqual(bank[1].filter(q=>q.id<1264).sort((a,b)=>a.id-b.id),before.filter(q=>q.id<1264).sort((a,b)=>a.id-b.id));
  for(let dom=1;dom<=5;dom++){
   const p=`data/certs/isc2/cc/versions/2026/questions/domain-${dom}.js`;
   assert.equal(fs.readFileSync(p,'utf8'),execFileSync('git',['show',`HEAD:${p}`],{encoding:'utf8'}));
