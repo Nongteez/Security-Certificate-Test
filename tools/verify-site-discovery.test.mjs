@@ -19,6 +19,9 @@ test('home has a compact multi-certification footer instead of the ISC2 overview
  assert.ok(!body.includes('ฝึกสอบ ISC2 CC 2026 ฟรี'));
  assert.ok(!body.includes('home-overview'));
  assert.match(homeFooterHtml,/Cybersecurity.*Networking/);
+ const lines=[...homeFooterHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map(m=>m[1].replaceAll('&amp;','&').trim());
+ assert.deepEqual(lines,['Cybersecurity & Networking Certification Practice','ฝึกฝน ทบทวน และเตรียมพร้อมสำหรับใบรับรองที่คุณเลือก']);
+ assert.ok(!/<img|<strong|<small|home-footer-meta/.test(homeFooterHtml));
  assert.match(body,/lang="th"/);assert.match(body,/lang="en"/);
  const home=read('js/ui/screen-home.js');
  assert.match(home,/\$\{homeFooterHtml\}/,'same visible footer survives client rendering');

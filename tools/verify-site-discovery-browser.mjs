@@ -87,7 +87,7 @@ try {
       await sleep(350);
       check(`home ${width} ${theme} has no horizontal overflow`,await evaluate('document.documentElement.scrollWidth<=innerWidth'));
       await capture(`home-${width}-${theme}`);
-      const footerBox=await evaluate("(()=>{const f=document.querySelector('.home-footer'),b=f.getBoundingClientRect(),brand=f.querySelector('.home-footer-brand').getBoundingClientRect();return {x:b.x,y:b.y+scrollY,width:b.width,height:b.height,scale:1,centered:getComputedStyle(f).textAlign==='center'&&Math.abs((brand.x+brand.width/2)-(b.x+b.width/2))<2}})()");
+      const footerBox=await evaluate("(()=>{const f=document.querySelector('.home-footer'),b=f.getBoundingClientRect(),brand=f.querySelector('p').getBoundingClientRect();return {x:b.x,y:b.y+scrollY,width:b.width,height:b.height,scale:1,centered:getComputedStyle(f).textAlign==='center'&&Math.abs((brand.x+brand.width/2)-(b.x+b.width/2))<2}})()");
       check(`footer ${width} ${theme} is centered`,footerBox.centered);
       const {centered,...clip}=footerBox;
       const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip});
