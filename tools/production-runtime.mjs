@@ -18,6 +18,7 @@ const staticPaths = [
   'assets/learning/cia-editorial-document.svg',
   'assets/logos/LOGO.png',
   'assets/logos/apple-touch-icon.png',
+  'assets/logos/favicon.png',
   'assets/og-cover.png',
   'css/base.css',
   'css/components.css',

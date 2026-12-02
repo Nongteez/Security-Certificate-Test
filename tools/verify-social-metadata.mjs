@@ -44,7 +44,9 @@ function verifyHtml(htmlPath, labelPrefix) {
     ['canonical link', /<link\s+rel="canonical"\s+href="https:\/\/seccerttest\.vercel\.app\/"\s*\/?>/],
     ['llms.txt alternate link', /<link\s+rel="alternate"\s+type="text\/plain"\s+title="LLMs\.txt"\s+href="https:\/\/seccerttest\.vercel\.app\/llms\.txt"\s*\/?>/],
     ['theme-color', /<meta\s+name="theme-color"\s+content="#3a86ff"\s*\/?>/],
+    ['rounded favicon.png link', /<link\s+rel="icon"\s+type="image\/png"\s+sizes="64x64"\s+href="\.\/assets\/logos\/favicon\.png"\s*\/?>/],
     ['apple-touch-icon', /<link\s+rel="apple-touch-icon"\s+sizes="180x180"\s+href="\.\/assets\/logos\/apple-touch-icon\.png"\s*\/?>/],
+    ['non-render-blocking learning/katex CSS', /learning\.css"\s+media="print"\s+onload="this\.media='all'"/],
     ['web app manifest link', /<link\s+rel="manifest"\s+href="\.\/site\.webmanifest"\s*\/?>/],
     ['og:type', /<meta\s+property="og:type"\s+content="website"\s*\/?>/],
     ['og:url', /<meta\s+property="og:url"\s+content="https:\/\/seccerttest\.vercel\.app\/"\s*\/?>/],
@@ -107,6 +109,13 @@ function verifyAssetsIn(baseDir, labelPrefix) {
     check(`${labelPrefix}: apple-touch-icon.png is valid 180x180 PNG`, Boolean(info && info.width === 180 && info.height === 180), info ? `${info.width}x${info.height}` : 'invalid PNG');
   }
 
+  const faviconPath = join(baseDir, 'assets/logos/favicon.png');
+  check(`${labelPrefix}: assets/logos/favicon.png exists`, existsSync(faviconPath));
+  if (existsSync(faviconPath)) {
+    const info = readPngDimensions(faviconPath);
+    check(`${labelPrefix}: favicon.png is valid 64x64 PNG`, Boolean(info && info.width === 64 && info.height === 64), info ? `${info.width}x${info.height}` : 'invalid PNG');
+  }
+
   const robotsPath = join(baseDir, 'robots.txt');
   check(`${labelPrefix}: robots.txt exists`, existsSync(robotsPath));
   if (existsSync(robotsPath)) {
@@ -167,6 +176,19 @@ const distDir = join(ROOT, 'dist');
 check('dist/ directory exists', existsSync(distDir) && statSync(distDir).isDirectory());
 verifyHtml(join(distDir, 'index.html'), 'dist/index.html');
 verifyAssetsIn(distDir, 'dist');
+
+console.log('\nVerifying vercel.json security, UTF-8 & caching headers...');
+const vercelConfig = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
+const headerRules = Array.isArray(vercelConfig.headers) ? vercelConfig.headers : [];
+const globalHeaders = (headerRules.find(r => r.source === '/(.*)')?.headers || []).map(h => h.key.toLowerCase());
+for (const key of ['strict-transport-security', 'x-content-type-options', 'x-frame-options', 'referrer-policy', 'permissions-policy']) {
+  check(`vercel.json global security header: ${key}`, globalHeaders.includes(key));
+}
+for (const src of ['/llms.txt', '/robots.txt', '/sitemap.xml', '/site.webmanifest']) {
+  const rule = headerRules.find(r => r.source === src);
+  const hasUtf8 = Boolean(rule?.headers?.some(h => h.key.toLowerCase() === 'content-type' && h.value.includes('charset=utf-8')));
+  check(`vercel.json UTF-8 Content-Type for ${src}`, hasUtf8);
+}
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

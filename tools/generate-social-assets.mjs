@@ -15,6 +15,7 @@ const ROOT = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const LOGO_PATH = join(ROOT, 'assets/logos/LOGO.png');
 const OG_OUTPUT = join(ROOT, 'assets/og-cover.png');
 const TOUCH_ICON_OUTPUT = join(ROOT, 'assets/logos/apple-touch-icon.png');
+const FAVICON_OUTPUT = join(ROOT, 'assets/logos/favicon.png');
 
 const CHROME_CANDIDATES = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -279,6 +280,48 @@ function buildTouchIconHtml(logoDataUri) {
 </html>`;
 }
 
+function buildFaviconHtml(logoDataUri) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1.5px solid rgba(58, 134, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: brightness(1.02) contrast(1.04);
+    }
+  </style>
+</head>
+<body>
+  <div class="badge"><img src="${logoDataUri}" alt="SEC CERT TEST" /></div>
+</body>
+</html>`;
+}
+
 async function waitForWsUrl(port, timeoutMs = 10000) {
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
@@ -328,13 +371,21 @@ async function createCdpClient(wsUrl) {
   };
 }
 
-async function renderHtmlToPng(cdp, html, width, height, outputPath) {
+async function renderHtmlToPng(cdp, html, width, height, outputPath, transparent = false) {
   await cdp.send('Emulation.setDeviceMetricsOverride', {
     width,
     height,
     deviceScaleFactor: 1,
     mobile: false,
   });
+
+  if (transparent) {
+    await cdp.send('Emulation.setDefaultBackgroundColorOverride', {
+      color: { r: 0, g: 0, b: 0, a: 0 },
+    });
+  } else {
+    await cdp.send('Emulation.setDefaultBackgroundColorOverride');
+  }
 
   const dataUrl = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
   await cdp.send('Page.navigate', { url: dataUrl });
@@ -399,6 +450,9 @@ async function main() {
 
     const touchBytes = await renderHtmlToPng(cdp, buildTouchIconHtml(logoDataUri), 180, 180, TOUCH_ICON_OUTPUT);
     console.log(`Generated ${TOUCH_ICON_OUTPUT} (180x180, ${touchBytes} bytes)`);
+
+    const faviconBytes = await renderHtmlToPng(cdp, buildFaviconHtml(logoDataUri), 64, 64, FAVICON_OUTPUT, true);
+    console.log(`Generated ${FAVICON_OUTPUT} (64x64, ${faviconBytes} bytes)`);
   } finally {
     if (cdp) cdp.close();
     proc.kill();
