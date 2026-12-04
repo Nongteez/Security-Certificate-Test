@@ -8,6 +8,7 @@ import { renderApp } from './ui/renderer.js';
 import { state } from './core/state.js';
 import certifications from '../data/certifications.js';
 import { parseReadingDeepLink, loadReadingProgress } from './core/reading-progress.js';
+import { parseReadingDeepLink as parseEditDeepLink } from './core/reading-edit-progress.js';
 import { setupStudyHistory } from './core/study-answers.js';
 
 // Apply saved or default theme
@@ -19,6 +20,12 @@ initTheme();
 function handleInitialRoute() {
   if (typeof window === 'undefined') return;
   const hash = window.location.hash;
+  const editRoute = hash === '#reading-notes-edit' || hash.startsWith('#/reading-edit/');
+  if (editRoute) {
+    state.selectedCertification = certifications[0];
+    state.screen = 'reading-notes-edit';
+    return;
+  }
   const deepLink = parseReadingDeepLink(hash);
 
   if (deepLink.isReadingRoute) {
@@ -50,6 +57,15 @@ function setupHashRouting() {
   if (typeof window === 'undefined') return;
   window.addEventListener('hashchange', () => {
     const hash = window.location.hash;
+    const editRoute = hash === '#reading-notes-edit' || hash.startsWith('#/reading-edit/');
+    if (editRoute && parseEditDeepLink(hash).isReadingRoute) {
+      state.selectedCertification ||= certifications[0];
+      if (state.screen !== 'reading-notes-edit') {
+        state.screen = 'reading-notes-edit';
+        renderApp();
+      }
+      return;
+    }
     const deepLink = parseReadingDeepLink(hash);
 
     if (deepLink.isReadingRoute) {
@@ -77,7 +93,7 @@ function setupHashRouting() {
           targetEl.scrollIntoView({ behavior: 'smooth' });
         }
       }
-    } else if (state.screen === 'reading-notes' && (!hash || hash === '#')) {
+    } else if (['reading-notes', 'reading-notes-edit'].includes(state.screen) && (!hash || hash === '#')) {
       state.screen = 'exam-versions';
       renderApp();
     }

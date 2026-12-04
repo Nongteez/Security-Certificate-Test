@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEC-CERT-TEST — Agent 02 Independent Reference Demonstrations</title>
+  <style>
+    @font-face {
+      font-family: 'InterLocal';
+      src: url('../../../assets/fonts/reading-edit/inter-latin.woff2') format('woff2');
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'NotoThaiLocal';
+      src: url('../../../assets/fonts/reading-edit/noto-sans-thai.woff2') format('woff2');
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrainsLocal';
+      src: url('../../../assets/fonts/reading-edit/jetbrains-mono-latin.woff2') format('woff2');
+      font-weight: 400 600;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --panel: #f8fafc;
+      --panel-2: #f1f5f9;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --line: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-soft: rgba(29, 78, 216, 0.08);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.10);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.10);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0a0a0d;
+      --panel: #111318;
+      --panel-2: #171a22;
+      --code-bg: #0d1117;
+      --code-fg: #e6edf3;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --line: #2a3140;
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.12);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.12);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'InterLocal', 'NotoThaiLocal', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .theme-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    main {
+      width: min(100%, 768px);
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
+    section { scroll-margin-top: 72px; }
+    h2 { font-size: 22px; line-height: 1.4; margin: 56px 0 14px; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+    h3 { font-size: 18px; line-height: 1.45; margin: 24px 0 10px; }
+    h4 { font-size: 16px; line-height: 1.45; margin: 0 0 8px; }
+    p { margin: 0 0 14px; }
+    code {
+      font-family: 'JetBrainsLocal', ui-monospace, SFMono-Regular, monospace;
+      font-size: 14px;
+      background: var(--panel-2);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .lead { color: var(--text-muted); margin-bottom: 24px; }
+    .meta-strip {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .re-figure, .re-example, .re-worked {
+      margin: 20px 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+    }
+    .re-figure figcaption {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.65;
+    }
+
+    .re-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .re-compare-item {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .re-compare-item > :last-child,
+    .re-example > :last-child,
+    .re-worked > :last-child { margin-bottom: 0; }
+
+    .re-rows { list-style: none; padding: 0; margin: 12px 0; }
+    .re-rows > li { padding: 10px 0; }
+    .re-rows > li + li { border-top: 1px solid var(--line); }
+
+    .table-wrap { overflow-x: auto; margin: 18px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.65; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--panel-2); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+
+    .status { font-weight: 600; padding-left: 8px; border-left: 3px solid currentColor; display: inline-block; }
+    .status.ok { border-color: var(--green); color: var(--green); }
+    .status.deny { border-color: var(--red); color: var(--red); }
+    .status.warn { border-color: var(--amber); color: var(--amber); }
+
+    /* Realistic Technical Artifact Container */
+    .artifact-shell {
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--code-bg);
+      color: var(--code-fg);
+    }
+    .artifact-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: 'JetBrainsLocal', monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .artifact-badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .artifact-pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: 'JetBrainsLocal', monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre;
+    }
+    .artifact-pre.wrap {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .artifact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .artifact-stack .artifact-shell { margin: 0; }
+    .tok-prompt { color: #60a5fa; font-weight: 600; }
+    .tok-cmd { color: #f8fafc; font-weight: 600; }
+    .tok-out { color: #cbd5e1; }
+    .tok-err { color: #fca5a5; }
+    .tok-hdr { color: #93c5fd; }
+    .tok-ok { color: #86efac; font-weight: 600; }
+    .tok-deny { color: #fca5a5; font-weight: 600; }
+
+    /* Math worked layout */
+    .math-eq {
+      font-family: 'InterLocal', serif;
+      font-size: 19px;
+      font-weight: 600;
+      padding: 10px 14px;
+      background: var(--bg);
+      border-left: 3px solid var(--blue);
+      border-radius: 6px;
+      margin: 10px 0 14px;
+    }
+    .math-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px 14px;
+      margin: 12px 0;
+      font-size: 15px;
+    }
+    .math-step-label { font-weight: 600; color: var(--blue); }
+
+    /* Interactive progressive disclosure for transfer self-check */
+    details.self-check {
+      margin: 16px 0;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+    }
+    details.self-check summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    details.self-check[open] summary { margin-bottom: 10px; }
+
+    svg.demo-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .takeaway {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="topbar-title">SEC-CERT-TEST · Independent Reference Demonstrations (Isolated Lab — Zero Production Impact)</span>
+    <button type="button" class="theme-btn" id="toggleTheme">Toggle Dark / Light</button>
+  </header>
+
+  <main>
+    <h1>Isolated Educational Reference Demonstrations (10 Patterns)</h1>
+    <p class="lead">ชุดตัวอย่างอ้างอิงแบบแยกส่วน (Isolated Reference Lab) โดย Agent 02 เพื่อสาธิตการเลือกใช้ Prose, ตารางเทียบมิติ, ศิลปะการแสดง Technical Artifacts จริง, ผัง Network Topology ที่มีสัญลักษณ์แยกประเภทอุปกรณ์, เมทริกซ์ความสัมพันธ์ไม่เรียงลำดับเวลา, การคำนวณเชิงปริมาณ, Infographic เชิงสัดส่วน และการเว้นภาพเมื่อไม่จำเป็น — <strong>Synthetic examples are explicitly labeled; RFC 5737 / RFC 2606 safe documentation addresses used throughout.</strong></p>
+
+    <!-- DEMO 1 -->
+    <section id="demo-01">
+      <h2>Demo 01 — Dense Definition Primarily in Prose (Due Care vs. Due Diligence)</h2>
+      <p class="meta-strip">Domain 1 (1.5.2) · Format: Ordinary prose + selective bold (zero boxes)</p>
+      <p><strong>Due Care (ความระมัดระวังตามสมควร)</strong> คือการลงมือปฏิบัติในสิ่งที่บุคคลหรือองค์กรที่รอบคอบควรทำจริงเพื่อลดความเสี่ยง เช่น การติดตั้งแพตช์ช่องโหว่ การกำหนดสิทธิ์ตามหลัก Least Privilege และการอบรมพนักงานอย่างสม่ำเสมอ</p>
+      <p>ในทางกลับกัน <strong>Due Diligence (ความพากเพียรตรวจสอบอย่างรอบคอบ)</strong> คือการสืบค้น ตรวจสอบ และยืนยันว่ามาตรการเหล่านั้นเหมาะสมและทำงานได้จริง เช่น การประเมินความเสี่ยงก่อนเลือกคู่ค้า การตรวจสอบบันทึกเหตุการณ์ และการทดสอบแผนกู้คืนระบบ หากมีเพียงการตรวจสอบแต่ไม่ลงมือแก้ไข ย่อมขาด Due Care; หากลงมือทำโดยไม่เคยตรวจว่ามาตรการได้ผลหรือไม่ ย่อมขาด Due Diligence</p>
+    </section>
+
+    <!-- DEMO 2 -->
+    <section id="demo-02">
+      <h2>Demo 02 — Comparison of Commonly Confused Concepts (Hashing vs. Encryption vs. Masking)</h2>
+      <p class="meta-strip">Domain 1 &amp; 2 · Format: Matched-dimension table + boundary sentence</p>
+      <p>ทั้งสามเทคนิคเปลี่ยนรูปข้อมูลเหมือนกัน แต่ตอบโจทย์ความมั่นคงปลอดภัยคนละข้อ จึงไม่สามารถใช้แทนกันได้:</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Comparison of Hashing, Encryption, and Display Masking">
+        <table>
+          <thead>
+            <tr>
+              <th>เทคนิค</th>
+              <th>ย้อนกลับได้ไหม?</th>
+              <th>เป้าหมายหลัก</th>
+              <th>ตัวอย่างการใช้งาน</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hashing</strong> (SHA-256 / Argon2)</td>
+              <td>ทางเดียว (One-way)</td>
+              <td>ตรวจ <strong>Integrity</strong> หรือเก็บรหัสผ่าน (คู่กับ Salt)</td>
+              <td>ตรวจว่าไฟล์ถูกแก้ไขหรือไม่; เก็บรหัสผ่านในฐานข้อมูล</td>
+            </tr>
+            <tr>
+              <td><strong>Encryption</strong> (AES-256 / TLS)</td>
+              <td>สองทาง (Two-way ด้วย Key)</td>
+              <td>ปกป้อง <strong>Confidentiality</strong></td>
+              <td>เข้ารหัสข้อมูลขณะส่ง (TLS) หรือขณะจัดเก็บ (At-Rest)</td>
+            </tr>
+            <tr>
+              <td><strong>Display Masking</strong></td>
+              <td>ไม่แก้ข้อมูลต้นฉบับใน DB</td>
+              <td>ลดการเปิดเผย <strong>PII</strong> บนหน้าจอ</td>
+              <td>แสดงบัตรเครดิตเป็น <code>4532 •••• •••• 7890</code> ให้ Call Center</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DEMO 3 -->
+    <section id="demo-03">
+      <h2>Demo 03 — Concrete Example Explaining an Abstract Principle (Least Privilege)</h2>
+      <p class="meta-strip">Domain 1 &amp; 3 · Format: Situation → Rule → Outcome → Scope Limit</p>
+      <section class="re-example">
+        <h4>เหตุการณ์สมมติ (Synthetic): สิทธิ์ของเจ้าหน้าที่สนับสนุนลูกค้า vs. ผู้ดูแลฐานข้อมูล</h4>
+        <p>เจ้าหน้าที่ Call Center ต้องตรวจสอบสถานะการจัดส่งของลูกค้าเพื่อตอบคำถามทางโทรศัพท์ แต่ไม่จำเป็นต้องแก้ไขยอดเงินหรือส่งออกรายชื่อลูกค้าทั้งระบบ</p>
+        <ul class="re-rows">
+          <li><strong>สิทธิ์ที่ได้รับ (Least Privilege):</strong> อ่านเฉพาะข้อมูลคำสั่งซื้อรายรายการที่ค้นหาด้วยรหัสคำสั่งซื้อ (<code>orders:read_single</code>)</li>
+          <li><strong>สิทธิ์ที่ถูกปฏิเสธ:</strong> แก้ไขราคา (<code>orders:write</code>) และส่งออกฐานข้อมูลทั้งหมด (<code>customers:bulk_export</code>)</li>
+        </ul>
+        <p class="takeaway"><strong>ขอบเขตของหลักการ:</strong> Least Privilege ช่วยจำกัดขอบเขตความเสียหาย (Blast Radius) หากบัญชีถูกยึด แต่<em>ไม่ได้ป้องกันการโจมตีทางฟิชชิงด้วยตัวมันเอง</em> จึงต้องใช้ร่วมกับ MFA และการเฝ้าระวังล็อกอินผิดปกติ</p>
+      </section>
+    </section>
+
+    <!-- DEMO 4 -->
+    <section id="demo-04">
+      <h2>Demo 04 — Realistic Security Log (Generic Card vs. Raw vs. Annotated vs. Interpretation)</h2>
+      <p class="meta-strip">Focused Technical Artifact Demo · Synthetic RFC 5424 Syslog + Linux sshd (RFC 5737 IP <code>192.0.2.44</code>)</p>
+
+      <h3>A. แบบที่ไม่ควรทำ (Generic Card — สูญเสียโครงสร้างล็อกจริง)</h3>
+      <div class="re-compare">
+        <div class="re-compare-item">
+          <h4>Login Failed Card</h4>
+          <p>User: admin · Status: Failed · IP: 192.0.2.44</p>
+        </div>
+      </div>
+
+      <h3>B. Raw Log ที่คงโครงสร้างมาตรฐานจริง (RFC 5424 Syslog — Synthetic Fixture)</h3>
+      <div class="artifact-shell" role="region" tabindex="0" aria-label="Synthetic RFC 5424 sshd authentication log">
+        <div class="artifact-bar">
+          <span>RFC 5424 Syslog · auth-gw-01.example.test (sshd)</span>
+          <span class="artifact-badge">SYNTHETIC FIXTURE</span>
+        </div>
+        <pre class="artifact-pre wrap"><span class="tok-hdr">&lt;38&gt;1</span> 2026-09-14T08:42:11.204Z auth-gw-01.example.test sshd 4812 - - <span class="tok-deny">Failed password for invalid user admin from 192.0.2.44 port 51902 ssh2</span>
+<span class="tok-hdr">&lt;38&gt;1</span> 2026-09-14T08:42:13.019Z auth-gw-01.example.test sshd 4812 - - <span class="tok-deny">Failed password for invalid user admin from 192.0.2.44 port 51908 ssh2</span></pre>
+      </div>
+
+      <h3>C. Annotated Breakdown &amp; Bounded Interpretation</h3>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Annotated syslog fields">
+        <table>
+          <thead>
+            <tr><th>Field in Raw Log</th><th>Observed Value</th><th>What It Proves (and Does Not Prove)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>&lt;38&gt;1</code></td><td>PRI 38 = Facility 4 (<code>auth</code>) × 8 + Severity 6 (<code>info</code>); Version 1</td><td>ระบุแหล่งกำเนิดหมวด Authentication และระดับ Info ตาม RFC 5424</td></tr>
+            <tr><td><code>2026-09-14T08:42:11.204Z</code></td><td>UTC Timestamp (millisecond)</td><td>เวลาที่เครื่องต้นทางบันทึก (ต้องตรวจว่า NTP ซิงก์ตรงก่อนเทียบกับเครื่องอื่น)</td></tr>
+            <tr><td><code>invalid user admin</code></td><td>Non-existent account name</td><td>บัญชี <code>admin</code> ไม่มีอยู่บนโฮสต์นี้ จึงไม่ผ่านขั้นตอน Identification/Authentication</td></tr>
+            <tr><td><code>from 192.0.2.44</code></td><td>Source IPv4 (RFC 5737 doc range)</td><td>บอกเพียง IP ต้นทางของการเชื่อมต่อ <em>ไม่ได้ระบุตัวตนผู้โจมตีที่แท้จริง</em> (อาจเป็น Proxy หรือเครื่องที่ถูกยึด)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DEMO 5 -->
+    <section id="demo-05">
+      <h2>Demo 05 — Terminal Transcript &amp; HTTP/1.1 Authorization Artifact</h2>
+      <p class="meta-strip">Focused Technical Artifact Demo · Resolving Pilot 1.1.5 HTTP 403 vs. Audit Log Gap</p>
+
+      <h3>5A. Terminal Separation: Prompt, Command, Stdout, Stderr &amp; Exit Code</h3>
+      <div class="artifact-shell" role="region" tabindex="0" aria-label="Synthetic Linux terminal verification of SHA-256 digest">
+        <div class="artifact-bar">
+          <span>bash · student@lab-host (~)</span>
+          <span class="artifact-badge">SYNTHETIC READ-ONLY</span>
+        </div>
+        <pre class="artifact-pre"><span class="tok-prompt">student@lab-host:~$</span> <span class="tok-cmd">sha256sum -c Q4_Audit_Report.sha256</span>
+<span class="tok-out">Q4_Audit_Report.xlsx: OK</span>
+<span class="tok-prompt">student@lab-host:~$</span> <span class="tok-cmd">cat /srv/finance/Q4_Audit_Report.xlsx</span>
+<span class="tok-err">cat: /srv/finance/Q4_Audit_Report.xlsx: Permission denied</span>
+<span class="tok-prompt">student@lab-host:~$</span> <span class="tok-cmd">echo $?</span>
+<span class="tok-out">1</span></pre>
+      </div>
+      <p><strong>การอ่านผล:</strong> คำสั่งแรกส่งผลลัพธ์ปกติ (<code>stdout</code>) ยืนยันว่าแฮชตรงกัน ส่วนคำสั่งที่สองส่งข้อความปฏิเสธผ่าน <code>stderr</code> พร้อมรหัสสถานะออก <code>1</code> (non-zero = ล้มเหลว) เพราะผู้ใช้ไม่มีสิทธิ์อ่านไฟล์</p>
+
+      <h3>5B. HTTP/1.1 Request &amp; 403 Forbidden Response (RFC 9112 Framing)</h3>
+      <div class="artifact-stack">
+        <div class="artifact-shell" role="region" tabindex="0" aria-label="Synthetic HTTP/1.1 request">
+          <div class="artifact-bar"><span>HTTP/1.1 Request (Bob · Authenticated)</span><span class="artifact-badge">SYNTHETIC</span></div>
+          <pre class="artifact-pre wrap"><span class="tok-cmd">GET /finance/Q4_Audit_Report.xlsx HTTP/1.1</span>
+<span class="tok-hdr">Host:</span> files.example.test
+<span class="tok-hdr">Authorization:</span> Bearer [REDACTED-VALID-TOKEN]
+<span class="tok-hdr">Accept:</span> application/octet-stream</pre>
+        </div>
+        <div class="artifact-shell" role="region" tabindex="0" aria-label="Synthetic HTTP/1.1 403 Forbidden response">
+          <div class="artifact-bar"><span>HTTP/1.1 Response (Authorization Denied)</span><span class="artifact-badge">SYNTHETIC</span></div>
+          <pre class="artifact-pre wrap"><span class="tok-deny">HTTP/1.1 403 Forbidden</span>
+<span class="tok-hdr">Content-Type:</span> application/json
+<span class="tok-hdr">X-Request-Id:</span> req-2026-9048
+
+{"error":"role_not_permitted",
+ "required_role":"Finance_Senior"}</pre>
+        </div>
+      </div>
+      <p><strong>เหตุใดจึงเป็น 403 ไม่ใช่ 401:</strong> โทเคนในเฮดเดอร์ <code>Authorization</code> ผ่านการพิสูจน์ตัวตนแล้ว (Authentication สำเร็จ) เซิร์ฟเวอร์จึงไม่ตอบ <code>401 Unauthorized</code> แต่ปฏิเสธในชั้น <strong>Authorization</strong> ด้วย <code>403 Forbidden</code></p>
+    </section>
+
+    <!-- DEMO 6 -->
+    <section id="demo-06">
+      <h2>Demo 06 — Network Topology with Semantic Device Symbols &amp; Ordered Firewall Policy</h2>
+      <p class="meta-strip">Domain 4 &amp; Section 11 Focused Demo · Distinct Device Glyphs, Trust Zones, and First-Match Rule Order</p>
+
+      <figure class="re-figure">
+        <svg id="demo-dmz-topology" class="demo-svg" viewBox="0 0 720 285" role="img" aria-label="Network topology separating Untrusted Internet, DMZ Web Server, and Internal Database across two firewall trust boundaries">
+          <!-- Zone 1: Internet -->
+          <rect x="12" y="16" width="150" height="252" rx="10" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="87" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="var(--red)">Untrusted Zone</text>
+          <text x="87" y="58" text-anchor="middle" font-size="13" fill="var(--text-muted)">Public Internet</text>
+          <!-- Cloud icon -->
+          <path d="M58 148a18 18 0 0 1 6-34 22 22 0 0 1 42-4 16 16 0 0 1 8 30z" fill="var(--panel-2)" stroke="var(--text)" stroke-width="2"/>
+          <text x="87" y="176" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">External Client</text>
+          <text x="87" y="196" text-anchor="middle" font-size="13" fill="var(--text-muted)">203.0.113.0/24</text>
+
+          <!-- Perimeter Firewall (brick wall glyph) -->
+          <rect x="184" y="106" width="54" height="54" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+          <line x1="184" y1="124" x2="238" y2="124" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="184" y1="142" x2="238" y2="142" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="211" y1="106" x2="211" y2="124" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="200" y1="124" x2="200" y2="142" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="222" y1="124" x2="222" y2="142" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="211" y1="142" x2="211" y2="160" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="211" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">FW-Edge</text>
+
+          <!-- Zone 2: DMZ -->
+          <rect x="262" y="16" width="186" height="252" rx="10" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="355" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="var(--blue)">DMZ (Screened Subnet)</text>
+          <text x="355" y="58" text-anchor="middle" font-size="13" fill="var(--text-muted)">192.0.2.0/24</text>
+          <!-- Server Rack icon -->
+          <rect x="325" y="102" width="60" height="24" rx="4" fill="var(--bg)" stroke="var(--blue)" stroke-width="2"/>
+          <circle cx="337" cy="114" r="3" fill="var(--green)"/>
+          <line x1="348" y1="114" x2="375" y2="114" stroke="var(--line)" stroke-width="2"/>
+          <rect x="325" y="132" width="60" height="24" rx="4" fill="var(--bg)" stroke="var(--blue)" stroke-width="2"/>
+          <circle cx="337" cy="144" r="3" fill="var(--green)"/>
+          <line x1="348" y1="144" x2="375" y2="144" stroke="var(--line)" stroke-width="2"/>
+          <text x="355" y="182" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">Web Server</text>
+          <text x="355" y="200" text-anchor="middle" font-size="13" fill="var(--text-muted)">192.0.2.10</text>
+
+          <!-- Internal Firewall -->
+          <rect x="470" y="106" width="54" height="54" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+          <line x1="470" y1="124" x2="524" y2="124" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="470" y1="142" x2="524" y2="142" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="497" y1="106" x2="497" y2="124" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="486" y1="124" x2="486" y2="142" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="508" y1="124" x2="508" y2="142" stroke="var(--amber)" stroke-width="1.5"/>
+          <line x1="497" y1="142" x2="497" y2="160" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="497" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">FW-Int</text>
+
+          <!-- Zone 3: Internal -->
+          <rect x="548" y="16" width="160" height="252" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="628" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="var(--green)">Internal Zone</text>
+          <text x="628" y="58" text-anchor="middle" font-size="13" fill="var(--text-muted)">198.51.100.0/24</text>
+          <!-- Database Cylinder icon -->
+          <ellipse cx="628" cy="110" rx="28" ry="10" fill="var(--bg)" stroke="var(--green)" stroke-width="2"/>
+          <path d="M600 110v42c0 6 12 10 28 10s28-4 28-10v-42" fill="var(--bg)" stroke="var(--green)" stroke-width="2"/>
+          <ellipse cx="628" cy="110" rx="28" ry="10" fill="var(--bg)" stroke="var(--green)" stroke-width="2"/>
+          <path d="M600 131c0 6 12 10 28 10s28-4 28-10" fill="none" stroke="var(--green)" stroke-width="1.5"/>
+          <text x="628" y="186" text-anchor="middle" font-size="14" font-weight="600" fill="var(--text)">Core DB</text>
+          <text x="628" y="204" text-anchor="middle" font-size="13" fill="var(--text-muted)">198.51.100.20</text>
+
+          <!-- Allowed paths -->
+          <line x1="118" y1="133" x2="178" y2="133" stroke="var(--blue)" stroke-width="2.5"/>
+          <polygon points="184,133 174,127 174,139" fill="var(--blue)"/>
+          <text x="211" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="var(--blue)">HTTPS/443</text>
+
+          <line x1="238" y1="133" x2="318" y2="133" stroke="var(--blue)" stroke-width="2.5"/>
+          <polygon points="324,133 314,127 314,139" fill="var(--blue)"/>
+
+          <line x1="385" y1="133" x2="464" y2="133" stroke="var(--green)" stroke-width="2.5"/>
+          <polygon points="470,133 460,127 460,139" fill="var(--green)"/>
+          <text x="497" y="94" text-anchor="middle" font-size="13" font-weight="600" fill="var(--green)">TLS/5432</text>
+
+          <line x1="524" y1="133" x2="594" y2="133" stroke="var(--green)" stroke-width="2.5"/>
+          <polygon points="600,133 590,127 590,139" fill="var(--green)"/>
+
+          <!-- Blocked direct path -->
+          <path d="M87 215 L87 248 L628 248 L628 218" fill="none" stroke="var(--red)" stroke-width="2" stroke-dasharray="4 4"/>
+          <text x="355" y="242" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">BLOCKED: Direct Internet → Internal DB (Rule #3 Deny All)</text>
+        </svg>
+        <figcaption>สัญลักษณ์แยกประเภทอุปกรณ์ชัดเจน (Cloud · Firewall Brick · Server Rack · Database Cylinder) พร้อมเส้นประแบ่ง Trust Zones — สื่อขอบเขตความเชื่อถือได้ดีกว่ากล่องสี่เหลี่ยมเหมือนกันทุกชิ้น</figcaption>
+      </figure>
+
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Ordered Conceptual Firewall Policy Table (First-Match)">
+        <table>
+          <thead>
+            <tr><th>Rule #</th><th>Source</th><th>Destination</th><th>Service / Port</th><th>Action</th><th>Reason</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><code>Any (Internet)</code></td><td><code>192.0.2.10</code> (DMZ Web)</td><td><code>TCP/443</code></td><td><span class="status ok">ALLOW</span></td><td>เปิดรับ HTTPS เข้าสู่เว็บเซิร์ฟเวอร์ใน DMZ เท่านั้น</td></tr>
+            <tr><td><strong>2</strong></td><td><code>192.0.2.10</code></td><td><code>198.51.100.20</code> (Internal DB)</td><td><code>TCP/5432</code></td><td><span class="status ok">ALLOW</span></td><td>อนุญาตเฉพาะ Web Server เชื่อมฐานข้อมูลผ่านพอร์ตกำหนด</td></tr>
+            <tr><td><strong>3</strong></td><td><code>Any</code></td><td><code>Any</code></td><td><code>Any</code></td><td><span class="status deny">DENY + LOG</span></td><td>Implicit/Explicit Default Deny — ต้องอยู่บรรทัดสุดท้ายเพราะตรวจแบบ Top-Down First Match</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DEMO 7 -->
+    <section id="demo-07">
+      <h2>Demo 07 — Conceptual Relationship Without Implied Chronological Order</h2>
+      <p class="meta-strip">Domain 1 (1.4.3 Overlapping Controls) · Format: 2D Orthogonal Classification Matrix (Zero Sequence Arrows)</p>
+      <figure class="re-figure">
+        <svg id="demo-orthogonal-controls" class="demo-svg" viewBox="0 0 720 220" role="img" aria-label="Two independent axes showing Security Control Category (Physical, Technical, Administrative) versus Control Function (Deterrent, Preventive, Detective)">
+          <text x="18" y="28" font-size="14" font-weight="700" fill="var(--text)">แกนตั้ง = Category (รูปแบบมาตรการ) · แกนนอน = Function (หน้าที่ในสถานการณ์)</text>
+          <!-- Column Headers -->
+          <rect x="176" y="44" width="166" height="34" rx="6" fill="var(--panel-2)" stroke="var(--line)"/>
+          <text x="259" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Deterrent (ยับยั้งใจ)</text>
+          <rect x="354" y="44" width="166" height="34" rx="6" fill="var(--panel-2)" stroke="var(--line)"/>
+          <text x="437" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Preventive (สกัดกั้น)</text>
+          <rect x="532" y="44" width="172" height="34" rx="6" fill="var(--panel-2)" stroke="var(--line)"/>
+          <text x="618" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Detective (ตรวจจับ)</text>
+
+          <!-- Row 1: Physical -->
+          <rect x="16" y="90" width="148" height="52" rx="6" fill="var(--blue-soft)" stroke="var(--blue)"/>
+          <text x="90" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="var(--blue)">Physical</text>
+          <rect x="176" y="90" width="166" height="52" rx="6" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/>
+          <text x="259" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">CCTV (ติดเด่น)</text>
+          <text x="259" y="133" text-anchor="middle" font-size="13" fill="var(--text-muted)">ทำให้ผู้บุกรุกลังเล</text>
+          <rect x="354" y="90" width="166" height="52" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+          <text x="437" y="121" text-anchor="middle" font-size="14" fill="var(--text-muted)">ประตูคีย์การ์ด / รั้ว</text>
+          <rect x="532" y="90" width="172" height="52" rx="6" fill="var(--bg)" stroke="var(--blue)" stroke-width="1.5"/>
+          <text x="618" y="113" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">CCTV (บันทึก/ดูสด)</text>
+          <text x="618" y="133" text-anchor="middle" font-size="13" fill="var(--text-muted)">ตรวจพบและสืบย้อนหลัง</text>
+
+          <!-- Row 2: Technical -->
+          <rect x="16" y="154" width="148" height="52" rx="6" fill="var(--green-soft)" stroke="var(--green)"/>
+          <text x="90" y="185" text-anchor="middle" font-size="15" font-weight="700" fill="var(--green)">Technical</text>
+          <rect x="176" y="154" width="166" height="52" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+          <text x="259" y="185" text-anchor="middle" font-size="14" fill="var(--text-muted)">Login Warning Banner</text>
+          <rect x="354" y="154" width="166" height="52" rx="6" fill="var(--bg)" stroke="var(--green)" stroke-width="1.5"/>
+          <text x="437" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Firewall (Block)</text>
+          <text x="437" y="197" text-anchor="middle" font-size="13" fill="var(--text-muted)">ดรอปแพ็กเก็ตผิดปกติ</text>
+          <rect x="532" y="154" width="172" height="52" rx="6" fill="var(--bg)" stroke="var(--green)" stroke-width="1.5"/>
+          <text x="618" y="177" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">Firewall (Alert/Log)</text>
+          <text x="618" y="197" text-anchor="middle" font-size="13" fill="var(--text-muted)">แจ้งเตือนเหตุการณ์</text>
+        </svg>
+        <figcaption>ไม่มีลูกศรเรียงลำดับเวลา: กล้อง CCTV ตัวเดียวมีหมวดเป็น Physical เสมอ แต่ทำหน้าที่ได้ทั้ง Deterrent และ Detective พร้อมกันขึ้นกับบริบทที่พิจารณา</figcaption>
+      </figure>
+    </section>
+
+    <!-- DEMO 8 -->
+    <section id="demo-08">
+      <h2>Demo 08 — Worked Mathematical Calculation (Unified, Zero Terminal Icons)</h2>
+      <p class="meta-strip">Domain 1 (1.2.2 Quantitative Risk) · Format: Formula → Variables &amp; Units → Substitution → Result → Interpretation</p>
+      <section class="re-worked">
+        <h4>กรณีศึกษา: ประเมินความคุ้มค่า Cloud Snapshot Replication สำหรับฐานข้อมูล E-Commerce</h4>
+        <div class="math-eq">SLE = AV × EF &nbsp;&nbsp;|&nbsp;&nbsp; ALE = SLE × ARO &nbsp;&nbsp;|&nbsp;&nbsp; Net Benefit = (ALE<sub>before</sub> − ALE<sub>after</sub>) − Cost</div>
+        <div class="math-grid">
+          <div class="math-step-label">1. ข้อมูลตั้งต้น</div>
+          <div>Asset Value (<code>AV</code>) = <strong>$200,000</strong> · Exposure Factor เดิม (<code>EF<sub>before</sub></code>) = <strong>0.40 (40%)</strong> · ความถี่เฉลี่ย (<code>ARO</code>) = <strong>0.5 ครั้ง/ปี</strong> (เฉลี่ยทุก 2 ปีครั้ง)</div>
+          <div class="math-step-label">2. แทนค่า SLE เดิม</div>
+          <div><code>SLE<sub>before</sub> = $200,000 × 0.40 = $80,000 / ครั้ง</code></div>
+          <div class="math-step-label">3. คำนวณ ALE เดิม</div>
+          <div><code>ALE<sub>before</sub> = $80,000 × 0.5 = $40,000 / ปี</code></div>
+          <div class="math-step-label">4. หลังติด Control</div>
+          <div>Cloud Snapshot ต้นทุน <strong>$10,000 / ปี</strong> ลด <code>EF<sub>after</sub></code> เหลือ <strong>0.05 (5%)</strong> → <code>SLE<sub>after</sub> = $10,000 / ครั้ง</code> → <code>ALE<sub>after</sub> = $10,000 × 0.5 = $5,000 / ปี</code></div>
+          <div class="math-step-label">5. ผลประโยชน์สุทธิ</div>
+          <div><code>($40,000 − $5,000) − $10,000 = <strong>+$25,000 / ปี</strong></code> <span class="status ok">คุ้มค่าทางการเงินภายใต้สมมติฐานนี้</span></div>
+        </div>
+        <p class="takeaway"><strong>ข้อจำกัดสำคัญ:</strong> ค่า <code>ARO = 0.5</code> คือค่าเฉลี่ยระยะยาว ไม่ใช่กำหนดการว่าจะเกิดเหตุทุก 2 ปีเป๊ะ และองค์กรอาจยังต้องเลือก Control ด้วยเหตุผลด้านกฎหมายหรือความปลอดภัยชีวิตแม้ Net Benefit ทางการเงินติดลบ</p>
+      </section>
+    </section>
+
+    <!-- DEMO 9 -->
+    <section id="demo-09">
+      <h2>Demo 09 — Proportional Quantitative Infographic (Before vs. After Safeguard)</h2>
+      <p class="meta-strip">Domain 1 (1.2.2) · Common zero-baseline horizontal bars proportional to dollar values</p>
+      <figure class="re-figure">
+        <svg id="demo-ale-infographic" class="demo-svg" viewBox="0 0 720 225" role="img" aria-label="Proportional bar chart comparing Annualized Loss Expectancy before safeguard ($40,000/yr) versus residual loss ($5,000/yr), safeguard cost ($10,000/yr), and estimated net annual benefit ($25,000/yr)">
+          <text x="16" y="24" font-size="14" font-weight="700" fill="var(--text)">เปรียบเทียบต้นทุนความเสี่ยงรายปี (USD/ปี · แกนฐาน 0 เท่ากันทุกแท่ง)</text>
+          <!-- Baseline x=220, scale 10px per $1,000 => $40,000 = 400px (x=220..620) -->
+          <line x1="220" y1="42" x2="220" y2="196" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="320" y1="42" x2="320" y2="196" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="420" y1="42" x2="420" y2="196" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="520" y1="42" x2="520" y2="196" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="620" y1="42" x2="620" y2="196" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 3"/>
+
+          <!-- Bar 1: ALE Before = $40,000 -->
+          <text x="208" y="68" text-anchor="end" font-size="14" font-weight="600" fill="var(--text)">ALE ก่อนใช้ Control</text>
+          <rect x="220" y="49" width="400" height="28" rx="5" fill="var(--red)"/>
+          <text x="630" y="68" font-size="14" font-weight="700" fill="var(--red)">$40,000</text>
+
+          <!-- Bar 2: ALE After = $5,000 -->
+          <text x="208" y="110" text-anchor="end" font-size="14" font-weight="600" fill="var(--text)">Residual ALE หลังใช้</text>
+          <rect x="220" y="91" width="50" height="28" rx="5" fill="var(--amber)"/>
+          <text x="280" y="110" font-size="14" font-weight="700" fill="var(--amber)">$5,000</text>
+
+          <!-- Bar 3: Safeguard Cost = $10,000 -->
+          <text x="208" y="152" text-anchor="end" font-size="14" font-weight="600" fill="var(--text)">ต้นทุน Control ต่อปี</text>
+          <rect x="220" y="133" width="100" height="28" rx="5" fill="var(--blue)"/>
+          <text x="330" y="152" font-size="14" font-weight="700" fill="var(--blue)">$10,000</text>
+
+          <!-- Bar 4: Net Benefit = $25,000 -->
+          <text x="208" y="190" text-anchor="end" font-size="14" font-weight="600" fill="var(--text)">ผลประโยชน์สุทธิคาดการณ์</text>
+          <rect x="220" y="171" width="250" height="28" rx="5" fill="var(--green)"/>
+          <text x="480" y="190" font-size="14" font-weight="700" fill="var(--green)">+$25,000 / ปี</text>
+
+          <!-- Axis labels -->
+          <text x="220" y="216" text-anchor="middle" font-size="12" fill="var(--text-muted)">$0</text>
+          <text x="320" y="216" text-anchor="middle" font-size="12" fill="var(--text-muted)">$10k</text>
+          <text x="420" y="216" text-anchor="middle" font-size="12" fill="var(--text-muted)">$20k</text>
+          <text x="520" y="216" text-anchor="middle" font-size="12" fill="var(--text-muted)">$30k</text>
+          <text x="620" y="216" text-anchor="middle" font-size="12" fill="var(--text-muted)">$40k</text>
+        </svg>
+        <figcaption>ทุกแท่งเริ่มที่ $0 บนสเกลเดียวกัน (10px = $1,000) ทำให้ผู้เรียนเห็นด้วยตาทันทีว่าต้นทุน Control ($10k) + ความเสี่ยงคงเหลือ ($5k) น้อยกว่าความเสียหายคาดการณ์เดิม ($40k) อย่างมีนัยสำคัญ</figcaption>
+      </figure>
+    </section>
+
+    <!-- DEMO 10 -->
+    <section id="demo-10">
+      <h2>Demo 10 — Topic Where Additional Visual Elements Are Unnecessary (+ Disclosure Self-Check)</h2>
+      <p class="meta-strip">Domain 1 (1.5.3 ISC2 Code of Ethics Priority Order) · Format: Clean prose + priority list + native <code>&lt;details&gt;</code> self-check</p>
+      <p>ประมวลจริยธรรมของ ISC2 (<strong>ISC2 Code of Ethics</strong>) ประกอบด้วย 4 Canons ที่เรียงตาม<strong>ลำดับความสำคัญ (Priority Order)</strong> ไม่ใช่ขั้นตอนการทำงาน เมื่อหน้าที่สองข้อขัดแย้งกัน ให้ยึด Canon ที่มีลำดับสูงกว่าเสมอ:</p>
+      <ol>
+        <li><strong>Protect society, the common good, necessary public trust and confidence, and the infrastructure.</strong> — ความปลอดภัยของสังคมและสาธารณะต้องมาก่อนเสมอ</li>
+        <li><strong>Act honorably, honestly, justly, responsibly, and legally.</strong> — ปฏิบัติหน้าที่ด้วยความซื่อสัตย์ เที่ยงธรรม และถูกต้องตามกฎหมาย</li>
+        <li><strong>Provide diligent and competent service to principals.</strong> — ให้บริการนายจ้างหรือลูกค้าอย่างรอบคอบและเต็มความสามารถ</li>
+        <li><strong>Advance and protect the profession.</strong> — ส่งเสริมและรักษาเกียรติภูมิของวิชาชีพความมั่นคงปลอดภัยไซเบอร์</li>
+      </ol>
+      <p><em>เหตุใดหัวข้อนี้จึงไม่ควรใส่แผนภาพ:</em> การวาดกล่องหรือลูกศร 1 → 2 → 3 → 4 อาจทำให้ผู้เรียนเข้าใจผิดว่าเป็นขั้นตอนการทำงานที่ทำทีละขั้น แทนที่จะเป็นลำดับการชั่งน้ำหนักทางจริยธรรม และเพิ่มภาระทางสายตาโดยไม่ช่วยให้เข้าใจดีขึ้น (Mayer's Coherence Principle)</p>
+
+      <details class="self-check">
+        <summary>ลองทดสอบความเข้าใจ (Transfer Self-Check — คลิกเพื่อดูคำเฉลยหลังคิดคำตอบเอง)</summary>
+        <p><strong>คำถาม:</strong> ผู้บริหารสั่งให้คุณปิดบังเหตุข้อมูลสุขภาพผู้ป่วยรั่วไหลเพื่อรักษาชื่อเสียงบริษัท คุณควรยึดหลักข้อใดเป็นอันดับแรก?</p>
+        <p><strong>แนวคำตอบ:</strong> ยึด <strong>Canon 1 (Protect society / public trust)</strong> และ <strong>Canon 2 (Act honestly &amp; legally)</strong> เหนือกว่า Canon 3 (Service to principals) เพราะความภักดีต่อนายจ้างอยู่ลำดับที่ 3 และไม่อาจอยู่เหนือความปลอดภัยสาธารณะหรือกฎหมายได้</p>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('toggleTheme').addEventListener('click', () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+  </script>
+</body>
+</html>

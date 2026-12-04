@@ -86,7 +86,7 @@ runTest('Card Rendering — Available status, Read → button, and active state'
     }, () => {});
 
     const cards = container.querySelectorAll('.version-card');
-    assert.equal(cards.length, 5, 'Should render 5 version cards');
+    assert.equal(cards.length, 6, 'Should render 6 version cards including Reading Note (Edit)');
 
     const readingCard = cards[4];
     assert.ok(readingCard, '5th card must exist');

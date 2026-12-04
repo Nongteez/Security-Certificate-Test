@@ -10,6 +10,12 @@ const published = `${content}/learning/published`;
 // wiring them into the site. Files elsewhere in these directories stay private.
 const staticPaths = [
   '.well-known/security.txt',
+  'assets/fonts/reading-edit/inter-OFL.txt',
+  'assets/fonts/reading-edit/inter-latin.woff2',
+  'assets/fonts/reading-edit/jetbrains-mono-OFL.txt',
+  'assets/fonts/reading-edit/jetbrains-mono-latin.woff2',
+  'assets/fonts/reading-edit/noto-sans-thai-OFL.txt',
+  'assets/fonts/reading-edit/noto-sans-thai.woff2',
   'assets/images/reading/datacenter-biometric-scanner.jpg',
   'assets/images/reading/fiber-optic-connectors.jpg',
   'assets/images/reading/optical-access-turnstiles.jpg',
@@ -56,6 +62,7 @@ const staticPaths = [
   'css/learning.css',
   'css/quiz.css',
   'css/reading.css',
+  'css/reading-edit.css',
   'css/results.css',
   'css/versions.css',
   'css/vocabulary.css',
@@ -92,6 +99,8 @@ const staticPaths = [
   'js/core/quiz-engine.js',
   'js/core/reading-loader.js',
   'js/core/reading-progress.js',
+  'js/core/reading-edit-progress.js',
+  'js/core/reading-edit-loader.js',
   'js/core/scenario-component.js',
   'js/core/state.js',
   'js/core/storage.js',
@@ -161,6 +170,7 @@ const staticPaths = [
   'js/ui/screen-learning-domain.js',
   'js/ui/screen-quiz.js',
   'js/ui/screen-reading.js',
+  'js/ui/screen-reading-edit.js',
   'js/ui/screen-results.js',
   'js/ui/screen-start.js',
   'js/ui/screen-study-answers.js',
@@ -192,6 +202,7 @@ export function productionPaths(root) {
   for (let domain = 1; domain <= 5; domain++) {
     paths.add(`${content}/reading/domain-${domain}.js`);
     paths.add(`${content}/reading/domain-${domain}.md`);
+    paths.add(`${content}/reading-edit/domain-${domain}.md`);
     paths.add(`${content}/reading/domain-${domain}-scenarios.js`);
     paths.add(`${content}/vocabulary/domain-${domain}.json`);
   }

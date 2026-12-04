@@ -26,7 +26,8 @@ import {
   renderControlCategorySection
 } from './content-components.js';
 
-const VALID_HTML_TAG_REGEX = /^<\/?(?:section|div|svg|g|path|circle|rect|line|polyline|polygon|text|aside|header|footer|main|article|p|span|strong|em|b|i|br|small|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|th|td|blockquote|pre|code|figure|figcaption|img|picture|a)(?:\s+[^>]*)?>/i;
+const VALID_HTML_TAG_REGEX = /^<\/?(?:section|div|svg|g|path|circle|rect|line|polyline|polygon|text|aside|header|footer|main|article|p|span|strong|em|b|i|br|small|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|th|td|blockquote|pre|code|figure|figcaption|details|summary|img|picture|a)(?:\s+[^>]*)?>/i;
+const UNSAFE_EVENT_HANDLER_REGEX = /(?:[\s/"'])on[a-z]+\s*=/i;
 
 function escapeHtml(text) {
   if (!text) return '';
@@ -68,7 +69,7 @@ export function parseInline(text) {
   const safeTags = [];
   html = html.replace(/<\/?([a-zA-Z0-9\-]+)(?:\s+[^>]*)?>/gi, (tag, tagName) => {
     const lower = tagName.toLowerCase();
-    if (/^(section|div|svg|g|path|circle|rect|line|polyline|polygon|text|aside|header|footer|main|article|p|span|strong|em|b|i|br|small|var|kbd|code|pre|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|th|td|blockquote|a|figure|figcaption|img|picture)$/.test(lower)) {
+    if (/^(section|div|svg|g|path|circle|rect|line|polyline|polygon|text|aside|header|footer|main|article|p|span|strong|em|b|i|br|small|var|kbd|code|pre|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|th|td|blockquote|a|figure|figcaption|details|summary|img|picture)$/.test(lower) && !UNSAFE_EVENT_HANDLER_REGEX.test(tag)) {
       const placeholder = `__SAFE_TAG_${safeTags.length}__`;
       safeTags.push(tag);
       return placeholder;
@@ -371,8 +372,13 @@ export function parseMarkdown(markdown) {
       continue;
     }
 
-    // Safe structural HTML & SVG tags
+    // Safe structural HTML & SVG tags (reject inline event handlers; never stall loop)
     if (VALID_HTML_TAG_REGEX.test(trimmed) || /^<div\s+id="[^"]+"\s+class="[^"]+"><\/div>\s*$/i.test(trimmed)) {
+      if (UNSAFE_EVENT_HANDLER_REGEX.test(trimmed)) {
+        result.push(`<p>${escapeHtml(trimmed)}</p>`);
+        i++;
+        continue;
+      }
       // If the HTML line contains inline math $...$, render math
       let processed = trimmed;
       if (processed.includes('$')) {
@@ -592,7 +598,7 @@ export function parseMarkdown(markdown) {
       if (curTrimmed.startsWith('|')) break;
       if (curTrimmed.startsWith(':::')) break;
       if (/^\s*([*+-]|\d+\.)\s+/.test(lines[i])) break;
-      if (VALID_HTML_TAG_REGEX.test(curTrimmed)) break;
+      if (VALID_HTML_TAG_REGEX.test(curTrimmed) && !UNSAFE_EVENT_HANDLER_REGEX.test(curTrimmed)) break;
       if (/^(\-{3,}|\*{3,})$/.test(curTrimmed)) break;
 
       paraLines.push(curTrimmed);

@@ -1,0 +1,1798 @@
+{
+  "purpose": "Planning snapshot only; source files are read-only during Edit redesign. Counts include inline icons, not only instructional figures. Topic IDs are the navigation contract, not a count of all facts.",
+  "created": "2026-12-03",
+  "totalTopics": 124,
+  "domains": [
+    {
+      "id": 1,
+      "title": "Domain 1: Security Principles",
+      "objectives": [
+        {
+          "id": "1.1",
+          "title": "1.1 Understand cybersecurity concepts",
+          "anchorId": "obj-1-1",
+          "topics": [
+            {
+              "id": "topic-1-1-core-concepts",
+              "title": "1.1.1 Core Security Concepts & Assets"
+            },
+            {
+              "id": "topic-1-1-cia-triad",
+              "title": "1.1.2 The CIA Triad"
+            },
+            {
+              "id": "topic-1-1-identification-authentication",
+              "title": "1.1.3 Identification & Authentication (AAA)"
+            },
+            {
+              "id": "topic-1-1-mfa",
+              "title": "1.1.4 Multi-Factor Authentication (MFA)"
+            },
+            {
+              "id": "topic-1-1-authorization-accounting",
+              "title": "1.1.5 Authorization & Accounting"
+            },
+            {
+              "id": "topic-1-1-privacy-data-protection",
+              "title": "1.1.6 Non-repudiation, Privacy & Data Protection"
+            },
+            {
+              "id": "topic-1-1-zero-trust-defense-in-depth",
+              "title": "1.1.7 Zero Trust & Defense in Depth"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "1.2 Understand risk management concepts",
+          "anchorId": "obj-1-2",
+          "topics": [
+            {
+              "id": "topic-1-2-risk-components",
+              "title": "1.2.1 Risk Definition & Core Components"
+            },
+            {
+              "id": "topic-1-2-quantitative-risk",
+              "title": "1.2.2 Quantitative Risk Analysis & Formulas"
+            },
+            {
+              "id": "topic-1-2-risk-lifecycle",
+              "title": "1.2.3 Risk Management Lifecycle"
+            },
+            {
+              "id": "topic-1-2-risk-treatment",
+              "title": "1.2.4 Risk Treatment: The 4 Responses"
+            },
+            {
+              "id": "topic-1-2-inherent-residual-risk",
+              "title": "1.2.5 Inherent Risk, Residual Risk, Risk Appetite & Tolerance"
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "1.3 Understand governance concepts",
+          "anchorId": "obj-1-3",
+          "topics": [
+            {
+              "id": "topic-1-3-governance-fundamentals",
+              "title": "1.3.1 Security Governance Fundamentals"
+            },
+            {
+              "id": "topic-1-3-laws-regulations",
+              "title": "1.3.2 Laws and Regulations"
+            },
+            {
+              "id": "topic-1-3-security-frameworks",
+              "title": "1.3.3 Security Frameworks"
+            },
+            {
+              "id": "topic-1-3-document-hierarchy",
+              "title": "1.3.4 Security Document Hierarchy"
+            },
+            {
+              "id": "topic-1-3-grc",
+              "title": "1.3.5 Governance, Risk, and Compliance (GRC)"
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "1.4 Understand cybersecurity controls",
+          "anchorId": "obj-1-4",
+          "topics": [
+            {
+              "id": "topic-1-4-control-categories",
+              "title": "1.4.1 Security Control Categories"
+            },
+            {
+              "id": "topic-1-4-control-types",
+              "title": "1.4.2 Security Control Types / Functions"
+            },
+            {
+              "id": "topic-1-4-overlapping-controls",
+              "title": "1.4.3 Contextual & Overlapping Controls"
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "1.5 Maintain professional and ethical conduct",
+          "anchorId": "obj-1-5",
+          "topics": [
+            {
+              "id": "topic-1-5-code-of-conduct",
+              "title": "1.5.1 Professional Code of Conduct & Authority Boundaries"
+            },
+            {
+              "id": "topic-1-5-due-care-due-diligence",
+              "title": "1.5.2 Due Care vs. Due Diligence"
+            },
+            {
+              "id": "topic-1-5-isc2-ethics",
+              "title": "1.5.3 ISC2 Code of Ethics (The 4 Canons)"
+            },
+            {
+              "id": "topic-1-5-distinctions-scenarios",
+              "title": "1.5.4 Concept Distinctions, Scenarios & Quick Review"
+            }
+          ]
+        }
+      ],
+      "review": null,
+      "topicCount": 24,
+      "svgCount": 59,
+      "scenarioDirectiveCount": 8,
+      "sources": [
+        {
+          "path": "content/isc2-cc-2026/reading/domain-1.md",
+          "sha256": "0454dd5395ead9d98a0f8b709df80131dc7a2802a5892e5e9b7c6cb19e0ef53d"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-1.js",
+          "sha256": "1aff3106e880912fd5df2439df6e1e725fbe8972bd200c0f8dd60d8f478853f4"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-1-scenarios.js",
+          "sha256": "a2f52a4e369bae345f76a5337c0315d07f9e73b3ab7290a580880bbc360b0cf2"
+        }
+      ],
+      "topics": [
+        {
+          "objectiveId": "obj-1-1",
+          "id": "topic-1-1-core-concepts",
+          "title": "1.1.1 Core Security Concepts & Assets",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 9
+        },
+        {
+          "objectiveId": "obj-1-1",
+          "id": "topic-1-1-cia-triad",
+          "title": "1.1.2 The CIA Triad",
+          "sourceAnchorPresent": true,
+          "svgCount": 7,
+          "markdownTableRows": 9
+        },
+        {
+          "objectiveId": "obj-1-1",
+          "id": "topic-1-1-identification-authentication",
+          "title": "1.1.3 Identification & Authentication (AAA)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-1-1",
+          "id": "topic-1-1-mfa",
+          "title": "1.1.4 Multi-Factor Authentication (MFA)",
+          "sourceAnchorPresent": true,
+          "svgCount": 3,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-1",
+          "id": "topic-1-1-authorization-accounting",
+          "title": "1.1.5 Authorization & Accounting",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-1-1",
+          "id": "topic-1-1-privacy-data-protection",
+          "title": "1.1.6 Non-repudiation, Privacy & Data Protection",
+          "sourceAnchorPresent": true,
+          "svgCount": 5,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-1-1",
+          "id": "topic-1-1-zero-trust-defense-in-depth",
+          "title": "1.1.7 Zero Trust & Defense in Depth",
+          "sourceAnchorPresent": true,
+          "svgCount": 5,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-2",
+          "id": "topic-1-2-risk-components",
+          "title": "1.2.1 Risk Definition & Core Components",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-2",
+          "id": "topic-1-2-quantitative-risk",
+          "title": "1.2.2 Quantitative Risk Analysis & Formulas",
+          "sourceAnchorPresent": true,
+          "svgCount": 6,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-2",
+          "id": "topic-1-2-risk-lifecycle",
+          "title": "1.2.3 Risk Management Lifecycle",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-2",
+          "id": "topic-1-2-risk-treatment",
+          "title": "1.2.4 Risk Treatment: The 4 Responses",
+          "sourceAnchorPresent": true,
+          "svgCount": 3,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-2",
+          "id": "topic-1-2-inherent-residual-risk",
+          "title": "1.2.5 Inherent Risk, Residual Risk, Risk Appetite & Tolerance",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-3",
+          "id": "topic-1-3-governance-fundamentals",
+          "title": "1.3.1 Security Governance Fundamentals",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-3",
+          "id": "topic-1-3-laws-regulations",
+          "title": "1.3.2 Laws and Regulations",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-3",
+          "id": "topic-1-3-security-frameworks",
+          "title": "1.3.3 Security Frameworks",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-3",
+          "id": "topic-1-3-document-hierarchy",
+          "title": "1.3.4 Security Document Hierarchy",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-1-3",
+          "id": "topic-1-3-grc",
+          "title": "1.3.5 Governance, Risk, and Compliance (GRC)",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-4",
+          "id": "topic-1-4-control-categories",
+          "title": "1.4.1 Security Control Categories",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-4",
+          "id": "topic-1-4-control-types",
+          "title": "1.4.2 Security Control Types / Functions",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-4",
+          "id": "topic-1-4-overlapping-controls",
+          "title": "1.4.3 Contextual & Overlapping Controls",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-5",
+          "id": "topic-1-5-code-of-conduct",
+          "title": "1.5.1 Professional Code of Conduct & Authority Boundaries",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-1-5",
+          "id": "topic-1-5-due-care-due-diligence",
+          "title": "1.5.2 Due Care vs. Due Diligence",
+          "sourceAnchorPresent": true,
+          "svgCount": 3,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-1-5",
+          "id": "topic-1-5-isc2-ethics",
+          "title": "1.5.3 ISC2 Code of Ethics (The 4 Canons)",
+          "sourceAnchorPresent": true,
+          "svgCount": 6,
+          "markdownTableRows": 10
+        },
+        {
+          "objectiveId": "obj-1-5",
+          "id": "topic-1-5-distinctions-scenarios",
+          "title": "1.5.4 Concept Distinctions, Scenarios & Quick Review",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 25
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Domain 2: Security Governance",
+      "objectives": [
+        {
+          "id": "2.1",
+          "title": "2.1 Plan Governance, Risk, and Compliance (GRC)",
+          "anchorId": "obj-2-1",
+          "topics": [
+            {
+              "id": "topic-2-1-grc-foundations",
+              "title": "2.1.1 GRC Foundations: 3 Pillars Defined"
+            },
+            {
+              "id": "topic-2-1-purpose-of-grc",
+              "title": "2.1.2 The Purpose of GRC"
+            },
+            {
+              "id": "topic-2-1-importance-of-grc",
+              "title": "2.1.3 The Importance of GRC"
+            },
+            {
+              "id": "topic-2-1-frameworks-standards",
+              "title": "2.1.4 GRC Frameworks and Standards"
+            },
+            {
+              "id": "topic-2-1-grc-tools",
+              "title": "2.1.5 Centralized GRC Tools and Platforms"
+            },
+            {
+              "id": "topic-2-1-risk-register",
+              "title": "2.1.6 The Risk Register & Risk Tracking"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "2.2 Understand redundancy",
+          "anchorId": "obj-2-2",
+          "topics": [
+            {
+              "id": "topic-2-2-bc-foundations",
+              "title": "2.2.1 Business Continuity (BC) Foundations"
+            },
+            {
+              "id": "topic-2-2-bcp-components",
+              "title": "2.2.2 The Business Continuity Plan (BCP)"
+            },
+            {
+              "id": "topic-2-2-bia",
+              "title": "2.2.3 Business Impact Analysis (BIA)"
+            },
+            {
+              "id": "topic-2-2-dr-it-scope",
+              "title": "2.2.4 Disaster Recovery (DR) & IT Scope"
+            },
+            {
+              "id": "topic-2-2-bc-vs-dr",
+              "title": "2.2.5 BC vs. DR: Scope & Relationship"
+            },
+            {
+              "id": "topic-2-2-rto-rpo",
+              "title": "2.2.6 RTO and RPO Recovery Metrics"
+            },
+            {
+              "id": "topic-2-2-drp-sites",
+              "title": "2.2.7 DRP, Backup & Recovery Sites"
+            },
+            {
+              "id": "topic-2-2-dr-testing",
+              "title": "2.2.8 DR Testing, Exercises & Drills"
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "2.3 Understand security awareness",
+          "anchorId": "obj-2-3",
+          "topics": [
+            {
+              "id": "topic-2-3-security-culture",
+              "title": "2.3.1 Security Culture as Shared Responsibility"
+            },
+            {
+              "id": "topic-2-3-security-leadership",
+              "title": "2.3.2 Security Leadership & Accountability"
+            },
+            {
+              "id": "topic-2-3-awareness-programs",
+              "title": "2.3.3 Security Awareness Programs"
+            },
+            {
+              "id": "topic-2-3-social-engineering-psychology",
+              "title": "2.3.4 Social Engineering & Psychology"
+            },
+            {
+              "id": "topic-2-3-social-engineering-techniques",
+              "title": "2.3.5 Common Social Engineering Techniques"
+            },
+            {
+              "id": "topic-2-3-password-protection",
+              "title": "2.3.6 Password Protection & Modern Authentication"
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "2.4 Measure cybersecurity effectiveness",
+          "anchorId": "obj-2-4",
+          "topics": [
+            {
+              "id": "topic-2-4-measurement-rationale",
+              "title": "2.4.1 Rationale for Security Measurement"
+            },
+            {
+              "id": "topic-2-4-metrics-characteristics",
+              "title": "2.4.2 Security Metrics Characteristics"
+            },
+            {
+              "id": "topic-2-4-mttd-mttr",
+              "title": "2.4.3 Incident Response Metrics: MTTD & MTTR"
+            },
+            {
+              "id": "topic-2-4-kpi-vs-kri",
+              "title": "2.4.4 Key Performance (KPI) vs. Risk (KRI) Indicators"
+            },
+            {
+              "id": "topic-2-4-dashboards",
+              "title": "2.4.5 Security Dashboards: Operational Visualization"
+            },
+            {
+              "id": "topic-2-4-scorecards",
+              "title": "2.4.6 Security Scorecards: Benchmark Comparison"
+            },
+            {
+              "id": "topic-2-4-reports",
+              "title": "2.4.7 Cybersecurity Reports: Formal Communication"
+            },
+            {
+              "id": "topic-2-4-memory-aid",
+              "title": "2.4.8 The 6-Part Measurement Memory Aid"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "id": "domain-2-review",
+        "title": "Domain 2 Summary & Review",
+        "anchorId": "domain-2-review",
+        "topics": [
+          {
+            "id": "topic-2-review-scenarios",
+            "title": "Review, Distinctions & Scenarios"
+          }
+        ]
+      },
+      "topicCount": 28,
+      "svgCount": 20,
+      "scenarioDirectiveCount": 12,
+      "sources": [
+        {
+          "path": "content/isc2-cc-2026/reading/domain-2.md",
+          "sha256": "c91c1f3ae3b722ed4188c656f72c1bca1feba17c70535f03ef9a08d069d3c295"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-2.js",
+          "sha256": "6e5abb8aebeef9399531d6e6ac99bb39e94fe98e59263a38e3ab4dfc39558cbe"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-2-scenarios.js",
+          "sha256": "aba809ec9256e4f7edc9301938d99a2aedd59721464523acd176f128ff37cf30"
+        }
+      ],
+      "topics": [
+        {
+          "objectiveId": "obj-2-1",
+          "id": "topic-2-1-grc-foundations",
+          "title": "2.1.1 GRC Foundations: 3 Pillars Defined",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-1",
+          "id": "topic-2-1-purpose-of-grc",
+          "title": "2.1.2 The Purpose of GRC",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-1",
+          "id": "topic-2-1-importance-of-grc",
+          "title": "2.1.3 The Importance of GRC",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-1",
+          "id": "topic-2-1-frameworks-standards",
+          "title": "2.1.4 GRC Frameworks and Standards",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 5
+        },
+        {
+          "objectiveId": "obj-2-1",
+          "id": "topic-2-1-grc-tools",
+          "title": "2.1.5 Centralized GRC Tools and Platforms",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-1",
+          "id": "topic-2-1-risk-register",
+          "title": "2.1.6 The Risk Register & Risk Tracking",
+          "sourceAnchorPresent": true,
+          "svgCount": 3,
+          "markdownTableRows": 14
+        },
+        {
+          "objectiveId": "obj-2-2",
+          "id": "topic-2-2-bc-foundations",
+          "title": "2.2.1 Business Continuity (BC) Foundations",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-2",
+          "id": "topic-2-2-bcp-components",
+          "title": "2.2.2 The Business Continuity Plan (BCP)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-2",
+          "id": "topic-2-2-bia",
+          "title": "2.2.3 Business Impact Analysis (BIA)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-2",
+          "id": "topic-2-2-dr-it-scope",
+          "title": "2.2.4 Disaster Recovery (DR) & IT Scope",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-2",
+          "id": "topic-2-2-bc-vs-dr",
+          "title": "2.2.5 BC vs. DR: Scope & Relationship",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-2-2",
+          "id": "topic-2-2-rto-rpo",
+          "title": "2.2.6 RTO and RPO Recovery Metrics",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-2",
+          "id": "topic-2-2-drp-sites",
+          "title": "2.2.7 DRP, Backup & Recovery Sites",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 5
+        },
+        {
+          "objectiveId": "obj-2-2",
+          "id": "topic-2-2-dr-testing",
+          "title": "2.2.8 DR Testing, Exercises & Drills",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-2-3",
+          "id": "topic-2-3-security-culture",
+          "title": "2.3.1 Security Culture as Shared Responsibility",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-3",
+          "id": "topic-2-3-security-leadership",
+          "title": "2.3.2 Security Leadership & Accountability",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-3",
+          "id": "topic-2-3-awareness-programs",
+          "title": "2.3.3 Security Awareness Programs",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-3",
+          "id": "topic-2-3-social-engineering-psychology",
+          "title": "2.3.4 Social Engineering & Psychology",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-3",
+          "id": "topic-2-3-social-engineering-techniques",
+          "title": "2.3.5 Common Social Engineering Techniques",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 13
+        },
+        {
+          "objectiveId": "obj-2-3",
+          "id": "topic-2-3-password-protection",
+          "title": "2.3.6 Password Protection & Modern Authentication",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-4",
+          "id": "topic-2-4-measurement-rationale",
+          "title": "2.4.1 Rationale for Security Measurement",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-4",
+          "id": "topic-2-4-metrics-characteristics",
+          "title": "2.4.2 Security Metrics Characteristics",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-4",
+          "id": "topic-2-4-mttd-mttr",
+          "title": "2.4.3 Incident Response Metrics: MTTD & MTTR",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-4",
+          "id": "topic-2-4-kpi-vs-kri",
+          "title": "2.4.4 Key Performance (KPI) vs. Risk (KRI) Indicators",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-2-4",
+          "id": "topic-2-4-dashboards",
+          "title": "2.4.5 Security Dashboards: Operational Visualization",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-4",
+          "id": "topic-2-4-scorecards",
+          "title": "2.4.6 Security Scorecards: Benchmark Comparison",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-2-4",
+          "id": "topic-2-4-reports",
+          "title": "2.4.7 Cybersecurity Reports: Formal Communication",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-2-4",
+          "id": "topic-2-4-memory-aid",
+          "title": "2.4.8 The 6-Part Measurement Memory Aid",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 8
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Domain 3: Identity and Access Management (IAM) Concepts",
+      "objectives": [
+        {
+          "id": "3.1",
+          "title": "3.1 Understand identity life cycle management",
+          "anchorId": "obj-3-1",
+          "topics": [
+            {
+              "id": "topic-3-1-jml-lifecycle",
+              "title": "3.1.1 IAM Overview & The JML Lifecycle"
+            },
+            {
+              "id": "topic-3-1-roles-definition",
+              "title": "3.1.2 Roles Definition & Permission Alignment"
+            },
+            {
+              "id": "topic-3-1-provisioning",
+              "title": "3.1.3 Identity Provisioning: 6 Example Activities"
+            },
+            {
+              "id": "topic-3-1-access-review",
+              "title": "3.1.4 Access Review & 6 Core Audit Findings"
+            },
+            {
+              "id": "topic-3-1-deprovisioning",
+              "title": "3.1.5 Deprovisioning: Triggers & Revocation"
+            },
+            {
+              "id": "topic-3-1-iam-frameworks",
+              "title": "3.1.6 IAM Management Frameworks: NIST SP 800-63 vs CSF"
+            },
+            {
+              "id": "topic-3-1-iam-tools",
+              "title": "3.1.7 IAM Technology Stack: Directory, IdP & Access"
+            },
+            {
+              "id": "topic-3-1-least-privilege",
+              "title": "3.1.8 Principle of Least Privilege (PoLP)"
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "3.2 Understand logical access controls",
+          "anchorId": "obj-3-2",
+          "topics": [
+            {
+              "id": "topic-3-2-logical-controls",
+              "title": "3.2.1 Logical vs. Physical Access Controls"
+            },
+            {
+              "id": "topic-3-2-sod",
+              "title": "3.2.2 Segregation of Duties (SoD): 3-Stage Workflow"
+            },
+            {
+              "id": "topic-3-2-polp-vs-sod",
+              "title": "3.2.3 Least Privilege vs. Segregation of Duties"
+            },
+            {
+              "id": "topic-3-2-dac",
+              "title": "3.2.4 Discretionary Access Control (DAC)"
+            },
+            {
+              "id": "topic-3-2-mac",
+              "title": "3.2.5 Mandatory Access Control (MAC)"
+            },
+            {
+              "id": "topic-3-2-rbac",
+              "title": "3.2.6 Role-Based Access Control (RBAC)"
+            },
+            {
+              "id": "topic-3-2-abac",
+              "title": "3.2.7 Attribute-Based Access Control (ABAC)"
+            },
+            {
+              "id": "topic-3-2-models-matrix",
+              "title": "3.2.8 Master Access Control Models Comparison Matrix"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "id": "domain-3-review",
+        "title": "Domain 3 Summary & Review",
+        "anchorId": "domain-3-review",
+        "topics": [
+          {
+            "id": "topic-3-review-scenarios",
+            "title": "Review, Distinctions & Scenarios"
+          }
+        ]
+      },
+      "topicCount": 16,
+      "svgCount": 10,
+      "scenarioDirectiveCount": 12,
+      "sources": [
+        {
+          "path": "content/isc2-cc-2026/reading/domain-3.md",
+          "sha256": "84ece836b86fc18d31b0288f38887053962e9f330578ee83c4310db10888b65b"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-3.js",
+          "sha256": "134d23d3a30aacf66a58924fd476a439d161efb25bce8afc46bde37b95a3cdb9"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-3-scenarios.js",
+          "sha256": "d17fc524f43a7420e56c7960e63a5476b7c297f4bc914afe8f87e12de5618418"
+        }
+      ],
+      "topics": [
+        {
+          "objectiveId": "obj-3-1",
+          "id": "topic-3-1-jml-lifecycle",
+          "title": "3.1.1 IAM Overview & The JML Lifecycle",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-1",
+          "id": "topic-3-1-roles-definition",
+          "title": "3.1.2 Roles Definition & Permission Alignment",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-3-1",
+          "id": "topic-3-1-provisioning",
+          "title": "3.1.3 Identity Provisioning: 6 Example Activities",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-1",
+          "id": "topic-3-1-access-review",
+          "title": "3.1.4 Access Review & 6 Core Audit Findings",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-1",
+          "id": "topic-3-1-deprovisioning",
+          "title": "3.1.5 Deprovisioning: Triggers & Revocation",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-1",
+          "id": "topic-3-1-iam-frameworks",
+          "title": "3.1.6 IAM Management Frameworks: NIST SP 800-63 vs CSF",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-1",
+          "id": "topic-3-1-iam-tools",
+          "title": "3.1.7 IAM Technology Stack: Directory, IdP & Access",
+          "sourceAnchorPresent": true,
+          "svgCount": 2,
+          "markdownTableRows": 5
+        },
+        {
+          "objectiveId": "obj-3-1",
+          "id": "topic-3-1-least-privilege",
+          "title": "3.1.8 Principle of Least Privilege (PoLP)",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-2",
+          "id": "topic-3-2-logical-controls",
+          "title": "3.2.1 Logical vs. Physical Access Controls",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-2",
+          "id": "topic-3-2-sod",
+          "title": "3.2.2 Segregation of Duties (SoD): 3-Stage Workflow",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-2",
+          "id": "topic-3-2-polp-vs-sod",
+          "title": "3.2.3 Least Privilege vs. Segregation of Duties",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-3-2",
+          "id": "topic-3-2-dac",
+          "title": "3.2.4 Discretionary Access Control (DAC)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-2",
+          "id": "topic-3-2-mac",
+          "title": "3.2.5 Mandatory Access Control (MAC)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-2",
+          "id": "topic-3-2-rbac",
+          "title": "3.2.6 Role-Based Access Control (RBAC)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-2",
+          "id": "topic-3-2-abac",
+          "title": "3.2.7 Attribute-Based Access Control (ABAC)",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-3-2",
+          "id": "topic-3-2-models-matrix",
+          "title": "3.2.8 Master Access Control Models Comparison Matrix",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 18
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Domain 4: Networking and Cloud Security Concepts",
+      "objectives": [
+        {
+          "id": "4.1",
+          "title": "4.1 Understand network security",
+          "anchorId": "obj-4-1",
+          "topics": [
+            {
+              "id": "topic-4-1-fundamentals-topologies",
+              "title": "4.1.1 Network Fundamentals & Topologies"
+            },
+            {
+              "id": "topic-4-1-osi-model",
+              "title": "4.1.2 OSI 7-Layer Reference Model"
+            },
+            {
+              "id": "topic-4-1-tcp-ip-mapping",
+              "title": "4.1.3 TCP/IP 4-Layer Architecture Mapping"
+            },
+            {
+              "id": "topic-4-1-ipv4-cidr-nat",
+              "title": "4.1.4 IPv4 Addressing, Subnetting, Classes & NAT"
+            },
+            {
+              "id": "topic-4-1-ipv6-architecture",
+              "title": "4.1.5 IPv6 Architecture, SLAAC & Dual-Stack"
+            },
+            {
+              "id": "topic-4-1-tcp-vs-udp",
+              "title": "4.1.6 Transport Layer Protocols (TCP vs. UDP)"
+            },
+            {
+              "id": "topic-4-1-ports-multiplexing",
+              "title": "4.1.7 Network Ports, Multiplexing & Core Services"
+            },
+            {
+              "id": "topic-4-1-network-devices",
+              "title": "4.1.8 Network Devices & Security Filtering"
+            },
+            {
+              "id": "topic-4-1-wireless-security",
+              "title": "4.1.9 Wireless Security: Wi-Fi, Bluetooth & VPN"
+            },
+            {
+              "id": "topic-4-1-network-threats-iot",
+              "title": "4.1.10 Network Threats, Embedded Systems & IoT Security"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "4.2 Understand network security architecture",
+          "anchorId": "obj-4-2",
+          "topics": [
+            {
+              "id": "topic-4-2-segmentation-blast-radius",
+              "title": "4.2.1 Network Segmentation & Blast Radius Reduction"
+            },
+            {
+              "id": "topic-4-2-firewall-zones",
+              "title": "4.2.2 Firewall Security Zones & Trust Boundaries"
+            },
+            {
+              "id": "topic-4-2-dmz-architecture",
+              "title": "4.2.3 Demilitarized Zone (DMZ) Architecture"
+            },
+            {
+              "id": "topic-4-2-vlans-routing",
+              "title": "4.2.4 Virtual Local Area Networks (VLANs) & Routing"
+            },
+            {
+              "id": "topic-4-2-microsegmentation",
+              "title": "4.2.5 Micro-Segmentation & East-West Traffic Control"
+            },
+            {
+              "id": "topic-4-2-defense-in-depth",
+              "title": "4.2.6 Defense in Depth Layered Strategy"
+            },
+            {
+              "id": "topic-4-2-zero-trust",
+              "title": "4.2.7 Zero Trust Architecture (ZTA) in Networking"
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "4.3 Understand cloud security",
+          "anchorId": "obj-4-3",
+          "topics": [
+            {
+              "id": "topic-4-3-cloud-characteristics",
+              "title": "4.3.1 Cloud Computing Foundations & 5 Characteristics"
+            },
+            {
+              "id": "topic-4-3-service-models",
+              "title": "4.3.2 Cloud Service Models (IaaS, PaaS, SaaS, FaaS)"
+            },
+            {
+              "id": "topic-4-3-shared-responsibility",
+              "title": "4.3.3 The Shared Responsibility Model"
+            },
+            {
+              "id": "topic-4-3-deployment-models",
+              "title": "4.3.4 Cloud Deployment Models"
+            },
+            {
+              "id": "topic-4-3-hybrid-vs-multicloud",
+              "title": "4.3.5 Critical Deployment Distinction (Hybrid vs. Multi-Cloud)"
+            },
+            {
+              "id": "topic-4-3-cloud-network-controls",
+              "title": "4.3.6 Cloud Network Architecture & Security Controls"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "id": "domain-4-review",
+        "title": "Domain 4 Summary & Review",
+        "anchorId": "domain-4-review",
+        "topics": [
+          {
+            "id": "topic-4-review-scenarios",
+            "title": "Review, Distinctions & Scenarios"
+          }
+        ]
+      },
+      "topicCount": 23,
+      "svgCount": 6,
+      "scenarioDirectiveCount": 12,
+      "sources": [
+        {
+          "path": "content/isc2-cc-2026/reading/domain-4.md",
+          "sha256": "41959e4b1a25379716c375e59a7b5e3d2bb021dbd9ba19ead3a9d089cd79068a"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-4.js",
+          "sha256": "c7e4ca6dffbbbe24a297681ca36f90a2268e343f8d36183ab8216d293369cc21"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-4-scenarios.js",
+          "sha256": "2383ff295e83fe61c2003e309499863373af0e8387270a3ca9a49b48ad7c1f1f"
+        }
+      ],
+      "topics": [
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-fundamentals-topologies",
+          "title": "4.1.1 Network Fundamentals & Topologies",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-osi-model",
+          "title": "4.1.2 OSI 7-Layer Reference Model",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-tcp-ip-mapping",
+          "title": "4.1.3 TCP/IP 4-Layer Architecture Mapping",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-ipv4-cidr-nat",
+          "title": "4.1.4 IPv4 Addressing, Subnetting, Classes & NAT",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-ipv6-architecture",
+          "title": "4.1.5 IPv6 Architecture, SLAAC & Dual-Stack",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-tcp-vs-udp",
+          "title": "4.1.6 Transport Layer Protocols (TCP vs. UDP)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 8
+        },
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-ports-multiplexing",
+          "title": "4.1.7 Network Ports, Multiplexing & Core Services",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 17
+        },
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-network-devices",
+          "title": "4.1.8 Network Devices & Security Filtering",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-wireless-security",
+          "title": "4.1.9 Wireless Security: Wi-Fi, Bluetooth & VPN",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-1",
+          "id": "topic-4-1-network-threats-iot",
+          "title": "4.1.10 Network Threats, Embedded Systems & IoT Security",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-2",
+          "id": "topic-4-2-segmentation-blast-radius",
+          "title": "4.2.1 Network Segmentation & Blast Radius Reduction",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-2",
+          "id": "topic-4-2-firewall-zones",
+          "title": "4.2.2 Firewall Security Zones & Trust Boundaries",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-2",
+          "id": "topic-4-2-dmz-architecture",
+          "title": "4.2.3 Demilitarized Zone (DMZ) Architecture",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-2",
+          "id": "topic-4-2-vlans-routing",
+          "title": "4.2.4 Virtual Local Area Networks (VLANs) & Routing",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-2",
+          "id": "topic-4-2-microsegmentation",
+          "title": "4.2.5 Micro-Segmentation & East-West Traffic Control",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-2",
+          "id": "topic-4-2-defense-in-depth",
+          "title": "4.2.6 Defense in Depth Layered Strategy",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-2",
+          "id": "topic-4-2-zero-trust",
+          "title": "4.2.7 Zero Trust Architecture (ZTA) in Networking",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-3",
+          "id": "topic-4-3-cloud-characteristics",
+          "title": "4.3.1 Cloud Computing Foundations & 5 Characteristics",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-3",
+          "id": "topic-4-3-service-models",
+          "title": "4.3.2 Cloud Service Models (IaaS, PaaS, SaaS, FaaS)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-3",
+          "id": "topic-4-3-shared-responsibility",
+          "title": "4.3.3 The Shared Responsibility Model",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 10
+        },
+        {
+          "objectiveId": "obj-4-3",
+          "id": "topic-4-3-deployment-models",
+          "title": "4.3.4 Cloud Deployment Models",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-4-3",
+          "id": "topic-4-3-hybrid-vs-multicloud",
+          "title": "4.3.5 Critical Deployment Distinction (Hybrid vs. Multi-Cloud)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-4-3",
+          "id": "topic-4-3-cloud-network-controls",
+          "title": "4.3.6 Cloud Network Architecture & Security Controls",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 14
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Domain 5: Security Operations",
+      "objectives": [
+        {
+          "id": "5.1",
+          "title": "5.1 Understand data security",
+          "anchorId": "obj-5-1",
+          "topics": [
+            {
+              "id": "topic-5-1-data-handling-classification",
+              "title": "5.1.1 Data Handling, Governance & Classification"
+            },
+            {
+              "id": "topic-5-1-data-labeling-tagging",
+              "title": "5.1.2 Data Labeling & Metadata Tagging"
+            },
+            {
+              "id": "topic-5-1-data-masking-obfuscation",
+              "title": "5.1.3 Data Masking & Obfuscation"
+            },
+            {
+              "id": "topic-5-1-data-sanitization-destruction",
+              "title": "5.1.4 Data Sanitization & NIST SP 800-88"
+            },
+            {
+              "id": "topic-5-1-data-states-controls",
+              "title": "5.1.5 Data States & Protection Controls"
+            },
+            {
+              "id": "topic-5-1-cryptography-symmetric-asymmetric",
+              "title": "5.1.6 Cryptography Foundations: Symmetric vs. Asymmetric"
+            },
+            {
+              "id": "topic-5-1-hashing-digital-signatures",
+              "title": "5.1.7 Hashing, Integrity & Digital Signatures"
+            },
+            {
+              "id": "topic-5-1-tpm-vs-hsm",
+              "title": "5.1.8 Hardware Security: TPM vs. HSM"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "5.2 Understand security operations",
+          "anchorId": "obj-5-2",
+          "topics": [
+            {
+              "id": "topic-5-2-logging-telemetry-audit",
+              "title": "5.2.1 Logging, Telemetry & Audit Trails"
+            },
+            {
+              "id": "topic-5-2-monitoring-siem-correlation",
+              "title": "5.2.2 Security Monitoring, SIEM & Telemetry Correlation"
+            },
+            {
+              "id": "topic-5-2-edr-antivirus",
+              "title": "5.2.3 Endpoint Detection & Response (EDR) and Antivirus"
+            },
+            {
+              "id": "topic-5-2-dlp-controls",
+              "title": "5.2.4 Data Loss Prevention (DLP) Across Environments"
+            },
+            {
+              "id": "topic-5-2-snmp-traps-network-monitoring",
+              "title": "5.2.5 Network Monitoring & Protocol Traps"
+            },
+            {
+              "id": "topic-5-2-alert-triage-prioritization",
+              "title": "5.2.6 Alert Triage & Risk Matrix Prioritization"
+            },
+            {
+              "id": "topic-5-2-threat-actors-motivations",
+              "title": "5.2.7 Threat Actors & Motivations"
+            },
+            {
+              "id": "topic-5-2-cti-iocs-pyramid",
+              "title": "5.2.8 Cyber Threat Intelligence (CTI) & Indicators of Compromise"
+            },
+            {
+              "id": "topic-5-2-mitre-attack-framework",
+              "title": "5.2.9 MITRE ATT&CK Framework: Tactics, Techniques & Procedures"
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "5.3 Understand Incident Response (IR)",
+          "anchorId": "obj-5-3",
+          "topics": [
+            {
+              "id": "topic-5-3-ir-goals-terminology",
+              "title": "5.3.1 Incident Response Goals, Terminology & Event vs. Incident"
+            },
+            {
+              "id": "topic-5-3-irp-roles-csirt",
+              "title": "5.3.2 Incident Response Plan (IRP) & Roles"
+            },
+            {
+              "id": "topic-5-3-irp-lifecycle-phases",
+              "title": "5.3.3 The 6-Phase Incident Response Lifecycle"
+            },
+            {
+              "id": "topic-5-3-evidence-handling-chain-of-custody",
+              "title": "5.3.4 Evidence Handling, Chain of Custody & Forensic Readiness"
+            },
+            {
+              "id": "topic-5-3-ir-exercises-tabletop-simulation",
+              "title": "5.3.5 Incident Response Exercises: Tabletop vs. Technical Simulation"
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "5.4 Understand asset protection",
+          "anchorId": "obj-5-4",
+          "topics": [
+            {
+              "id": "topic-5-4-asset-lifecycle-management",
+              "title": "5.4.1 Asset Lifecycle Management (ALM)"
+            },
+            {
+              "id": "topic-5-4-eol-eos-compensating-controls",
+              "title": "5.4.2 End of Life (EOL) / End of Support (EOS) Risks & Compensating Controls"
+            },
+            {
+              "id": "topic-5-4-configuration-management-baselines",
+              "title": "5.4.3 Configuration Management, Baselines & Drift"
+            },
+            {
+              "id": "topic-5-4-patch-management-process",
+              "title": "5.4.4 The 5-Step Patch Management Process"
+            },
+            {
+              "id": "topic-5-4-change-management-process",
+              "title": "5.4.5 The 7-Step Change Management Process & CAB"
+            }
+          ]
+        },
+        {
+          "id": "5.5",
+          "title": "5.5 Understand security testing",
+          "anchorId": "obj-5-5",
+          "topics": [
+            {
+              "id": "topic-5-5-security-teaming",
+              "title": "5.5.1 Security Assessment Strategies & Teaming: Blue, Red & Purple"
+            },
+            {
+              "id": "topic-5-5-vulnerability-assessment-pentest",
+              "title": "5.5.2 Vulnerability Assessment vs. Penetration Testing"
+            },
+            {
+              "id": "topic-5-5-appsec-sast-dast",
+              "title": "5.5.3 Application Security Testing: SAST vs. DAST"
+            },
+            {
+              "id": "topic-5-5-threat-modeling-design",
+              "title": "5.5.4 Threat Modeling in Secure System Design & STRIDE"
+            },
+            {
+              "id": "topic-5-5-physical-penetration-testing",
+              "title": "5.5.5 Physical Penetration Testing & Facility Controls"
+            },
+            {
+              "id": "topic-5-5-social-engineering-testing",
+              "title": "5.5.6 Social Engineering Testing & Awareness"
+            }
+          ]
+        }
+      ],
+      "review": {
+        "id": "domain-5-review",
+        "title": "Domain 5 Summary & Review",
+        "anchorId": "domain-5-review",
+        "topics": [
+          {
+            "id": "topic-5-review-scenarios",
+            "title": "Review, Distinctions & Scenarios"
+          }
+        ]
+      },
+      "topicCount": 33,
+      "svgCount": 6,
+      "scenarioDirectiveCount": 12,
+      "sources": [
+        {
+          "path": "content/isc2-cc-2026/reading/domain-5.md",
+          "sha256": "3798394bc084418f168bca6c58ddcb5bbe63479d790d0f932345415ed0cc6af1"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-5.js",
+          "sha256": "702d74f31874f90af1b27971b48dbd9912e917613ef2d3c1590f5a0d0f02827a"
+        },
+        {
+          "path": "content/isc2-cc-2026/reading/domain-5-scenarios.js",
+          "sha256": "2e64d5e98a3cd407e68c692ec6e267455436dbefb5213171ed04c6bdc5fb95a6"
+        }
+      ],
+      "topics": [
+        {
+          "objectiveId": "obj-5-1",
+          "id": "topic-5-1-data-handling-classification",
+          "title": "5.1.1 Data Handling, Governance & Classification",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-5-1",
+          "id": "topic-5-1-data-labeling-tagging",
+          "title": "5.1.2 Data Labeling & Metadata Tagging",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-1",
+          "id": "topic-5-1-data-masking-obfuscation",
+          "title": "5.1.3 Data Masking & Obfuscation",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 5
+        },
+        {
+          "objectiveId": "obj-5-1",
+          "id": "topic-5-1-data-sanitization-destruction",
+          "title": "5.1.4 Data Sanitization & NIST SP 800-88",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 6
+        },
+        {
+          "objectiveId": "obj-5-1",
+          "id": "topic-5-1-data-states-controls",
+          "title": "5.1.5 Data States & Protection Controls",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 5
+        },
+        {
+          "objectiveId": "obj-5-1",
+          "id": "topic-5-1-cryptography-symmetric-asymmetric",
+          "title": "5.1.6 Cryptography Foundations: Symmetric vs. Asymmetric",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-5-1",
+          "id": "topic-5-1-hashing-digital-signatures",
+          "title": "5.1.7 Hashing, Integrity & Digital Signatures",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-1",
+          "id": "topic-5-1-tpm-vs-hsm",
+          "title": "5.1.8 Hardware Security: TPM vs. HSM",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-5-2",
+          "id": "topic-5-2-logging-telemetry-audit",
+          "title": "5.2.1 Logging, Telemetry & Audit Trails",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-2",
+          "id": "topic-5-2-monitoring-siem-correlation",
+          "title": "5.2.2 Security Monitoring, SIEM & Telemetry Correlation",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-2",
+          "id": "topic-5-2-edr-antivirus",
+          "title": "5.2.3 Endpoint Detection & Response (EDR) and Antivirus",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-2",
+          "id": "topic-5-2-dlp-controls",
+          "title": "5.2.4 Data Loss Prevention (DLP) Across Environments",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-2",
+          "id": "topic-5-2-snmp-traps-network-monitoring",
+          "title": "5.2.5 Network Monitoring & Protocol Traps",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-2",
+          "id": "topic-5-2-alert-triage-prioritization",
+          "title": "5.2.6 Alert Triage & Risk Matrix Prioritization",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 5
+        },
+        {
+          "objectiveId": "obj-5-2",
+          "id": "topic-5-2-threat-actors-motivations",
+          "title": "5.2.7 Threat Actors & Motivations",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-5-2",
+          "id": "topic-5-2-cti-iocs-pyramid",
+          "title": "5.2.8 Cyber Threat Intelligence (CTI) & Indicators of Compromise",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-2",
+          "id": "topic-5-2-mitre-attack-framework",
+          "title": "5.2.9 MITRE ATT&CK Framework: Tactics, Techniques & Procedures",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-3",
+          "id": "topic-5-3-ir-goals-terminology",
+          "title": "5.3.1 Incident Response Goals, Terminology & Event vs. Incident",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-3",
+          "id": "topic-5-3-irp-roles-csirt",
+          "title": "5.3.2 Incident Response Plan (IRP) & Roles",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-3",
+          "id": "topic-5-3-irp-lifecycle-phases",
+          "title": "5.3.3 The 6-Phase Incident Response Lifecycle",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 8
+        },
+        {
+          "objectiveId": "obj-5-3",
+          "id": "topic-5-3-evidence-handling-chain-of-custody",
+          "title": "5.3.4 Evidence Handling, Chain of Custody & Forensic Readiness",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-3",
+          "id": "topic-5-3-ir-exercises-tabletop-simulation",
+          "title": "5.3.5 Incident Response Exercises: Tabletop vs. Technical Simulation",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-5-4",
+          "id": "topic-5-4-asset-lifecycle-management",
+          "title": "5.4.1 Asset Lifecycle Management (ALM)",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-4",
+          "id": "topic-5-4-eol-eos-compensating-controls",
+          "title": "5.4.2 End of Life (EOL) / End of Support (EOS) Risks & Compensating Controls",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-4",
+          "id": "topic-5-4-configuration-management-baselines",
+          "title": "5.4.3 Configuration Management, Baselines & Drift",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-4",
+          "id": "topic-5-4-patch-management-process",
+          "title": "5.4.4 The 5-Step Patch Management Process",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-4",
+          "id": "topic-5-4-change-management-process",
+          "title": "5.4.5 The 7-Step Change Management Process & CAB",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-5-5",
+          "id": "topic-5-5-security-teaming",
+          "title": "5.5.1 Security Assessment Strategies & Teaming: Blue, Red & Purple",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 5
+        },
+        {
+          "objectiveId": "obj-5-5",
+          "id": "topic-5-5-vulnerability-assessment-pentest",
+          "title": "5.5.2 Vulnerability Assessment vs. Penetration Testing",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-5-5",
+          "id": "topic-5-5-appsec-sast-dast",
+          "title": "5.5.3 Application Security Testing: SAST vs. DAST",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 7
+        },
+        {
+          "objectiveId": "obj-5-5",
+          "id": "topic-5-5-threat-modeling-design",
+          "title": "5.5.4 Threat Modeling in Secure System Design & STRIDE",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-5",
+          "id": "topic-5-5-physical-penetration-testing",
+          "title": "5.5.5 Physical Penetration Testing & Facility Controls",
+          "sourceAnchorPresent": true,
+          "svgCount": 0,
+          "markdownTableRows": 0
+        },
+        {
+          "objectiveId": "obj-5-5",
+          "id": "topic-5-5-social-engineering-testing",
+          "title": "5.5.6 Social Engineering Testing & Awareness",
+          "sourceAnchorPresent": true,
+          "svgCount": 1,
+          "markdownTableRows": 0
+        }
+      ]
+    }
+  ]
+}

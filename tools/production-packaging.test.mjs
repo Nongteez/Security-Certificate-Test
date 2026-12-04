@@ -28,7 +28,7 @@ function fixture(t) {
   for (const path of [
     '.well-known', 'index.html', 'llms.txt', 'robots.txt', 'site.webmanifest', 'sitemap.xml', 'vercel.json',
     'js', 'css', 'data', 'assets/og-cover.png', 'assets/og-cover.a01e7c096880.png', 'assets/images/reading',
-    'assets/logos', 'assets/learning', 'content/isc2-cc-2026'
+    'assets/logos', 'assets/learning', 'assets/fonts/reading-edit', 'content/isc2-cc-2026'
   ]) cpSync(join(root, path), join(project, path), { recursive: true });
   mkdirSync(join(project, 'tools'));
   for (const name of readdirSync(join(root, 'tools'))) {

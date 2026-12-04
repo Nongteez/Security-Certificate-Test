@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEC-CERT-TEST — Agent 02 Advanced Educational Explanation Reference Lab</title>
+  <style>
+    @font-face {
+      font-family: 'InterLocal';
+      src: url('../../../assets/fonts/reading-edit/inter-latin.woff2') format('woff2');
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'NotoThaiLocal';
+      src: url('../../../assets/fonts/reading-edit/noto-sans-thai.woff2') format('woff2');
+      font-weight: 400 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrainsLocal';
+      src: url('../../../assets/fonts/reading-edit/jetbrains-mono-latin.woff2') format('woff2');
+      font-weight: 400 600;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --panel: #f8fafc;
+      --panel-2: #f1f5f9;
+      --code-bg: #0f172a;
+      --code-fg: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --line: #cbd5e1;
+      --blue: #1d4ed8;
+      --blue-soft: rgba(29, 78, 216, 0.08);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.10);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.10);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --purple: #6d28d9;
+      --purple-soft: rgba(109, 40, 217, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0a0a0d;
+      --panel: #111318;
+      --panel-2: #171a22;
+      --code-bg: #0d1117;
+      --code-fg: #e6edf3;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --line: #2a3140;
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.12);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.12);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'InterLocal', 'NotoThaiLocal', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 24px; background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    .topbar-title { font-weight: 700; font-size: 15px; }
+    .theme-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line);
+      background: var(--panel); color: var(--text); font: inherit; font-size: 14px; cursor: pointer;
+    }
+
+    main { width: min(100%, 768px); margin: 0 auto; padding: 32px 24px 80px; }
+    section { scroll-margin-top: 72px; }
+    h1 { font-size: 28px; line-height: 1.35; margin: 0 0 12px; }
+    h2 { font-size: 22px; line-height: 1.4; margin: 56px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+    h3 { font-size: 18px; line-height: 1.45; margin: 22px 0 10px; }
+    p { margin: 0 0 14px; }
+    code {
+      font-family: 'JetBrainsLocal', ui-monospace, monospace;
+      font-size: 14px; background: var(--panel-2); padding: 2px 6px; border-radius: 4px;
+    }
+    .lead, .meta { color: var(--text-muted); font-size: 14px; margin-bottom: 16px; }
+    .figure-card {
+      margin: 18px 0; padding: 18px; border: 1px solid var(--line);
+      border-radius: 12px; background: var(--panel);
+    }
+    .figure-card figcaption {
+      font-size: 13.5px; color: var(--text-muted); margin-top: 12px; line-height: 1.65;
+    }
+    svg.lab-svg { width: 100%; height: auto; display: block; }
+
+    .compare-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 14px; margin: 18px 0;
+    }
+    .compare-panel {
+      padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel);
+    }
+    .badge-tag {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .badge-bad { background: var(--red-soft); color: var(--red); }
+    .badge-good { background: var(--green-soft); color: var(--green); }
+
+    /* Adaptive Typography Demo */
+    .flat-card p { font-size: 14px; font-weight: 400; line-height: 1.6; margin: 0 0 6px; color: var(--text); }
+    .adaptive-card .hero-kpi { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--blue); margin: 4px 0; }
+    .adaptive-card .primary-label { font-size: 15px; font-weight: 600; color: var(--text); margin: 0 0 6px; }
+    .adaptive-card .sub-note { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin: 0; }
+
+    /* Technical Artifact Shell */
+    .artifact-shell {
+      margin: 14px 0; border: 1px solid var(--line); border-radius: 10px;
+      overflow: hidden; background: var(--code-bg); color: var(--code-fg);
+    }
+    .artifact-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 14px; background: rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-family: 'JetBrainsLocal', monospace; font-size: 13px; color: #cbd5e1;
+    }
+    .artifact-badge {
+      font-size: 11.5px; padding: 2px 8px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25); white-space: nowrap;
+    }
+    .artifact-pre {
+      margin: 0; padding: 14px 16px; font-family: 'JetBrainsLocal', monospace;
+      font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .tok-k { color: #93c5fd; }
+    .tok-v { color: #f8fafc; font-weight: 600; }
+    .tok-ok { color: #86efac; font-weight: 600; }
+    .tok-deny { color: #fca5a5; font-weight: 600; }
+    .tok-warn { color: #fde68a; font-weight: 600; }
+    .tok-muted { color: #94a3b8; }
+
+    .table-wrap { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.65; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--panel-2); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .pill-ok { color: var(--green); font-weight: 700; }
+    .pill-deny { color: var(--red); font-weight: 700; }
+    .pill-warn { color: var(--amber); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="topbar-title">SEC-CERT-TEST · Agent 02 Advanced Explanation Reference Lab (Isolated — Zero Production Impact)</span>
+    <button type="button" class="theme-btn" id="toggleTheme">Toggle Dark / Light</button>
+  </header>
+
+  <main>
+    <h1>Advanced Visual Grammar, Adaptive Typography &amp; Technical Artifact Lab</h1>
+    <p class="lead">ชุดสาธิตอิสระเพิ่มเติมจาก <code>reference-demos.html</code> เพื่อแสดงไวยากรณ์ภาพที่ไม่ใช่กล่องสี่เหลี่ยมเชื่อมลูกศร (Containment, Accumulation, Bidirectional Timeline, Layered Stack), การปรับลำดับชั้นตัวอักษรแบบ Adaptive Typography และตัวอย่าง Technical Artifacts ขั้นสูงครบ 5 ส่วน (Raw → Evidence → Annotation → Interpretation → Limits) · <strong>Candidate Reference — Pending Human Acceptance</strong></p>
+
+    <!-- LAB A: BC vs DR Containment -->
+    <section id="lab-a-containment">
+      <h2>Lab A — Scope &amp; Containment Visual Grammar (BC vs. DR)</h2>
+      <p class="meta">Domain 2 (2.2.5) · Visual Property: Containment + Grouping (Zero Sequence Arrows)</p>
+      <figure class="figure-card">
+        <svg id="svg-bc-dr-containment" class="lab-svg" viewBox="0 0 720 248" role="img" aria-label="แผนภาพการบรรจุขอบเขตแสดงว่า Business Continuity เป็นร่มใหญ่ครอบคลุมกระบวนการธุรกิจ บุคลากร สถานที่ และมี Disaster Recovery เป็นขอบเขตย่อยด้านระบบ IT อยู่ภายใน">
+          <!-- Outer BC Containment -->
+          <rect x="14" y="14" width="692" height="220" rx="14" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="2"/>
+          <text x="34" y="42" font-size="17" font-weight="700" fill="var(--blue)">Business Continuity (BC) — ภาพรวมให้ธุรกิจเดินหน้าต่อได้</text>
+          <text x="34" y="64" font-size="13.5" fill="var(--text-muted)">ครอบคลุมบุคลากร กระบวนการสำคัญ สถานที่ทำงานสำรอง คู่ค้า และการสื่อสารลูกค้า</text>
+
+          <!-- Left Business operations column -->
+          <rect x="34" y="84" width="290" height="130" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="52" y="110" font-size="15" font-weight="700" fill="var(--text)">ฝั่งการดำเนินธุรกิจ (Non-IT)</text>
+          <text x="52" y="138" font-size="14" fill="var(--text-muted)">• ย้ายทีมไปสถานที่สำรอง / Work from Home</text>
+          <text x="52" y="164" font-size="14" fill="var(--text-muted)">• ใช้ขั้นตอนสำรอง (Manual Workaround)</text>
+          <text x="52" y="190" font-size="14" fill="var(--text-muted)">• สื่อสารลูกค้า คู่ค้า และผู้กำกับดูแล</text>
+
+          <!-- Right Nested DR Containment -->
+          <rect x="346" y="84" width="340" height="130" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="366" y="110" font-size="15" font-weight="700" fill="var(--green)">Disaster Recovery (DR) · ขอบเขต IT</text>
+          <text x="366" y="138" font-size="14" fill="var(--text)">• กู้คืนเซิร์ฟเวอร์ ฐานข้อมูล และเครือข่าย</text>
+          <text x="366" y="164" font-size="14" fill="var(--text)">• สลับระบบไป Recovery Site (Hot/Warm/Cold)</text>
+          <text x="366" y="190" font-size="14" fill="var(--text)">• กู้ข้อมูลจาก Backup ให้ทัน RTO / RPO</text>
+        </svg>
+        <figcaption>การวางกล่อง DR ซ้อนไว้ <strong>ภายใน</strong> ขอบเขต BC สื่อความสัมพันธ์แบบ Subset ทันทีโดยไม่ต้องใช้ลูกศร: DR สนับสนุน BC แต่ไม่สามารถแทนที่แผนธุรกิจทั้งหมดได้</figcaption>
+      </figure>
+    </section>
+
+    <!-- LAB B: Privilege Creep Accumulation -->
+    <section id="lab-b-accumulation">
+      <h2>Lab B — Accumulation Visual Grammar (Privilege Creep Across JML)</h2>
+      <p class="meta">Domain 3 (3.1.4 Access Review) · Visual Property: Stepped Accumulation + Retained Legacy Highlight</p>
+      <figure class="figure-card">
+        <svg id="svg-privilege-creep" class="lab-svg" viewBox="0 0 720 264" role="img" aria-label="แผนภาพการสะสมสิทธิ์แบบขั้นบันได แสดงว่าเมื่อพนักงานย้ายตำแหน่งจาก IT Support ไปฝ่ายการเงินแล้วไม่ได้ถอนสิทธิ์เดิม สิทธิ์จะสะสมเกินความจำเป็นจนกว่าจะทำ Periodic Access Review เพื่อถอนออก">
+          <text x="16" y="24" font-size="15" font-weight="700" fill="var(--text)">การสะสมสิทธิ์เมื่อเปลี่ยนบทบาท (Privilege Creep — Synthetic JML Timeline)</text>
+
+          <!-- Stage 1 -->
+          <text x="16" y="64" font-size="14" font-weight="700" fill="var(--text)">ปีที่ 1 · Joiner</text>
+          <text x="16" y="84" font-size="13" fill="var(--text-muted)">IT Support</text>
+          <rect x="150" y="48" width="165" height="44" rx="7" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/>
+          <text x="232" y="75" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--blue)">Ticket + Helpdesk</text>
+
+          <!-- Stage 2 -->
+          <text x="16" y="138" font-size="14" font-weight="700" fill="var(--text)">ปีที่ 2 · Mover</text>
+          <text x="16" y="158" font-size="13" fill="var(--text-muted)">ย้ายไป Finance</text>
+          <rect x="150" y="122" width="165" height="44" rx="7" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="232" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="var(--red)">Ticket + Helpdesk</text>
+          <text x="232" y="159" text-anchor="middle" font-size="12" fill="var(--red)">RETAINED · สิทธิ์ค้าง</text>
+          <rect x="325" y="122" width="185" height="44" rx="7" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/>
+          <text x="417" y="149" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--blue)">Payroll + Ledger</text>
+          <text x="524" y="149" font-size="13.5" font-weight="700" fill="var(--red)">← สิทธิ์สะสมเกินหน้าที่</text>
+
+          <!-- Stage 3 -->
+          <text x="16" y="212" font-size="14" font-weight="700" fill="var(--text)">ปีที่ 3 · Review</text>
+          <text x="16" y="232" font-size="13" fill="var(--text-muted)">Access Audit</text>
+          <rect x="150" y="196" width="165" height="44" rx="7" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="232" y="216" text-anchor="middle" font-size="13" fill="var(--text-muted)">Ticket + Helpdesk</text>
+          <text x="232" y="233" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)">REVOKED · ถอนแล้ว</text>
+          <rect x="325" y="196" width="185" height="44" rx="7" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="417" y="223" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--green)">Payroll + Ledger (PoLP)</text>
+          <text x="524" y="223" font-size="13.5" font-weight="700" fill="var(--green)">✓ คงเฉพาะสิทธิ์งานปัจจุบัน</text>
+        </svg>
+        <figcaption>การวางแท่งสิทธิ์เดิมและสิทธิ์ใหม่เรียงต่อกันในแนวนอนช่วยให้ผู้เรียนเห็น <strong>การสะสม (Accumulation)</strong> ของสิทธิ์ค้างเก่าทันที แตกต่างจากการอธิบายด้วยรายการข้อความธรรมดา</figcaption>
+      </figure>
+    </section>
+
+    <!-- LAB C: RTO / RPO Bidirectional Timeline -->
+    <section id="lab-c-timeline">
+      <h2>Lab C — Bidirectional Time Axis (RPO vs. RTO / WRT / MTD)</h2>
+      <p class="meta">Domain 2 (2.2.6) · Visual Property: Shared T₀ Anchor + Opposing Time Directions</p>
+      <figure class="figure-card">
+        <svg id="svg-rto-rpo-axis" class="lab-svg" viewBox="0 0 720 228" role="img" aria-label="เส้นเวลาแสดงจุดเกิดเหตุขัดข้อง T0 เป็นแกนกลาง โดย RPO มองย้อนหลังไปจุดสำรองข้อมูลล่าสุด ส่วน RTO และ WRT มองไปข้างหน้าจนธุรกิจกลับมาทำงานได้ภายใต้เพดาน MTD">
+          <!-- Main axis -->
+          <line x1="28" y1="120" x2="692" y2="120" stroke="var(--line)" stroke-width="2.5"/>
+          <polygon points="698,120 686,114 686,126" fill="var(--line)"/>
+          <text x="692" y="142" text-anchor="end" font-size="12.5" fill="var(--text-muted)">เวลา (Time →)</text>
+
+          <!-- Last Backup Marker -->
+          <line x1="90" y1="86" x2="90" y2="132" stroke="var(--blue)" stroke-width="2"/>
+          <circle cx="90" cy="120" r="5" fill="var(--blue)"/>
+          <text x="90" y="154" text-anchor="middle" font-size="13" font-weight="700" fill="var(--blue)">Last Backup</text>
+          <text x="90" y="172" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">10:00</text>
+
+          <!-- T0 Disruption Anchor -->
+          <line x1="270" y1="26" x2="270" y2="196" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle cx="270" cy="120" r="6" fill="var(--red)"/>
+          <text x="270" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="var(--red)">T₀ เกิดเหตุขัดข้อง (12:00)</text>
+
+          <!-- RPO Backward Bracket -->
+          <line x1="264" y1="78" x2="98" y2="78" stroke="var(--blue)" stroke-width="2.5"/>
+          <polygon points="90,78 102,72 102,84" fill="var(--blue)"/>
+          <text x="180" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="var(--blue)">← RPO (มองย้อนหลัง)</text>
+          <text x="180" y="71" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">ข้อมูลที่ยอมให้สูญหายได้ (2 ชม.)</text>
+
+          <!-- RTO Forward Bracket -->
+          <line x1="276" y1="78" x2="462" y2="78" stroke="var(--green)" stroke-width="2.5"/>
+          <polygon points="470,78 458,72 458,84" fill="var(--green)"/>
+          <text x="373" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="var(--green)">RTO (มองไปข้างหน้า) →</text>
+          <text x="373" y="71" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">กู้ระบบ IT กลับมาพร้อมใช้</text>
+
+          <!-- WRT Forward Bracket -->
+          <line x1="474" y1="78" x2="594" y2="78" stroke="var(--amber)" stroke-width="2.5"/>
+          <polygon points="602,78 590,72 590,84" fill="var(--amber)"/>
+          <text x="538" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="var(--amber)">WRT →</text>
+          <text x="538" y="71" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">ตรวจ/คีย์งานค้าง</text>
+
+          <!-- System Up & Business Restored Markers -->
+          <circle cx="470" cy="120" r="5" fill="var(--green)"/>
+          <text x="470" y="154" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--green)">IT กลับมา</text>
+          <circle cx="602" cy="120" r="5" fill="var(--amber)"/>
+          <text x="602" y="154" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--amber)">ธุรกิจเดินเต็มระบบ</text>
+
+          <!-- MTD Ceiling Span -->
+          <line x1="276" y1="194" x2="646" y2="194" stroke="var(--purple)" stroke-width="2.5"/>
+          <line x1="646" y1="184" x2="646" y2="204" stroke="var(--purple)" stroke-width="2.5"/>
+          <text x="460" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="var(--purple)">MTD = เพดานความทนทานสูงสุดของธุรกิจ (RTO + WRT ≤ MTD)</text>
+        </svg>
+        <figcaption>แกน <code>T₀</code> ช่วยแยกทิศทางทันที: <strong>RPO ชี้ย้อนหลัง</strong> (ข้อมูลหายได้กี่ชั่วโมง) ส่วน <strong>RTO + WRT ชี้ไปข้างหน้า</strong> ภายใต้เพดาน <strong>MTD</strong></figcaption>
+      </figure>
+    </section>
+
+    <!-- LAB D: Defense in Depth Vertical Stack -->
+    <section id="lab-d-layered">
+      <h2>Lab D — Layered Protection Visual Grammar (Defense in Depth)</h2>
+      <p class="meta">Domain 1 (1.1.7) &amp; Domain 4 (4.2.6) · Visual Property: Vertical Protective Stack (Replacing Cramped Concentric Circles)</p>
+      <figure class="figure-card">
+        <svg id="svg-defense-in-depth" class="lab-svg" viewBox="0 0 720 244" role="img" aria-label="แผนภาพแนวตั้ง 4 ชั้นของ Defense in Depth ตั้งแต่ชั้นนอกสุด Perimeter ลงสู่ Network, Host และ IAM จนถึง Data ที่แกนกลาง เพื่อแสดงว่าหากชั้นหนึ่งพลาด ชั้นถัดไปยังสกัดกั้นได้">
+          <rect x="16" y="14" width="688" height="46" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5"/>
+          <text x="36" y="42" font-size="15" font-weight="700" fill="var(--amber)">ชั้นที่ 1 · Perimeter</text>
+          <text x="256" y="42" font-size="14" fill="var(--text)">Edge Firewall · WAF · DDoS Filtering</text>
+
+          <rect x="44" y="70" width="632" height="46" rx="8" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5"/>
+          <text x="64" y="98" font-size="15" font-weight="700" fill="var(--blue)">ชั้นที่ 2 · Network</text>
+          <text x="256" y="98" font-size="14" fill="var(--text)">DMZ · VLAN Segmentation · IDS / IPS</text>
+
+          <rect x="72" y="126" width="576" height="46" rx="8" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="1.5"/>
+          <text x="92" y="154" font-size="15" font-weight="700" fill="var(--purple)">ชั้นที่ 3 · Host &amp; IAM</text>
+          <text x="256" y="154" font-size="14" fill="var(--text)">MFA · Least Privilege · EDR · Patching</text>
+
+          <rect x="100" y="182" width="520" height="48" rx="8" fill="var(--green-soft)" stroke="var(--green)" stroke-width="2"/>
+          <text x="120" y="211" font-size="15.5" font-weight="700" fill="var(--green)">แกนกลาง · Data</text>
+          <text x="256" y="211" font-size="14" font-weight="600" fill="var(--text)">Encryption (TLS / AES-256) · Hashing · Backups</text>
+        </svg>
+        <figcaption>การลดความกว้างทีละชั้นแบบพีระมิดกลับหัวสื่อการปกป้องหลายระดับจากภายนอกเข้าสู่ข้อมูลแกนกลางโดยยังคงข้อความภาษาไทยอ่านง่ายทุกบรรทัด (ไม่บิดโค้งเหมือนวงกลมซ้อน)</figcaption>
+      </figure>
+    </section>
+
+    <!-- LAB E: Adaptive Typography Before vs After -->
+    <section id="lab-e-typography">
+      <h2>Lab E — Adaptive Typography Showcase (Uniform Size vs. Semantic Scale)</h2>
+      <p class="meta">Section 7 Demonstration · Same BIA/Recovery Metric Information, Different Visual Hierarchy</p>
+      <div class="compare-grid">
+        <div class="compare-panel flat-card">
+          <span class="badge-tag badge-bad">BEFORE · ขนาดเท่ากันหมด (14px Flat)</span>
+          <p>เป้าหมายระยะเวลากู้คืนระบบ (RTO): 4 ชั่วโมง</p>
+          <p>เพดานความทนทานสูงสุดของธุรกิจ (MTD): 6 ชั่วโมง</p>
+          <p>ช่วงเผื่อตรวจสอบและทำรายการค้าง (WRT): สูงสุด 2 ชั่วโมง</p>
+          <p>หมายเหตุ: RTO ต้องน้อยกว่าหรือเท่ากับ MTD เสมอเพื่อเหลือเวลาก่อนกระทบธุรกิจเกินรับได้</p>
+        </div>
+        <div class="compare-panel adaptive-card">
+          <span class="badge-tag badge-good">AFTER · Adaptive Semantic Hierarchy</span>
+          <p class="primary-label">Recovery Time Objective (RTO) ภายใต้เพดาน MTD 6 ชม.</p>
+          <p class="hero-kpi">RTO 4 ชม. ≤ MTD 6 ชม.</p>
+          <p class="sub-note">เหลือเวลา <strong>WRT 2 ชม.</strong> สำหรับตรวจความถูกต้องและทำรายการค้างก่อนเปิดบริการเต็มรูปแบบ (Synthetic BIA Target)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB F: Advanced Technical Artifacts (5-Part Breakdown) -->
+    <section id="lab-f-artifacts">
+      <h2>Lab F — Advanced Cybersecurity Artifacts (5-Part Evidence Structure)</h2>
+      <p class="meta">Section 8 · Raw Artifact → Important Evidence → Annotation → Interpretation → Limits (All Synthetic RFC 5737 / RFC 2606)</p>
+
+      <h3>F1. Windows Security Event 4625 &amp; Suricata EVE JSON (IDS vs. IPS)</h3>
+      <div class="artifact-shell" role="region" tabindex="0" aria-label="Synthetic Windows Event 4625 field excerpt">
+        <div class="artifact-bar"><span>Windows Security Log · Event ID 4625 (Field Excerpt)</span><span class="artifact-badge">SYNTHETIC FIXTURE</span></div>
+        <pre class="artifact-pre"><span class="tok-k">TimeCreated:</span> 2026-09-14T08:45:10Z  <span class="tok-k">EventID:</span> <span class="tok-deny">4625 (Failed Logon)</span>  <span class="tok-k">LogonType:</span> <span class="tok-warn">3 (Network)</span>
+<span class="tok-k">TargetUserName:</span> svc_backup  <span class="tok-k">IpAddress:</span> 198.51.100.77  <span class="tok-k">SubStatus:</span> <span class="tok-deny">0xC000006A (Bad Password)</span></pre>
+      </div>
+      <div class="artifact-shell" role="region" tabindex="0" aria-label="Synthetic Suricata EVE JSON alert">
+        <div class="artifact-bar"><span>Suricata EVE JSON · IPS Inline Prevention vs. IDS Detection</span><span class="artifact-badge">SYNTHETIC FIXTURE</span></div>
+        <pre class="artifact-pre">{
+  "timestamp": "2026-09-14T08:45:12Z", "event_type": "alert",
+  "src_ip": "198.51.100.77", "dest_ip": "192.0.2.10", "dest_port": 443, "proto": "TCP",
+  "alert": { "signature_id": 2026001, "signature": "ET POLICY Auth Burst", "action": <span class="tok-deny">"blocked"</span> }
+}</pre>
+      </div>
+      <p><strong>การตีความและข้อจำกัด:</strong> <code>EventID 4625</code> คู่กับ <code>LogonType 3</code> และ <code>0xC000006A</code> ยืนยันว่ามีการลองล็อกอินผ่านเครือข่ายด้วยรหัสผ่านผิดเข้าบัญชี <code>svc_backup</code> ส่วนฟิลด์ <code>"action":"blocked"</code> ใน Suricata EVE JSON แสดงว่าเป็น <strong>IPS (Preventive)</strong> ที่บล็อกทราฟฟิกได้จริง (หากเป็น <code>"allowed"</code> จะเป็นเพียง IDS แจ้งเตือน) — <em>ข้อจำกัด:</em> ไม่สามารถสรุปได้เพียงสองรายการว่า IP <code>198.51.100.77</code> เป็นผู้โจมตีตัวจริงหรือเครื่องที่ถูกยึด</p>
+
+      <h3>F2. SIEM Event Correlation (OCSF Normalized Alert Linking 3 Independent Events)</h3>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="SIEM Event Correlation from Domain 5.2.2">
+        <table>
+          <thead><tr><th>Source Event</th><th>Individual Severity</th><th>Normalized Key (OCSF)</th><th>Correlated SIEM Conclusion &amp; Limit</th></tr></thead>
+          <tbody>
+            <tr><td>1. Edge Firewall Port Scan</td><td><span class="pill-ok">Low</span></td><td><code>src_endpoint.ip = 203.0.113.55</code></td><td rowspan="3"><strong>High-Severity Alert (Rule: Scan → Brute Force → Success)</strong><br>เหตุการณ์เดี่ยวดูไม่รุนแรง แต่เมื่อเชื่อมด้วย <code>src_ip</code> และหน้าต่างเวลา 5 นาทีจึงเห็นสัญญาณการเจาะบัญชี — <em>Limit:</em> ยังต้องให้ SOC ยืนยันว่าเป็นแอดมินจริงหรือผู้โจมตี</td></tr>
+            <tr><td>2. DC 50 Failed Logons / 1 min</td><td><span class="pill-warn">Medium</span></td><td><code>actor.user = fin_ops</code></td></tr>
+            <tr><td>3. Successful Logon (Event 4624)</td><td><span class="pill-ok">Info</span></td><td><code>status = Success</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>F3. DNS Answer (RFC 1035), Routing Longest-Prefix-Match &amp; X.509 Certificate (RFC 5280)</h3>
+      <div class="artifact-shell" role="region" tabindex="0" aria-label="Synthetic DNS dig output and PowerShell SHA-256 verification">
+        <div class="artifact-bar"><span>DNS RFC 1035 (dig) · PowerShell SHA-256 · X.509 Public-Only Invariant</span><span class="artifact-badge">SYNTHETIC FIXTURE</span></div>
+        <pre class="artifact-pre"><span class="tok-muted"># 1) DNS Response (RFC 1035) — status NOERROR + TTL 300s</span>
+;; status: <span class="tok-ok">NOERROR</span>  ;; ANSWER SECTION:
+files.example.test.   <span class="tok-warn">300</span>   IN   A   <span class="tok-v">192.0.2.10</span>
+
+<span class="tok-muted"># 2) PowerShell File Integrity Digest (FIPS 180-4 · 64 hex chars abbreviated with …)</span>
+<span class="tok-k">PS C:\Lab&gt;</span> <span class="tok-v">Get-FileHash -Algorithm SHA256 .\evidence.zip</span>
+Algorithm : SHA256
+Hash      : 9F86D081884C7D659A2FEAA0C55AD015… (256-bit / 64 hex chars)
+
+<span class="tok-muted"># 3) X.509 Digital Certificate Summary (RFC 5280 — NEVER contains Private Key)</span>
+<span class="tok-k">Subject / SAN:</span> DNS:files.example.test   <span class="tok-k">Issuer:</span> Example Internal CA
+<span class="tok-k">Validity:</span> 2026-01-01 to 2027-01-01     <span class="tok-k">Subject Public Key:</span> ECDSA P-256 (<span class="tok-ok">Public Only</span>)</pre>
+      </div>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Routing Table Longest-Prefix-Match vs Firewall First-Match">
+        <table>
+          <thead><tr><th>Destination Prefix</th><th>Next Hop</th><th>Interface</th><th>Selection Rule (Critical Contrast vs. Firewall)</th></tr></thead>
+          <tbody>
+            <tr><td><code>192.0.2.10/32</code></td><td><code>directly connected</code></td><td><code>eth1 (DMZ)</code></td><td><strong>ชนะสำหรับ 192.0.2.10</strong> — Routing ใช้ <strong>Longest Prefix Match (/32 ยาวสุด)</strong> ไม่ใช่ Top-Down แบบ Firewall!</td></tr>
+            <tr><td><code>192.0.2.0/24</code></td><td><code>198.51.100.1</code></td><td><code>eth0</code></td><td>ตรงกับซับเน็ต DMZ แต่เฉพาะเจาะจงน้อยกว่า <code>/32</code></td></tr>
+            <tr><td><code>0.0.0.0/0</code></td><td><code>203.0.113.1</code></td><td><code>wan0</code></td><td>Default Route — ใช้เมื่อไม่มี Prefix ใดเจาะจงกว่า</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('toggleTheme').addEventListener('click', () => {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    });
+  </script>
+</body>
+</html>

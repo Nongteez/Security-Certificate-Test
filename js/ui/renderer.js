@@ -15,6 +15,7 @@ import { renderStudyAnswersScreen } from './screen-study-answers.js';
 import { renderResultsScreen, renderReviewWrongScreen } from './screen-results.js';
 import { renderVocabularyScreen } from './screen-vocabulary.js';
 import { renderReadingScreen } from './screen-reading.js';
+import { renderReadingEditScreen } from './screen-reading-edit.js';
 import { hasPublishedLearning } from '../core/learning-loader.js';
 let learningRoutes;
 let renderGeneration = 0;
@@ -30,6 +31,9 @@ export async function renderApp(versionError = '') {
     console.error('Root element #app not found');
     return;
   }
+
+  const editStyles = document.getElementById('reading-edit-styles');
+  if (editStyles) editStyles.disabled = state.screen !== 'reading-notes-edit';
 
   switch (state.screen) {
     case 'home':
@@ -59,6 +63,11 @@ export async function renderApp(versionError = '') {
         }
         if (id === 'isc2-cc-vocabulary') {
           state.screen = 'vocabulary';
+          return renderApp();
+        }
+        if (id === 'isc2-cc-reading-notes-edit') {
+          state.screen = 'reading-notes-edit';
+          history.pushState(null, '', '#reading-notes-edit');
           return renderApp();
         }
         if (id === 'isc2-cc-reading-notes') {
@@ -101,6 +110,13 @@ export async function renderApp(versionError = '') {
           renderApp();
         }
       );
+      break;
+
+    case 'reading-notes-edit':
+      renderReadingEditScreen(container, () => {
+        state.screen = 'exam-versions';
+        renderApp();
+      });
       break;
 
     case 'reading-notes':

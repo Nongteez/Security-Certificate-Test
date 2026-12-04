@@ -51,6 +51,14 @@ const versions = [
     title: 'ISC2 CC 2026 — Reading Notes',
     description: 'Read cybersecurity study notes with clear explanations, examples, and essential exam concepts.',
     status: 'available'
+  },
+  {
+    id: 'isc2-cc-reading-notes-edit',
+    certificationId: 'isc2-cc',
+    type: 'reading',
+    title: 'ISC2 CC 2026 — Reading Note (Edit)',
+    description: 'Preview the Reading Notes UX/UI redesign using the existing study content.',
+    status: 'available'
   }
 ];
 

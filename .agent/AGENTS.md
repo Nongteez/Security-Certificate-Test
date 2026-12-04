@@ -54,3 +54,7 @@ Before saying a task is done:
 2. Confirm exit status and key output.
 3. Update `<project-root>/docs/plans/task.md`.
 4. Report evidence, then claim completion.
+
+## Reading Note (Edit) Scoped Entry Pointer
+
+Only when assigned to **Reading Note (Edit)** content authoring or review (`content/isc2-cc-2026/reading-edit/`): follow the scoped 9-step entry workflow in root `AGENTS.md`, starting with `docs/plans/isc2-cc-2026/reading-edit/MASTER-AUTHORING-GUIDE.md`. The canonical educational skills (`educational-visual-explainer` and `educational-content-reviewer`) reside in `.agents/skills/` and take precedence for Reading Note (Edit) tasks. Do not apply these rules to unrelated tasks.
