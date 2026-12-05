@@ -1,0 +1,95 @@
+
+  if (objectiveId === '1.5' && !baseline && !selected) {
+    const origin = 'http://localhost:' + PORT;
+    const url = topic => origin + '/?ethics-proof=1#/reading-edit/domain-1#topic-1-5-' + topic;
+    const proofs = [];
+    async function press(key, windowsVirtualKeyCode) {
+      await send('Input.dispatchKeyEvent', { type:'rawKeyDown', key, code:key, windowsVirtualKeyCode });
+      if (key === 'Enter') await send('Input.dispatchKeyEvent', { type:'char', key, text:'\r', unmodifiedText:'\r' });
+      await send('Input.dispatchKeyEvent', { type:'keyUp', key, code:key, windowsVirtualKeyCode });
+    }
+    async function go(topic) {
+      await send('Page.navigate', { url: url(topic) });
+      await waitFor("document.querySelector('#topic-1-5-" + topic + "')");
+      await evalJs('document.fonts.ready');
+    }
+    async function capture(selector, filename) {
+      if (!screenshotDir) return;
+      const clip = await evalJs(`(() => {
+        const element = document.querySelector(${JSON.stringify(selector)});
+        element.scrollIntoView({block:'center',behavior:'instant'});
+        const box = element.getBoundingClientRect();
+        return { x: box.x, y: box.y + scrollY, width: box.width, height: box.height, scale: 1 };
+      })()`);
+      const {data} = await send('Page.captureScreenshot', {format:'png',captureBeyondViewport:true,clip});
+      fs.writeFileSync(path.join(screenshotDir,filename+'.png'),Buffer.from(data,'base64'));
+    }
+    await send('Page.bringToFront');
+    await send('Emulation.setDeviceMetricsOverride', {width:1440,height:900,deviceScaleFactor:1,mobile:false});
+    await go('distinctions-scenarios');
+    const inventory = await evalJs(`({
+      review: document.querySelectorAll('[data-teaching-focus="final-knowledge-review"] details').length,
+      comparisons: document.querySelectorAll('[data-teaching-focus="concept-comparison-library"] > div').length,
+      keywords: [...document.querySelectorAll('[data-teaching-focus="ethics-keyword-cheat-sheet"] tbody')].map(body=>body.rows.length),
+      canonGuide: document.querySelector('[data-teaching-focus="canon-guide"] tbody').rows.length,
+      canons: [...document.querySelectorAll('[data-teaching-focus^="ethics-canon-"] blockquote p')].map(node=>node.textContent),
+      preamble: [...document.querySelectorAll('[data-teaching-focus="ethics-preamble"] p')].map(node=>node.textContent),
+      scan:document.querySelector('[data-teaching-focus="scan-verification"] pre code').textContent.trimEnd(),
+      scanTab:document.querySelector('[data-teaching-focus="scan-verification"] .re-raw-log').tabIndex
+    })`);
+    check(inventory.review===8 && inventory.comparisons===12 && inventory.keywords.join(',')==='8,6,4,3,2' && inventory.canonGuide===8,JSON.stringify(inventory));
+    const before = fs.readFileSync(path.join(screenshotDir,'../before-domain-1.md'),'utf8');
+    check(inventory.preamble.length===2 && before.includes(inventory.preamble[0].replace('each other, require','each other, requires')) &&
+      inventory.preamble[1]==='Therefore, strict adherence to this Code is a condition of certification.',JSON.stringify(inventory.preamble));
+    check(inventory.canons.length===4 && inventory.canons.every(canon=>canon.endsWith('.') && before.includes(canon.slice(0,-1))),JSON.stringify(inventory.canons));
+    const expectedLog=['Asset: WEB-SRV-01','Finding: LAB-2026-017','Initial severity: Critical','Initial status: Vulnerable','Change: CHG-1042','Remediation: Approved security patch','Patch: Installed','Verification: Rescan completed','Original finding: Not detected'];
+    check(inventory.scan===expectedLog.join('\n') && inventory.scanTab===0,JSON.stringify(inventory.scan));
+    const expectedAnswers=['C · ใช้ช่องทางอนุมัติ','C · เก็บหลักฐานและยกระดับเรื่อง','A · Integrity','B · Authorization','C · Risk Transfer (Sharing)','D · Due Diligence','A · Due Care','B · Risk Acceptance','C · Zero Trust Architecture','D · Deterrent Control'];
+    const drillIds=['ethics-authority-check-answer','ethics-water-check-answer',...Array.from({length:8},(_,i)=>'ethics-review-answer-'+(i+1))];
+    for (const theme of ['light','dark']) {
+      await evalJs(`if(document.documentElement.dataset.theme !== '${theme}') document.querySelector('#reading-theme-toggle').click()`);
+      for (const [index,id] of drillIds.entries()) {
+        const item = 'document.getElementById(' + JSON.stringify(id) + ')';
+        check(await evalJs(`!${item}.open && !${item}.querySelector('p').checkVisibility({contentVisibilityAuto:true})`),id+' initially visible');
+        await evalJs(`${item}.querySelector('summary').focus()`);
+        await press('Enter',13);
+        await waitFor(`${item}.open && document.activeElement.matches(':focus-visible')`);
+        const answer = await evalJs(`${item}.querySelector('p strong').textContent`);
+        check(answer===expectedAnswers[index],id+': '+answer);
+        const group = index<2 ? id.replace(/-answer$/,'') : 'ethics-review-question-'+(index-1);
+        await capture('[data-teaching-focus="'+group+'"]',id+'-'+theme+'-revealed');
+        await press('Enter',13);
+        await waitFor(`!${item}.open && !${item}.querySelector('p').checkVisibility({contentVisibilityAuto:true})`);
+        proofs.push({id,theme,answer,hidden:true,revealed:true,reset:true,focusVisible:true});
+      }
+    }
+    await send('Page.reload');
+    await waitFor("document.querySelector('#ethics-review-answer-8')");
+    check(await evalJs("location.hash.endsWith('#topic-1-5-distinctions-scenarios') && [...document.querySelectorAll('#obj-1-5 details')].every(node=>!node.open)"),'Topic reload or disclosure reset failed');
+    const mobile=[];
+    for (const theme of ['light','dark']) {
+      await send('Emulation.setDeviceMetricsOverride', {width:390,height:844,deviceScaleFactor:1,mobile:false});
+      await go('code-of-conduct');
+      await evalJs(`if(document.documentElement.dataset.theme !== '${theme}') document.querySelector('#reading-theme-toggle').click()`);
+      await evalJs("document.querySelector('#btn-toggle-sidebar').click()");
+      await waitFor("document.querySelector('#reading-layout').classList.contains('mobile-sidebar-open') && document.activeElement.id==='btn-sidebar-close-mobile'");
+      await press('Escape',27);
+      await waitFor("!document.querySelector('#reading-layout').classList.contains('mobile-sidebar-open') && document.activeElement.id==='btn-toggle-sidebar'");
+      const result=await evalJs(`({
+        width:innerWidth, overflow:document.documentElement.scrollWidth>innerWidth,
+        font: getComputedStyle(document.querySelector('#obj-1-5 p')).fontFamily,
+        desktopVisible: [...document.querySelectorAll('#obj-1-5 svg[id]')].filter(svg=>svg.getBoundingClientRect().width>0).length,
+        alternatives: [...document.querySelectorAll('[data-ethics-mobile]')].map(node=>({
+          id:node.dataset.ethicsMobile, visible:node.getBoundingClientRect().width>0,
+          font:parseFloat(getComputedStyle(node.querySelector('li')).fontSize), text:node.textContent.length
+        }))
+      })`);
+      check(!result.overflow && result.font.includes('Inter') && result.desktopVisible===0 && result.alternatives.length===6 &&
+        result.alternatives.every(alt=>alt.visible && alt.font>=14 && alt.text>40),JSON.stringify(result));
+      await capture('[data-teaching-focus="authority-boundary"]','authority-boundary-'+theme+'-390');
+      await capture('[data-teaching-focus="four-canons-overview"]','four-canons-'+theme+'-390');
+      mobile.push({theme,...result,drawerOpenClose:true});
+    }
+    if (screenshotDir) fs.writeFileSync(path.join(screenshotDir,'ethics-interaction.json'),JSON.stringify({inventory,proofs,mobile,reload:true},null,2));
+    console.log('PASS Objective 1.5 12 comparisons / 23 terms / 8 Canon mappings / exact authority text and scan / 20 disclosure checks / mobile drawer and reload');
+  }

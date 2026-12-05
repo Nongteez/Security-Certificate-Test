@@ -5,6 +5,8 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { loadAuthoringCases } from './fixtures/reading-authoring-lab.mjs';
+import { verifyReadingReview } from './fixtures/reading-review-browser.mjs';
+import { auditDomain1 } from './fixtures/domain-1-final-audit.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -39,9 +41,10 @@ const server = http.createServer((req, res) => {
     return;
   }
   const ext = path.extname(filePath).toLowerCase();
+  const cacheableAuditAsset = process.argv.includes('--audit-mode=cls') && ext !== '.html';
   res.writeHead(200, {
     'Content-Type': mimeTypes[ext] || 'application/octet-stream',
-    'Cache-Control': 'no-store'
+    'Cache-Control': cacheableAuditAsset ? 'public, max-age=300' : 'no-store'
   });
   fs.createReadStream(filePath).pipe(res);
 });
@@ -186,8 +189,16 @@ async function verifyObjectiveNavigation() {
   await waitFor("document.querySelector('.reading-edit-article h2')");
   const objectives = await evalJs(`(async () => {
     const { READING_DOMAINS } = await import('/js/ui/screen-reading-edit.js');
-    return READING_DOMAINS.filter(domain => domain.published).flatMap(domain => domain.objectives
-      .filter(objective => objective.topics?.length).map(objective => ({ ...objective, domainId: domain.id })));
+    return READING_DOMAINS.filter(domain => domain.published).flatMap(domain => [
+      ...domain.objectives.filter(objective => objective.topics?.length)
+        .map(objective => ({ ...objective, domainId: domain.id, isReview: false })),
+      ...(domain.review ? [{
+        ...domain.review,
+        anchorId: domain.review.anchorId || domain.review.id,
+        domainId: domain.id,
+        isReview: true
+      }] : [])
+    ]);
   })()`);
   const first = objectives[0];
   const last = objectives.at(-1);
@@ -201,7 +212,8 @@ async function verifyObjectiveNavigation() {
       const boundary = sections[sections.indexOf(section) + 1];
       const column = section.closest('.reading-edit-content').getBoundingClientRect();
       const bounds = footer?.getBoundingClientRect();
-      if (!footer?.matches('nav[aria-label="Objective ${current.id} navigation"]')) return null;
+      const expectedNavLabel = ${JSON.stringify(current.isReview ? `${current.title} navigation` : `Objective ${current.id} navigation`)};
+      if (!footer || footer.tagName !== 'NAV' || footer.getAttribute('aria-label') !== expectedNavLabel) return null;
       const misplaced = ${JSON.stringify(current.topics.map(topic => topic.id))}.filter(id => {
         const topic = document.getElementById(id);
         return !topic || !(section.compareDocumentPosition(topic) & Node.DOCUMENT_POSITION_FOLLOWING)
@@ -294,9 +306,12 @@ async function verifyObjectiveNavigation() {
     await verifyFooter(objective, objectives[i - 1], objectives[i + 1]);
     check(await evalJs(`(() => {
       const body = document.querySelector('.reading-edit-content');
+      const allowedTopics = ${JSON.stringify(objective.topics.map(topic => topic.id))};
+      const isReview = ${JSON.stringify(Boolean(objective.isReview))};
+      const reviewAliasRe = new RegExp('^topic-' + ${JSON.stringify(objective.domainId)} + '(?:-\\\\d+)?-review(?:-[a-z0-9-]+)?$', 'i');
       return body.querySelectorAll('.reading-objective-section').length === 1
-        && ${JSON.stringify(objective.topics.map(topic => topic.id))}.every(id => body.querySelector('#' + id))
-        && [...body.querySelectorAll('[id^="topic-"]')].every(el => ${JSON.stringify(objective.topics.map(topic => topic.id))}.includes(el.id));
+        && allowedTopics.every(id => body.querySelector('#' + id))
+        && [...body.querySelectorAll('[id^="topic-"]')].every(el => allowedTopics.includes(el.id) || (isReview && reviewAliasRe.test(el.id)));
     })()`), 'Objective isolation failed for ' + objective.id);
     if (objectives[i + 1]) await traverse(objective, objectives[i + 1], 'next');
   }
@@ -383,7 +398,7 @@ async function verifyObjectiveNavigation() {
   await evalJs(`document.querySelector('.reading-nav-topic-link[data-scroll-to="${topic.id}"]').click()`);
   await waitFor(`location.hash.endsWith('#${topic.id}')
     && document.querySelector('.reading-nav-topic-link[aria-current="location"]')?.dataset.scrollTo === '${topic.id}'`);
-  const other = objectives.at(-1);
+  const other = objectives.filter(item => !item.isReview).at(-1);
   const otherTopic = other.topics.at(-1);
   await evalJs(`document.querySelector('.reading-nav-topic-link[data-scroll-to="${otherTopic.id}"]').click()`);
   await waitFor(`document.querySelector('.reading-edit-content #${otherTopic.id}')
@@ -391,14 +406,30 @@ async function verifyObjectiveNavigation() {
     && location.hash.endsWith('#${otherTopic.id}')`);
   const reviews = await evalJs(`(async () => {
     const { READING_DOMAINS } = await import('/js/ui/screen-reading-edit.js');
-    return READING_DOMAINS.filter(domain => domain.review).map(domain => ({ domainId: domain.id, anchorId: domain.review.anchorId || domain.review.id }));
+    return READING_DOMAINS.filter(domain => domain.review).map(domain => ({
+      domainId: domain.id,
+      anchorId: domain.review.anchorId || domain.review.id,
+      firstTopicId: domain.review.topics?.[0]?.id || null
+    }));
   })()`);
   for (const review of reviews) {
     await evalJs(`document.querySelector('.reading-nav-review-link[data-scroll-to="${review.anchorId}"]').click()`);
-    await waitFor(`location.hash.endsWith('#${review.anchorId}') && document.querySelector('.reading-edit-content #${review.anchorId}')
-      && document.querySelectorAll('.reading-edit-content .reading-objective-section').length === 1
-      && !document.querySelector('.reading-objective-nav')`);
+    await waitFor(`(() => {
+      const activeLinks = [...document.querySelectorAll('.reading-nav-topic-link.active, .reading-nav-objective-link.active')];
+      return location.hash.endsWith('#${review.anchorId}')
+        && Boolean(document.querySelector('.reading-edit-content #${review.anchorId}'))
+        && document.querySelectorAll('.reading-edit-content .reading-objective-section').length === 1
+        && Boolean(document.querySelector('.reading-objective-nav[data-objective-footer="${review.anchorId}"]'))
+        && activeLinks.length === 1
+        && activeLinks[0].dataset.scrollTo === '${review.anchorId}'
+        && activeLinks[0].getAttribute('aria-current') === 'location';
+    })()`);
   }
+  await send('Page.navigate', { url: `http://localhost:${PORT}/#/reading-edit/domain-2#topic-2-review-scenarios` });
+  await waitFor(`Boolean(document.querySelector('.reading-edit-content #domain-2-review'))
+    && Boolean(document.querySelector('.reading-edit-content #topic-2-review-scenarios'))
+    && document.querySelectorAll('.reading-nav-topic-link.active, .reading-nav-objective-link.active').length === 1
+    && document.querySelector('.reading-nav-review-link.active')?.dataset.scrollTo === 'domain-2-review'`);
   await navigate(objectives[1]);
   await evalJs("window.scrollTo({ top: 0, behavior: 'instant' })");
   await waitFor(`history.state?.readingNotesEdit?.anchorId === '${objectives[1].anchorId}' && window.scrollY === 0`);
@@ -571,9 +602,13 @@ async function runAuthoringLab() {
 }
 async function verifyObjectiveTeaching() {
   const selected = process.argv.find(arg => arg.startsWith('--topic='))?.split('=')[1];
-  const topics = await import('../content/isc2-cc-2026/reading/domain-1.js');
+  const { domain1Objectives } = await import('../content/isc2-cc-2026/reading/domain-1.js');
+  const objectiveId = process.argv.find(arg => arg.startsWith('--teaching-objective='))?.split('=')[1] || '1.1';
+  const objective = domain1Objectives.find(item => item.id === objectiveId);
+  check(objective?.topics.some(topic => !selected || topic.id === selected), 'Unknown objective or topic');
+  const baseline = process.argv.includes('--teaching-baseline');
   const checks = [];
-  for (const topic of topics.domain1Objectives[0].topics.filter(topic => !selected || topic.id === selected)) {
+  for (const topic of objective.topics.filter(topic => !selected || topic.id === selected)) {
     for (const theme of ['light', 'dark']) {
       for (const [width, collapsed] of [[1440, false], [1440, true], [1024, false], [512, true]]) {
         await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -589,11 +624,12 @@ async function verifyObjectiveTeaching() {
         await evalJs(`document.getElementById('${topic.id}').scrollIntoView({behavior:'instant'})`);
         const result = await evalJs(`(() => {
           const start = document.getElementById('${topic.id}');
-          const ids = ${JSON.stringify(topics.domain1Objectives[0].topics.map(topic => topic.id))};
+          const ids = ${JSON.stringify(objective.topics.map(topic => topic.id))};
           const next = document.getElementById(ids[ids.indexOf(start.id) + 1]) || document.querySelector('.reading-objective-nav');
           const range = document.createRange(); range.setStartBefore(start); range.setEndBefore(next);
           const content = range.cloneContents();
-          const svgs = [...content.querySelectorAll('svg[id]')].map(svg => document.getElementById(svg.id));
+          const svgs = [...content.querySelectorAll('svg[id]')].map(svg => document.getElementById(svg.id))
+            .filter(svg => svg.getBoundingClientRect().width > 0);
           return { overflow: document.documentElement.scrollWidth > innerWidth, topic: start.id, width: innerWidth,
             text: content.textContent.length, top: start.getBoundingClientRect().top + scrollY,
             bottom: next.getBoundingClientRect().top + scrollY,
@@ -601,7 +637,7 @@ async function verifyObjectiveTeaching() {
               clipped: [...svg.querySelectorAll('text')].some(text => { const box = text.getBBox(); return box.x < 0 || box.x + box.width > svg.viewBox.baseVal.width || box.y < 0 || box.y + box.height > svg.viewBox.baseVal.height; }) })) };
         })()`);
         check(!result.overflow && result.text > 100, JSON.stringify(result));
-        for (const svg of result.svg) check(svg.minFont >= 12 && !svg.clipped, JSON.stringify(svg));
+        if (!baseline) for (const svg of result.svg) check(svg.minFont >= 12 && !svg.clipped, JSON.stringify(svg));
         checks.push(result);
         if (screenshotDir) {
           const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true,
@@ -609,12 +645,12 @@ async function verifyObjectiveTeaching() {
           fs.writeFileSync(path.join(screenshotDir, `${topic.id}-${theme}-${width}${collapsed && width === 1440 ? '-closed' : ''}.png`), Buffer.from(data, 'base64'));
           if (width === 1440 && !collapsed) {
             const clips = await evalJs(`(() => {
-              const ids = ${JSON.stringify(topics.domain1Objectives[0].topics.map(topic => topic.id))};
+              const ids = ${JSON.stringify(objective.topics.map(topic => topic.id))};
               const start = document.getElementById('${topic.id}');
               const next = document.getElementById(ids[ids.indexOf(start.id) + 1]) || document.querySelector('.reading-objective-nav');
-              return [...document.querySelectorAll('.reading-edit-content svg[id], .reading-edit-content .re-raw-log')]
+              return [...document.querySelectorAll('.reading-edit-content svg[id], .reading-edit-content .re-raw-log, .reading-edit-content [data-teaching-focus]')]
                 .filter(element => (start.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING) && (element.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING))
-                .map((element, i) => { const box = element.getBoundingClientRect(); return { name: element.id || 'artifact-' + i, x: box.x, y: box.y + scrollY, width: box.width, height: box.height, scale: 1 }; });
+                .map((element, i) => { const box = element.getBoundingClientRect(); return { name: element.id || element.dataset.teachingFocus || 'artifact-' + i, x: box.x, y: box.y + scrollY, width: box.width, height: box.height, scale: 1 }; });
             })()`);
             for (const { name, ...clip } of clips) {
               const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip });
@@ -625,7 +661,60 @@ async function verifyObjectiveTeaching() {
       }
     }
   }
-  const summaryExists = await evalJs("!!document.querySelector('.re-self-check summary')");
+  if (objectiveId === '1.2' && !baseline) {
+    const matrix = await evalJs(`[...document.querySelectorAll('[data-teaching-focus="risk-matrix"] tbody tr')].map(row => [...row.cells].slice(1).map(cell => cell.textContent.trim()))`);
+    const expected = Array.from({ length: 5 }, (_, row) => Array.from({ length: 5 }, (_, column) => {
+      const score = (row + 1) * (column + 1);
+      return score + ' ' + (score < 5 ? 'L' : score < 12 ? 'M' : score < 20 ? 'H' : 'C');
+    }));
+    check(JSON.stringify(matrix) === JSON.stringify(expected), 'Incorrect risk matrix values or bands');
+    const bars = await evalJs(`[...document.querySelectorAll('#d1-ale-safeguard-roi rect')].map(bar => [bar.x.baseVal.value, bar.width.baseVal.value])`);
+    check(bars.length === 3 && bars[0][0] === bars[1][0] && bars[2][0] === bars[1][0] + bars[1][1] &&
+      bars[1][1] * 8 === bars[0][1] && bars[2][1] * 4 === bars[0][1], 'Financial bars have inconsistent origins or proportions');
+    check(await evalJs(`document.querySelectorAll('[data-teaching-focus="ale-pipeline"] :is(.katex,[role=math])').length >= 6
+      && document.querySelector('[data-teaching-focus="sle-example"]').textContent.includes('5,000')`), 'Missing rendered formulas');
+  }
+  if (objectiveId === '1.3' && !baseline) {
+    const controls = [['laws-regulations', 'applicability-explorer', 3]];
+    const enter = async () => {
+      await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+      await send('Input.dispatchKeyEvent', { type: 'char', key: 'Enter', text: '\r', unmodifiedText: '\r' });
+      await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    };
+    await send('Page.bringToFront');
+    for (const [slug, name, count] of controls) {
+      const topicId = 'topic-1-3-' + slug;
+      if (selected && selected !== topicId) continue;
+      await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+      await send('Page.navigate', { url: `http://localhost:${PORT}/?teaching=interaction#/reading-edit/domain-1#${topicId}` });
+      const group = `[data-teaching-focus="${name}"]`;
+      await waitFor(`document.querySelector('${group} details')`);
+      check(await evalJs(`document.querySelectorAll('${group} details').length === ${count} &&
+        [...document.querySelectorAll('${group} details')].every(item => !item.open)`), name + ' feedback must initially be hidden');
+      for (let index = 0; index < count; index++) {
+        const details = `document.querySelectorAll('${group} details')[${index}]`;
+        await evalJs(`${details}.querySelector('summary').focus()`);
+        await enter();
+        await waitFor(`${details}.open && ${details}.querySelector('p').getBoundingClientRect().height > 0 && document.activeElement === ${details}.querySelector('summary')`);
+        if (screenshotDir && index === 0) {
+          const clip = await evalJs(`(() => {
+            const bounds = document.querySelector('${group}').getBoundingClientRect();
+            return { x: bounds.x, y: bounds.y + scrollY, width: bounds.width, height: bounds.height, scale: 1 };
+          })()`);
+          const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip });
+          fs.writeFileSync(path.join(screenshotDir, `${name}-revealed.png`), Buffer.from(data, 'base64'));
+        }
+        await enter();
+        await waitFor(`!${details}.open`);
+      }
+    }
+    await evalJs("document.querySelector('#btn-domain-info').click()");
+    await waitFor("!document.querySelector('.reading-domain-info-popover').hidden");
+    await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+    await waitFor("document.querySelector('.reading-domain-info-popover').hidden && document.activeElement.id === 'btn-domain-info'");
+  }
+  const summaryExists = objectiveId !== '1.3' && await evalJs("!!document.querySelector('.re-self-check summary')");
   if (summaryExists) {
     await send('Page.bringToFront');
     await evalJs(`(() => { const summary = document.querySelector('.re-self-check summary'); summary.scrollIntoView({behavior:'instant',block:'center'}); summary.focus(); return { active: document.activeElement.outerHTML, details: summary.parentElement.outerHTML }; })()`);
@@ -646,6 +735,14 @@ async function verifyObjectiveTeaching() {
 try {
   if (process.argv.includes('--objective-teaching')) await verifyObjectiveTeaching();
   else if (process.argv.includes('--objective-navigation')) await verifyObjectiveNavigation();
+  else if (process.argv.includes('--domain1-final-audit')) {
+    await auditDomain1({ port: PORT, send, evalJs, waitFor, check, screenshotDir });
+    check(consoleErrors.length === 0 && networkFailures.length === 0, JSON.stringify({ consoleErrors, networkFailures }));
+  }
+  else if (process.argv.includes('--domain1-quiz')) {
+    await verifyReadingReview({ port: PORT, send, evalJs, waitFor, check, screenshotDir });
+    check(consoleErrors.length === 0 && networkFailures.length === 0, JSON.stringify({ consoleErrors, networkFailures }));
+  }
   else if (authoringLab) await runAuthoringLab();
   else {
   await send('Page.navigate', {url: `http://localhost:${PORT}/#reading-notes-edit`});

@@ -91,6 +91,15 @@ Review three distinct layers: read-only academic source, rewritten educational p
 
 *Full format standards:* [technical-representation.md](../../../../.agents/skills/educational-visual-explainer/references/technical-representation.md).
 
+### 5.1 Shared Bilingual Educational Quiz Contract (`[data-reading-quiz]`)
+
+For English examination-style interactive knowledge checks rendered by `js/ui/components/reading-review.js`, preserve English as the primary default text and attach optional, reviewed offline Thai supporting translations directly to each question and option ID:
+
+- **Stem translation:** Place `<p lang="th" data-review-stem-th hidden>Plain Thai scenario text <strong>Thai question?</strong></p>` immediately after `<p lang="en" data-review-stem>...</p>`. Keep the scenario as a single plain-text first child node (no inline tags before `<strong>`) and keep the `hidden` attribute so no-JS fallback and pre-mount paint stay shift-free.
+- **Option translations:** Bind `data-review-option-th="..."` directly to every `<li data-review-option="stable-id">English Option</li>` (never match by index alone).
+- **Thai-native quizzes:** Omit `data-review-stem-th` and `data-review-option-th` on quizzes whose `data-review-stem` already uses `lang="th"`; the shared component automatically hides the translation toggle.
+- **Academic translation rules:** Preserve exact numbers, currency units, percentages, time limits, exam qualifiers (`most directly`, `best describes`, `primarily`, `at most`, `always`, `cautiously`), and canonical English acronyms. **Never add unstated Thai taxonomy labels or definitions to bare proper-noun options** (e.g., `ISO/IEC 27001`, `COBIT`, `Whaling`) that could leak the answer key. See [shared-quiz-thai-translation.md](shared-quiz-thai-translation.md) for the full Domain 1–2 terminology reference.
+
 ---
 
 ## 6. Per-Topic Authoring Workflow (14 Steps — Scalable by Complexity)

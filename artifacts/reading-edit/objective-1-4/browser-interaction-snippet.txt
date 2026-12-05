@@ -1,0 +1,94 @@
+
+  if (objectiveId === '1.4' && !baseline && !selected) {
+    const at = topic => 'http://localhost:' + PORT + '/?controls-proof=1#/reading-edit/domain-1#topic-1-4-' + topic;
+    async function capture(selector, file) {
+      if (!screenshotDir) return;
+      const clip = await evalJs(`(() => {
+        const box = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();
+        return { x: box.x, y: box.y + scrollY, width: box.width, height: box.height, scale: 1 };
+      })()`);
+      const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip });
+      fs.writeFileSync(path.join(screenshotDir, file + '.png'), Buffer.from(data, 'base64'));
+    }
+    async function key(key, windowsVirtualKeyCode) {
+      await send('Input.dispatchKeyEvent', {type:'rawKeyDown', key, code:key, windowsVirtualKeyCode});
+      if (key === 'Enter') await send('Input.dispatchKeyEvent', {type:'char', key, text:'\r', unmodifiedText:'\r'});
+      await send('Input.dispatchKeyEvent', {type:'keyUp', key, code:key, windowsVirtualKeyCode});
+    }
+    await send('Page.bringToFront');
+    await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+    await send('Page.navigate', {url: at('control-categories')});
+    await waitFor('document.querySelector("#topic-1-4-control-categories")');
+    await evalJs(`(async()=>{await document.fonts.ready;const img=document.querySelector('[data-teaching-focus="optical-turnstile"] img');img.loading='eager';await img.decode()})()`);
+    const photo = await evalJs(`(() => {
+      const figure = document.querySelector('[data-teaching-focus="optical-turnstile"]');
+      const img = figure.querySelector('img');
+      return { width: img.naturalWidth, height: img.naturalHeight, credits: figure.querySelector('.reading-attribution').textContent,
+        links: [...figure.querySelectorAll('.reading-attribution a')].map(a => a.href) };
+    })()`);
+    check(photo.width === 960 && photo.height === 720 && photo.credits.includes('Fabtron') && photo.links.length === 2, JSON.stringify(photo));
+    for (const theme of ['light', 'dark']) {
+      await evalJs(`if (document.documentElement.dataset.theme !== '${theme}') document.querySelector('#reading-theme-toggle').click()`);
+      await capture('[data-teaching-focus="category-and-function"]', 'category-and-function-' + theme + '-detail');
+    }
+    await send('Page.navigate', {url: at('overlapping-controls')});
+    await waitFor('document.querySelector("#control-question-6")');
+    const detailIds = await evalJs(`[...document.querySelectorAll('#obj-1-4 details.re-self-check')].map(item=>item.id)`);
+    check(detailIds.length === 11 && detailIds.every(Boolean), JSON.stringify(detailIds));
+    const interaction = [];
+    for (const theme of ['light', 'dark']) {
+      await evalJs(`if (document.documentElement.dataset.theme !== '${theme}') document.querySelector('#reading-theme-toggle').click()`);
+      for (const id of detailIds) {
+        const item = 'document.getElementById(' + JSON.stringify(id) + ')';
+        check(await evalJs(`!${item}.open && ${item}.querySelector('p').checkVisibility({contentVisibilityAuto:true}) === false`), id + ' answer starts revealed');
+        await evalJs(`${item}.querySelector('summary').focus()`);
+        await key('Enter', 13);
+        await waitFor(`${item}.open && ${item}.querySelector('p').getBoundingClientRect().height > 0 && document.activeElement === ${item}.querySelector('summary')`);
+        check(await evalJs(`document.activeElement.matches(':focus-visible') && getComputedStyle(document.activeElement).outlineStyle !== 'none'`), id + ' lacks focus display');
+        const selector = id.startsWith('control-question-') ? '[data-teaching-focus="controls-question-' + id.split('-').at(-1) + '"]' : '#' + id;
+        await capture(selector, id + '-' + theme + '-revealed');
+        await key('Enter', 13);
+        await waitFor(`!${item}.open && ${item}.querySelector('p').checkVisibility({contentVisibilityAuto:true}) === false`);
+        interaction.push({ id, theme, hidden: true, opened: true, closed: true, focusVisible: true });
+      }
+    }
+    const logs = await evalJs(`[...document.querySelectorAll('#obj-1-4 .re-raw-log')].map(region => {
+      const node = region.querySelector('pre code');
+      return { text: node.textContent.trimEnd(), font: getComputedStyle(node).fontFamily, label: region.getAttribute('aria-label'),
+        role: region.getAttribute('role'), tabIndex: region.tabIndex };
+    })`);
+    const expectedLogs = [
+      ['timestamp=2026-12-05T10:15:32Z', 'event_type=alert', 'src_ip=192.0.2.25', 'dest_ip=10.0.10.20', 'signature="Possible Port Scan"', 'action=alert'],
+      ['timestamp=2026-12-05T10:25:41Z', 'src_ip=10.20.1.15', 'dst_ip=10.10.5.20', 'dst_port=3306', 'protocol=TCP', 'action=deny', 'rule="Block Guest to DB"']
+    ];
+    check(logs.length === 2 && logs.every((log, index) => log.text === expectedLogs[index].join('\n') &&
+      log.font.includes('Reading Edit JetBrains Mono') && log.label && log.role === 'region' && log.tabIndex === 0), JSON.stringify(logs));
+    await evalJs("document.querySelector('#btn-domain-info').click()");
+    await waitFor("!document.querySelector('.reading-domain-info-popover').hidden");
+    await key('Escape', 27);
+    await waitFor("document.querySelector('.reading-domain-info-popover').hidden && document.activeElement.id === 'btn-domain-info'");
+    await send('Page.reload');
+    await waitFor('document.querySelector("#topic-1-4-overlapping-controls") && document.querySelector("#control-question-6")');
+    check(await evalJs("location.hash.endsWith('#topic-1-4-overlapping-controls') && [...document.querySelectorAll('#obj-1-4 details')].every(item=>!item.open)"), 'Reload must recover topic with closed answers');
+    await send('Emulation.setDeviceMetricsOverride', { width: 512, height: 900, deviceScaleFactor: 1, mobile: false });
+    const tables = [];
+    for (const [name, header] of [['category-function-matrix', 'Detective'], ['firewall-rules', 'Logging']]) {
+      const selector = '[data-teaching-focus="' + name + '"] .reading-table-wrapper';
+      const table = 'document.querySelector(' + JSON.stringify(selector) + ')';
+      await evalJs(table + '.focus()');
+      await key('ArrowRight', 39);
+      await waitFor(table + '.scrollLeft > 0');
+      await evalJs(`${table}.scrollLeft = ${table}.scrollWidth`);
+      const result = await evalJs(`(() => {
+        const wrapper = ${table};
+        const last = wrapper.querySelector('thead th:last-child');
+        return { header: last.textContent, rightEdgeVisible: last.getBoundingClientRect().right <= wrapper.getBoundingClientRect().right + 1,
+          focused: document.activeElement === wrapper, labeled: !!wrapper.getAttribute('aria-label') };
+      })()`);
+      check(result.header === header && result.rightEdgeVisible && result.focused && result.labeled, JSON.stringify(result));
+      await capture(selector, name + '-512-right-edge');
+      tables.push(result);
+    }
+    if (screenshotDir) fs.writeFileSync(path.join(screenshotDir, 'controls-interaction.json'), JSON.stringify({photo,logs,interaction,tables,popover:true,topicReload:true},null,2));
+    console.log('PASS Objective 1.4 image, raw logs, Domain Info, topic reload, keyboard tables and 22 disclosure checks');
+  }

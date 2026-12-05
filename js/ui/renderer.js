@@ -19,6 +19,23 @@ import { renderReadingEditScreen } from './screen-reading-edit.js';
 import { hasPublishedLearning } from '../core/learning-loader.js';
 let learningRoutes;
 let renderGeneration = 0;
+const readingEditStyles = ['reading-edit-styles', 'reading-review-styles'];
+
+function activateReaderStyles() {
+  return Promise.all(readingEditStyles.map(id => {
+    const link = document.getElementById(id);
+    if (!link) return;
+    if (link.sheet || !link.disabled) {
+      link.disabled = false;
+      if (link.sheet) return;
+    }
+    return new Promise(resolve => {
+      link.addEventListener('load', resolve, { once: true });
+      link.addEventListener('error', resolve, { once: true });
+      link.disabled = false;
+    });
+  }));
+}
 
 /**
  * Main render function. Reads state.screen and mounts the active view into #app.
@@ -32,8 +49,15 @@ export async function renderApp(versionError = '') {
     return;
   }
 
-  const editStyles = document.getElementById('reading-edit-styles');
-  if (editStyles) editStyles.disabled = state.screen !== 'reading-notes-edit';
+  if (state.screen === 'reading-notes-edit') {
+    await activateReaderStyles();
+    if (generation !== renderGeneration || state.screen !== 'reading-notes-edit') return;
+  } else {
+    for (const id of readingEditStyles) {
+      const link = document.getElementById(id);
+      if (link) link.disabled = true;
+    }
+  }
 
   switch (state.screen) {
     case 'home':

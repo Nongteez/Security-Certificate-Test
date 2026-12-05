@@ -1,0 +1,364 @@
+{
+  "domainBenchmarks": {
+    "domain-1-working-tree": {
+      "bytes": 308271,
+      "lines": 2181,
+      "svgCount": 48,
+      "result": {
+        "completed": true,
+        "elapsedMs": 25.003,
+        "htmlLength": 207159
+      }
+    },
+    "domain-2-working-tree": {
+      "bytes": 310933,
+      "lines": 1849,
+      "svgCount": 20,
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 600
+      }
+    },
+    "domain-3-working-tree": {
+      "bytes": 136177,
+      "lines": 1050,
+      "svgCount": 10,
+      "result": {
+        "completed": true,
+        "elapsedMs": 17.826,
+        "htmlLength": 117195
+      }
+    },
+    "domain-4-working-tree": {
+      "bytes": 190363,
+      "lines": 1488,
+      "svgCount": 6,
+      "result": {
+        "completed": true,
+        "elapsedMs": 21.261,
+        "htmlLength": 174833
+      }
+    },
+    "domain-5-working-tree": {
+      "bytes": 267788,
+      "lines": 1662,
+      "svgCount": 6,
+      "result": {
+        "completed": true,
+        "elapsedMs": 22.556,
+        "htmlLength": 213920
+      }
+    },
+    "domain-2-HEAD": {
+      "bytes": 223237,
+      "lines": 1287,
+      "svgCount": 7,
+      "result": {
+        "completed": true,
+        "elapsedMs": 18.636,
+        "htmlLength": 138789
+      }
+    }
+  },
+  "binarySearch": {
+    "steps": [
+      {
+        "range1Based": "1..1849",
+        "testedLeft1Based": "1..925",
+        "leftHung": false
+      },
+      {
+        "range1Based": "926..1849",
+        "testedLeft1Based": "926..1387",
+        "leftHung": true
+      },
+      {
+        "range1Based": "926..1387",
+        "testedLeft1Based": "926..1156",
+        "leftHung": true
+      },
+      {
+        "range1Based": "926..1156",
+        "testedLeft1Based": "926..1041",
+        "leftHung": true
+      },
+      {
+        "range1Based": "926..1041",
+        "testedLeft1Based": "926..983",
+        "leftHung": false
+      },
+      {
+        "range1Based": "984..1041",
+        "testedLeft1Based": "984..1012",
+        "leftHung": false
+      },
+      {
+        "range1Based": "1013..1041",
+        "testedLeft1Based": "1013..1027",
+        "leftHung": true
+      },
+      {
+        "range1Based": "1013..1027",
+        "testedLeft1Based": "1013..1020",
+        "leftHung": true
+      },
+      {
+        "range1Based": "1013..1020",
+        "testedLeft1Based": "1013..1016",
+        "leftHung": true
+      },
+      {
+        "range1Based": "1013..1016",
+        "testedLeft1Based": "1013..1014",
+        "leftHung": false
+      },
+      {
+        "range1Based": "1015..1016",
+        "testedLeft1Based": "1015..1015",
+        "leftHung": true
+      }
+    ],
+    "isolatedLine1Based": 1015,
+    "isolatedLine": "##### กรณีศึกษา: กู้คืนหลัง Ransomware เมื่อสื่อสำรองวันอังคารเสีย (CRC Read Error)",
+    "isolatedLineTest": {
+      "completed": false,
+      "timedOut": true,
+      "timeoutMs": 400
+    }
+  },
+  "objectiveResults": [
+    {
+      "section": "obj-2-1",
+      "bytes": 72317,
+      "svgCount": 5,
+      "result": {
+        "completed": true,
+        "elapsedMs": 9.472,
+        "htmlLength": 46990
+      }
+    },
+    {
+      "section": "obj-2-2",
+      "bytes": 145109,
+      "svgCount": 15,
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 500
+      }
+    },
+    {
+      "section": "obj-2-3",
+      "bytes": 31312,
+      "svgCount": 0,
+      "result": {
+        "completed": true,
+        "elapsedMs": 8.1,
+        "htmlLength": 18171
+      }
+    },
+    {
+      "section": "obj-2-4",
+      "bytes": 29638,
+      "svgCount": 0,
+      "result": {
+        "completed": true,
+        "elapsedMs": 6.681,
+        "htmlLength": 17877
+      }
+    },
+    {
+      "section": "domain-2-review",
+      "bytes": 31555,
+      "svgCount": 0,
+      "result": {
+        "completed": true,
+        "elapsedMs": 7.463,
+        "htmlLength": 21933
+      }
+    }
+  ],
+  "ablationWithout1015": {
+    "completed": true,
+    "elapsedMs": 21.046,
+    "htmlLength": 209873
+  },
+  "ablationWithH4": {
+    "completed": true,
+    "elapsedMs": 20.181,
+    "htmlLength": 209960
+  },
+  "trapResults": [
+    {
+      "label": "H5 heading (##### Title)",
+      "input": "##### Title",
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 350
+      }
+    },
+    {
+      "label": "H6 heading (###### Title)",
+      "input": "###### Title",
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 350
+      }
+    },
+    {
+      "label": "Hash without space (#hashtag)",
+      "input": "#hashtag",
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 350
+      }
+    },
+    {
+      "label": "Double hash without space (##note)",
+      "input": "##note",
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 350
+      }
+    },
+    {
+      "label": "Hash alone (#)",
+      "input": "#",
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 350
+      }
+    },
+    {
+      "label": "Leading pipe without trailing pipe (| col1 | col2)",
+      "input": "| col1 | col2",
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 350
+      }
+    },
+    {
+      "label": "Single pipe line (|)",
+      "input": "|",
+      "result": {
+        "completed": true,
+        "elapsedMs": 1.847,
+        "htmlLength": 0
+      }
+    },
+    {
+      "label": "Unknown directive (:::note)",
+      "input": ":::note\nhello\n:::",
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 350
+      }
+    },
+    {
+      "label": "Closing directive alone (:::)",
+      "input": ":::",
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 350
+      }
+    },
+    {
+      "label": "Three-dash HR with trailing text (--- text)",
+      "input": "--- text",
+      "result": {
+        "completed": true,
+        "elapsedMs": 2.177,
+        "htmlLength": 15
+      }
+    },
+    {
+      "label": "Valid H4 heading (#### Title) [control]",
+      "input": "#### Title",
+      "result": {
+        "completed": true,
+        "elapsedMs": 2.16,
+        "htmlLength": 14
+      }
+    },
+    {
+      "label": "Inline event handler on HTML (<svg onload=\"x\">)",
+      "input": "<svg onload=\"x\"></svg>",
+      "result": {
+        "completed": true,
+        "elapsedMs": 1.605,
+        "htmlLength": 51
+      }
+    },
+    {
+      "label": "Minimal 1-char repro (#)",
+      "input": "#",
+      "result": {
+        "completed": false,
+        "timedOut": true,
+        "timeoutMs": 350
+      }
+    }
+  ],
+  "chromeAblation": {
+    "views": {
+      "obj-2-1": {
+        "loaded": true,
+        "elapsedMs": 1049,
+        "svgs": 7,
+        "interactiveMounted": 0,
+        "domNodes": 1190,
+        "h2": "Objective 2.1: Plan Governance, Risk, and Compliance (GRC)"
+      },
+      "obj-2-2": {
+        "loaded": true,
+        "elapsedMs": 1106,
+        "svgs": 18,
+        "interactiveMounted": 3,
+        "domNodes": 2027,
+        "h2": "Objective 2.2: Understand redundancy"
+      },
+      "topic-2-2-drp-sites": {
+        "loaded": true,
+        "elapsedMs": 1008,
+        "svgs": 18,
+        "interactiveMounted": 3,
+        "domNodes": 2027,
+        "h2": "Objective 2.2: Understand redundancy"
+      },
+      "obj-2-3": {
+        "loaded": true,
+        "elapsedMs": 611,
+        "svgs": 2,
+        "interactiveMounted": 0,
+        "domNodes": 973,
+        "h2": "Objective 2.3: Understand security awareness"
+      },
+      "obj-2-4": {
+        "loaded": true,
+        "elapsedMs": 549,
+        "svgs": 2,
+        "interactiveMounted": 0,
+        "domNodes": 989,
+        "h2": "Objective 2.4: Measure cybersecurity effectiveness"
+      },
+      "domain-2-review": {
+        "loaded": true,
+        "elapsedMs": 500,
+        "svgs": 0,
+        "interactiveMounted": 0,
+        "domNodes": 903,
+        "h2": "Domain 2 Summary, Key Distinctions & Review Scenarios"
+      }
+    },
+    "consoleErrors": []
+  }
+}

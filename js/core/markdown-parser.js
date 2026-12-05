@@ -2,7 +2,7 @@
  * Lightweight, safe Vanilla Markdown Parser for Reading Notes.
  *
  * Supports:
- * - Headings (H1–H4) with automatic or pre-defined ID anchors
+ * - Headings (H1–H6) with automatic or pre-defined ID anchors
  * - Paragraphs with Thai-English word wrapping
  * - Fenced code blocks with HTML escaping
  * - Blockquotes (including nested lines)
@@ -28,6 +28,21 @@ import {
 
 const VALID_HTML_TAG_REGEX = /^<\/?(?:section|div|svg|g|path|circle|rect|line|polyline|polygon|text|aside|header|footer|main|article|p|span|strong|em|b|i|br|small|h[1-6]|ul|ol|li|table|thead|tbody|tfoot|tr|th|td|blockquote|pre|code|figure|figcaption|details|summary|img|picture|a)(?:\s+[^>]*)?>/i;
 const UNSAFE_EVENT_HANDLER_REGEX = /(?:[\s/"'])on[a-z]+\s*=/i;
+const HEADING_REGEX = /^ {0,3}(#{1,6})[ \t]+(\S.*)$/;
+const KNOWN_DIRECTIVE_PREFIXES = [
+  ':::scenario',
+  ':::mfa-factors',
+  ':::risk-treatment',
+  ':::control-categories'
+];
+
+function isKnownDirectiveStart(trimmed) {
+  return KNOWN_DIRECTIVE_PREFIXES.some(prefix => trimmed.startsWith(prefix));
+}
+
+function isTableLine(trimmed) {
+  return trimmed.length >= 2 && trimmed.startsWith('|') && trimmed.endsWith('|');
+}
 
 function escapeHtml(text) {
   if (!text) return '';
@@ -285,6 +300,7 @@ export function parseMarkdown(markdown) {
   let i = 0;
 
   while (i < lines.length) {
+    const startIndex = i;
     const line = lines[i];
     const trimmed = line.trim();
 
@@ -435,8 +451,8 @@ export function parseMarkdown(markdown) {
       continue;
     }
 
-    // Headings: #, ##, ###, #### with optional {#id} anchor
-    const headingMatch = line.match(/^(#{1,4})\s+(.+)$/);
+    // Headings: H1–H6 (# through ######) with up to 3 leading spaces and optional {#id} anchor
+    const headingMatch = line.match(HEADING_REGEX);
     if (headingMatch) {
       const level = headingMatch[1].length;
       let headingText = headingMatch[2].trim();
@@ -463,10 +479,10 @@ export function parseMarkdown(markdown) {
       continue;
     }
 
-    // Markdown Table: line starting with |
-    if (trimmed.startsWith('|') && trimmed.endsWith('|')) {
+    // Markdown Table: pipe-bounded line with at least two characters
+    if (isTableLine(trimmed)) {
       const tableLines = [];
-      while (i < lines.length && lines[i].trim().startsWith('|') && lines[i].trim().endsWith('|')) {
+      while (i < lines.length && isTableLine(lines[i].trim())) {
         tableLines.push(lines[i].trim());
         i++;
       }
@@ -521,6 +537,9 @@ export function parseMarkdown(markdown) {
         result.push(tableHtml);
         continue;
       }
+      // Single pipe-bounded line is not a full table; preserve it safely as a paragraph.
+      result.push(`<p>${parseInline(tableLines[0])}</p>`);
+      continue;
     }
 
     // Lists: Unordered (- or *) or Ordered (1.)
@@ -588,16 +607,17 @@ export function parseMarkdown(markdown) {
     // Regular Paragraph
     const paraLines = [];
     while (i < lines.length) {
-      const curTrimmed = lines[i].trim();
+      const curLine = lines[i];
+      const curTrimmed = curLine.trim();
       if (curTrimmed === '') break;
       if (curTrimmed.startsWith('<!--')) break;
-      if (curTrimmed.startsWith('#')) break;
+      if (HEADING_REGEX.test(curLine)) break;
       if (curTrimmed.startsWith('```')) break;
       if (curTrimmed.startsWith('$$')) break;
       if (curTrimmed.startsWith('>')) break;
-      if (curTrimmed.startsWith('|')) break;
-      if (curTrimmed.startsWith(':::')) break;
-      if (/^\s*([*+-]|\d+\.)\s+/.test(lines[i])) break;
+      if (isTableLine(curTrimmed)) break;
+      if (isKnownDirectiveStart(curTrimmed)) break;
+      if (/^\s*([*+-]|\d+\.)\s+/.test(curLine)) break;
       if (VALID_HTML_TAG_REGEX.test(curTrimmed) && !UNSAFE_EVENT_HANDLER_REGEX.test(curTrimmed)) break;
       if (/^(\-{3,}|\*{3,})$/.test(curTrimmed)) break;
 
@@ -606,6 +626,10 @@ export function parseMarkdown(markdown) {
     }
     if (paraLines.length > 0) {
       result.push(`<p>${parseInline(paraLines.join(' '))}</p>`);
+    } else if (i === startIndex) {
+      // Mandatory forward-progress invariant: never allow an unrecognized line to stall the outer loop.
+      result.push(`<p>${parseInline(trimmed)}</p>`);
+      i++;
     }
   }
 

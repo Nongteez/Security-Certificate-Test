@@ -4,62 +4,151 @@
 
 ## Objective 5.1: Understand Data Security
 
-<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>ข้อมูลสารสนเทศ (Data) คือทรัพย์สินที่มีค่าสูงสุดขององค์กรยุคใหม่ การทำความเข้าใจการจัดชั้นข้อมูล มาตรการเข้ารหัส การทำลายข้อมูลอย่างปลอดภัย และการปกป้องข้อมูลในทุกสภาวะ จึงเป็นรากฐานสำคัญที่สุดของความมั่นคงปลอดภัย:</p>
+<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>ข้อมูลสารสนเทศ (Data) คือทรัพย์สินที่มีค่าสูงสุดขององค์กรยุคใหม่ การทำความเข้าใจการจัดชั้นข้อมูล มาตรการเข้ารหัส การทำลายข้อมูลอย่างปลอดภัย และการปกป้องข้อมูลในทุกสภาวะ จึงเป็นรากฐานสำคัญที่สุดของความมั่นคงปลอดภัย:</p>
 
 <section class="reading-structure-pilot">
 
 <h3 id="topic-5-1-data-handling-classification">5.1.1 Data Handling, Governance &amp; Classification: การจัดการและจัดหมวดหมู่ข้อมูล</h3>
 
-**Data Handling (การจัดการข้อมูล)** คือชุดของนโยบาย กระบวนการ และแนวทางปฏิบัติที่องค์กรกำหนดขึ้นเพื่อบริหารจัดการข้อมูลตลอดวงจรชีวิต (Data Lifecycle) ตั้งแต่การสร้าง (Create), จัดเก็บ (Store), ใช้งาน (Use), แบ่งปัน (Share), จัดเก็บถาวร (Archive), จนถึงการทำลายอย่างปลอดภัย (Destroy)
+ก่อนจะเลือกเทคโนโลยีเข้ารหัสหรือระบบป้องกันใด ๆ องค์กรต้องตอบคำถามพื้นฐานให้ได้ก่อนว่า **"เรามีข้อมูลอะไรอยู่บ้าง สำคัญแค่ไหน และควรปฏิบัติต่อข้อมูลนั้นอย่างไรตั้งแต่วันที่สร้างจนถึงวันที่ทำลาย"** แนวคิดนี้เรียกว่า **Data Handling (การจัดการข้อมูล)** ซึ่งเป็นชุดนโยบาย กระบวนการ และแนวทางปฏิบัติที่ควบคุมการดูแลข้อมูลตลอด **Data Lifecycle (วงจรชีวิตของข้อมูล)**
 
-<h4 class="reading-concept-group-title">ความสำคัญของการจัดการข้อมูล (Importance of Data Handling):</h4>
+#### วงจรชีวิตของข้อมูล (Data Lifecycle) และจุดควบคุมหลัก
 
-- **ความสอดคล้องกับกฎหมายและข้อบังคับ (Regulatory Compliance):** องค์กรต้องปฏิบัติตามกฎหมายคุ้มครองข้อมูล เช่น GDPR (General Data Protection Regulation) สำหรับข้อมูลส่วนบุคคลในสหภาพยุโรป, HIPAA (Health Insurance Portability and Accountability Act) สำหรับข้อมูลสุขภาพของผู้ป่วย (PHI) ในสหรัฐฯ, และ PCI-DSS สำหรับข้อมูลบัตรเครดิต
-- **ป้องกันการรั่วไหลของข้อมูล (Preventing Data Breaches):** การมีแนวทางปฏิบัติที่ชัดเจนช่วยให้พนักงานไม่เผลอส่งข้อมูลสำคัญออกไปยังบุคคลภายนอกโดยไม่ตั้งใจ
-- **เพิ่มประสิทธิภาพต้นทุนการจัดเก็บ (Optimizing Storage Costs):** แยกแยะข้อมูลที่ต้องเก็บถาวรออกจากข้อมูลขยะ ช่วยลดค่าใช้จ่ายด้านอุปกรณ์จัดเก็บข้อมูล
+โดยทั่วไป วงจรชีวิตข้อมูลแบ่งออกเป็น 6 ช่วงหลัก แต่ในระบบงานจริง **เส้นทางของข้อมูลแต่ละชุดอาจแตกต่างกันและไม่จำเป็นต้องผ่านครบทุกช่วง** เช่น ข้อมูลแคชชั่วคราวอาจไปจาก *Use* สู่ *Destroy* โดยไม่ผ่าน *Archive* หรือข้อมูลที่เก็บถาวรอาจถูกเรียกกลับมาใช้งานซ้ำใน *Use* ได้
 
-<h4 class="reading-concept-group-title">ระดับการจัดชั้นข้อมูล (Data Classification Schemes):</h4>
+<figure class="re-figure">
+<svg id="d5-data-lifecycle" viewBox="0 0 780 248" width="740" height="236" role="img" aria-label="6-stage Data Lifecycle showing Create, Store, Use, Share, Archive, and Destroy with key security controls and non-mandatory path note">
+  <rect x="8" y="8" width="764" height="232" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="14" font-weight="700" fill="var(--text)">Data Lifecycle — 6 ช่วงหลักและข้อพิจารณาด้านการปกป้องข้อมูล</text>
+  <text x="26" y="53" font-size="11.5" fill="var(--text-dim)">เส้นทางจริงยืดหยุ่นตามประเภทข้อมูล: ไม่ใช่ทุกชุดข้อมูลต้องผ่านครบทั้ง 6 ช่วงตามลำดับตายตัว</text>
 
-การจัดชั้นข้อมูลคือการจัดหมวดหมู่ข้อมูลตามระดับความอ่อนไหว (Sensitivity) ผลกระทบหากข้อมูลรั่วไหล (Impact) และข้อกำหนดทางกฎหมาย เพื่อกำหนดมาตรการรักษาความมั่นคงปลอดภัยได้อย่างเหมาะสม:
+  <!-- Row 1: Create -> Store -> Use -->
+  <rect x="24" y="70" width="228" height="66" rx="9" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.5"/>
+  <text x="36" y="92" font-size="13" font-weight="700" fill="var(--re-viz-blue)">1. Create (สร้าง / รับเข้า)</text>
+  <text x="36" y="110" font-size="11.2" fill="var(--text)">จัดชั้นความลับและติดฉลากตั้งแต่ต้น</text>
+  <text x="36" y="125" font-size="10.8" fill="var(--text-dim)">เก็บเท่าที่จำเป็น (Data Minimization)</text>
 
-<section class="reading-definition-unit">
-<h5>1. ข้อมูลสาธารณะ (Public Data):</h5>
+  <path d="M252 103 L272 103" stroke="var(--text-dim)" stroke-width="1.8" fill="none"/>
+  <polygon points="276,103 268,99 268,107" fill="var(--text-dim)"/>
 
-ข้อมูลที่เปิดเผยต่อบุคคลทั่วไปได้โดยไม่มีผลกระทบต่อองค์กร เช่น ข้อมูลบนเว็บไซต์บริษัท ข่าวประชาสัมพันธ์ แคตตาล็อกสินค้า และรายงานประจำปี ไม่จำเป็นต้องเข้ารหัสความลับ แต่ต้องรักษาความถูกต้องสมบูรณ์ (Integrity) ไม่ให้ถูกแก้ไขบิดเบือน
+  <rect x="276" y="70" width="228" height="66" rx="9" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.5"/>
+  <text x="288" y="92" font-size="13" font-weight="700" fill="var(--re-viz-blue)">2. Store (จัดเก็บ)</text>
+  <text x="288" y="110" font-size="11.2" fill="var(--text)">เข้ารหัส Data at Rest และคุม ACLs</text>
+  <text x="288" y="125" font-size="10.8" fill="var(--text-dim)">สำรองข้อมูลและจำกัดสิทธิ์สื่อ</text>
 
-</section>
+  <path d="M504 103 L524 103" stroke="var(--text-dim)" stroke-width="1.8" fill="none"/>
+  <polygon points="528,103 520,99 520,107" fill="var(--text-dim)"/>
 
-<section class="reading-definition-unit">
-<h5>2. ข้อมูลภายในองค์กร / ข้อมูลลับทั่วไป (Internal / Confidential Data):</h5>
+  <rect x="528" y="70" width="228" height="66" rx="9" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.5"/>
+  <text x="540" y="92" font-size="13" font-weight="700" fill="var(--re-viz-green)">3. Use (ประมวลผล / ใช้งาน)</text>
+  <text x="540" y="110" font-size="11.2" fill="var(--text)">Least Privilege, Masking, Logging</text>
+  <text x="540" y="125" font-size="10.8" fill="var(--text-dim)">ปกป้อง Data in Use และหน้าจอ</text>
 
-ข้อมูลที่จำกัดให้เข้าถึงได้เฉพาะพนักงานภายในองค์กรเท่านั้น เช่น อีเมลสื่อสารภายใน แผนผังองค์กร บันทึกการประชุม นโยบายการปฏิบัติงาน หากรั่วไหลจะสร้างความเสียหายระดับต่ำถึงปานกลาง
+  <!-- Connector down from Use to Share -->
+  <path d="M642 136 L642 152" stroke="var(--text-dim)" stroke-width="1.8" fill="none"/>
+  <polygon points="642,156 638,148 646,148" fill="var(--text-dim)"/>
 
-</section>
+  <!-- Row 2: Destroy <- Archive <- Share -->
+  <rect x="528" y="156" width="228" height="66" rx="9" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.5"/>
+  <text x="540" y="178" font-size="13" font-weight="700" fill="var(--re-viz-amber)">4. Share (แบ่งปัน / ส่งต่อ)</text>
+  <text x="540" y="196" font-size="11.2" fill="var(--text)">เข้ารหัส Data in Transit (TLS/SFTP)</text>
+  <text x="540" y="211" font-size="10.8" fill="var(--text-dim)">ตรวจนโยบาย DLP และยืนยันผู้รับ</text>
 
-<section class="reading-definition-unit">
-<h5>3. ข้อมูลอ่อนไหว (Sensitive Data):</h5>
+  <path d="M528 189 L508 189" stroke="var(--text-dim)" stroke-width="1.8" fill="none"/>
+  <polygon points="504,189 512,185 512,193" fill="var(--text-dim)"/>
 
-ข้อมูลที่ต้องการการปกป้องเป็นพิเศษ หากรั่วไหลจะส่งผลกระทบต่อความได้เปรียบทางการแข่งขันหรือก่อให้เกิดความเสียหายร้ายแรง เช่น ข้อมูลการเงิน บันทึกการทำธุรกรรม ทรัพย์สินทางปัญญา ซอร์สโค้ดซอฟต์แวร์ และความลับทางการค้า (Trade Secrets)
+  <rect x="276" y="156" width="228" height="66" rx="9" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.5"/>
+  <text x="288" y="178" font-size="13" font-weight="700" fill="var(--re-viz-amber)">5. Archive (จัดเก็บระยะยาว)</text>
+  <text x="288" y="196" font-size="11.2" fill="var(--text)">คุม Retention Schedule ตามเกณฑ์</text>
+  <text x="288" y="211" font-size="10.8" fill="var(--text-dim)">ปกป้องกุญแจและตรวจความสมบูรณ์</text>
 
-</section>
+  <path d="M276 189 L256 189" stroke="var(--text-dim)" stroke-width="1.8" fill="none"/>
+  <polygon points="252,189 260,185 260,193" fill="var(--text-dim)"/>
 
-<section class="reading-definition-unit">
-<h5>4. ข้อมูลควบคุมตามกฎหมาย / ข้อมูลอ่อนไหวขั้นสูงสุด (Regulated / Highly Sensitive Data):</h5>
+  <rect x="24" y="156" width="228" height="66" rx="9" fill="var(--panel)" stroke="var(--re-viz-red)" stroke-width="1.5"/>
+  <text x="36" y="178" font-size="13" font-weight="700" fill="var(--re-viz-red)">6. Destroy (ทำลายเมื่อหมดอายุ)</text>
+  <text x="36" y="196" font-size="11.2" fill="var(--text)">ล้างทำลายตาม NIST SP 800-88</text>
+  <text x="36" y="211" font-size="10.8" fill="var(--text-dim)">Verify &amp; Validate ก่อนปล่อยสื่อ</text>
+</svg>
+<figcaption>รูปที่ 5.1.1: วงจรชีวิตข้อมูล 6 ช่วงหลักพร้อมจุดควบคุมสำคัญในแต่ละช่วง (ข้อมูลบางประเภทอาจข้ามช่วง Share หรือ Archive ได้ตามบริบท)</figcaption>
+</figure>
 
-ข้อมูลที่กฎหมายบังคับให้ต้องมีมาตรการคุ้มครองอย่างเข้มงวด หากรั่วไหลองค์กรจะต้องรับผิดทั้งทางแพ่ง ทางอาญา และถูกปรับเป็นเงินมูลค่ามหาศาล ประกอบด้วย:
-- **PII (Personally Identifiable Information):** ข้อมูลระบุตัวบุคคล เช่น หมายเลขบัตรประชาชน, เลขหนังสือเดินทาง, ชื่อ-นามสกุลคู่กับที่อยู่, ข้อมูลชีวมิติ
-- **PHI (Protected Health Information):** ข้อมูลสุขภาพ ประวัติการรักษาพยาบาล และผลตรวจทางห้องปฏิบัติการ (ควบคุมโดย HIPAA)
-- **CHD (Cardholder Data):** หมายเลขบัตรเครดิต วันหมดอายุ และรหัส CVV (ควบคุมโดย PCI-DSS)
+#### ทำไมการจัดการข้อมูลจึงสำคัญ? (Importance of Data Handling)
 
-</section>
+<div class="re-concept-group">
+<div class="re-concept-head">
+  <svg viewBox="0 0 24 24" fill="none" stroke="var(--re-viz-blue)" stroke-width="2" aria-hidden="true"><path d="M12 3v18M5 21h14M3 7h18M5 7l-3 7h6Zm14 0-3 7h6Z"/></svg>
+  <h5>1. ความสอดคล้องกับกฎหมายและมาตรฐาน (Regulatory &amp; Standard Compliance)</h5>
+</div>
+<p>องค์กรต้องปฏิบัติตามข้อกำหนดที่บังคับใช้กับบริบทของตน เช่น <strong>GDPR (General Data Protection Regulation)</strong> สำหรับข้อมูลส่วนบุคคลในสหภาพยุโรป, <strong>HIPAA (Health Insurance Portability and Accountability Act)</strong> สำหรับข้อมูลสุขภาพในสหรัฐฯ เฉพาะกรณีที่เข้าเงื่อนไขหน่วยงาน ข้อมูล และบริบทที่กฎหมายกำหนด และ <strong>PCI DSS</strong> ซึ่งเป็น<strong>มาตรฐานความปลอดภัยของอุตสาหกรรมบัตรชำระเงิน (Industry Security Standard)</strong> ไม่ใช่กฎหมายคุ้มครองความเป็นส่วนตัวทั่วไป</p>
+</div>
 
-| ระดับการจัดชั้นข้อมูล (Classification) | ระดับความลับ | ตัวอย่างข้อมูล | มาตรการควบคุมที่จำเป็น |
+<div class="re-concept-group">
+<div class="re-concept-head">
+  <svg viewBox="0 0 24 24" fill="none" stroke="var(--re-viz-green)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+  <h5>2. ป้องกันการรั่วไหลของข้อมูล (Preventing Data Breaches)</h5>
+</div>
+<p>แนวทางปฏิบัติที่ชัดเจนตั้งแต่การจำกัดสิทธิ์ การส่งต่อ ไปจนถึงการทำลาย ช่วยลดความเสี่ยงที่พนักงานจะส่งไฟล์สำคัญออกนอกองค์กรโดยไม่ตั้งใจ หรือทิ้งอุปกรณ์ที่มีข้อมูลค้างอยู่</p>
+</div>
+
+<div class="re-concept-group">
+<div class="re-concept-head">
+  <svg viewBox="0 0 24 24" fill="none" stroke="var(--re-viz-amber)" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>
+  <h5>3. บริหารต้นทุนการจัดเก็บอย่างคุ้มค่า (Optimizing Storage Costs)</h5>
+</div>
+<p>การแยกข้อมูลที่จำเป็นต้องเก็บตามรอบอายุออกจากข้อมูลล้าสมัย ช่วยลดค่าใช้จ่ายด้านพื้นที่จัดเก็บและสำรองข้อมูล พร้อมลดพื้นผิวความเสี่ยง (Attack Surface) ที่องค์กรต้องคอยปกป้อง</p>
+</div>
+
+#### การจัดชั้นข้อมูล (Data Classification) — ตัวอย่างโครงสร้าง 4 ระดับ
+
+**Data Classification** คือการจัดหมวดหมู่ข้อมูลตามระดับความอ่อนไหว (Sensitivity) ผลกระทบหากเกิดการรั่วไหลหรือเสียหาย และภาระผูกพันที่เกี่ยวข้อง เพื่อกำหนดมาตรการควบคุมให้เหมาะสม **โปรดจำไว้ว่าโครงสร้าง 4 ระดับด้านล่างเป็นเพียงตัวอย่างระบบการจัดชั้นขององค์กรหนึ่ง (Illustrative Organizational Scheme) ไม่ใช่ระบบบังคับสากลที่ใช้ชื่อเหมือนกันทุกแห่ง** และต้องแยก **ป้ายระดับชั้นขององค์กร (Classification Label)** ออกจาก **พันธกรณีตามกฎหมายหรือมาตรฐาน (Legal/Regulatory Obligations)** เพราะข้อมูลที่ถูกกำกับดูแลอาจไม่ได้อยู่ภายใต้ชื่อระดับชั้นเดียวกันในทุกองค์กร
+
+<figure class="re-figure">
+<svg id="d5-classification-tiers" viewBox="0 0 740 288" width="740" height="288" role="img" aria-label="Illustrative 4-tier organizational data classification hierarchy from Public to Regulated/Highly Sensitive">
+  <rect x="8" y="8" width="724" height="272" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="26" y="34" font-size="14" font-weight="700" fill="var(--text)">ตัวอย่างลำดับชั้นการจัดข้อมูล 4 ระดับ (Illustrative Scheme — ไม่ใช่ชื่อบังคับสากล)</text>
+
+  <!-- Tier 4 -->
+  <rect x="24" y="48" width="692" height="50" rx="8" fill="var(--panel)" stroke="var(--re-viz-red)" stroke-width="1.6"/>
+  <rect x="24" y="48" width="8" height="50" rx="4" fill="var(--re-viz-red)"/>
+  <text x="44" y="70" font-size="13.5" font-weight="700" fill="var(--re-viz-red)">4. Regulated / Highly Sensitive — ข้อมูลอ่อนไหวสูงสุดหรืออยู่ใต้ข้อกำหนดเฉพาะ</text>
+  <text x="44" y="88" font-size="12" fill="var(--text)">ตัวอย่าง: PII (บัตรประชาชน, ชีวมิติ), PHI (ประวัติสุขภาพภายใต้เงื่อนไข HIPAA), CHD (หมายเลขบัตร/วันหมดอายุภายใต้ PCI DSS)</text>
+
+  <!-- Tier 3 -->
+  <rect x="24" y="106" width="692" height="50" rx="8" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.6"/>
+  <rect x="24" y="106" width="8" height="50" rx="4" fill="var(--re-viz-amber)"/>
+  <text x="44" y="128" font-size="13.5" font-weight="700" fill="var(--re-viz-amber)">3. Sensitive — ข้อมูลอ่อนไหวทางธุรกิจ (ผลกระทบร้ายแรงต่อความได้เปรียบ)</text>
+  <text x="44" y="146" font-size="12" fill="var(--text)">ตัวอย่าง: ข้อมูลการเงิน, บันทึกธุรกรรม, ซอร์สโค้ดซอฟต์แวร์, ทรัพย์สินทางปัญญา, ความลับทางการค้า (Trade Secrets)</text>
+
+  <!-- Tier 2 -->
+  <rect x="24" y="164" width="692" height="50" rx="8" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.6"/>
+  <rect x="24" y="164" width="8" height="50" rx="4" fill="var(--re-viz-blue)"/>
+  <text x="44" y="186" font-size="13.5" font-weight="700" fill="var(--re-viz-blue)">2. Internal / Confidential — ข้อมูลภายในองค์กร (ความเสียหายต่ำถึงปานกลาง)</text>
+  <text x="44" y="204" font-size="12" fill="var(--text)">ตัวอย่าง: อีเมลสื่อสารภายใน, ผังองค์กร, บันทึกการประชุม, คู่มือนโยบายการปฏิบัติงานทั่วไป</text>
+
+  <!-- Tier 1 -->
+  <rect x="24" y="222" width="692" height="50" rx="8" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.6"/>
+  <rect x="24" y="222" width="8" height="50" rx="4" fill="var(--re-viz-green)"/>
+  <text x="44" y="244" font-size="13.5" font-weight="700" fill="var(--re-viz-green)">1. Public — ข้อมูลเปิดเผยต่อสาธารณะ (ไม่ต้องซ่อนความลับ แต่ยังต้องปกป้อง Integrity &amp; Availability)</text>
+  <text x="44" y="262" font-size="12" fill="var(--text)">ตัวอย่าง: เว็บไซต์บริษัท, ข่าวประชาสัมพันธ์, แคตตาล็อกสินค้า, รายงานประจำปี (ยังต้องป้องกันการแก้หน้าเว็บและส่งผ่าน HTTPS)</text>
+</svg>
+<figcaption>รูปที่ 5.1.2: ตัวอย่างโครงสร้างการจัดชั้นข้อมูล 4 ระดับ แสดงการไล่ระดับความอ่อนไหวควบคู่ความต้องการควบคุมที่เปลี่ยนไปในแต่ละระดับ</figcaption>
+</figure>
+
+#### หมวดหมู่ข้อมูลอ่อนไหวเฉพาะทางที่ออกสอบบ่อย (PII · PHI · CHD) และจุดแก้ไขความเข้าใจคลาดเคลื่อน
+
+- **PII (Personally Identifiable Information):** ข้อมูลที่ระบุตัวบุคคลได้โดยตรงหรือเมื่อนำมาเชื่อมโยงกับข้อมูลอื่น เช่น เลขบัตรประชาชน เลขหนังสือเดินทาง ชื่อ–นามสกุลร่วมกับที่อยู่ และข้อมูลชีวมิติ
+- **PHI (Protected Health Information):** ข้อมูลสุขภาพ ประวัติการรักษา และผลตรวจทางห้องปฏิบัติการ — การเข้าข่าย **HIPAA** ขึ้นอยู่กับว่าเป็นหน่วยงานภายใต้บังคับ (Covered Entity / Business Associate), ลักษณะของข้อมูล และบริบทที่กฎหมายกำหนด ไม่ใช่ทุกบันทึกเรื่องสุขภาพจะอยู่ใต้ HIPAA โดยอัตโนมัติ
+- **CHD (Cardholder Data) vs. Sensitive Authentication Data (SAD) ภายใต้ PCI DSS:**
+  - **CHD** คือข้อมูลผู้ถือบัตร เช่น หมายเลขบัตรหลัก (PAN), ชื่อผู้ถือบัตร, วันหมดอายุ และ Service Code
+  - **รหัส CVV / CVC / Security Code จัดเป็น Sensitive Authentication Data (SAD) ไม่ใช่ CHD ทั่วไป** ภายใต้ข้อกำหนด PCI DSS ที่เกี่ยวข้อง **ห้ามเก็บรักษา Sensitive Authentication Data ไว้หลังจากผ่านการอนุมัติธุรกรรม (Post-Authorization) แม้จะเข้ารหัสแล้วก็ตาม** (ภายใต้เงื่อนไขของมาตรฐาน)
+
+| ระดับการจัดชั้น (ตัวอย่าง) | เป้าหมายการควบคุมเด่น | ตัวอย่างข้อมูล | มาตรการควบคุมที่เหมาะสม |
 | :--- | :--- | :--- | :--- |
-| **Public** | เปิดเผยได้ทั่วไป | เว็บไซต์บริษัท, ข่าวแจกสื่อ | ตรวจสอบความถูกต้องสมบูรณ์ (Integrity) |
-| **Internal** | เฉพาะพนักงาน | อีเมลภายใน, ผังองค์กร | ยืนยันตัวตนก่อนเข้าถึง, ควบคุมสิทธิ์พื้นฐาน |
-| **Sensitive** | จำกัดเฉพาะผู้มีหน้าที่ | ข้อมูลการเงิน, ซอร์สโค้ด | เข้ารหัสลับ, กำหนดสิทธิ์ Least Privilege เข้มงวด |
-| **Regulated (PII/PHI)** | กฎหมายคุ้มครองสูงสุด | ข้อมูลบัตรประชาชน, ประวัติคนไข้ | เข้ารหัส FDE/TLS, Audit Logs ตลอดเวลา, ทำลายตามมาตรฐาน |
-
+| **Public** | รักษาความถูกต้องและความพร้อมใช้ (Integrity &amp; Availability) | เว็บไซต์บริษัท, ข่าวแจกสื่อ, แคตตาล็อก | ป้องกันการแก้ไขบิดเบือน, ใช้ HTTPS ป้องกันการดักแก้ระหว่างทาง, คุมสิทธิ์ผู้เผยแพร่ |
+| **Internal / Confidential** | จำกัดการเข้าถึงเฉพาะพนักงาน | อีเมลภายใน, ผังองค์กร, นโยบายภายใน | ยืนยันตัวตนก่อนเข้าถึง, ควบคุมสิทธิ์ตามบทบาทพื้นฐาน |
+| **Sensitive** | ปกป้องความลับและความได้เปรียบทางธุรกิจ | ข้อมูลการเงิน, ซอร์สโค้ด, ความลับทางการค้า | เข้ารหัสลับ, บังคับใช้ Least Privilege อย่างเข้มงวด, ตรวจบันทึกการเข้าถึง |
+| **Regulated / Highly Sensitive** | ปฏิบัติตามข้อกำหนดกฎหมาย/มาตรฐานอย่างเคร่งครัด | PII, PHI (ภายใต้เงื่อนไข HIPAA), CHD (ภายใต้ PCI DSS) | เข้ารหัส Data at Rest/in Transit, Audit Logs ต่อเนื่อง, ห้ามเก็บ SAD หลังอนุมัติ, ทำลายสื่อตามมาตรฐาน |
 
 </section>
 
@@ -67,35 +156,88 @@
 
 <h3 id="topic-5-1-data-labeling-tagging">5.1.2 Data Labeling &amp; Metadata Tagging: การติดฉลากข้อมูลและแท็กเมทาดาตา</h3>
 
-**Data Labeling (การติดฉลากข้อมูล)** คือกระบวนการกำหนดเครื่องหมายที่มองเห็นได้ด้วยสายตา (Visual Tag) หรือระบุข้อมูลกำกับ (Metadata Tag) ลงในไฟล์ เพื่อระบุระดับการจัดชั้นของข้อมูลนั้นอย่างชัดเจน ช่วยให้ผู้ใช้งานและระบบอัตโนมัติสามารถปฏิบัติต่อข้อมูลได้อย่างถูกต้อง
+การแบ่งระดับความลับไว้ในเอกสารนโยบายเพียงอย่างเดียวยังไม่ช่วยให้พนักงานหรือระบบอัตโนมัติรู้วิธีปฏิบัติต่อไฟล์แต่ละชิ้นได้จริง ในทางปฏิบัติจึงต้องแยก 3 บทบาทนี้ออกจากกันให้ชัดเจน:
 
-<h4 class="reading-concept-group-title">รูปแบบการติดฉลากข้อมูล (Labeling Methods):</h4>
+1. **Classification (การจัดชั้น):** การตัดสินใจว่าข้อมูลมีความอ่อนไหวระดับใดและต้องดูแลตามเงื่อนไขใด
+2. **Labeling (การติดฉลาก):** การสื่อสารหรือบันทึกผลการจัดชั้นลงบนเอกสารหรือไฟล์ (ทั้งแบบที่ตามองเห็นและแบบเมทาดาตาที่เครื่องอ่านได้)
+3. **Enforcement (การบังคับใช้นโยบาย):** การนำกฎความปลอดภัยไปทำงานจริง เช่น การบล็อกการส่งออกโดยระบบ DLP การบังคับเข้ารหัส หรือการจำกัดสิทธิ์เข้าถึง — **ตัวฉลากเพียงอย่างเดียวไม่ได้บังคับใช้นโยบายด้วยตัวมันเอง**
 
-<section class="reading-definition-unit">
-<h5>การติดฉลากทางกายภาพ (Physical Labels):</h5>
+#### เปรียบเทียบรูปแบบการติดฉลากในโลกจริง: กายภาพ vs. ดิจิทัลและเมทาดาตา
 
-การประทับตราหรือพิมพ์ข้อความลงบนเอกสารกระดาษ กล่องเก็บเอกสาร แฟ้มงาน หรือเทปสำรองข้อมูล เช่น ประทับคำว่า "CONFIDENTIAL" หรือ "RESTRICTED" บนหัวกระดาษและสันแฟ้ม เพื่อให้ผู้ถือเอกสารระมัดระวังเป็นพิเศษ
-
-</section>
-
-<section class="reading-definition-unit">
-<h5>การติดฉลากดิจิทัลและแท็กเมทาดาตา (Digital Metadata Tagging):</h5>
-
-การฝังป้ายกำกับเข้าไปในคุณสมบัติของไฟล์ดิจิทัล (เช่น เอกสาร Word, PDF, สเปรดชีต) ผ่านระบบบริหารจัดการข้อมูลระดับองค์กร เช่น Microsoft Information Protection (MIP) หรือ Azure Information Protection ป้ายกำกับดิจิทัลนี้จะติดไปกับไฟล์เสมอ และช่วยให้ระบบ DLP (Data Loss Prevention) สามารถตรวจจับและบล็อกการส่งไฟล์ออกนอกองค์กรได้อัตโนมัติ
-
-</section>
-
-<section class="reading-definition-unit">
-<h5>การใช้รหัสสี (Color Coding):</h5>
-
-การกำหนดสีมาตรฐานเพื่อบ่งบอกระดับความสำคัญอย่างรวดเร็ว เช่น สีแดงสำหรับข้อมูลลับสูงสุด (Highly Sensitive), สีเหลืองสำหรับข้อมูลภายใน (Internal), และสีเขียวสำหรับข้อมูลสาธารณะ (Public)
-
-</section>
-
-<div class="reading-callout reading-callout-info">
-<p class="reading-callout-title">จุดประสงค์หลักของการติดฉลากข้อมูล</p>
-<p>การจัดชั้นข้อมูล (Classification) จะไม่มีความหมายเลยหากไม่มีการติดฉลาก (Labeling) เพราะพนักงานจะไม่รู้ว่าเอกสารที่ตนถืออยู่มีความสำคัญระดับใด การติดฉลากช่วยป้องกันการเปิดเผยข้อมูลโดยอุบัติเหตุ (Accidental Data Exposure) และช่วยให้ระบบไฟร์วอลล์และอีเมลเกตเวย์บังคับใช้นโยบายความปลอดภัยได้อย่างถูกต้อง</p>
+<div class="re-d5-doc-grid">
+  <div class="re-d5-doc-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <strong style="font-size:0.875rem;">1. เอกสารกายภาพ (Physical Label)</strong>
+      <span class="re-d5-stamp">CONFIDENTIAL</span>
+    </div>
+    <p style="font-size:0.875rem;margin:0 0 8px;color:var(--text-dim);">ตัวอย่าง: แฟ้มสัญญากระดาษ / กล่องเก็บเอกสาร / เทปสำรองข้อมูล</p>
+    <ul style="margin:0;padding-inline-start:18px;font-size:0.875rem;">
+      <li>ประทับตราหรือพิมพ์ข้อความชัดเจนบนหัวกระดาษ ท้ายกระดาษ และสันแฟ้ม เช่น <code>CONFIDENTIAL</code> หรือ <code>RESTRICTED</code></li>
+      <li>ช่วยเตือนผู้ถือเอกสารให้จัดเก็บในตู้ล็อกและทำลายด้วยเครื่องย่อยก่อนทิ้ง</li>
+      <li><strong>ข้อจำกัดรหัสสี (Color Coding):</strong> ใช้สี (เช่น แดง / เหลือง / เขียว) เป็น<strong>สัญญาณเสริมเท่านั้น ห้ามใช้สีเป็นตัวบ่งชี้เพียงอย่างเดียว</strong> เพราะเอกสารอาจถูกพิมพ์ขาวดำหรือผู้อ่านมีภาวะตาบอดสี</li>
+    </ul>
+  </div>
+  <div class="re-d5-doc-card">
+    <div class="re-d5-ribbon">
+      <span>Sensitivity Label: Highly Confidential · Internal Only</span>
+      <span style="font-family:var(--re-mono-font);font-size:0.7rem;white-space:nowrap;flex-shrink:0;">MIP / AIP</span>
+    </div>
+    <strong style="display:block;font-size:0.875rem;margin-bottom:6px;">2. เอกสารดิจิทัลและเมทาดาตา (Synthetic File Properties)</strong>
+    <div class="re-d5-code-lines" style="border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:0.75rem;">
+      <div><strong>File:</strong> Q4-Payroll-Summary.xlsx (Synthetic)</div>
+      <div><strong>Classification:</strong> Regulated / Highly Sensitive</div>
+      <div><strong>LabelEngine:</strong> Microsoft Information Protection (MIP)</div>
+      <div><strong>MetadataTag:</strong> MSIP_Label_id=9f3a... · Encrypted=True</div>
+      <div><strong>VisualMarking:</strong> Header + Watermark Applied</div>
+    </div>
+    <p style="font-size:0.8125rem;margin:8px 0 0;color:var(--text-dim);">ระบบจัดการฉลากอย่าง <strong>Microsoft Information Protection (MIP)</strong> (ต่อยอดจาก <strong>Azure Information Protection — AIP</strong>) ฝังแท็กเมทาดาตาลงในคุณสมบัติไฟล์ที่รองรับ เช่น Word, Excel, PDF</p>
+  </div>
 </div>
+
+#### ฉลากดิจิทัลทำงานร่วมกับระบบ DLP อย่างไร (และข้อจำกัดที่ต้องรู้)
+
+เมื่อไฟล์ถูกติดแท็กเมทาดาตาแล้ว ระบบ **DLP (Data Loss Prevention)** ที่รองรับสามารถอ่านฉลากควบคู่กับการตรวจเนื้อหา เพื่อประเมินก่อนปล่อยไฟล์ออกนอกองค์กร:
+
+<figure class="re-figure">
+<svg id="d5-label-dlp-flow" viewBox="0 0 740 212" width="740" height="212" role="img" aria-label="Illustrative DLP policy evaluation flow reading a digital sensitivity label before external transfer">
+  <rect x="8" y="8" width="724" height="196" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="13.5" font-weight="700" fill="var(--text)">ตัวอย่างการประเมินนโยบาย DLP จากฉลากดิจิทัลก่อนส่งออกนอกองค์กร (Illustrative Policy Decision)</text>
+
+  <rect x="24" y="54" width="166" height="82" rx="8" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.5"/>
+  <text x="36" y="76" font-size="12.5" font-weight="700" fill="var(--re-viz-blue)">1. เอกสารที่ติดฉลาก</text>
+  <text x="36" y="95" font-size="11.5" fill="var(--text)">Q4-Payroll.xlsx</text>
+  <text x="36" y="112" font-size="11" fill="var(--text-dim)">Tag: Highly Confidential</text>
+  <text x="36" y="126" font-size="11" fill="var(--text-dim)">ผู้ใช้แนบส่งอีเมลภายนอก</text>
+
+  <path d="M190 95 L220 95" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="224,95 216,91 216,99" fill="var(--text-dim)"/>
+
+  <rect x="224" y="54" width="210" height="82" rx="8" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.5"/>
+  <text x="236" y="76" font-size="12.5" font-weight="700" fill="var(--re-viz-amber)">2. DLP Policy Engine</text>
+  <text x="236" y="95" font-size="11.5" fill="var(--text)">ตรวจ Metadata Tag + เนื้อหา</text>
+  <text x="236" y="112" font-size="11" fill="var(--text-dim)">Rule: ห้ามส่งฉลากนี้ไปโดเมนภายนอก</text>
+  <text x="236" y="126" font-size="11" fill="var(--text-dim)">(ขึ้นกับนโยบายและแพลตฟอร์มที่รองรับ)</text>
+
+  <path d="M434 78 L472 78" stroke="var(--re-viz-red)" stroke-width="1.8"/>
+  <polygon points="476,78 468,74 468,82" fill="var(--re-viz-red)"/>
+  <path d="M434 114 L472 114" stroke="var(--re-viz-green)" stroke-width="1.8"/>
+  <polygon points="476,114 468,110 468,118" fill="var(--re-viz-green)"/>
+
+  <rect x="476" y="50" width="238" height="44" rx="8" fill="var(--panel)" stroke="var(--re-viz-red)" stroke-width="1.5"/>
+  <text x="488" y="69" font-size="12" font-weight="700" fill="var(--re-viz-red)">3A. บล็อก + แจ้งเตือน (Block / Alert)</text>
+  <text x="488" y="85" font-size="11" fill="var(--text-dim)">ตรงกฎห้ามส่งออก และระบบบังคับใช้รองรับ</text>
+
+  <rect x="476" y="102" width="238" height="44" rx="8" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.5"/>
+  <text x="488" y="121" font-size="12" font-weight="700" fill="var(--re-viz-green)">3B. อนุญาต / เข้ารหัสตามข้อยกเว้น</text>
+  <text x="488" y="137" font-size="11" fill="var(--text-dim)">ผู้รับอยู่ในรายการอนุญาตหรือผ่านการอนุมัติ</text>
+
+  <text x="24" y="170" font-size="11.2" fill="var(--text-dim)">ข้อจำกัดสำคัญ: เมทาดาตาอาจหลุดหายเมื่อแปลงไฟล์ ถ่ายภาพหน้าจอ หรือส่งผ่านระบบที่ไม่รองรับ</text>
+  <text x="24" y="187" font-size="11.2" fill="var(--text-dim)">และการบล็อกอัตโนมัติของ DLP เกิดขึ้นได้เฉพาะเมื่อมีการตั้งค่านโยบายและกลไกบังคับใช้ที่รองรับจริง</text>
+</svg>
+<figcaption>รูปที่ 5.1.3: การแยกบทบาทระหว่างตัวฉลากเมทาดาตากับกลไกบังคับใช้นโยบาย DLP ในช่องทางส่งออก</figcaption>
+</figure>
+
+> **จุดระวังในการสอบ:** อย่าเข้าใจผิดว่า "ติดฉลากดิจิทัลแล้วเมทาดาตาจะติดไปกับไฟล์ตลอดกาลทุกกรณี" ในความเป็นจริงการแปลงข้ามรูปแบบไฟล์ (เช่น export เป็น CSV/plain text), การพิมพ์แล้วสแกนใหม่, หรือการส่งผ่านเครื่องมือที่ไม่รองรับ อาจทำให้แท็กเมทาดาตาสูญหายได้ และการบล็อกอัตโนมัติจะเกิดขึ้นได้เฉพาะเมื่อองค์กร **ตั้งค่านโยบาย (Policy)** และมี **กลไกบังคับใช้ (Enforcement)** ที่รองรับช่องทางนั้นจริง
 
 </section>
 
@@ -103,21 +245,22 @@
 
 <h3 id="topic-5-1-data-masking-obfuscation">5.1.3 Data Masking &amp; Obfuscation: การพรางข้อมูลและการบดบังความลับ</h3>
 
-**Data Masking (การพรางข้อมูล)** คือกระบวนการซ่อนหรือแทนที่ข้อมูลที่อ่อนไหวด้วยข้อมูลสมมุติหรือเครื่องหมายบังตา โดยที่ยังคงรักษาโครงสร้าง รูปแบบความยาว (Data Format) และความสามารถในการนำข้อมูลไปใช้งานตามวัตถุประสงค์ที่ได้รับอนุญาต
+หลายงานจำเป็นต้องใช้ข้อมูลที่มีโครงสร้างเหมือนของจริง แต่ผู้ปฏิบัติงานไม่ควรเห็นค่าความลับทั้งหมด **Data Masking (การพรางข้อมูล)** คือการซ่อน ปิดบังบางส่วน หรือแทนที่ค่าที่อ่อนไหวด้วยเครื่องหมายหรือค่าจำลอง โดยยังคงรักษารูปแบบความยาว (Data Format) ให้ใช้งานต่อตามขอบเขตที่ได้รับอนุญาตได้
 
-<h4 class="reading-concept-group-title">ตัวอย่างการใช้งานในโลกจริง:</h4>
+#### ตัวอย่างการใช้งานจริง (Before vs. After)
 
-- **ระบบบริการลูกค้า (Customer Support):** เมื่อลูกค้าโทรศัพท์สอบถามข้อมูล เจ้าหน้าที่ศูนย์บริการจะเห็นหมายเลขบัตรเครดิตเพียง 4 หลักสุดท้าย เช่น `•••• •••• •••• 1234` เพื่อยืนยันตัวตน โดยเจ้าหน้าที่ไม่สามารถเห็นเลขเต็ม 16 หลักได้ จึงป้องกันการขโมยข้อมูลบัตรไปใช้
-- **สภาพแวดล้อมการพัฒนาและทดสอบ (Dev / Test / Staging):** นักพัฒนาซอฟต์แวร์ต้องการชุดข้อมูลขนาดใหญ่ที่มีรูปแบบเหมือนข้อมูลจริงเพื่อทดสอบประสิทธิภาพของระบบ แต่ไม่ควรเข้าถึงข้อมูลส่วนบุคคลจริงของลูกค้า จึงนำข้อมูลมาผ่านกระบวนการ Masking เพื่อแทนที่ชื่อ นามสกุล และเลขบัญชีด้วยข้อมูลจำลอง
+- **ศูนย์บริการลูกค้า (Customer Support):** แสดงหมายเลขบัตรเครดิตเพียง 4 หลักท้าย เช่น `•••• •••• •••• 1234` เพื่อยืนยันตัวตนกับลูกค้า โดยเจ้าหน้าที่ทั่วไป **ไม่ได้รับอนุญาตให้เปิดดูเลขเต็ม 16 หลัก**
+- **สภาพแวดล้อมพัฒนาและทดสอบ (Dev / Test / Staging):** นำสำเนาฐานข้อมูลมาผ่านกระบวนการแปลงข้อมูล (Static Masking / Synthetic Replacement) เพื่อแทนที่ชื่อ นามสกุล อีเมล และเลขบัญชีด้วยค่าสมมุติที่คงรูปแบบเดิม นักพัฒนาจึงทดสอบโค้ดและประสิทธิภาพได้โดยไม่นำข้อมูลลูกค้าจริงมาเสี่ยง
 
-<h4 class="reading-concept-group-title">ข้อแตกต่างระหว่างการปกป้องข้อมูลด้วยเทคนิคต่าง ๆ:</h4>
+<div class="re-interactive" data-re-interactive="data-masking-sim"></div>
 
-| เทคนิค | หลักการทำงาน | ความสามารถในการกู้คืน | ประโยชน์การใช้งาน |
+#### แยกความต่างให้ชัด: Data Masking vs. Pseudonymization vs. Anonymization
+
+| เทคนิค | หลักการทำงาน | ลักษณะการย้อนกลับและข้อมูลต้นฉบับ | ตัวอย่างการใช้งาน |
 | :--- | :--- | :--- | :--- |
-| **Data Masking** | ปิดบังบางส่วนหรือแทนที่ด้วยข้อมูลรูปทรงเดียวกัน | รักษาโครงสร้างเดิม ปิดบังสายตา | หน้าจอบริการลูกค้า, ระบบทดสอบ Dev/QA |
-| **Pseudonymization** | แทนที่ตัวระบุบุคคลด้วยรหัสเทียม (Pseudonym) | ย้อนกลับได้หากมีกุญแจจับคู่แยกต่างหาก | งานวิจัย, การวิเคราะห์ข้อมูลทางการแพทย์ |
-| **Anonymization** | ลบข้อมูลระบุตัวตนออกอย่างถาวร | ไม่สามารถย้อนกลับได้โดยเด็ดขาด | งานสถิติสาธารณะ, ข้อมูลที่ไม่เข้าข่าย GDPR |
-
+| **Data Masking** | ปิดบังบางส่วน (เช่น `•••• 1234`) หรือแทนที่ด้วยค่าจำลองรูปแบบเดียวกัน | **ขึ้นกับวิธีใช้งาน** (Dynamic Masking ซ่อนเฉพาะการแสดงผล โดย**ไม่ได้ลบข้อมูลต้นฉบับในฐานข้อมูล** ส่วน Static Masking แปลงบนสำเนาสำหรับทดสอบ) | หน้าจอศูนย์บริการลูกค้า, สภาพแวดล้อม Dev / QA |
+| **Pseudonymization** | แทนที่ตัวระบุบุคคลด้วยรหัสเทียม (Pseudonym / Token) | **ย้อนกลับระบุตัวตนได้** หากเข้าถึง**ตารางจับคู่หรือกุญแจที่แยกเก็บและปกป้องไว้ต่างหาก** (จึงยังมักถูกกำกับดูแลในฐานะข้อมูลส่วนบุคคลภายใต้หลายกรอบกฎหมาย) | งานวิจัย, การวิเคราะห์ข้อมูลทางการแพทย์หรือพฤติกรรมลูกค้า |
+| **Anonymization** | ลบตัวระบุตัวบุคคลและปรับลดความละเอียด/จัดกลุ่มข้อมูล | มุ่ง**ป้องกันการระบุตัวบุคคลอย่างมีประสิทธิผลภายใต้บริบทที่เกี่ยวข้อง** แต่**ไม่ถือเป็นคำรับรองทางคณิตศาสตร์แบบไร้เงื่อนไข**ต่อเทคนิคเชื่อมโยงข้อมูล (Re-identification) ในอนาคตทุกชนิด | สถิติสาธารณะ, รายงานแนวโน้มเปิดเผยทั่วไป |
 
 </section>
 
@@ -125,71 +268,145 @@
 
 <h3 id="topic-5-1-data-sanitization-destruction">5.1.4 Data Sanitization &amp; NIST SP 800-88: การล้างและทำลายสื่อบันทึกข้อมูล</h3>
 
-เมื่ออุปกรณ์จัดเก็บข้อมูล (Hard Drive, SSD, เทปสำรองข้อมูล, แฟลชไดรฟ์) จะถูกใช้ซ้ำ ส่งต่อ หรือกำจัด ต้องเลือกวิธีให้เหมาะกับสื่อ ความอ่อนไหวของข้อมูล และนโยบายองค์กร **NIST SP 800-88 Rev. 2 (Guidelines for Media Sanitization)** อธิบายการทำให้เข้าถึงข้อมูลเป้าหมายไม่ได้ในทางปฏิบัติภายใต้ระดับความพยายามที่กำหนด ไม่ใช่การรับประกันว่ากู้คืนไม่ได้ 100% ตลอดไป / Select a method for the media, data sensitivity and organizational policy. NIST SP 800-88 Rev. 2 defines sanitization in terms of making target-data access infeasible for a specified level of effort, using three methods:
+เมื่อสื่อจัดเก็บข้อมูล (HDD, SSD/NVMe, เทปสำรองข้อมูล, แฟลชไดรฟ์) จะถูกนำกลับมาใช้ซ้ำ ส่งคืนผู้ให้เช่า บริจาค หรือปลดระวาง การกด Delete หรือ Quick Format ทั่วไปไม่เพียงพอเพราะมักลบเพียงตัวชี้ตำแหน่งไฟล์ **NIST SP 800-88 Rev. 2 (Guidelines for Media Sanitization)** นิยามการล้างทำลายข้อมูลว่าเป็นการทำให้การเข้าถึงข้อมูลเป้าหมาย**ไม่สามารถทำได้ในทางปฏิบัติภายใต้ระดับความพยายามที่กำหนด (Infeasible for a specified level of effort)** — ไม่ใช่คำรับรองว่ากู้คืนไม่ได้ 100% ตลอดไป
 
-<section class="reading-definition-unit">
-<h4>1. Clear (การล้างข้อมูลด้วยวิธีเชิงตรรกะ):</h4>
+#### 3 วิธีหลักตาม NIST SP 800-88 Rev. 2 (เลือกตามบริบท ไม่ใช่ 3 ขั้นตอนบังคับทำตามลำดับ)
 
-ใช้วิธีเชิงตรรกะกับพื้นที่ที่ผู้ใช้เข้าถึงได้ (User-addressable Storage) เพื่อต้านการกู้คืนแบบง่ายผ่านอินเทอร์เฟซปกติ เช่น การเขียนทับเมื่อเหมาะกับสื่อนั้น ไม่ได้แปลว่าครอบคลุมพื้นที่สำรองหรือข้อมูลเดิมทุกตำแหน่งของ SSD / Clear protects against simple, non-invasive recovery through the normal interface. Overwriting is one media-dependent technique; it does not necessarily reach every previous data location on an SSD.
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>2. Purge (การล้างข้อมูลระดับลึก):</h4>
-
-ใช้เทคนิคเชิงตรรกะหรือทางกายภาพเพื่อให้การกู้ข้อมูลเป้าหมายด้วยเทคนิคห้องปฏิบัติการขั้นสูงไม่อาจทำได้ในทางปฏิบัติ โดยมุ่งให้สื่อยังใช้ต่อได้หากเทคนิคและสื่อนั้นรองรับ / Purge targets infeasible recovery even with advanced laboratory techniques while aiming to retain usability where supported.
-- **Secure Erase / Cryptographic Erase (CE):** ต้องตรวจเทคนิคที่อุปกรณ์รองรับและเงื่อนไขของผู้ผลิต ชื่อคำสั่งอย่างเดียวไม่ยืนยันผล และ CE ล้างกุญแจ ไม่ใช่เขียนทับบล็อกข้อมูลทุกบล็อก / A command name alone does not establish effective purge; CE sanitizes keys rather than overwriting every data block.
-- **Degaussing (การลบล้างสนามแม่เหล็ก):** ใช้ได้กับสื่อแม่เหล็กที่เหมาะสม เช่น HDD หรือเทป ไม่ใช้กับ SSD และอาจทำให้สื่อใช้ต่อไม่ได้ / Degaussing applies to suitable magnetic media, not SSDs, and can leave the media unusable.
-- การส่งต่อหรือบริจาคต้องยอมรับผลล้างข้อมูลตามนโยบายก่อน ไม่ใช่เห็นคำว่า Secure Erase แล้วถือว่าปลอดภัย / Reuse or donation requires an accepted sanitization outcome under policy, not just a reported command name.
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>3. Destroy (การทำลายสื่อทางกายภาพ):</h4>
-
-ทำให้การกู้ข้อมูลเป้าหมายด้วยเทคนิคห้องปฏิบัติการขั้นสูงไม่อาจทำได้ในทางปฏิบัติ และทำให้สื่อใช้จัดเก็บข้อมูลต่อไม่ได้ เช่น บดย่อยหรือเผาด้วยกระบวนการที่เหมาะกับชนิดสื่อและได้รับอนุมัติ การเจาะรูหรือทำให้อุปกรณ์เปิดไม่ติดเพียงอย่างเดียวไม่ได้พิสูจน์ว่าข้อมูลถูกทำลายครบ / Destroy makes advanced recovery infeasible and leaves the media unusable for storage. Use an approved media-appropriate process; a drilled hole or a device that no longer starts is not proof of effective destruction.
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>Crypto-shredding (การทำลายกุญแจเข้ารหัส):</h4>
-
-การทำลายกุญแจอาจใช้เป็น **Cryptographic Erase (CE)** ซึ่งเป็นเทคนิคของ Purge ไม่ใช่วิธีหลักลำดับที่สี่ ใช้ได้เมื่อข้อมูลเป้าหมายถูกเข้ารหัสอย่างเหมาะสมก่อนจัดเก็บ และล้างกุญแจเป้าหมายที่จำเป็นรวมทุกสำเนาได้อย่างน่าเชื่อถือ ต้องพิจารณาสำรองข้อมูล กุญแจสำรอง และสำเนา Plaintext แยกต่างหากด้วย / CE is a purge technique, not a fourth sanitization method. It depends on suitable encryption before storage and reliable sanitization of all copies of the target keys. Backups, escrowed keys and plaintext copies need separate consideration; CE is not a promise against every future recovery capability.
-
-</section>
-
-**ตรวจผลก่อนยอมรับ (Assurance):** Verification ตรวจว่ากระบวนการเสร็จและมีข้อผิดพลาดหรือไม่ ส่วน Validation ประเมินว่าผลเพียงพอต่อสื่อ ข้อมูล และความเสี่ยงที่กำหนดหรือไม่ หากไม่เพียงพอต้องเลือกดำเนินการเพิ่มเติมก่อนปล่อยสื่อ / Verification checks completion and reported issues; validation decides whether the outcome is effective for the media, data and risk. An inadequate result must not be accepted for release.
-
-| วิธี/เทคนิค (Method/technique) | แนวทาง (Approach) | ขอบเขตผล (Protection goal) | ใช้สื่อต่อ (Reuse) |
+| วิธีหลัก | เป้าหมายและระดับความพยายามกู้คืน | ข้อพิจารณาตามชนิดสื่อและโอกาสใช้ซ้ำ | ความมั่นใจที่จำเป็น (Assurance) |
 | :--- | :--- | :--- | :--- |
-| **Clear** | เทคนิคเชิงตรรกะ (Logical technique) | ต้านการกู้แบบง่ายผ่านอินเทอร์เฟซปกติ (Simple recovery) | โดยทั่วไปได้ ตามสื่อ/นโยบาย (Usually; media/policy dependent) |
-| **Purge** | เทคนิคที่เหมาะกับสื่อ รวม CE เมื่อครบเงื่อนไข (Media-appropriate technique) | กู้ระดับแล็บไม่ได้ในทางปฏิบัติ (Advanced recovery infeasible) | มุ่งให้ใช้ต่อได้ แต่ขึ้นกับเทคนิค (Intended; technique dependent) |
-| **Destroy** | ทำลายทางกายภาพที่เหมาะสม (Appropriate physical destruction) | กู้ระดับแล็บไม่ได้ในทางปฏิบัติ (Advanced recovery infeasible) | ไม่ได้ (Unusable for storage) |
-| **CE / Crypto-shredding** | เทคนิคของ Purge: ล้างกุญแจเป้าหมาย (Purge technique: key sanitization) | ขึ้นกับการเข้ารหัสและทุกสำเนากุญแจ (Encryption/key-copy conditions) | อาจได้เมื่อสื่อยังทำงานและนโยบายอนุญาต (May be reusable under policy) |
+| **1. Clear** | ล้างพื้นที่ที่ผู้ใช้เข้าถึงได้ (User-addressable Storage) ด้วยวิธีเชิงตรรกะ เพื่อต้านการกู้คืนแบบง่ายผ่านอินเทอร์เฟซปกติ | โดยทั่วไป**ใช้ซ้ำได้** (ตามสื่อ/นโยบาย) แต่การเขียนทับ**ไม่รับประกันว่าครอบคลุมบล็อกสำรองของ SSD** | ต้อง Verification การรันและ Validation ให้ตรงระดับความเสี่ยงก่อนส่งต่อ |
+| **2. Purge** | ทำให้การกู้ข้อมูลเป้าหมายด้วย**เทคนิคห้องปฏิบัติการขั้นสูง**ไม่อาจทำได้ในทางปฏิบัติ | มุ่งให้**ใช้ซ้ำได้หากสื่อและเทคนิครองรับ** เช่น คำสั่ง Purge เฉพาะสื่อ, **Cryptographic Erase (CE)** เมื่อครบเงื่อนไข, หรือ Degaussing (เฉพาะสื่อแม่เหล็กเท่านั้น — มักทำให้ใช้ต่อไม่ได้) | ตรวจผลด้วย Verification &amp; Validation; ชื่อคำสั่ง `Secure Erase` อย่างเดียวไม่พิสูจน์ผล |
+| **3. Destroy** | ทำให้การกู้ข้อมูลระดับห้องปฏิบัติการขั้นสูงไม่อาจทำได้ในทางปฏิบัติ พร้อมยุติการใช้งานสื่อ | **ใช้ซ้ำไม่ได้** — ใช้กระบวนการทางกายภาพที่เหมาะกับสื่อและได้รับอนุมัติ (บดย่อย/เผา/ทำลายชิป) การเจาะรูหรือเปิดไม่ติดไม่ถือเป็นหลักฐานเพียงพอ | ตรวจกระบวนการ ชิ้นส่วน และหลักฐานทางกายภาพให้ผ่าน Validation ก่อนยอมรับ |
 
+#### Cryptographic Erase (CE / Crypto-shredding) — เทคนิคของ Purge ไม่ใช่วิธีหลักลำดับที่ 4
 
-<figure class="reading-figure" style="max-width: 680px; margin: 18px auto;">
+**Cryptographic Erase (CE)** คือการทำให้ข้อมูลที่ถูกเข้ารหัสอยู่แล้วไม่สามารถอ่านได้ด้วยการล้างกุญแจเข้ารหัสเป้าหมาย (Target Encryption Key) แทนที่จะเขียนทับข้อมูลทุกบล็อก **CE จัดเป็นเทคนิคหนึ่งภายใต้ Purge เมื่อครบเงื่อนไขทั้งหมด ไม่ใช่วิธีหลักลำดับที่ 4** โดยความมีประสิทธิผลของ CE ขึ้นอยู่กับเงื่อนไขครบทุกข้อ ได้แก่: (1) ข้อมูลต้องถูกเข้ารหัสอย่างเหมาะสมตั้งแต่**ก่อนจัดเก็บ**, (2) สามารถล้าง**กุญแจเป้าหมายทุกสำเนา**ได้อย่างน่าเชื่อถือ, (3) พิจารณา **Escrowed Keys**, (4) **Backups**, และ (5) **สำเนา Plaintext** แยกต่างหาก รวมถึง (6) ตรวจสอบความเหมาะสมของชนิดสื่อและนโยบายองค์กร (ทั้งนี้ CE ไม่ถือเป็นคำรับรองแบบไร้เงื่อนไขต่อความสามารถในการกู้คืนในอนาคตทุกชนิด)
+
+<figure class="re-figure">
+<svg id="d5-crypto-erase-flow" viewBox="0 0 740 218" width="740" height="218" role="img" aria-label="Cryptographic Erase conceptual diagram showing encrypted stored data, target encryption key sanitization across all copies, and remaining ciphertext">
+  <rect x="8" y="8" width="724" height="202" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="13.5" font-weight="700" fill="var(--text)">Cryptographic Erase (CE) — เทคนิคภายใต้ Purge ที่อาศัยการล้างกุญแจเป้าหมาย</text>
+
+  <rect x="24" y="50" width="206" height="84" rx="8" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.5"/>
+  <text x="36" y="72" font-size="12.5" font-weight="700" fill="var(--re-viz-blue)">1. ข้อมูลที่เข้ารหัสไว้ก่อนแล้ว</text>
+  <text x="36" y="91" font-size="11.5" fill="var(--text)">Ciphertext บนสื่อจัดเก็บ</text>
+  <text x="36" y="108" font-size="11" fill="var(--text-dim)">ต้องเข้ารหัสด้วยอัลกอริทึมและกุญแจ</text>
+  <text x="36" y="123" font-size="11" fill="var(--text-dim)">ที่เหมาะสมตั้งแต่ก่อนจัดเก็บข้อมูล</text>
+
+  <path d="M230 92 L262 92" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="266,92 258,88 258,96" fill="var(--text-dim)"/>
+
+  <rect x="266" y="50" width="214" height="84" rx="8" fill="var(--panel)" stroke="var(--re-viz-red)" stroke-width="1.6"/>
+  <text x="278" y="72" font-size="12.5" font-weight="700" fill="var(--re-viz-red)">2. ล้างกุญแจเป้าหมายทุกสำเนา</text>
+  <text x="278" y="91" font-size="11.5" fill="var(--text)">Sanitize Target Key Copies</text>
+  <text x="278" y="108" font-size="11" fill="var(--text-dim)">รวมถึงตรวจสอบ Escrowed Keys,</text>
+  <text x="278" y="123" font-size="11" fill="var(--text-dim)">Key Backups และ Plaintext Copies</text>
+
+  <path d="M480 92 L512 92" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="516,92 508,88 508,96" fill="var(--text-dim)"/>
+
+  <rect x="516" y="50" width="200" height="84" rx="8" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.5"/>
+  <text x="528" y="72" font-size="12.5" font-weight="700" fill="var(--re-viz-green)">3. เหลือเพียงข้อมูลเข้ารหัส</text>
+  <text x="528" y="91" font-size="11.5" fill="var(--text)">Ciphertext ที่ไร้กุญแจถอดรหัส</text>
+  <text x="528" y="108" font-size="11" fill="var(--text-dim)">สื่ออาจใช้ต่อได้หากนโยบายอนุญาต</text>
+  <text x="528" y="123" font-size="11" fill="var(--text-dim)">และผ่านการ Verify / Validate แล้ว</text>
+
+  <text x="24" y="158" font-size="11.2" font-weight="600" fill="var(--re-viz-amber)">เงื่อนไขบังคับของ CE: ต้องเข้ารหัสก่อนเก็บ · ล้างกุญแจทุกสำเนา · ตรวจ Escrowed Keys / Backups / Plaintext แยกต่างหาก</text>
+  <text x="24" y="175" font-size="11.2" font-weight="600" fill="var(--re-viz-amber)">และตรวจความเหมาะสมของสื่อและนโยบายก่อนยอมรับผล (ไม่ใช่วิธีหลักลำดับที่ 4)</text>
+  <text x="24" y="194" font-size="11" fill="var(--text-dim)">หมายเหตุ: CE ไม่ใช่คำรับรองไร้เงื่อนไขต่อความสามารถในการถอดรหัสในอนาคตทุกชนิด หากเงื่อนไขไม่ครบต้องใช้วิธีอื่นแทน</text>
+</svg>
+<figcaption>รูปที่ 5.1.4: กลไกและเงื่อนไขความสมบูรณ์ของ Cryptographic Erase (CE) ในฐานะเทคนิคหนึ่งของ Purge</figcaption>
+</figure>
+
+#### ข้อพิจารณาเฉพาะตามชนิดสื่อบันทึกข้อมูล (Media-Specific Considerations)
+
+- **HDD (Magnetic Hard Disk Drive):** เก็บข้อมูลบนจานแม่เหล็ก สามารถใช้การเขียนทับ (Clear), คำสั่งระดับเฟิร์มแวร์ที่รองรับ (Purge), การลบล้างสนามแม่เหล็ก (Degaussing ที่เหมาะสม — แต่มักทำให้ไดรฟ์ใช้งานต่อไม่ได้) หรือการบดทำลาย (Destroy)
+- **SSD / NVMe (Flash Memory):** ใช้กลไก Wear Leveling และบล็อกสำรองที่ซ่อนอยู่ (Over-provisioning) การเขียนทับทั่วไปจึงอาจไม่ถึงตำแหน่งข้อมูลเดิมทั้งหมด และ **Degaussing ใช้ไม่ได้กับ SSD** เพราะ SSD เก็บประจุไฟฟ้าในเซลล์ NAND Flash ไม่ได้ใช้สนามแม่เหล็ก — นอกจากนี้ **การที่เครื่องมือมีคำสั่งชื่อ `Secure Erase` เพียงอย่างเดียวไม่ได้พิสูจน์โดยอัตโนมัติว่าการล้างข้อมูลสำเร็จ** ต้องตรวจสอบการรองรับของอุปกรณ์และผลลัพธ์จริง
+- **Magnetic Tape (เทปแม่เหล็ก):** สื่อบันทึกแบบแม่เหล็ก รองรับ Degaussing ที่มีความเข้มสนามแม่เหล็กเหมาะกับชนิดเทป หรือการทำลายทางกายภาพตามนโยบาย
+- **สื่อประเภทอื่น (Flash USB, Optical Disc, Paper):** ต้องเลือกวิธีตามโครงสร้างกายภาพของสื่อแต่ละชนิด (เช่น บดย่อย/เผาตามมาตรฐานที่อนุมัติ)
+
+#### การตรวจความมั่นใจก่อนปล่อยสื่อ: Verification vs. Validation
+
+ก่อนปล่อยสื่อออกนอกการควบคุมขององค์กร ต้องผ่านทั้งสองขั้นตอนของ Assurance เสมอ: **Verification** คือการตรวจสอบว่ากระบวนการล้างทำลายทำงานครบถ้วนและมีข้อผิดพลาดรายงานหรือไม่ ส่วน **Validation** คือการตัดสินใจว่าผลลัพธ์ที่ได้เพียงพอต่อเป้าหมายการปกป้องตามชนิดสื่อ ความอ่อนไหวของข้อมูล และระดับความเสี่ยงตามนโยบายหรือไม่ — **หากผลไม่ผ่านเกณฑ์ Validation ห้ามปล่อยสื่อเด็ดขาด และต้องดำเนินการเพิ่มเติม** (เช่น ใช้เทคนิคที่รองรับหรือทำลายทางกายภาพ)
+
+<figure class="re-figure">
+<svg id="d5-sanitization-assurance" viewBox="0 0 740 184" width="740" height="184" role="img" aria-label="Sanitization assurance decision flow distinguishing Verification from Validation and requiring further action if inadequate">
+  <rect x="8" y="8" width="724" height="168" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="13.5" font-weight="700" fill="var(--text)">ขั้นตอน Assurance ก่อนปล่อยสื่อ: แยก Verification ออกจาก Validation</text>
+
+  <rect x="24" y="48" width="212" height="84" rx="8" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.5"/>
+  <text x="36" y="70" font-size="12.5" font-weight="700" fill="var(--re-viz-blue)">1. Verification (ตรวจสอบการทำ)</text>
+  <text x="36" y="89" font-size="11.5" fill="var(--text)">กระบวนการรันครบถ้วนหรือไม่?</text>
+  <text x="36" y="106" font-size="11" fill="var(--text-dim)">ตรวจรหัสสถานะ รายงานข้อผิดพลาด</text>
+  <text x="36" y="121" font-size="11" fill="var(--text-dim)">และหลักฐานการดำเนินงาน</text>
+
+  <path d="M236 90 L264 90" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="268,90 260,86 260,94" fill="var(--text-dim)"/>
+
+  <rect x="268" y="48" width="222" height="84" rx="8" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.5"/>
+  <text x="280" y="70" font-size="12.5" font-weight="700" fill="var(--re-viz-amber)">2. Validation (ประเมินความเพียงพอ)</text>
+  <text x="280" y="89" font-size="11.5" fill="var(--text)">ผลลัพธ์ตรงเป้าหมายป้องกันหรือไม่?</text>
+  <text x="280" y="106" font-size="11" fill="var(--text-dim)">เทียบกับชนิดสื่อ ความอ่อนไหวข้อมูล</text>
+  <text x="280" y="121" font-size="11" fill="var(--text-dim)">และระดับความเสี่ยงตามนโยบาย</text>
+
+  <path d="M490 72 L524 72" stroke="var(--re-viz-green)" stroke-width="1.8"/>
+  <polygon points="528,72 520,68 520,76" fill="var(--re-viz-green)"/>
+  <path d="M490 112 L524 112" stroke="var(--re-viz-red)" stroke-width="1.8"/>
+  <polygon points="528,112 520,108 520,116" fill="var(--re-viz-red)"/>
+
+  <rect x="528" y="46" width="188" height="44" rx="8" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.5"/>
+  <text x="540" y="65" font-size="12" font-weight="700" fill="var(--re-viz-green)">เพียงพอ → อนุมัติปล่อยสื่อ</text>
+  <text x="540" y="81" font-size="11" fill="var(--text-dim)">บันทึกหลักฐานตามนโยบาย</text>
+
+  <rect x="528" y="96" width="188" height="44" rx="8" fill="var(--panel)" stroke="var(--re-viz-red)" stroke-width="1.5"/>
+  <text x="540" y="115" font-size="12" font-weight="700" fill="var(--re-viz-red)">ไม่เพียงพอ → ห้ามปล่อยสื่อ!</text>
+  <text x="540" y="131" font-size="11" fill="var(--text-dim)">ดำเนินการเพิ่ม (เช่น ล้างซ้ำ/Destroy)</text>
+
+  <text x="24" y="160" font-size="11.5" fill="var(--text-dim)">หลักสำคัญ: คำสั่งที่จบโดยไม่ขึ้น Error (Verified) ยังอาจไม่ผ่าน Validation หากวิธีนั้นไม่เหมาะกับชนิดสื่อหรือระดับความลับของข้อมูล</text>
+</svg>
+<figcaption>รูปที่ 5.1.5: เส้นทางการตัดสินใจด้าน Assurance — หากผลลัพธ์ไม่ผ่านเกณฑ์ Validation ห้ามปล่อยสื่อออกนอกการควบคุมโดยเด็ดขาด</figcaption>
+</figure>
+
+<figure class="reading-figure" style="max-width: 680px; margin: 20px auto;">
   <div class="reading-figure-img-wrap" style="aspect-ratio: 16/9; max-height: 320px;">
-    <img src="assets/images/reading/physically-destroyed-hard-drive.jpg" alt="Physically shredded hard drive platters showing complete mechanical destruction" class="reading-figure-img" width="800" height="600" loading="lazy">
+    <img src="assets/images/reading/physically-destroyed-hard-drive.jpg" alt="Physically shredded hard drive platters showing mechanical destruction" class="reading-figure-img" width="800" height="600" loading="lazy">
   </div>
   <figcaption class="reading-figcaption">
-    <span class="reading-figure-badge badge-physical">NIST SP 800-88 &middot; Physical Destruction</span>
-    <strong>การทำลายสื่อจัดเก็บข้อมูลทางกายภาพ (Physical Media Destruction):</strong> ตัวอย่างฮาร์ดดิสก์ที่ถูกบดละเอียดผ่านเครื่องทำลายฮาร์ดดิสก์อุตสาหกรรม (Industrial Hard Drive Shredder) จนแผ่นจานแม่เหล็ก (Platters) แตกกระจายเป็นเศษชิ้นส่วนโลหะขนาดเล็ก แสดงตัวอย่างความเสียหายทางกายภาพ แต่ภาพถ่ายอย่างเดียวไม่ยืนยันว่าทำลายข้อมูลเป้าหมายครบตามระดับที่กำหนด ต้องตรวจวิธี ผลลัพธ์ และความเหมาะสมกับสื่อนั้น / A destruction photograph is not evidence of complete sanitization; verify and validate the media-specific outcome.
+    <span class="reading-figure-badge badge-physical">NIST SP 800-88 · Physical Destruction</span>
+    <strong>ตัวอย่างการทำลายสื่อทางกายภาพ (Physical Media Destruction):</strong> ฮาร์ดดิสก์ที่ผ่านเครื่องบดอุตสาหกรรมจนจานแม่เหล็กแตกเป็นชิ้นเล็ก แสดงลักษณะความเสียหายทางกายภาพ แต่<strong>ภาพถ่ายเพียงอย่างเดียวไม่ใช่หลักฐานพิสูจน์ว่าข้อมูลเป้าหมายถูกทำลายครบตามระดับที่กำหนด</strong> ต้องอาศัยการ Verification และ Validation กระบวนการที่เหมาะกับสื่อนั้นควบคู่กันเสมอ
     <span class="reading-figure-attr">ภาพ: Raysonho / Wikimedia Commons / CC0 1.0 Universal Public Domain</span>
   </figcaption>
 </figure>
 
-<div class="reading-example-box">
-  <div class="reading-example-title">สถานการณ์ตัวอย่างในโลกจริง (Realistic Operational Scenario): การเลือกวิธีทำลายข้อมูลตามมาตรฐาน NIST SP 800-88 ใน 3 สถานการณ์องค์กร</div>
-  <div class="reading-example-step"><strong>1. สถานการณ์เริ่มต้น (Initial Situation):</strong> ธนาคารพาณิชย์กำลังปลดระวางอุปกรณ์จัดเก็บข้อมูล 3 กลุ่มที่มีระดับความลับและเป้าหมายการนำไปใช้ต่างกัน: (1) แล็ปท็อปพนักงานทั่วไป 50 เครื่องที่จะบริจาคให้โรงเรียน, (2) ไดรฟ์ NVMe SSD ในเซิร์ฟเวอร์ฐานข้อมูลลูกค้า 20 ตัวที่จะส่งคืนให้บริษัทเช่าซื้อ, และ (3) ฮาร์ดดิสก์ของเซิร์ฟเวอร์จัดเก็บคีย์หลักระบบ Core Banking ที่หมดอายุการใช้งาน</div>
-  <div class="reading-example-step"><strong>2. การเลือกวิธีการและผลลัพธ์ตามระดับความลับ:</strong>
-    <ul>
-      <li><strong>กลุ่มที่ 1 &rarr; Clear:</strong> สมมติว่าสื่อ ข้อมูล และนโยบายการส่งต่อผ่านการประเมินว่า Clear เพียงพอ จึงใช้วิธีเชิงตรรกะที่เหมาะกับสื่อและตรวจผลก่อนบริจาค การเขียนทับไม่ได้ยืนยันว่าครอบคลุมทุกตำแหน่งเดิมของ SSD / Use Clear only where the media, data sensitivity and transfer policy justify it; verify the result.</li>
-      <li><strong>กลุ่มที่ 2 &rarr; Purge:</strong> เลือกวิธีที่สื่อและเครื่องมือรองรับ หากใช้ Cryptographic Erase ต้องมีการเข้ารหัสข้อมูลไว้ก่อนและทำให้กุญแจเป้าหมายทุกสำเนาใช้ไม่ได้ พร้อมพิจารณาข้อมูลสำรองหรือ Plaintext แยกต่างหาก แล้วตรวจและยอมรับผลตามนโยบาย ไม่ใช้ชื่อคำสั่งแทนหลักฐานความสำเร็จ / CE is conditional on prior encryption and effective sanitization of all target-key copies; verify and validate the outcome.</li>
-      <li><strong>กลุ่มที่ 3 &rarr; Destroy:</strong> เลือกเทคนิคทำลายที่เหมาะกับสื่อและระดับความพยายามกู้คืนที่กำหนด ตรวจชิ้นส่วนและหลักฐานกระบวนการก่อนยอมรับผล ใบรับรองหรือภาพถ่ายเพียงอย่างเดียวไม่พิสูจน์ว่าข้อมูลเป้าหมายถูกทำลายครบ / Validate the media-specific destruction process and its evidence; no universal particle size is asserted.</li>
-    </ul>
-  </div>
-  <div class="reading-example-takeaway">บทเรียนสำคัญ: Clear, Purge และ Destroy เป็นวิธีที่เลือกตามสื่อ ความอ่อนไหว และข้อกำหนด ต้องตรวจการดำเนินการและยอมรับผลตามระดับที่กำหนด ไม่ใช่รับประกันการกู้คืนไม่ได้ 100% ตลอดไป / Select a media-appropriate method, verify execution and validate the outcome for the required level of effort.</div>
+#### กรณีศึกษาธนาคาร: เลือก Clear, Purge และ Destroy ใน 3 กลุ่มอุปกรณ์
+
+ธนาคารพาณิชย์กำลังปลดระวางสื่อจัดเก็บข้อมูล 3 กลุ่มที่มีความอ่อนไหวและปลายทางต่างกัน:
+
+1. **แล็ปท็อปพนักงานทั่วไป 50 เครื่องที่จะบริจาคให้โรงเรียน → แนวทางตัวอย่าง: `Clear`** — ใช้ได้เฉพาะเมื่อผ่านการประเมินชนิดสื่อ ความอ่อนไหวของข้อมูล และนโยบายการส่งต่อว่า `Clear` เพียงพอ จากนั้นใช้เทคนิคเชิงตรรกะที่เหมาะกับสื่อและตรวจผลก่อนบริจาค (หากเป็น SSD และข้อมูลอ่อนไหวสูง การเขียนทับอย่างเดียวอาจไม่เพียงพอ)
+2. **ไดรฟ์ NVMe SSD ในเซิร์ฟเวอร์ฐานข้อมูลลูกค้า 20 ตัวที่จะส่งคืนบริษัทเช่าซื้อ → แนวทางตัวอย่าง: `Purge`** — เลือกเทคนิคที่สื่อและเครื่องมือรองรับ หากใช้ Cryptographic Erase (CE) ต้องมีการเข้ารหัสข้อมูลไว้ก่อน ล้างกุญแจเป้าหมายทุกสำเนา พิจารณาสำรองข้อมูล/Plaintext แยกต่างหาก และตรวจยอมรับผลตามนโยบายโดยไม่ยึดเฉพาะชื่อคำสั่ง
+3. **ฮาร์ดดิสก์เซิร์ฟเวอร์เก็บคีย์หลักระบบ Core Banking ที่หมดอายุ → แนวทางตัวอย่าง: `Destroy`** — เลือกเทคนิคทำลายทางกายภาพที่เหมาะกับชนิดสื่อและระดับความพยายามกู้คืนที่กำหนด ตรวจชิ้นส่วนและหลักฐานกระบวนการให้ผ่าน Validation ก่อนยอมรับ (โดยไม่กำหนดขนาดเศษชิ้นส่วนตายตัวแบบสากล และไม่ถือว่าภาพถ่ายหรือใบรับรองอย่างเดียวพิสูจน์ผลได้ครบ)
+
+#### แบบฝึกตัดสินใจการล้างทำลายสื่อ (Media Sanitization Decision Check)
+
+<div data-reading-quiz="d5-sanitization-check" data-review-title="5.1.4 — Media Sanitization Check">
+<div data-review-question="d5-san-ssd-donate" data-review-correct="purge">
+<p lang="en" data-review-stem>A hospital plans to donate NVMe SSDs that previously stored patient records. Organizational policy requires making advanced laboratory recovery infeasible while keeping the drives reusable if a supported technique succeeds and passes verification and validation. <strong>Which NIST SP 800-88 Rev. 2 sanitization method best aligns with this objective?</strong></p>
+<p lang="th" data-review-stem-th hidden>โรงพยาบาลวางแผนบริจาคไดรฟ์ NVMe SSD ที่เคยเก็บเวชระเบียนผู้ป่วย นโยบายองค์กรกำหนดให้การกู้ข้อมูลด้วยเทคนิคห้องปฏิบัติการขั้นสูงไม่อาจทำได้ในทางปฏิบัติ พร้อมทั้งให้ไดรฟ์ยังนำกลับมาใช้ซ้ำได้หากเทคนิคที่รองรับทำงานสำเร็จและผ่านการ Verification และ Validation <strong>วิธีการล้างทำลายสื่อตาม NIST SP 800-88 Rev. 2 ข้อใดสอดคล้องกับเป้าหมายนี้มากที่สุด?</strong></p>
+<ol type="A"><li data-review-option="clear" data-review-option-th="Clear (การล้างข้อมูลด้วยวิธีเชิงตรรกะ)">Clear</li><li data-review-option="purge" data-review-option-th="Purge (การล้างข้อมูลระดับลึกที่เหมาะกับสื่อ)">Purge</li><li data-review-option="destroy" data-review-option-th="Destroy (การทำลายสื่อทางกายภาพ)">Destroy</li><li data-review-option="degauss" data-review-option-th="Degaussing (การลบล้างสนามแม่เหล็ก)">Degaussing</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Purge</strong></p><p lang="th" data-review-explanation>Purge มุ่งทำให้การกู้คืนระดับห้องปฏิบัติการขั้นสูงไม่อาจทำได้ในทางปฏิบัติพร้อมคงความสามารถในการใช้สื่อซ้ำเมื่อเทคนิคและสื่อรองรับ (ภายใต้เงื่อนไข Verification และ Validation) ส่วน Clear ต้านเฉพาะการกู้แบบง่าย, Destroy ทำให้สื่อใช้ซ้ำไม่ได้ และ Degaussing ใช้ไม่ได้กับ SSD ที่เก็บข้อมูลแบบ Flash</p></details>
+</div>
+<div data-review-question="d5-san-ce-role" data-review-correct="purge-tech">
+<p lang="en" data-review-stem>An IT team sanitizes the encryption keys of encrypted leased NVMe drives rather than overwriting every data block. <strong>How does NIST SP 800-88 Rev. 2 classify Cryptographic Erase (CE), and what is essential before accepting the result?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีม IT ล้างกุญแจเข้ารหัสของไดรฟ์ NVMe ที่เช่าใช้งานและถูกเข้ารหัสไว้แล้ว แทนการเขียนทับข้อมูลทุกบล็อก <strong>NIST SP 800-88 Rev. 2 จัดประเภท Cryptographic Erase (CE) ไว้อย่างไร และสิ่งใดจำเป็นก่อนยอมรับผลลัพธ์?</strong></p>
+<ol type="A"><li data-review-option="fourth" data-review-option-th="เป็นวิธีหลักลำดับที่สี่แยกจาก Purge และปลอดภัยโดยอัตโนมัติเมื่อชื่อคำสั่งรายงานว่าสำเร็จ">It is a fourth primary method separate from Purge and is automatically effective whenever a command reports success</li><li data-review-option="purge-tech" data-review-option-th="เป็นเทคนิคหนึ่งของ Purge ซึ่งขึ้นอยู่กับการเข้ารหัสไว้ก่อน การล้างกุญแจเป้าหมายทุกสำเนา และการตรวจผลตามนโยบาย">It is a Purge technique conditional on prior encryption, sanitizing all target-key copies, and verifying/validating against policy</li><li data-review-option="clear-tech" data-review-option-th="เป็นเทคนิคของ Clear ที่ใช้ได้กับเฉพาะฮาร์ดดิสก์จานแม่เหล็กเท่านั้น">It is a Clear technique applicable only to magnetic hard drives</li><li data-review-option="guarantee" data-review-option-th="เป็นวิธีรับประกันแบบไร้เงื่อนไขว่าข้อมูลจะไม่สามารถถูกกู้คืนได้ในอนาคตไม่ว่าจะมีสำเนาสำรองหรือไม่">It guarantees unconditionally that data can never be recovered in the future regardless of backups or escrowed keys</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>It is a Purge technique conditional on prior encryption, sanitizing all target-key copies, and verifying/validating against policy</strong></p><p lang="th" data-review-explanation>Cryptographic Erase (CE) เป็นเทคนิคภายใต้ Purge ไม่ใช่วิธีหลักลำดับที่ 4 และจะใช้ได้อย่างเหมาะสมก็ต่อเมื่อข้อมูลถูกเข้ารหัสอย่างถูกต้องก่อนจัดเก็บ ล้างกุญแจเป้าหมายครบทุกสำเนา พิจารณา Escrowed Keys/Backups/Plaintext แยกต่างหาก และผ่านการตรวจสอบรับรองผลตามนโยบาย</p></details>
+</div>
+<div data-review-question="d5-san-assurance" data-review-correct="validation">
+<p lang="en" data-review-stem>A sanitization tool finishes running a command labeled "Secure Erase" with zero reported errors, yet the security officer determines that the drive model does not satisfy the organization’s policy requirements for releasing regulated records. <strong>Which assurance decision prevents releasing the drive?</strong></p>
+<p lang="th" data-review-stem-th hidden>เครื่องมือล้างข้อมูลรันคำสั่งชื่อ "Secure Erase" เสร็จสิ้นโดยไม่รายงานข้อผิดพลาดใด ๆ แต่เจ้าหน้าที่ความมั่นคงปลอดภัยประเมินแล้วพบว่ารุ่นของไดรฟ์ดังกล่าวไม่เป็นไปตามเกณฑ์นโยบายขององค์กรสำหรับการปล่อยสื่อที่เคยเก็บข้อมูลควบคุม <strong>การตัดสินใจด้านความมั่นใจข้อใดที่ยับยั้งไม่ให้ปล่อยไดรฟ์ออกไป?</strong></p>
+<ol type="A"><li data-review-option="verification" data-review-option-th="Verification — การตรวจว่าคำสั่งทำงานครบและไม่มีข้อผิดพลาดรายงาน">Verification — checking that the command completed with no reported errors</li><li data-review-option="validation" data-review-option-th="Validation — การตัดสินใจว่าผลลัพธ์เพียงพอต่อเป้าหมายการป้องกันสื่อ ข้อมูล และความเสี่ยงหรือไม่">Validation — deciding whether the outcome satisfies the protection objective for the media, data, and risk</li><li data-review-option="labeling" data-review-option-th="Labeling — การติดฉลากสีบนตัวไดรฟ์ก่อนส่งออก">Labeling — attaching a color-coded label to the drive before release</li><li data-review-option="degaussing" data-review-option-th="Degaussing — การลบล้างสนามแม่เหล็กบนชิปแฟลช">Degaussing — applying a magnetic field to flash memory chips</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Validation — deciding whether the outcome satisfies the protection objective for the media, data, and risk</strong></p><p lang="th" data-review-explanation>Verification ตรวจว่าคำสั่งรันเสร็จและมี Error หรือไม่ ส่วน Validation เป็นการตัดสินว่าผลลัพธ์นั้นเพียงพอต่อสื่อ ความอ่อนไหวของข้อมูล และระดับความเสี่ยงตามนโยบายหรือไม่ เมื่อไม่ผ่าน Validation ห้ามปล่อยสื่อและต้องดำเนินการเพิ่มเติม (เช่น ใช้เทคนิคที่รองรับหรือ Destroy)</p></details>
+</div>
 </div>
 
 </section>
@@ -198,41 +415,95 @@
 
 <h3 id="topic-5-1-data-states-controls">5.1.5 Data States &amp; Protection Controls: 3 สถานะของข้อมูลและมาตรการคุ้มครอง</h3>
 
-ข้อมูลในระบบคอมพิวเตอร์จะดำรงอยู่ใน 3 สถานะที่แตกต่างกัน ซึ่งแต่ละสถานะมีภัยคุกคามและต้องการมาตรการควบคุมความปลอดภัยที่เฉพาะเจาะจง:
+ข้อมูลเดียวกันในระบบคอมพิวเตอร์ไม่ได้อยู่นิ่งตลอดเวลา แต่มักดำรงอยู่ใน **3 สถานะ (Data States)** ที่แตกต่างกัน และ**เครื่องหรือระบบเดียวอาจมีข้อมูลอยู่ในหลายสถานะพร้อมกันได้** เช่น ไฟล์ฐานข้อมูลถูกเก็บแบบเข้ารหัสอยู่บน SSD (*Data at Rest*) ขณะเดียวกันบางระเบียนถูกถอดรหัสโหลดขึ้น RAM เพื่อประมวลผล (*Data in Use*) และส่งผลลัพธ์ผ่าน HTTPS ไปยังเว็บเบราว์เซอร์ของผู้ใช้ (*Data in Transit*)
 
-<section class="reading-definition-unit">
-<h4>1. ข้อมูลขณะพักหรือจัดเก็บ (Data at Rest):</h4>
+<figure class="re-figure">
+<svg id="d5-data-states-arch" viewBox="0 0 740 242" width="740" height="242" role="img" aria-label="Technical architecture showing the 3 data states: Data at Rest in storage, Data in Transit over network, and Data in Use in CPU and RAM">
+  <rect x="8" y="8" width="724" height="226" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="24" y="34" font-size="14" font-weight="700" fill="var(--text)">สถาปัตยกรรม 3 สถานะของข้อมูล (Data States) และขอบเขตการปกป้อง</text>
+  <text x="24" y="52" font-size="12" fill="var(--text-dim)">การปกป้องหนึ่งสถานะไม่ได้คุ้มครองอีกสถานะโดยอัตโนมัติ — ระบบเดียวอาจมีข้อมูลทั้ง 3 สถานะพร้อมกัน</text>
 
-ข้อมูลที่ถูกบันทึกอยู่นิ่งบนสื่อจัดเก็บข้อมูลถาวร เช่น ฮาร์ดดิสก์ในเซิร์ฟเวอร์, SSD ในเครื่องแล็ปท็อป, สื่อสำรองข้อมูลเทป, หรือฐานข้อมูลในดาต้าเซ็นเตอร์
-- **ภัยคุกคาม:** อุปกรณ์สูญหาย, แล็ปท็อปถูกขโมย, การขโมยฮาร์ดดิสก์ไปต่อพ่วงกับเครื่องอื่น
-- **มาตรการควบคุมหลัก:** Full Disk Encryption (FDE เช่น BitLocker บน Windows, FileVault บน macOS), Self-Encrypting Drives (SED), Transparent Data Encryption (TDE) ในระบบฐานข้อมูล, การควบคุมการเข้าถึงทางกายภาพ และการจำกัดสิทธิ์ระดับไฟล์ (File Permissions / ACLs)
+  <!-- State 1: At Rest -->
+  <rect x="24" y="68" width="214" height="148" rx="10" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.6"/>
+  <g transform="translate(38,80)" stroke="var(--re-viz-blue)" stroke-width="1.8" fill="none">
+    <path d="M3 5c0-1.8 4-3 9-3s9 1.2 9 3-4 3-9 3-9-1.2-9-3Z"/>
+    <path d="M3 5v12c0 1.8 4 3 9 3s9-1.2 9-3V5"/>
+    <path d="M3 11c0 1.8 4 3 9 3s9-1.2 9-3"/>
+  </g>
+  <text x="68" y="96" font-size="13.5" font-weight="700" fill="var(--re-viz-blue)">Data at Rest</text>
+  <text x="38" y="118" font-size="11.5" font-weight="600" fill="var(--text)">ตำแหน่ง: HDD, SSD, DB, Backup</text>
+  <text x="38" y="136" font-size="11" fill="var(--text-dim)">ภัย: เครื่องหาย, ถอดดิสก์ไปต่อเครื่องอื่น</text>
+  <text x="38" y="156" font-size="11.5" font-weight="600" fill="var(--text)">การควบคุม:</text>
+  <text x="38" y="173" font-size="11" fill="var(--text)">FDE (BitLocker/FileVault), SED,</text>
+  <text x="38" y="189" font-size="11" fill="var(--text)">TDE, ACLs, Physical Security</text>
+  <text x="38" y="206" font-size="10.5" fill="var(--re-viz-amber)">ไม่ป้องกันหลัง OS ถอดรหัสใช้งานแล้ว</text>
 
-</section>
+  <!-- Arrow 1->2 -->
+  <path d="M238 142 L262 142" stroke="var(--text-dim)" stroke-width="1.6" stroke-dasharray="4 3"/>
 
-<section class="reading-definition-unit">
-<h4>2. ข้อมูลขณะเคลื่อนที่หรือส่งผ่านเครือข่าย (Data in Transit / Motion):</h4>
+  <!-- State 2: In Transit -->
+  <rect x="263" y="68" width="214" height="148" rx="10" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.6"/>
+  <g transform="translate(277,80)" stroke="var(--re-viz-green)" stroke-width="1.8" fill="none">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+  </g>
+  <text x="307" y="96" font-size="13.5" font-weight="700" fill="var(--re-viz-green)">Data in Transit</text>
+  <text x="277" y="118" font-size="11.5" font-weight="600" fill="var(--text)">ตำแหน่ง: LAN, Wi-Fi, Internet</text>
+  <text x="277" y="136" font-size="11" fill="var(--text-dim)">ภัย: Sniffing, Eavesdropping, MitM</text>
+  <text x="277" y="156" font-size="11.5" font-weight="600" fill="var(--text)">การควบคุม:</text>
+  <text x="277" y="173" font-size="11" fill="var(--text)">TLS 1.3 / HTTPS, IPsec VPN,</text>
+  <text x="277" y="189" font-size="11" fill="var(--text)">SSH, SFTP, WPA3-Enterprise</text>
+  <text x="277" y="206" font-size="10.5" fill="var(--text-dim)">ปกป้องข้อมูลขณะเคลื่อนข้ามเครือข่าย</text>
 
-ข้อมูลที่กำลังเดินทางข้ามระบบเครือข่าย ทั้งเครือข่ายภายในองค์กร (LAN) หรือเครือข่ายสาธารณะอย่างอินเทอร์เน็ต เช่น การเปิดเว็บไซต์, การส่งอีเมล, หรือการโอนย้ายไฟล์ข้ามเซิร์ฟเวอร์
-- **ภัยคุกคาม:** การดักดักรับข้อมูล (Eavesdropping / Sniffing), การปลอมแปลงแพ็กเก็ต (Man-in-the-Middle - MitM)
-- **มาตรการควบคุมหลัก:** TLS 1.3 (Transport Layer Security) สำหรับการสื่อสารผ่านเว็บ (HTTPS), IPsec VPN สำหรับการเชื่อมต่อระหว่างสาขา, SSH, SFTP, และมาตรฐานความปลอดภัยไร้สาย WPA3-Enterprise
+  <!-- Arrow 2->3 -->
+  <path d="M477 142 L501 142" stroke="var(--text-dim)" stroke-width="1.6" stroke-dasharray="4 3"/>
 
-</section>
+  <!-- State 3: In Use -->
+  <rect x="502" y="68" width="214" height="148" rx="10" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.6"/>
+  <g transform="translate(516,80)" stroke="var(--re-viz-amber)" stroke-width="1.8" fill="none">
+    <rect x="5" y="5" width="14" height="14" rx="2"/>
+    <path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/>
+  </g>
+  <text x="546" y="96" font-size="13.5" font-weight="700" fill="var(--re-viz-amber)">Data in Use</text>
+  <text x="516" y="118" font-size="11.5" font-weight="600" fill="var(--text)">ตำแหน่ง: RAM, CPU Cache, Screen</text>
+  <text x="516" y="136" font-size="11" fill="var(--text-dim)">ภัย: RAM Dumps, Shoulder Surfing</text>
+  <text x="516" y="156" font-size="11.5" font-weight="600" fill="var(--text)">การควบคุม (ต่างบทบาทกัน):</text>
+  <text x="516" y="173" font-size="11" fill="var(--text)">Secure Enclaves, HW Memory Enc.,</text>
+  <text x="516" y="189" font-size="11" fill="var(--text)">Homomorphic Enc., Privacy Filters</text>
+  <text x="516" y="206" font-size="10.5" fill="var(--text-dim)">แต่ละเทคโนโลยีแก้ภัยเฉพาะด้านต่างกัน</text>
+</svg>
+<figcaption>รูปที่ 5.1.6: เปรียบเทียบตำแหน่ง ภัยคุกคาม และมาตรการปกป้องของข้อมูลทั้ง 3 สถานะ (Data at Rest · Data in Transit · Data in Use)</figcaption>
+</figure>
 
-<section class="reading-definition-unit">
-<h4>3. ข้อมูลขณะประมวลผล (Data in Use):</h4>
+#### เจาะลึกขอบเขตการป้องกันของแต่ละสถานะ (และข้อจำกัดที่ห้ามสับสน)
 
-ข้อมูลที่ถูกโหลดขึ้นมาอยู่ในหน่วยความจำชั่วคราว (RAM, CPU Cache, Registers) และกำลังถูกประมวลผลหรือแก้ไขโดยซีพียูและแอปพลิเคชัน
-- **ภัยคุกคาม:** การแอบส่องหน้าจอ (Shoulder Surfing), การดัมป์หน่วยความจำ (Memory Scraping / RAM Dumps), มัลแวร์ขโมยข้อมูลในแคช
-- **มาตรการควบคุมหลัก:** สภาพแวดล้อมการประมวลผลที่ปลอดภัย (Secure Enclaves เช่น Intel SGX, AMD SEV), การเข้ารหัสหน่วยความจำ (Hardware Memory Encryption), การประมวลผลบนข้อมูลเข้ารหัสโดยตรง (Homomorphic Encryption), การจำกัดสิทธิ์การเข้าถึงหน่วยความจำของ Process, และนโยบาย Clean Desk / Privacy Filters ป้องกันการแอบมองหน้าจอ
+<div class="re-concept-group">
+<h5>1. ข้อมูลขณะพักหรือจัดเก็บ (Data at Rest)</h5>
+<p>คือข้อมูลที่บันทึกอยู่นิ่งบนสื่อถาวร เช่น ฮาร์ดดิสก์, SSD, ฐานข้อมูล และเทปสำรองข้อมูล ภัยหลักคือเครื่องสูญหาย แล็ปท็อปถูกขโมย หรือการถอดสื่อไปต่อเครื่องอื่น การควบคุมประกอบด้วย <strong>Full Disk Encryption (FDE)</strong> เช่น BitLocker (Windows) และ FileVault (macOS), <strong>Self-Encrypting Drives (SED)</strong>, <strong>Transparent Data Encryption (TDE)</strong> ระดับฐานข้อมูล, การควบคุมทางกายภาพ และสิทธิ์ระดับไฟล์ (ACLs)</p>
+<p><strong>ข้อจำกัดสำคัญ:</strong> การเข้ารหัส Data at Rest <strong>ไม่ได้ปกป้องข้อมูลโดยอัตโนมัติหลังจากระบบที่ได้รับอนุญาตถอดรหัสข้อมูลขึ้นมาใช้งานแล้ว</strong> หากบัญชีผู้ใช้ถูกยึดครองหรือมัลแวร์รันภายใต้สิทธิ์ผู้ใช้นั้น ระบบจะส่งข้อมูลที่ถอดรหัสแล้วให้แอปพลิเคชันตามปกติ</p>
+</div>
 
-</section>
+<div class="re-concept-group">
+<h5>2. ข้อมูลขณะเคลื่อนที่หรือส่งผ่านเครือข่าย (Data in Transit / Data in Motion)</h5>
+<p>คือข้อมูลที่เดินทางข้ามสาย LAN, Wi-Fi หรืออินเทอร์เน็ต ภัยหลักคือการดักฟัง (Eavesdropping / Sniffing) และการแทรกกลางดัดแปลงแพ็กเก็ต (Man-in-the-Middle — MitM) การควบคุมหลัก ได้แก่ <strong>TLS 1.3 / HTTPS</strong> สำหรับเว็บและ API, <strong>IPsec VPN</strong> สำหรับเชื่อมโยงเครือข่าย, <strong>SSH / SFTP</strong> สำหรับดูแลระบบและโอนไฟล์ และ <strong>WPA3-Enterprise</strong> สำหรับเครือข่ายไร้สาย</p>
+</div>
 
-| สถานะของข้อมูล (Data State) | ตำแหน่งที่ข้อมูลอยู่ | มาตรการควบคุมความปลอดภัยหลัก | เทคโนโลยีตัวอย่าง |
+<div class="re-concept-group">
+<h5>3. ข้อมูลขณะประมวลผล (Data in Use) — แยกเทคโนโลยีให้ชัด ไม่ได้แทนกันได้ทั้งหมด</h5>
+<p>คือข้อมูลที่โหลดอยู่ในหน่วยความจำชั่วคราว (RAM, CPU Cache, Registers) หรือกำลังแสดงบนหน้าจอ ภัยหลักคือการดัมป์หน่วยความจำ (Memory Scraping / RAM Dumps), มัลแวร์อ่านหน่วยความจำ และการแอบมองหน้าจอ (Shoulder Surfing) เทคโนโลยีแต่ละชนิดมีระดับการป้องกันต่างกันอย่างชัดเจน:</p>
+<ul>
+  <li><strong>Process Memory Isolation:</strong> ระบบปฏิบัติการแยกพื้นที่หน่วยความจำระหว่างโปรเซสเพื่อลดโอกาสที่แอปหนึ่งจะแอบอ่านข้อมูลของอีกแอป</li>
+  <li><strong>Secure Enclaves และ Hardware Memory Encryption (เช่น Intel SGX, AMD SEV):</strong> สร้างเขตประมวลผลและเข้ารหัสหน่วยความจำระดับฮาร์ดแวร์เพื่อช่วยแยกข้อมูลขณะประมวลผลออกจากซอฟต์แวร์โฮสต์หรือไฮเปอร์ไวเซอร์ที่มีสิทธิ์สูง</li>
+  <li><strong>Homomorphic Encryption:</strong> เทคนิคการเข้ารหัสเฉพาะทางที่อนุญาตให้คำนวณบางรูปแบบบนข้อมูลเข้ารหัสได้โดยไม่ต้องถอดรหัสก่อน (มีข้อจำกัดด้านต้นทุนการคำนวณและประเภทการดำเนินการ ไม่ใช่เครื่องมือทั่วไปสำหรับทุกแอป)</li>
+  <li><strong>Clean Desk &amp; Privacy Filters:</strong> ลดความเสี่ยงการแอบมองหน้าจอหรือเอกสารทางกายภาพรอบโต๊ะทำงาน (ไม่ได้ป้องกันมัลแวร์อ่านหน่วยความจำ)</li>
+</ul>
+</div>
+
+| สถานะของข้อมูล (Data State) | ตำแหน่งที่ข้อมูลอยู่ | ภัยคุกคามหลัก | เทคโนโลยีและมาตรการควบคุม |
 | :--- | :--- | :--- | :--- |
-| **Data at Rest** | ฮาร์ดดิสก์, SSD, Database, Backup Tape | Full Disk Encryption, File Encryption | BitLocker, FileVault, SED, TDE |
-| **Data in Transit** | สาย LAN, สัญญาณ Wi-Fi, อินเทอร์เน็ต | Cryptographic Tunneling, Encrypted Protocols | TLS 1.3, HTTPS, IPsec, SFTP, WPA3 |
-| **Data in Use** | RAM, CPU Cache, Registers, หน้าจอ | Memory Isolation, Enclaves, Privacy Screen | Intel SGX, AMD SEV, Clean Desk Policy |
-
+| **Data at Rest** | HDD, SSD, ฐานข้อมูล, เทปสำรอง | อุปกรณ์สูญหาย, ถูกขโมยสื่อ | FDE (BitLocker, FileVault), SED, TDE, ACLs, Physical Controls |
+| **Data in Transit** | สาย LAN, Wi-Fi, อินเทอร์เน็ต | Sniffing, Eavesdropping, MitM | TLS 1.3, HTTPS, IPsec VPN, SSH, SFTP, WPA3-Enterprise |
+| **Data in Use** | RAM, CPU Cache, Registers, หน้าจอ | Memory Scraping, Shoulder Surfing | Process Isolation, Secure Enclaves (Intel SGX/AMD SEV), Hardware Memory Encryption, Homomorphic Encryption, Privacy Filters / Clean Desk |
 
 </section>
 
@@ -240,60 +511,149 @@
 
 <h3 id="topic-5-1-cryptography-symmetric-asymmetric">5.1.6 Cryptography Foundations: Symmetric vs. Asymmetric: รากฐานการเข้ารหัสลับ</h3>
 
-**Cryptography (การเข้ารหัสลับ)** คือศาสตร์และศิลป์ในการแปลงข้อมูลที่อ่านเข้าใจได้ (Plaintext หรือ Cleartext) ให้กลายเป็นข้อมูลที่เข้ารหัสและไม่สามารถอ่านเข้าใจได้ (Ciphertext) โดยอาศัยขั้นตอนวิธีทางคณิตศาสตร์ (Algorithm หรือ Cipher) ร่วมกับกุญแจลับ (Key)
+ควรแยกศัพท์สองคำนี้ให้ชัดตั้งแต่ต้น: **Cryptography (วิทยาการเข้ารหัสลับ)** คือศาสตร์ภาพรวมที่ครอบคลุมทั้งการเข้ารหัส (Encryption), ฟังก์ชันแฮช (Hashing), ลายมือชื่อดิจิทัล (Digital Signatures) และการจัดการกุญแจ ส่วน **Encryption (การเข้ารหัสข้อมูล)** เป็นเพียงสาขาย่อยหนึ่งที่มุ่งรักษา**ความลับ (Confidentiality)** โดยแปลง **Plaintext (ข้อมูลต้นฉบับที่อ่านได้)** ผ่าน **Algorithm (ขั้นตอนวิธี)** และ **Key (กุญแจ)** ให้เป็น **Ciphertext (ข้อมูลเข้ารหัส)** ซึ่งถอดรหัสกลับได้ด้วยกุญแจที่เหมาะสม
 
-<h4 class="reading-concept-group-title">การเข้ารหัสแบบกุญแจสมมาตร (Symmetric Encryption):</h4>
+<figure class="re-figure">
+<svg id="d5-encryption-primitives" viewBox="0 0 740 126" width="740" height="126" role="img" aria-label="Basic encryption and decryption flow from Plaintext through Algorithm and Key to Ciphertext and back to Plaintext">
+  <rect x="8" y="8" width="724" height="110" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <rect x="24" y="34" width="112" height="58" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.4"/>
+  <text x="80" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Plaintext</text>
+  <text x="80" y="77" text-anchor="middle" font-size="11" fill="var(--text-dim)">ข้อความอ่านได้</text>
 
-การเข้ารหัสแบบดั้งเดิมที่ใช้ **กุญแจดอกเดียวกัน (Single Shared Key / Secret Key)** ในการเข้ารหัสและถอดรหัสข้อมูล:
-- **จุดเด่น:** ประมวลผลรวดเร็วมาก ใช้ทรัพยากรซีพียูน้อย เหมาะอย่างยิ่งสำหรับการเข้ารหัสข้อมูลปริมาณมาก (Bulk Data Encryption) เช่น การเข้ารหัสทั้งฮาร์ดดิสก์หรือไฟล์ขนาดใหญ่
-- **ข้อจำกัด:** ปัญหาความปลอดภัยในการแจกจ่ายกุญแจ (Key Distribution Problem) หากกุญแจถูกดักขโมยไประหว่างส่งมอบ ระบบความปลอดภัยจะพังทลายทันที นอกจากนี้ยังไม่รองรับคุณสมบัติ Non-repudiation (ปฏิเสธความรับผิดชอบไม่ได้) และจำนวนกุญแจที่ต้องใช้จะเพิ่มขึ้นอย่างมหาศาลตามสูตร $n(n - 1) / 2$
-- **ขั้นตอนวิธีมาตรฐาน:** AES (Advanced Encryption Standard - ความยาวกุญแจ 128, 192, 256 บิต เป็นมาตรฐานสากลปัจจุบัน), DES (Data Encryption Standard - 56 บิต เลิกใช้งานแล้วเพราะไม่ปลอดภัย), 3DES (Triple DES - กำลังถูกเลิกใช้งาน), และ ChaCha20
+  <path d="M136 63 L162 63" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="166,63 158,59 158,67" fill="var(--text-dim)"/>
 
-<h4 class="reading-concept-group-title">การเข้ารหัสแบบกุญแจอสมมาตร (Asymmetric Encryption / Public Key Cryptography):</h4>
+  <rect x="166" y="28" width="142" height="70" rx="8" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.6"/>
+  <text x="237" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--re-viz-blue)">Encrypt (Algorithm)</text>
+  <text x="237" y="72" text-anchor="middle" font-size="11.5" fill="var(--text)">+ Encryption Key</text>
+  <text x="237" y="88" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">แปลงเพื่อรักษาความลับ</text>
 
-การเข้ารหัสที่ใช้ **คู่กุญแจสองดอกที่มีความสัมพันธ์ทางคณิตศาสตร์ (Key Pair)**:
-- **Public Key (กุญแจสาธารณะ):** เปิดเผยให้ทุกคนในโลกทราบได้ ใช้สำหรับเข้ารหัสข้อมูล หรือใช้ตรวจสอบลายมือชื่อดิจิทัล
-- **Private Key (กุญแจส่วนตัว):** ต้องเก็บรักษาเป็นความลับสูงสุดเฉพาะเจ้าของเท่านั้น ห้ามเปิดเผยเด็ดขาด ใช้สำหรับถอดรหัสข้อมูล หรือใช้สร้างลายมือชื่อดิจิทัล
-- **จุดเด่น:** แก้ไขปัญหาการส่งมอบกุญแจได้อย่างสมบูรณ์แบบ เพราะสามารถแจกจ่าย Public Key ได้อย่างเปิดเผย และรองรับการยืนยันตัวตนรวมถึงการไม่สามารถปฏิเสธความรับผิดชอบได้ (Non-repudiation)
-- **ข้อจำกัด:** คำนวณช้ากว่าแบบสมมาตรนับร้อยนับพันเท่า ไม่เหมาะสำหรับการเข้ารหัสไฟล์ข้อมูลขนาดใหญ่
-- **ขั้นตอนวิธีมาตรฐาน:** RSA (Rivest-Shamir-Adleman - ความยาวกุญแจ 2048 หรือ 4096 บิต), ECC (Elliptic Curve Cryptography - ให้ความปลอดภัยเท่ากับ RSA แต่ใช้กุญแจสั้นกว่ามากและประมวลผลไวกว่า), และ Diffie-Hellman (ใช้แลกเปลี่ยนกุญแจ)
+  <path d="M308 63 L334 63" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="338,63 330,59 330,67" fill="var(--text-dim)"/>
 
-<h4 class="reading-concept-group-title">สถาปัตยกรรมการเข้ารหัสแบบผสมผสาน (Hybrid Encryption):</h4>
+  <rect x="338" y="34" width="108" height="58" rx="8" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.5"/>
+  <text x="392" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="var(--re-viz-amber)">Ciphertext</text>
+  <text x="392" y="77" text-anchor="middle" font-size="11" fill="var(--text-dim)">อ่านไม่เข้าใจ</text>
 
-ในโลกความเป็นจริง ระบบอย่าง HTTPS, TLS, และ SSH ล้วนนำข้อดีของทั้งสองระบบมาทำงานร่วมกัน:
-1. ใช้ **Asymmetric Encryption (RSA หรือ ECC)** ในช่วงเริ่มต้นเพื่อแลกเปลี่ยนกุญแจแบบสมมาตรชั่วคราว (Session Key) อย่างปลอดภัย
-2. จากนั้นใช้กุญแจ Session Key ดังกล่าวในการส่งข้อมูลด้วย **Symmetric Encryption (AES)** ซึ่งมีความเร็วสูงในการเข้ารหัสเนื้อหาทั้งหมด
+  <path d="M446 63 L472 63" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="476,63 468,59 468,67" fill="var(--text-dim)"/>
 
-| คุณลักษณะ (Attribute) | Symmetric Encryption (สมมาตร) | Asymmetric Encryption (อสมมาตร) |
-| :--- | :--- | :--- |
-| **จำนวนกุญแจ** | 1 กุญแจ (Shared Secret Key) | 2 กุญแจคู่กัน (Public Key & Private Key) |
-| **ความเร็วในการประมวลผล** | รวดเร็วมาก (Fast) | ช้ากว่ามาก (Slow / High CPU overhead) |
-| **การแจกจ่ายกุญแจ** | ยาก (ต้องส่งมอบผ่านช่องทางที่ปลอดภัย) | ง่าย (Public Key แจกจ่ายได้อย่างเปิดเผย) |
-| **การใช้งานหลัก** | ข้อมูลปริมาณมาก (Bulk Data), Disk Encryption | การแลกเปลี่ยนกุญแจ (Key Exchange), Digital Signatures |
-| **ขั้นตอนวิธีตัวอย่าง** | **AES-128/192/256**, Blowfish, ChaCha20 | **RSA**, **ECC**, Diffie-Hellman |
+  <rect x="476" y="28" width="142" height="70" rx="8" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.6"/>
+  <text x="547" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--re-viz-green)">Decrypt (Algorithm)</text>
+  <text x="547" y="72" text-anchor="middle" font-size="11.5" fill="var(--text)">+ Decryption Key</text>
+  <text x="547" y="88" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">ถอดกลับเมื่อมีกุญแจตรง</text>
 
+  <path d="M618 63 L640 63" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="644,63 636,59 636,67" fill="var(--text-dim)"/>
 
+  <rect x="644" y="34" width="76" height="58" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.4"/>
+  <text x="682" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Plaintext</text>
+  <text x="682" y="77" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">ต้นฉบับ</text>
+</svg>
+<figcaption>รูปที่ 5.1.7: องค์ประกอบพื้นฐานของการเข้ารหัสและถอดรหัส (Plaintext · Algorithm · Key · Ciphertext)</figcaption>
+</figure>
 
-<div class="reading-example-box">
-  <div class="reading-example-title">สถานการณ์ตัวอย่างในโลกจริง (Realistic Operational Scenario): การแลกเปลี่ยนข้อมูลบัญชีด้วยการเข้ารหัสแบบสมมาตรและอสมมาตร (Hybrid Encryption)</div>
-  <div class="reading-example-step"><strong>1. สถานการณ์เริ่มต้น (Initial Situation):</strong> "อลิซ" ผู้จัดการฝ่ายบัญชีต้องการส่งไฟล์สเปรดชีตสรุปเงินเดือนประจำปีขนาด 500 MB ให้ "บ็อบ" ผู้จัดการฝ่ายบุคคลผ่านทางอินเทอร์เน็ต โดยข้อมูลต้องเป็นความลับสูงสุด</div>
-  <div class="reading-example-step"><strong>2. ปัญหาของการใช้ Symmetric อย่างเดียว (Key Distribution Problem):</strong>
-    <ul>
-      <li>หากอลิซใช้ <strong>AES-256</strong> เข้ารหัสไฟล์ อลิซจะได้ Ciphertext ที่ปลอดภัยและประมวลผลเร็วมาก</li>
-      <li>แต่อลิซจะส่งกุญแจลับ (Shared Secret Key K) ให้บ็อบได้อย่างไร? หากส่งทางอีเมลหรือแชต ผู้โจมตีที่ดักฟังอยู่จะขโมยกุญแจ K ไปถอดรหัสได้ทันที</li>
-      <li>นอกจากนี้ หากบริษัทมีพนักงาน 1,000 คนที่ต้องคุยกันแบบตัวต่อตัว จะต้องจัดการกุญแจลับมากถึงเกือบ 500,000 คู่กุญแจตามสูตร n(n - 1) / 2</li>
-    </ul>
-  </div>
-  <div class="reading-example-step"><strong>3. วิธีแก้ปัญหาด้วย Hybrid Encryption (TLS / OpenPGP):</strong>
-    <ul>
-      <li>โปรแกรมของอลิซสร้างกุญแจสมมาตรชั่วคราวขึ้นมา 1 ดอก เรียกว่า <strong>Session Key</strong> แล้วนำไปเข้ารหัสไฟล์สเปรดชีต 500 MB ด้วย <strong>AES-256</strong> (ใช้เวลาเพียง 1 วินาที)</li>
-      <li>โปรแกรมนำเอา Session Key ดอกเล็กๆ นั้น ไปเข้ารหัสด้วย <strong>Public Key ของบ็อบ</strong> (โดยใช้อัลกอริทึม Asymmetric เช่น <strong>RSA-4096 หรือ ECC</strong>)</li>
-      <li>อลิซส่งทั้งไฟล์ที่เข้ารหัสด้วย AES และ Session Key ที่เข้ารหัสด้วย Public Key ไปให้บ็อบพร้อมกันทางเครือข่ายสาธารณะ</li>
-      <li>เมื่อบ็อบได้รับ บ็อบใช้ <strong>Private Key ของตนเอง</strong> ถอดรหัส Session Key ออกมา จากนั้นนำ Session Key นั้นไปถอดรหัสไฟล์สเปรดชีตต้นฉบับ</li>
-    </ul>
-  </div>
-  <div class="reading-example-takeaway">บทเรียนสำคัญ (Key Takeaway): Symmetric Encryption (เช่น AES) รวดเร็วมากเหมาะกับข้อมูลปริมาณมาก แต่มีปัญหาการแจกจ่ายกุญแจ ส่วน Asymmetric Encryption (เช่น RSA, ECC) ใช้คู่กุญแจทำให้ส่งมอบ Public Key ได้อย่างปลอดภัยแต่ประมวลผลช้า สถาปัตยกรรมยุคใหม่จึงใช้ Hybrid Encryption โดยใช้ Asymmetric แลกเปลี่ยนกุญแจ Session Key และใช้ Symmetric เข้ารหัสเนื้อหาจริง</div>
+#### 1. การเข้ารหัสแบบสมมาตร (Symmetric Encryption)
+
+ใช้**กุญแจลับดอกเดียวกัน (Single Shared Secret Key)** ทั้งฝั่งเข้ารหัสและฝั่งถอดรหัส:
+- **ความเหมาะสม:** ออกแบบมาให้มีประสิทธิภาพสูง เหมาะสำหรับ **Bulk Data Encryption** เช่น เข้ารหัสทั้งไดรฟ์ ฐานข้อมูล หรือไฟล์ขนาดใหญ่ (ความเร็วขึ้นกับฮาร์ดแวร์และการตั้งค่า ไม่ใช่อัตราตายตัวเหมือนกันทุกเครื่อง)
+- **ความท้าทายหลัก:** **Key Distribution Problem (ปัญหาการแจกจ่ายกุญแจ)** ต้องส่งมอบและเก็บรักษากุญแจลับร่วมกันอย่างปลอดภัย หากกุญแจหลุดระหว่างทางหรือฝ่ายหนึ่งทำรั่ว ความลับจะเสียทันที และไม่สามารถใช้ยืนยันตัวตนผู้สร้างเพียงฝ่ายเดียว (Non-repudiation) เพราะทั้งสองฝ่ายถือกุญแจดอกเดียวกัน
+- **ขั้นตอนวิธีสำคัญ:** **AES** (128, 192, 256 บิต — มาตรฐานหลักปัจจุบัน) และ **ChaCha20** (นิยมในงานเครือข่ายและอุปกรณ์พกพา) ส่วน **DES** (56 บิต) เลิกใช้งานแล้วเพราะขนาดกุญแจสั้นเกินไป และ **3DES (Triple DES)** ถูกจัดเป็นมาตรฐานเก่าที่กำลังปลดระวาง (Legacy / Deprecated) รวมถึง Blowfish ซึ่งเป็นอัลกอริทึมยุคเก่า
+
+<div class="reading-formula-block">
+  <div class="reading-formula-title">สูตรคำนวณจำนวนกุญแจสมมาตรแบบคู่ต่อคู่ (Pairwise Symmetric Keys)</div>
+  <div class="reading-formula-equation">$K = \frac{n(n - 1)}{2}$</div>
+  <p class="reading-formula-note"><strong>สมมุติฐาน:</strong> ผู้สื่อสารทุกคู่ต้องใช้กุญแจสมมาตรเฉพาะคู่แยกกัน 1 ดอก เช่น 5 คน = 10 กุญแจ, 10 คน = 45 กุญแจ, 100 คน = 4,950 กุญแจ และ 1,000 คน = 499,500 กุญแจ</p>
 </div>
+
+<div class="re-interactive" data-re-interactive="symmetric-key-calc"></div>
+
+#### 2. วิทยาการเข้ารหัสแบบอสมมาตร (Asymmetric / Public-Key Cryptography)
+
+ใช้**คู่กุญแจที่มีความสัมพันธ์ทางคณิตศาสตร์ (Key Pair)** คือ **Public Key** (เผยแพร่ได้) และ **Private Key** (เจ้าของเก็บเป็นความลับ) **จุดสำคัญที่มักเข้าใจผิดคือ ไม่ใช่ทุกอัลกอริทึมแบบอสมมาตรจะทำได้ครบทุกหน้าที่** จึงต้องแยกบทบาททั้ง 5 การดำเนินการออกจากกันให้ชัด:
+
+1. **Public-Key Encryption:** เข้ารหัสด้วย *Public Key ของผู้รับ* เพื่อรักษาความลับ
+2. **Private-Key Decryption:** ถอดรหัสด้วย *Private Key ของผู้รับ*
+3. **Private-Key Signing:** สร้างลายมือชื่อดิจิทัลด้วย *Private Key ของผู้ลงนาม*
+4. **Public-Key Verification:** ตรวจสอบลายมือชื่อด้วย *Public Key ที่เชื่อถือได้ของผู้ลงนาม*
+5. **Key Agreement:** สองฝ่ายตกลงสร้างกุญแจลับร่วมกันผ่านช่องทางเปิดโดยไม่ต้องส่งกุญแจลับตรง ๆ
+
+##### แยกตระกูลอัลกอริทึมแบบอสมมาตรและข้อควรระวัง
+
+- **RSA (2048 / 4096 บิต):** รองรับทั้งบางรูปแบบของ Public-Key Encryption / Key Transport และ Digital Signatures (เช่น RSA-PSS)
+- **ECC-based Schemes (Elliptic Curve Cryptography):** ไม่ใช่อัลกอริทึมเข้ารหัสเดี่ยว ๆ แต่เป็นกลุ่มกลไกบนเส้นโค้งวงรีที่ให้ความแข็งแกร่งเทียบเท่า RSA ด้วยขนาดกุญแจสั้นกว่ามาก เช่น **ECDH / ECDHE** (Key Agreement) และ **ECDSA / EdDSA** (Digital Signatures)
+- **Diffie-Hellman (DH / ECDHE):** ออกแบบเฉพาะสำหรับ **Key Agreement** ไม่ได้ใช้เข้ารหัสข้อความโดยตรงหรือลงนามดิจิทัล
+- **ข้อควรระวังเรื่อง Public Key:** แม้ Public Key จะเปิดเผยได้ แต่**ยังคงต้องมีกลไกยืนยันความสัมพันธ์ระหว่างตัวตนกับ Public Key ที่เชื่อถือได้** (เช่น Digital Certificates / PKI) มิฉะนั้นผู้โจมตีอาจสวมรอยส่ง Public Key ปลอมแทนได้
+
+| มิติเปรียบเทียบ | Symmetric Encryption (สมมาตร) | Asymmetric Cryptography (อสมมาตร) |
+| :--- | :--- | :--- |
+| **โครงสร้างกุญแจ** | กุญแจลับร่วมกัน 1 ดอก (Shared Secret Key) | คู่กุญแจ Public Key + Private Key |
+| **ความเหมาะสมด้านปริมาณข้อมูล** | เหมาะกับข้อมูลปริมาณมาก (Bulk Data, Disk Encryption) | ใช้ทรัพยากรคำนวณสูงกว่ามาก ไม่เหมาะเข้ารหัสไฟล์ขนาดใหญ่โดยตรง |
+| **การจัดการกุญแจ** | ยากเมื่อจำนวนผู้ใช้มาก ($K = n(n-1)/2$) | Public Key เผยแพร่ได้ แต่ต้องมีระบบยืนยันตัวตนเจ้าของกุญแจ |
+| **การใช้งานหลัก** | เข้ารหัสเนื้อหาไฟล์, Storage, ทราฟฟิกหลังตั้ง Session | Key Agreement / Key Transport, Digital Signatures, PKI |
+| **ตัวอย่างอัลกอริทึม** | AES-128/192/256, ChaCha20 *(Legacy: DES, 3DES)* | RSA, ตระกูล ECC (ECDH, ECDSA), Diffie-Hellman |
+
+#### 3. สถาปัตยกรรมการเข้ารหัสแบบผสมผสาน (Hybrid Encryption) — กรณี "อลิซและบ็อบ" ส่งไฟล์เงินเดือน 500 MB
+
+"อลิซ" ผู้จัดการฝ่ายบัญชีต้องการส่งไฟล์สเปรดชีตเงินเดือนขนาด **500 MB** ให้ "บ็อบ" ฝ่ายบุคคลผ่านอินเทอร์เน็ต หากใช้ Symmetric อย่างเดียวจะติดปัญหาว่าจะส่งกุญแจลับให้บ็อบอย่างไรโดยไม่ถูกดักฟัง แต่หากใช้ Asymmetric เข้ารหัสไฟล์ 500 MB โดยตรงจะช้าเกินไป แนวทาง **Hybrid Encryption** จึงผสานจุดเด่นของทั้งสองโลกเข้าด้วยกันเป็น 6 ขั้นตอน:
+
+<figure class="re-figure">
+<svg id="d5-hybrid-encryption-flow" viewBox="0 0 740 240" width="740" height="240" role="img" aria-label="6-step Hybrid Encryption flow for Alice and Bob 500 MB payroll spreadsheet distinguishing symmetric payload encryption from asymmetric session key establishment">
+  <rect x="8" y="8" width="724" height="224" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="24" y="34" font-size="14" font-weight="700" fill="var(--text)">Hybrid Encryption — อลิซส่งไฟล์เงินเดือน 500 MB ให้บ็อบอย่างปลอดภัย (6 ขั้นตอน)</text>
+
+  <!-- Row 1: Steps 1 -> 2 -> 3 -->
+  <rect x="24" y="50" width="212" height="68" rx="8" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.5"/>
+  <text x="36" y="71" font-size="12.5" font-weight="700" fill="var(--re-viz-blue)">1. สร้าง Session Key ชั่วคราว</text>
+  <text x="36" y="89" font-size="11.5" fill="var(--text)">สุ่มกุญแจสมมาตร (เช่น AES-256)</text>
+  <text x="36" y="105" font-size="11" fill="var(--text-dim)">สำหรับใช้เฉพาะการส่งครั้งนี้</text>
+
+  <path d="M236 84 L260 84" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="264,84 256,80 256,88" fill="var(--text-dim)"/>
+
+  <rect x="264" y="50" width="212" height="68" rx="8" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.5"/>
+  <text x="276" y="71" font-size="12.5" font-weight="700" fill="var(--re-viz-blue)">2. เข้ารหัสไฟล์ด้วย Symmetric</text>
+  <text x="276" y="89" font-size="11.5" fill="var(--text)">นำ Session Key เข้ารหัสไฟล์ 500 MB</text>
+  <text x="276" y="105" font-size="11" fill="var(--text-dim)">ประมวลผลมีประสิทธิภาพกับข้อมูลใหญ่</text>
+
+  <path d="M476 84 L500 84" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="504,84 496,80 496,88" fill="var(--text-dim)"/>
+
+  <rect x="504" y="50" width="212" height="68" rx="8" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.5"/>
+  <text x="516" y="71" font-size="12.5" font-weight="700" fill="var(--re-viz-amber)">3. ปกป้อง/ตกลง Session Key</text>
+  <text x="516" y="89" font-size="11.5" fill="var(--text)">ใช้กลไก Asymmetric ที่เหมาะสม</text>
+  <text x="516" y="105" font-size="11" fill="var(--text-dim)">Key Transport / Key Agreement</text>
+
+  <!-- Connector down -->
+  <path d="M610 118 L610 136" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="610,140 606,132 614,132" fill="var(--text-dim)"/>
+
+  <!-- Row 2: Steps 6 <- 5 <- 4 -->
+  <rect x="504" y="140" width="212" height="68" rx="8" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.5"/>
+  <text x="516" y="161" font-size="12.5" font-weight="700" fill="var(--re-viz-amber)">4. ส่งข้อมูลข้ามเครือข่าย</text>
+  <text x="516" y="179" font-size="11.5" fill="var(--text)">ส่งไฟล์เข้ารหัส + ข้อมูลกุญแจ</text>
+  <text x="516" y="195" font-size="11" fill="var(--text-dim)">ที่ถูกปกป้องแล้วผ่านเครือข่ายเปิด</text>
+
+  <path d="M504 174 L480 174" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="476,174 484,170 484,178" fill="var(--text-dim)"/>
+
+  <rect x="264" y="140" width="212" height="68" rx="8" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.5"/>
+  <text x="276" y="161" font-size="12.5" font-weight="700" fill="var(--re-viz-green)">5. กู้คืน/คำนวณ Session Key</text>
+  <text x="276" y="179" font-size="11.5" fill="var(--text)">บ็อบใช้ Private Key ของตนถอดหรือ</text>
+  <text x="276" y="195" font-size="11" fill="var(--text-dim)">คำนวณ Session Key ตามกลไกที่ใช้</text>
+
+  <path d="M264 174 L240 174" stroke="var(--text-dim)" stroke-width="1.8"/>
+  <polygon points="236,174 244,170 244,178" fill="var(--text-dim)"/>
+
+  <rect x="24" y="140" width="212" height="68" rx="8" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.5"/>
+  <text x="36" y="161" font-size="12.5" font-weight="700" fill="var(--re-viz-green)">6. ถอดรหัสไฟล์ 500 MB</text>
+  <text x="36" y="179" font-size="11.5" fill="var(--text)">บ็อบใช้ Session Key ถอดรหัส AES</text>
+  <text x="36" y="195" font-size="11" fill="var(--text-dim)">ได้ไฟล์เงินเดือนต้นฉบับอย่างปลอดภัย</text>
+</svg>
+<figcaption>รูปที่ 5.1.8: สถาปัตยกรรม Hybrid Encryption แยกหน้าที่ระหว่าง Asymmetric (จัดตั้ง Session Key) กับ Symmetric (เข้ารหัสไฟล์ 500 MB)</figcaption>
+</figure>
+
+> **แยกกลไกให้แม่นในยุคปัจจุบัน (Key Transport vs. TLS 1.3 Key Agreement):** ในกรณีส่งไฟล์แบบ **OpenPGP** หรือตัวอย่างเชิงแนวคิดแบบ **Public-Key Key Transport** อลิซอาจเข้ารหัส Session Key ด้วย Public Key ของบ็อบแล้วให้บ็อบถอดด้วย Private Key แต่ในโปรโตคอลยุคใหม่อย่าง **TLS 1.3 ไม่ได้ใช้ RSA เข้ารหัส Session Key ส่งไปตรง ๆ** หากแต่ใช้ **Ephemeral Key Agreement (เช่น ECDHE)** เพื่อร่วมกันคำนวณ Session Key ชั่วคราวและให้คุณสมบัติ Forward Secrecy (และไม่ควรถือว่าเวลาเข้ารหัส 500 MB จะเท่ากับ 1 วินาทีตายตัวทุกเครื่อง เพราะเวลาจริงขึ้นกับ CPU, Storage I/O และซอฟต์แวร์)
 
 </section>
 
@@ -301,73 +661,194 @@
 
 <h3 id="topic-5-1-hashing-digital-signatures">5.1.7 Hashing, Integrity &amp; Digital Signatures: แฮชและความถูกต้องสมบูรณ์</h3>
 
-**Cryptographic Hash Function (ฟังก์ชันแฮชทางวิทยาการรหัสลับ)** คือขั้นตอนวิธีทางคณิตศาสตร์แบบทางเดียว (One-Way Function) ที่แปลงข้อมูลนำเข้าที่มีความยาวเท่าใดก็ได้ ให้กลายเป็นข้อความผลลัพธ์ที่มีความยาวคงที่แน่นอน เรียกว่า **Hash Value, Message Digest, หรือ Fingerprint**
+**Cryptographic Hash Function (ฟังก์ชันแฮชทางวิทยาการรหัสลับ)** คือฟังก์ชันทางเดียว (One-Way Function) ที่รับข้อมูลขนาดเท่าใดก็ได้แล้วคำนวณเป็นผลลัพธ์ความยาวคงที่ เรียกว่า **Hash Value, Message Digest หรือ Fingerprint** (เช่น SHA-256 ให้ผลลัพธ์ 256 บิต หรือ 64 อักขระฐานสิบหกเสมอ)
 
-<h4 class="reading-concept-group-title">5 คุณสมบัติสำคัญของฟังก์ชันแฮชทางวิทยาการรหัสลับ:</h4>
+#### 5 คุณสมบัติสำคัญของฟังก์ชันแฮชทางวิทยาการรหัสลับ
 
-1. **ความแน่นอนของผลลัพธ์ (Deterministic):** ข้อมูลนำเข้าชุดเดียวกัน จะได้ค่าแฮชเดิมเสมอทุกครั้ง ไม่มีความสุ่ม
-2. **ความต้านทานต่อการคำนวณย้อนกลับ (Preimage Resistance / One-Way Property):** เมื่อทราบค่าแฮช ไม่สามารถแปลงแฮชย้อนกลับมาเป็นข้อมูลต้นฉบับได้ในทางปฏิบัติ
-3. **ความต้านทานต่อการหาข้อความอื่นที่ได้แฮชเดิม (Second-Preimage Resistance / Weak Collision Resistance):** เมื่อกำหนดข้อความต้นฉบับมาให้ชุดหนึ่ง เป็นไปไม่ได้ในทางคำนวณที่จะหาข้อความอื่นที่แตกต่างกันแต่ได้ค่าแฮชตรงกัน
-4. **ความต้านทานต่อการชนกัน (Collision Resistance / Strong Collision Resistance):** เป็นไปไม่ได้ในทางคำนวณที่จะค้นหาข้อมูลสองชุดใด ๆ ที่แตกต่างกันแต่ให้ค่าแฮชตรงกัน
-5. **ปรากฏการณ์หิมะถล่ม (Avalanche Effect):** หากเปลี่ยนแปลงข้อมูลต้นฉบับเพียงแค่ 1 บิต (เช่น เปลี่ยนตัวพิมพ์เล็กเป็นตัวพิมพ์ใหญ่ หรือเติมจุด) ค่าแฮชที่ได้จะเปลี่ยนไปโดยสิ้นเชิง (โดยคาดหวังให้บิตผลลัพธ์เปลี่ยนประมาณครึ่งหนึ่งในภาพรวม ไม่ใช่ข้อรับประกันต่อข้อมูลทุกคู่ / About half the output bits on average, not a guarantee for every pair)
+1. **Determinism (ความแน่นอนของผลลัพธ์):** ข้อมูลนำเข้าชุดเดิมต้องได้ค่าแฮชเดิมทุกครั้ง ไม่มีความสุ่ม
+2. **Preimage Resistance (ความต้านทานการย้อนหาต้นฉบับ):** เมื่อมีเพียงค่าแฮช เป็นไปไม่ได้ในทางคำนวณ (Computationally Infeasible) ที่จะย้อนกลับไปหาข้อมูลต้นฉบับ
+3. **Second-Preimage Resistance (ความต้านทานการหาข้อความอื่นให้ตรงแฮชเดิม):** เมื่อกำหนดข้อความ A มาให้ เป็นไปไม่ได้ในทางคำนวณที่จะหาข้อความ B ที่ต่างกันแต่ได้แฮชเท่ากับ A
+4. **Collision Resistance (ความต้านทานการชนกัน):** เป็นไปไม่ได้ในทางคำนวณที่จะหาข้อความคู่ใด ๆ ที่ต่างกันแต่ให้ค่าแฮชเหมือนกัน — **ข้อควรจำเชิงคณิตศาสตร์:** การชนกัน (Collision) *ไม่ได้เป็นไปไม่ได้ทางคณิตศาสตร์* เพราะจำนวนรูปแบบข้อมูลนำเข้ามีไม่จำกัดขณะที่ผลลัพธ์มีความยาวจำกัด ความปลอดภัยของฟังก์ชันแฮชจึงอยู่ที่**ความเป็นไปไม่ได้ในทางคำนวณ** (ส่วน **MD5** 128 บิต และ **SHA-1** 160 บิต ถูกพิสูจน์ว่าเกิด Collision ได้ในทางปฏิบัติแล้ว จึงไม่เหมาะกับงานความมั่นคงปลอดภัยยุคใหม่ ควรใช้ **SHA-256** หรือ **SHA-3**)
+5. **Avalanche Effect (ปรากฏการณ์หิมะถล่ม):** การเปลี่ยนข้อมูลนำเข้าเพียงเล็กน้อย เช่น เติมจุดเดียว เปลี่ยนค่าแฮชผลลัพธ์อย่างรุนแรงจนดูไม่มีความสัมพันธ์กับค่าเดิม โดยการที่บิตผลลัพธ์เปลี่ยนประมาณครึ่งหนึ่ง (~50%) เป็น**ค่าคาดหวังเฉลี่ยในภาพรวม (Average Expectation) ไม่ใช่คำรับประกันต่อข้อมูลทุกคู่** (ตัวอย่างคู่ `ISC2 CC 2026` กับ `ISC2 CC 2026.` เปลี่ยนจริง 123 จาก 256 บิต หรือ 48.05%)
 
-<section class="reading-definition-unit">
-<h5>Hashing vs. Encryption: ข้อแตกต่างที่ข้อสอบชอบถาม:</h5>
+<div class="re-interactive" data-re-interactive="sha256-avalanche-sim"></div>
 
-- **Encryption (การเข้ารหัส):** เป็นกระบวนการสองทาง (Two-Way Process) สามารถถอดรหัสกลับมาเป็นข้อความเดิมได้เสมอเมื่อมีกุญแจ วัตถุประสงค์เพื่อรักษา **ความลับ (Confidentiality)**
-- **Hashing (การแฮช):** เป็นกระบวนการทางเดียว (One-Way Process) **ไม่สามารถถอดรหัสกลับได้เด็ดขาด** วัตถุประสงค์เพื่อตรวจสอบ **ความถูกต้องสมบูรณ์ (Integrity)** ว่าข้อมูลไม่ถูกแอบแก้ไขหรือเสียหายระหว่างส่ง
-- **ขั้นตอนวิธีแฮช:** SHA-256 (Secure Hash Algorithm 256 บิต ในตระกูล SHA-2), SHA-3 ส่วน MD5 (128 บิต) และ SHA-1 (160 บิต) ถูกพิสูจน์แล้วว่าเกิดการชนกันได้ง่าย จึงถือว่าไม่ปลอดภัยสำหรับงานความมั่นคงปลอดภัยยุคใหม่
-- **ตัวอย่างการใช้งานตรวจสอบไฟล์ (File Integrity):** การดาวน์โหลดไฟล์ติดตั้งโปรแกรมหรือเฟิร์มแวร์ แล้วนำมาคำนวณค่า SHA-256 เพื่อเปรียบเทียบกับค่า Hash อ้างอิงที่ผู้ผลิตประกาศไว้ หากค่าตรงกันแสดงว่าไฟล์ไม่ถูกมัลแวร์ดัดแปลงระหว่างทาง
+#### Hashing vs. Encryption — เปรียบเทียบตามวัตถุประสงค์
 
-</section>
+| มิติ | Encryption (การเข้ารหัส) | Cryptographic Hashing (การแฮช) |
+| :--- | :--- | :--- |
+| **เป้าหมายหลัก** | ปกป้อง **ความลับ (Confidentiality)** | สนับสนุนการตรวจ **ความถูกต้องสมบูรณ์ (Integrity)** เทียบกับค่าอ้างอิงที่เชื่อถือได้ |
+| **ทิศทางกระบวนการ** | สองทาง (Reversible ด้วยกุญแจที่ถูกต้อง) | ทางเดียว (One-Way — ไม่ได้ออกแบบให้ถอดรหัสกลับ) |
+| **การยืนยันตัวตนผู้ส่ง** | ขึ้นกับโหมดและโครงสร้างกุญแจที่ใช้ | **ค่าแฮชเปล่า ๆ ไม่สามารถยืนยันตัวตนผู้ส่งได้** (หากผู้โจมตีแก้ทั้งไฟล์และค่าแฮชบนหน้าเว็บพร้อมกัน ค่าแฮชจะยังคงตรงกัน) |
+| **ตัวอย่างมาตรฐาน** | AES-256, ChaCha20, RSA | SHA-256, SHA-3 *(หลีกเลี่ยง MD5, SHA-1)* |
 
-<section class="reading-definition-unit">
-<h5>Password Hashing และบทบาทของ Salt:</h5>
+#### การแฮชรหัสผ่านและบทบาทของ Salt (Password Hashing)
 
-- **ทำไมไม่ควรใช้ SHA-256 แฮชรหัสผ่านโดยตรง:** SHA-256 ออกแบบมาให้ทำงานเร็วมากเพื่อตรวจสอบไฟล์ แต่ความเร็วนี้กลายเป็นจุดอ่อนสำหรับการเก็บรหัสผ่าน เพราะผู้โจมตีสามารถใช้ GPU Cluster คำนวณเดารหัสผ่านได้หลายพันล้านครั้งต่อวินาที
-- **ขั้นตอนวิธีแฮชรหัสผ่านเฉพาะทาง:** องค์กรต้องใช้ขั้นตอนวิธีที่ออกแบบมาให้คำนวณช้า (Work-Factor Tunable) และใช้หน่วยความจำสูง เช่น `Argon2id` (มาตรฐานสูงสุดปัจจุบัน), `bcrypt`, `PBKDF2`, หรือ `scrypt`
-- **การเติมค่าสุ่ม Salt (Cryptographic Salting):** การสร้างสตริงสุ่มความยาวพอเหมาะเฉพาะตัวสำหรับผู้ใช้แต่ละคน แล้วนำไปต่อท้ายรหัสผ่านก่อนเข้าฟังก์ชันแฮช ช่วยป้องกันการโจมตีด้วยตารางคำนวณล่วงหน้า (**Rainbow Tables**) และทำให้ผู้ใช้สองคนที่ตั้งรหัสผ่านเหมือนกัน มีค่าแฮชที่จัดเก็บในฐานข้อมูลแตกต่างกันอย่างสิ้นเชิง
+ฟังก์ชันแฮชทั่วไปอย่าง **SHA-256 ถูกออกแบบให้ทำงานเร็วมาก** เพื่อตรวจไฟล์ขนาดใหญ่ แต่ความเร็วนี้กลับกลายเป็นจุดอ่อนเมื่อนำมาเก็บรหัสผ่าน เพราะผู้โจมตีสามารถใช้ GPU เดารหัสผ่านได้มหาศาลต่อวินาที ระบบจัดเก็บรหัสผ่านจึงต้องใช้ **Password Hashing Algorithms เฉพาะทาง** ที่ปรับความหน่วงได้ (**Work Factor**) ร่วมกับ **Salt (ค่าสุ่มเฉพาะตัวต่อผู้ใช้แต่ละคน)** เพื่อต้าน Rainbow Tables และทำให้รหัสผ่านเหมือนกันได้ค่าเก็บในฐานข้อมูลต่างกัน:
 
-</section>
+- **Memory-Hard Algorithms:** `Argon2id` (มาตรฐานแนะนำหลักในปัจจุบัน) และ `scrypt` ออกแบบให้ใช้ทั้งเวลาและหน่วยความจำสูงเพื่อลดความได้เปรียบของ GPU/ASIC
+- **CPU / Work-Factor Algorithms:** `bcrypt` (เน้นการคำนวณแบบปรับรอบได้ ใช้หน่วยความจำจำกัด) และ `PBKDF2` (ใช้การวนรอบแฮชจำนวนมาก — **ไม่ได้เป็น Memory-Hard** จึงไม่ควรเหมารวมว่าอัลกอริทึมแฮชรหัสผ่านทุกตัวเป็น Memory-Hard)
 
-<section class="reading-definition-unit">
-<h5>Digital Signatures (ลายมือชื่อดิจิทัล):</h5>
+<figure class="re-figure">
+<svg id="d5-password-salting" viewBox="0 0 740 166" width="740" height="166" role="img" aria-label="Conceptual password salting diagram showing two users with identical synthetic passwords and distinct salts producing completely different stored hashes">
+  <rect x="8" y="8" width="724" height="150" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="24" y="32" font-size="13.5" font-weight="700" fill="var(--text)">บทบาทของ Salt: รหัสผ่านสมมุติเหมือนกัน + Salt เฉพาะตัวคนละค่า → ผลลัพธ์ในฐานข้อมูลต่างกันสิ้นเชิง</text>
 
-กลไก **Public-key Cryptography (วิทยาการเข้ารหัสลับแบบกุญแจสาธารณะ)** ที่ใช้กุญแจส่วนตัวสร้างลายมือชื่อ และกุญแจสาธารณะที่สัมพันธ์กันตรวจสอบ โดยการแฮชเป็นส่วนหนึ่งของการประมวลผลข้อความตามอัลกอริทึมลายมือชื่อที่ใช้ ไม่ใช่การเข้ารหัสเพื่อซ่อนข้อความ / Digital signatures use private-key signing and corresponding public-key verification, with hashing handled as specified by the signature algorithm:
-1. **Integrity (ความสมบูรณ์):** ตรวจว่าข้อมูลที่ลงนามถูกเปลี่ยนแปลงหรือไม่ / Detect changes to the signed data.
-2. **Origin Authentication (การยืนยันแหล่งที่มา):** เชื่อมลายมือชื่อกับผู้ลงนามได้เมื่อเชื่อถือความสัมพันธ์ระหว่างตัวตนกับ Public Key / Authenticate the origin using a trusted identity-to-public-key association.
-3. **Non-repudiation (การไม่อาจปฏิเสธความรับผิดชอบได้):** สนับสนุนหลักฐานของการลงนาม โดยต้องพิจารณาการควบคุม Private Key และหลักฐานประกอบ ไม่ใช่การรับประกันเจตนาของบุคคล / Support evidence of signing, subject to key custody and supporting evidence; a valid signature alone does not prove human intent.
+  <!-- User A -->
+  <rect x="24" y="48" width="166" height="40" rx="7" fill="var(--panel)" stroke="var(--line)" stroke-width="1.3"/>
+  <text x="34" y="65" font-size="11" font-weight="700" fill="var(--text-dim)">User A (Synthetic)</text>
+  <text x="34" y="81" font-size="11.5" font-family="var(--re-mono-font)" fill="var(--text)">SyntheticPass!#01</text>
 
-**กระบวนการทำงานของลายมือชื่อดิจิทัล:**
-- **ผู้ลงนาม (Signer):** ใช้อัลกอริทึม **Sign** กับ Private Key และเอกสาร &rarr; ได้ลายมือชื่อดิจิทัลแนบกับเอกสาร / Use the private key to sign the document and attach the resulting signature.
-- **ผู้ตรวจ (Verifier):** ใช้อัลกอริทึม **Verify** กับเอกสาร ลายมือชื่อ และ Public Key ที่สัมพันธ์กันและเชื่อถือได้ &rarr; ได้ผลผ่านหรือไม่ผ่าน / Verify the document and signature using the corresponding trusted public key; the result is valid or invalid. การตรวจนี้ไม่ใช่การถอดรหัสลายมือชื่อเพื่ออ่านค่าแฮชเป็นสูตรทั่วไป / Verification is not universally public-key decryption of a digest.
+  <text x="197" y="72" font-size="13" font-weight="700" fill="var(--text-dim)">+</text>
+  <rect x="210" y="48" width="132" height="40" rx="7" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.4"/>
+  <text x="220" y="65" font-size="11" font-weight="700" fill="var(--re-viz-blue)">Salt A (Unique)</text>
+  <text x="220" y="81" font-size="11.5" font-family="var(--re-mono-font)" fill="var(--text)">9f4c2a1b8e...</text>
 
-**แยกหน้าที่ให้ชัด (Different purposes):** Hash ใช้ตรวจเทียบข้อมูล แต่ค่าแฮชเปล่า ๆ ไม่ยืนยันผู้ส่ง; Signature เพิ่มหลักฐานแหล่งที่มา; Encryption คุ้มครองความลับ การลงนามเพียงอย่างเดียวไม่ซ่อนเอกสาร / A bare hash does not authenticate a sender. A signature adds origin evidence; encryption protects confidentiality. Signing alone does not hide the document.
+  <path d="M342 68 L368 68" stroke="var(--text-dim)" stroke-width="1.6"/>
+  <polygon points="372,68 364,64 364,72" fill="var(--text-dim)"/>
 
-**ตัวอย่าง (Example):** ผู้ผลิตลงนามไฟล์อัปเดต ผู้รับตรวจไฟล์และลายมือชื่อด้วย Public Key ของผู้ผลิตที่ตรวจสอบแหล่งที่มาแล้ว ผลผ่านสนับสนุนความสมบูรณ์และแหล่งที่มา แต่ไม่ได้รับประกันว่าโปรแกรมปราศจากมัลแวร์ / A publisher signs an update. Verification with its trusted public key supports integrity and origin, but does not establish that the software is harmless.
+  <rect x="372" y="48" width="106" height="40" rx="7" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.4"/>
+  <text x="425" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--re-viz-amber)">Argon2id</text>
+  <text x="425" y="80" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">Work Factor</text>
 
-</section>
+  <path d="M478 68 L504 68" stroke="var(--text-dim)" stroke-width="1.6"/>
+  <polygon points="508,68 500,64 500,72" fill="var(--text-dim)"/>
 
+  <rect x="508" y="48" width="208" height="40" rx="7" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.4"/>
+  <text x="518" y="65" font-size="11" font-weight="700" fill="var(--re-viz-green)">Stored Hash A (Illustrative)</text>
+  <text x="518" y="81" font-size="11" font-family="var(--re-mono-font)" fill="var(--text)">&#36;argon2id&#36;...&#36;7a91e4c0f2...</text>
 
-<div class="reading-semantic-diagram" data-diagram="cryptographyPipelines"></div>
+  <!-- User B -->
+  <rect x="24" y="102" width="166" height="40" rx="7" fill="var(--panel)" stroke="var(--line)" stroke-width="1.3"/>
+  <text x="34" y="119" font-size="11" font-weight="700" fill="var(--text-dim)">User B (Synthetic)</text>
+  <text x="34" y="135" font-size="11.5" font-family="var(--re-mono-font)" fill="var(--text)">SyntheticPass!#01</text>
 
-<div class="reading-example-box">
-  <div class="reading-example-title">สถานการณ์ตัวอย่างในโลกจริง (Realistic Operational Scenario): การตรวจสอบความถูกต้องของเฟิร์มแวร์และลายมือชื่อดิจิทัล (Avalanche Effect &amp; Digital Signature)</div>
-  <div class="reading-example-step"><strong>1. สถานการณ์เริ่มต้น (Initial Situation):</strong> วิศวกรเครือข่ายดาวน์โหลดไฟล์อัปเดตเฟิร์มแวร์เราเตอร์หลัก "router_fw_v4.2.bin" ขนาด 120 MB จากเว็บไซต์ผู้ผลิต โดยผู้ผลิตระบุค่า SHA-256 อ้างอิงและลายมือชื่อดิจิทัลไว้บนหน้าเว็บ</div>
-  <div class="reading-example-step"><strong>2. การตรวจสอบ File Integrity และปรากฏการณ์หิมะถล่ม (Avalanche Effect):</strong>
-    <ul>
-      <li>วิศวกรใช้คำสั่ง sha256sum คำนวณค่าแฮชของไฟล์ที่ดาวน์โหลดมา ได้ผลลัพธ์เป็นค่าแฮช 64 ตัวอักษร เช่น a1b2c3...f9 ตรงกับค่าที่ผู้ผลิตประกาศไว้ 100%</li>
-      <li>สมมติว่าระหว่างดาวน์โหลด ไฟล์เฟิร์มแวร์มีข้อมูลเปลี่ยนไปแม้เพียง 1 บิตจากความเสียหายหรือการดัดแปลง จากคุณสมบัติ <strong>Avalanche Effect</strong> ค่า SHA-256 ที่คำนวณได้ใหม่คาดว่าจะต่างจากเดิม โดยไม่รับประกันว่าทุกคู่ต้องต่างเกิน 50% ของบิต วิศวกรจะทราบทันทีว่าไฟล์ถูกดัดแปลงและยกเลิกการติดตั้ง</li>
-    </ul>
+  <text x="197" y="126" font-size="13" font-weight="700" fill="var(--text-dim)">+</text>
+  <rect x="210" y="102" width="132" height="40" rx="7" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.4"/>
+  <text x="220" y="119" font-size="11" font-weight="700" fill="var(--re-viz-blue)">Salt B (Unique)</text>
+  <text x="220" y="135" font-size="11.5" font-family="var(--re-mono-font)" fill="var(--text)">d307b6e41c...</text>
+
+  <path d="M342 122 L368 122" stroke="var(--text-dim)" stroke-width="1.6"/>
+  <polygon points="372,122 364,118 364,126" fill="var(--text-dim)"/>
+
+  <rect x="372" y="102" width="106" height="40" rx="7" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.4"/>
+  <text x="425" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--re-viz-amber)">Argon2id</text>
+  <text x="425" y="134" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">Work Factor</text>
+
+  <path d="M478 122 L504 122" stroke="var(--text-dim)" stroke-width="1.6"/>
+  <polygon points="508,122 500,118 500,126" fill="var(--text-dim)"/>
+
+  <rect x="508" y="102" width="208" height="40" rx="7" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.4"/>
+  <text x="518" y="119" font-size="11" font-weight="700" fill="var(--re-viz-green)">Stored Hash B (Illustrative)</text>
+  <text x="518" y="135" font-size="11" font-family="var(--re-mono-font)" fill="var(--text)">&#36;argon2id&#36;...&#36;3e08b915a6...</text>
+</svg>
+<figcaption>รูปที่ 5.1.9: แนวคิดการเติมค่าสุ่ม Salt เฉพาะผู้ใช้ร่วมกับฟังก์ชันแฮชรหัสผ่านเฉพาะทาง (ข้อมูลสมมุติทั้งหมด ไม่ใช่ข้อมูลจริง)</figcaption>
+</figure>
+
+#### ลายมือชื่อดิจิทัล (Digital Signatures) — แยกขั้นตอน Sign กับ Verify ให้ชัดเจน
+
+**Digital Signature** ใช้กลไก Public-Key Cryptography (โดยการแฮชเป็นขั้นตอนภายในตามข้อกำหนดของอัลกอริทึมลายมือชื่อ) เพื่อสนับสนุน 3 คุณสมบัติหลักภายใต้เงื่อนไขที่เหมาะสม:
+1. **Integrity:** ตรวจจับการแก้ไขข้อมูลที่ลงนามแล้ว
+2. **Origin Authentication:** ยืนยันแหล่งที่มาได้เมื่อเชื่อถือความสัมพันธ์ระหว่างตัวตนผู้ลงนามกับ Public Key
+3. **Non-repudiation:** สนับสนุนหลักฐานการลงนาม **ภายใต้เงื่อนไขการควบคุมรักษา Private Key (Private-Key Custody) และหลักฐานประกอบ** (ลายมือชื่อที่ผ่านการตรวจอย่างเดียวไม่พิสูจน์เจตนาของบุคคลได้หากกุญแจถูกขโมย)
+
+ในการตรวจสอบลายมือชื่อ (Verify) ระบบจะรันขั้นตอนวิธีตรวจสอบตามอัลกอริทึมที่ใช้ (เช่น RSA-PSS, ECDSA หรือ EdDSA) ด้วยเอกสาร ลายมือชื่อ และ Public Key ที่เชื่อถือได้ — **การตรวจลายมือชื่อไม่ใช่การนำ Public Key มาถอดรหัสค่าแฮชเป็นสูตรทั่วไปเสมอไป** นอกจากนี้ การลงนามเพียงอย่างเดียว**ไม่ให้ความลับ (Confidentiality)** และ**ลายมือชื่อที่ถูกต้องไม่ได้พิสูจน์ว่าซอฟต์แวร์นั้นปราศจากมัลแวร์หรือช่องโหว่**
+
+<figure class="re-figure">
+<svg id="d5-digital-signature-flow" viewBox="0 0 740 232" width="740" height="232" role="img" aria-label="Separate Sign and Verify flows for Digital Signatures showing Sign with Private Key and Verify with Trusted Public Key">
+  <rect x="8" y="8" width="724" height="216" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="24" y="33" font-size="13.5" font-weight="700" fill="var(--text)">กระบวนการ Digital Signature: แยกฝั่งลงนาม (Sign) ออกจากฝั่งตรวจสอบ (Verify)</text>
+
+  <!-- Row 1: Signing -->
+  <text x="24" y="56" font-size="12" font-weight="700" fill="var(--re-viz-blue)">ฝั่งผู้ลงนาม (Signing)</text>
+  <rect x="24" y="64" width="218" height="48" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.4"/>
+  <text x="133" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Document + Signer’s Private Key</text>
+  <text x="133" y="101" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">เก็บ Private Key เป็นความลับเฉพาะเจ้าของ</text>
+
+  <path d="M242 88 L272 88" stroke="var(--re-viz-blue)" stroke-width="1.8"/>
+  <polygon points="276,88 268,84 268,92" fill="var(--re-viz-blue)"/>
+
+  <rect x="276" y="64" width="168" height="48" rx="8" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.6"/>
+  <text x="360" y="84" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--re-viz-blue)">Sign Algorithm</text>
+  <text x="360" y="101" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">เช่น RSA-PSS / ECDSA / EdDSA</text>
+
+  <path d="M444 88 L474 88" stroke="var(--re-viz-blue)" stroke-width="1.8"/>
+  <polygon points="478,88 470,84 470,92" fill="var(--re-viz-blue)"/>
+
+  <rect x="478" y="64" width="238" height="48" rx="8" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="1.5"/>
+  <text x="597" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--re-viz-amber)">Digital Signature (แนบกับเอกสาร)</text>
+  <text x="597" y="101" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">ไม่ได้ซ่อนข้อความ (ไม่ให้ Confidentiality)</text>
+
+  <!-- Row 2: Verification -->
+  <text x="24" y="138" font-size="12" font-weight="700" fill="var(--re-viz-green)">ฝั่งผู้ตรวจสอบ (Verification)</text>
+  <rect x="24" y="146" width="248" height="52" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.4"/>
+  <text x="148" y="167" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">Document + Signature + Trusted Public Key</text>
+  <text x="148" y="185" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">ต้องเชื่อถือความสัมพันธ์ระหว่างตัวตนกับ Public Key</text>
+
+  <path d="M272 172 L298 172" stroke="var(--re-viz-green)" stroke-width="1.8"/>
+  <polygon points="302,172 294,168 294,176" fill="var(--re-viz-green)"/>
+
+  <rect x="302" y="146" width="168" height="52" rx="8" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.6"/>
+  <text x="386" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--re-viz-green)">Verify Algorithm</text>
+  <text x="386" y="185" text-anchor="middle" font-size="10.2" fill="var(--text-dim)">ตรวจตามอัลกอริทึม (ไม่ถอดแฮชเสมอ)</text>
+
+  <path d="M470 172 L496 172" stroke="var(--re-viz-green)" stroke-width="1.8"/>
+  <polygon points="500,172 492,168 492,176" fill="var(--re-viz-green)"/>
+
+  <rect x="500" y="146" width="216" height="52" rx="8" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.5"/>
+  <text x="608" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="var(--re-viz-green)">Valid / Invalid</text>
+  <text x="608" y="185" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">ผ่าน = หลักฐานการลงนาม (ไม่ใช่ไร้ช่องโหว่)</text>
+</svg>
+<figcaption>รูปที่ 5.1.10: ขั้นตอนการสร้างลายมือชื่อ (Sign) และการตรวจสอบ (Verify) — ลายมือชื่อดิจิทัลไม่ได้เข้ารหัสเพื่อซ่อนเนื้อหา และลายมือชื่อที่ถูกต้องไม่ได้รับรองว่าซอฟต์แวร์ปลอดภัยจากมัลแวร์</figcaption>
+</figure>
+
+#### กรณีศึกษาการตรวจเฟิร์มแวร์เราเตอร์ (`router_fw_v4.2.bin` ขนาด 120 MB)
+
+วิศวกรเครือข่ายดาวน์โหลดไฟล์อัปเดต `router_fw_v4.2.bin` (120 MB) จากเว็บไซต์ผู้ผลิต และตรวจทั้งค่า SHA-256 และลายมือชื่อดิจิทัลก่อนติดตั้งลงเราเตอร์หลัก:
+
+<div class="re-d5-evidence-block">
+  <div class="re-d5-evidence-bar">
+    <span>หลักฐานคำสั่งตรวจสอบเฟิร์มแวร์ (Synthetic Terminal Output · Illustrative Fixture)</span>
+    <span style="font-family:var(--re-mono-font);color:var(--text-dim);">router_fw_v4.2.bin · 120 MB</span>
   </div>
-  <div class="reading-example-step"><strong>3. การยืนยันตัวตนด้วย Digital Signature (Authenticity &amp; Non-repudiation):</strong>
-    <ul>
-      <li>ลำพังเพียงค่าแฮชยังไม่พอ เพราะผู้โจมตีที่ทำ Man-in-the-Middle อาจเปลี่ยนทั้งไฟล์เฟิร์มแวร์และเปลี่ยนตัวเลขค่าแฮชบนเว็บเพจปลอมพร้อมกันได้</li>
-      <li>ผู้ผลิตจึงใช้ <strong>Private Key ของบริษัทผู้ผลิต</strong> เซ็นรับรอง (Sign) บนค่าแฮชของเฟิร์มแวร์เพื่อสร้าง <strong>Digital Signature</strong></li>
-      <li>ในตัวอย่างนี้ เราเตอร์ใช้ Public Key ของผู้ผลิตที่ตรวจสอบความน่าเชื่อถือแล้วกับอัลกอริทึม Verify ผลผ่านสนับสนุน Integrity และ Origin Authentication; Non-repudiation ยังขึ้นกับการควบคุมกุญแจและหลักฐานประกอบ ไม่ยืนยันว่าเฟิร์มแวร์ปราศจากมัลแวร์ / Verify with the trusted publisher key; validity is evidence of signing, not proof of harmless software.</li>
-    </ul>
+  <div class="re-d5-code-lines re-d5-evidence-pre">
+    <div style="color:var(--text-dim);"># 1. Command — คำนวณค่า SHA-256 ของไฟล์ที่ดาวน์โหลดมา</div>
+    <div>$ sha256sum router_fw_v4.2.bin</div>
+    <div style="margin-top:8px;color:var(--text-dim);"># 2. Expected Reference (ค่าอ้างอิงสมมุติที่ผู้ผลิตประกาศ)</div>
+    <div>b2e01a4deaafb14754ac768b32a50a6996f4ffcc69ec08e409767ad75cf53869  router_fw_v4.2.bin</div>
+    <div style="margin-top:8px;color:var(--text-dim);"># 3. Computed Result (กรณีสมมุติ: ไฟล์ถูกดัดแปลงเพียง 1 บิตระหว่างทาง)</div>
+    <div style="color:var(--re-viz-red);">ec3180c36446a2a2d2257165c047531a1eefef07a0deb94fed6525a7906dfae6  router_fw_v4.2.bin</div>
+    <div style="margin-top:8px;color:var(--text-dim);"># 4. Signature Verification (ตรวจด้วย Trusted Publisher Public Key)</div>
+    <div>$ fw-verify --pubkey vendor-trusted.pub --sig router_fw_v4.2.bin.sig router_fw_v4.2.bin</div>
+    <div style="color:var(--re-viz-red);font-weight:700;">RESULT: INVALID SIGNATURE (digest mismatch against signed firmware image)</div>
   </div>
-  <div class="reading-example-takeaway">บทเรียนสำคัญ: Hash ใช้ตรวจเทียบข้อมูล ส่วน Digital Signature ใช้ Sign ด้วย Private Key และ Verify ด้วย Public Key ที่เชื่อถือได้ตามอัลกอริทึม ไม่ใช่สูตรเข้ารหัสค่าแฮชเพื่อถอดกลับเสมอไป การลงนามไม่ซ่อนข้อมูลหรือรับประกันเจตนาผู้ลงนาม / Hash comparison and signature verification serve different purposes; signing does not provide confidentiality.</div>
+  <div class="re-d5-evidence-meta">
+    <div><strong>การตีความ (Interpretation):</strong> ค่า SHA-256 ที่คำนวณได้ต่างจากค่าอ้างอิงอย่างสิ้นเชิงจาก Avalanche Effect แสดงว่าไฟล์เสียหายหรือถูกดัดแปลง นอกจากนี้ หากผู้โจมตีทำ MitM แอบแก้ทั้งไฟล์และค่าแฮชบนเว็บปลอมพร้อมกัน ลำพังค่าแฮชจะตรวจไม่พบ — การตรวจ <strong>Digital Signature ด้วย Public Key ที่เชื่อถือได้ของผู้ผลิต</strong> จึงเป็นด่านยืนยันทั้งความสมบูรณ์และแหล่งที่มา</div>
+    <div><strong>การตัดสินใจด้านความปลอดภัย (Security Decision):</strong> <strong>ระงับการติดตั้งทันที (Abort Update)</strong> กักกันไฟล์ต้องสงสัย และดาวน์โหลดใหม่ผ่านช่องทางที่ยืนยันความน่าเชื่อถือแล้วพร้อมตรวจซ้ำจนผ่านทั้ง Integrity และ Signature Verification (และพึงจำว่าแม้ลายมือชื่อผ่านก็ไม่ได้พิสูจน์ว่าเฟิร์มแวร์ไร้บั๊กหรือมัลแวร์ 100%)</div>
+  </div>
+</div>
+
+#### แบบฝึกตรวจสอบแนวคิดลายมือชื่อดิจิทัลและแฮช (Signature &amp; Integrity Check)
+
+<div data-reading-quiz="d5-signature-check" data-review-title="5.1.7 — Hashing &amp; Signature Check">
+<div data-review-question="d5-sig-bare-hash" data-review-correct="signature">
+<p lang="en" data-review-stem>An attacker intercepts a software download page via Man-in-the-Middle and replaces both the installer file and the posted SHA-256 checksum on the webpage. <strong>Which mechanism directly addresses the limitation that a bare hash cannot authenticate the sender?</strong></p>
+<p lang="th" data-review-stem-th hidden>ผู้โจมตีแทรกกลางหน้าเว็บดาวน์โหลดซอฟต์แวร์แบบ Man-in-the-Middle แล้วเปลี่ยนทั้งไฟล์ตัวติดตั้งและค่า SHA-256 ที่แสดงบนหน้าเว็บพร้อมกัน <strong>กลไกใดช่วยแก้ข้อจำกัดที่ว่าค่าแฮชเปล่า ๆ ไม่สามารถยืนยันแหล่งที่มาของผู้ส่งได้โดยตรง?</strong></p>
+<ol type="A"><li data-review-option="md5" data-review-option-th="เปลี่ยนจาก SHA-256 ไปใช้ค่าแฮช MD5 บนหน้าเว็บเดียวกัน">Switching from SHA-256 to an MD5 checksum on the same webpage</li><li data-review-option="signature" data-review-option-th="การตรวจ Digital Signature ด้วย Public Key ที่เชื่อถือได้ของผู้ผลิต">Verifying a Digital Signature using the publisher’s trusted Public Key</li><li data-review-option="masking" data-review-option-th="การใช้ Data Masking ปิดบังชื่อไฟล์ก่อนดาวน์โหลด">Applying Data Masking to hide the filename before download</li><li data-review-option="salt" data-review-option-th="การเติม Salt แบบสุ่มเข้าไปในไฟล์ติดตั้งก่อนแจกจ่าย">Adding a random Salt to the installer file before distribution</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Verifying a Digital Signature using the publisher’s trusted Public Key</strong></p><p lang="th" data-review-explanation>ค่าแฮชเปล่า ๆ ใช้ตรวจเทียบข้อมูลแต่ไม่ยืนยันผู้ส่ง เพราะผู้โจมตีที่แก้ไขหน้าเว็บได้ย่อมเปลี่ยนค่าแฮชให้ตรงกับไฟล์ปลอมได้เช่นกัน การตรวจ Digital Signature ด้วย Public Key ที่เชื่อถือได้ของผู้ผลิตจะช่วยยืนยันทั้ง Integrity และ Origin Authentication เพราะผู้โจมตีไม่มี Private Key ของผู้ผลิต</p></details>
+</div>
+<div data-review-question="d5-sig-scope" data-review-correct="no-conf-or-harmless">
+<p lang="en" data-review-stem>A router verifies a vendor’s firmware update with the vendor’s trusted public key and reports a valid digital signature. <strong>Which statement accurately describes the boundaries of what this valid signature proves?</strong></p>
+<p lang="th" data-review-stem-th hidden>เราเตอร์ตรวจสอบไฟล์อัปเดตเฟิร์มแวร์ด้วย Public Key ที่เชื่อถือได้ของผู้ผลิตและรายงานว่าลายมือชื่อดิจิทัลถูกต้อง (Valid) <strong>ข้อความใดอธิบายขอบเขตของสิ่งที่ลายมือชื่อที่ถูกต้องนี้พิสูจน์ได้อย่างถูกต้อง?</strong></p>
+<ol type="A"><li data-review-option="encrypted" data-review-option-th="พิสูจน์ว่าเนื้อหาเฟิร์มแวร์ถูกเข้ารหัสเป็นความลับและไม่มีใครอ่านได้">It proves the firmware contents are encrypted for confidentiality so nobody can read them</li><li data-review-option="harmless" data-review-option-th="รับประกันว่าเฟิร์มแวร์ปราศจากช่องโหว่หรือมัลแวร์โดยสมบูรณ์">It guarantees the firmware is completely free of vulnerabilities or malware</li><li data-review-option="no-conf-or-harmless" data-review-option-th="สนับสนุนความสมบูรณ์และแหล่งที่มาของการลงนาม แต่ไม่ได้ให้ Confidentiality และไม่ได้พิสูจน์ว่าซอฟต์แวร์ปลอดภัยจากอันตราย">It supports integrity and signing origin, but neither provides confidentiality nor proves the software is harmless</li><li data-review-option="intent" data-review-option-th="พิสูจน์เจตนาของวิศวกรผู้ลงนามได้โดยไม่ต้องตรวจสอบการเก็บรักษา Private Key">It proves the signing engineer’s human intent without needing evidence of Private Key custody</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>It supports integrity and signing origin, but neither provides confidentiality nor proves the software is harmless</strong></p><p lang="th" data-review-explanation>Digital Signature สนับสนุน Integrity, Origin Authentication และ Non-repudiation (ภายใต้เงื่อนไขการดูแล Private Key และหลักฐานประกอบ) แต่การลงนามเพียงอย่างเดียวไม่ได้เข้ารหัสเพื่อรักษาความลับ (Confidentiality) และไม่ได้พิสูจน์ว่าซอฟต์แวร์นั้นปราศจากมัลแวร์หรือช่องโหว่</p></details>
+</div>
+<div data-review-question="d5-sig-pw-hash" data-review-correct="argon2-salt">
+<p lang="en" data-review-stem>An application team must store user password verifiers so that identical passwords produce distinct database entries and offline GPU guessing is substantially slowed. <strong>Which approach best satisfies these requirements?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมพัฒนาแอปพลิเคชันต้องจัดเก็บค่าตรวจสอบรหัสผ่านของผู้ใช้เพื่อให้รหัสผ่านที่เหมือนกันได้ค่าในฐานข้อมูลที่แตกต่างกันและชะลอการเดารหัสผ่านด้วย GPU แบบออฟไลน์ได้อย่างมาก <strong>แนวทางใดตอบโจทย์ความต้องการเหล่านี้ได้ดีที่สุด?</strong></p>
+<ol type="A"><li data-review-option="raw-sha256" data-review-option-th="ใช้ SHA-256 แฮชรหัสผ่านโดยตรงโดยไม่ใส่ Salt เพื่อความรวดเร็ว">Hashing passwords directly with unsalted SHA-256 for speed</li><li data-review-option="argon2-salt" data-review-option-th="ใช้ฟังก์ชันแฮชรหัสผ่านเฉพาะทางที่ปรับ Work Factor ได้ เช่น Argon2id ร่วมกับค่าสุ่ม Salt เฉพาะผู้ใช้แต่ละคน">Using a tunable password-hashing function such as Argon2id with a unique random Salt per user</li><li data-review-option="md5-shared" data-review-option-th="ใช้ MD5 ร่วมกับ Salt คงที่ค่าเดียวสำหรับผู้ใช้ทั้งระบบ">Using MD5 with a single static Salt shared across all users</li><li data-review-option="aes-plain" data-review-option-th="เก็บเฉพาะความยาวของรหัสผ่านแทนการแฮช">Storing only the password length instead of a hash</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Using a tunable password-hashing function such as Argon2id with a unique random Salt per user</strong></p><p lang="th" data-review-explanation>Argon2id (หรือ scrypt/bcrypt/PBKDF2 ตามความเหมาะสมของระบบ โดย Argon2id และ scrypt เป็นแบบ memory-hard) ช่วยหน่วงเวลาการเดารหัสผ่านด้วย Work Factor และการเติม Salt เฉพาะตัวต่อผู้ใช้ช่วยป้องกัน Rainbow Tables และทำให้รหัสผ่านเหมือนกันได้ค่าแฮชต่างกัน</p></details>
+</div>
 </div>
 
 </section>
@@ -376,40 +857,110 @@
 
 <h3 id="topic-5-1-tpm-vs-hsm">5.1.8 Hardware Security: TPM vs. HSM: การรักษาความปลอดภัยระดับฮาร์ดแวร์</h3>
 
-การเก็บกุญแจเข้ารหัสลับไว้บนซอฟต์แวร์หรือในระบบปฏิบัติการมีความเสี่ยงที่จะถูกมัลแวร์ขโมย องค์กรจึงใช้เขตป้องกันที่มีฮาร์ดแวร์รองรับสำหรับกุญแจสำคัญ โดยยังต้องควบคุมสิทธิ์และการตั้งค่า / Hardware-backed boundaries help protect keys; they still require access control and correct configuration.
+การเก็บกุญแจเข้ารหัสลับไว้ในไฟล์ซอฟต์แวร์หรือระบบปฏิบัติการทั่วไปเสี่ยงต่อการถูกมัลแวร์อ่านและขโมย องค์กรจึงใช้**เขตป้องกันที่มีฮาร์ดแวร์รองรับ (Hardware-Backed Protection Boundaries)** เพื่อปกป้องกุญแจสำคัญ — แต่พึงระลึกเสมอว่าฮาร์ดแวร์ไม่ได้ทดแทนการควบคุมสิทธิ์และการตั้งค่าที่ถูกต้อง และไม่ใช่คำรับประกันความปลอดภัยสมบูรณ์ 100%
 
-<section class="reading-definition-unit">
-<h4>TPM (Trusted Platform Module - ISO/IEC 11889):</h4>
+<figure class="re-figure">
+<svg id="d5-tpm-vs-hsm-arch" viewBox="0 0 740 282" width="740" height="282" role="img" aria-label="Architecture comparison between TPM platform trust boundary and HSM cryptographic service boundary">
+  <rect x="8" y="8" width="724" height="266" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="24" y="34" font-size="14" font-weight="700" fill="var(--text)">เปรียบเทียบสถาปัตยกรรม: TPM (ความเชื่อถือของแพลตฟอร์ม) vs. HSM (งานกุญแจของแอป/บริการ)</text>
 
-โมดูลความเชื่อถือสำหรับแพลตฟอร์ม อาจเป็นชิปแยก (Discrete), รวมในชิปอื่น (Integrated) หรือทำงานในเฟิร์มแวร์ภายในสภาพแวดล้อมประมวลผลที่เชื่อถือได้ (Firmware TPM) ไม่จำเป็นต้องเป็นชิปที่บัดกรีแยกเสมอ / A TPM may be discrete, integrated or firmware-based within a trusted execution environment.
-- ทำหน้าที่สนับสนุน **Hardware Root of Trust (รากฐานความน่าเชื่อถือระดับฮาร์ดแวร์)** ของแพลตฟอร์ม / Support a platform hardware root of trust.
-- **Measured Boot:** ซอฟต์แวร์บูตวัดส่วนประกอบและบันทึกค่าลง TPM เพื่อเป็นหลักฐานสภาพแพลตฟอร์ม ส่วน **Secure Boot** ใช้เฟิร์มแวร์ UEFI ตรวจลายมือชื่อและนโยบายก่อนโหลดส่วนประกอบบูต ไม่ใช่ TPM รับประกันว่าบูตแล้วไม่มีมัลแวร์ / Measured Boot records boot measurements in the TPM; Secure Boot enforces boot-signature policy through UEFI firmware. Neither is a guarantee of malware-free operation.
-- สร้างและใช้กุญแจที่ป้องกันโดย TPM และช่วยปกป้องข้อมูลกุญแจของ BitLocker ได้ แต่กุญแจที่ระบบใช้ถอดรหัสไดรฟ์อาจถูกปล่อยให้ระบบปฏิบัติการใช้เมื่อผ่านเงื่อนไข / A TPM can generate and use protected keys and help protect BitLocker key material; drive-decryption key material can be released to the operating system when the configured conditions are met.
+  <!-- Left Panel: TPM -->
+  <rect x="24" y="48" width="336" height="212" rx="10" fill="var(--panel)" stroke="var(--re-viz-blue)" stroke-width="1.6"/>
+  <text x="40" y="72" font-size="13.5" font-weight="700" fill="var(--re-viz-blue)">TPM (ISO/IEC 11889) — Platform Trust</text>
+  <text x="40" y="90" font-size="11" fill="var(--text-dim)">Discrete · Integrated · หรือ Firmware TPM (fTPM)</text>
 
-</section>
+  <rect x="40" y="102" width="304" height="34" rx="6" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="52" y="123" font-size="11.2" fill="var(--text)">1. UEFI Firmware → ส่ง Boot Measurements</text>
 
-<section class="reading-definition-unit">
-<h4>HSM (Hardware Security Module):</h4>
+  <path d="M192 136 L192 150" stroke="var(--re-viz-blue)" stroke-width="1.6"/>
+  <polygon points="192,154 188,146 196,146" fill="var(--re-viz-blue)"/>
 
-โมดูลฮาร์ดแวร์สำหรับปกป้องกุญแจและทำงานด้านวิทยาการเข้ารหัสลับ มีได้หลายรูปแบบ เช่น การ์ด PCIe อุปกรณ์เครือข่าย หรือ USB / An HSM protects keys and performs cryptographic operations; form factors include PCIe, network appliances and USB devices.
-- สร้าง ปกป้อง ใช้งาน และบริหารวงจรกุญแจ เช่น Root Certificate Authority Keys กุญแจธุรกรรมทางการเงิน และกุญแจเซิร์ฟเวอร์คลาวด์ / Generate, protect, use and manage keys, for example CA, payment and cloud-service keys.
-- แอปที่ได้รับอนุญาตอาจขอให้ HSM ลงนามภายในเขตป้องกันด้วย Private Key ที่กำหนดไม่ให้ส่งออก แล้วรับเฉพาะลายมือชื่อกลับมา ส่วนการสำรองหรือส่งออกกุญแจแบบห่อหุ้ม (Wrapped Export) ขึ้นกับโมดูลและนโยบาย / An authorized application can request signing with a configured non-exportable private key and receive the signature. Protected backup or wrapped export depends on the module and policy.
-- อัลกอริทึมที่รองรับและอัตราประมวลผลขึ้นกับรุ่น งาน และการตั้งค่า ไม่มีอัตรารายการต่อวินาทีที่ใช้แทน HSM ทุกตัวได้ / Supported algorithms and throughput depend on the model, workload and configuration.
-- การรับรอง **FIPS 140** ต้องตรวจใบรับรองของโมดูล รุ่นฮาร์ดแวร์/เฟิร์มแวร์ และโหมดที่ใช้ ไม่ใช่ HSM ทุกตัวผ่าน Level 3/4 / Check the specific module certificate, hardware/firmware versions and operating mode; HSM does not inherently mean Level 3/4 validation.
-- การป้องกันและตอบสนองต่อการงัดแงะ รวมถึง **Zeroization (การล้างข้อมูลกุญแจ)** ขึ้นกับการออกแบบและเงื่อนไขของรุ่น ไม่ใช่อุปกรณ์ทุกตัวตรวจพบแล้วทำลายกุญแจทันที / Tamper protection and responses, including zeroization, are design- and condition-dependent, not a universal instant response.
+  <rect x="40" y="154" width="304" height="40" rx="6" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="1.4"/>
+  <text x="52" y="172" font-size="12" font-weight="700" fill="var(--re-viz-blue)">2. TPM (Hardware Root of Trust)</text>
+  <text x="52" y="187" font-size="11" fill="var(--text-dim)">บันทึก PCR Measurements + ปกป้อง Key Material</text>
 
-</section>
+  <path d="M192 194 L192 208" stroke="var(--re-viz-blue)" stroke-width="1.6"/>
+  <polygon points="192,212 188,204 196,204" fill="var(--re-viz-blue)"/>
 
-| มิติการเปรียบเทียบ | TPM (Trusted Platform Module) | HSM (Hardware Security Module) |
+  <rect x="40" y="212" width="304" height="36" rx="6" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="52" y="229" font-size="11.5" fill="var(--text)">3. OS / BitLocker (รับกุญแจถอดรหัสไดรฟ์เมื่อผ่านเงื่อนไข)</text>
+  <text x="52" y="243" font-size="10.5" fill="var(--text-dim)">ไม่ได้ขังกุญแจถอดรหัสไดรฟ์ทุกชิ้นไว้ใน TPM ตลอดกาล</text>
+
+  <!-- Right Panel: HSM -->
+  <rect x="380" y="48" width="336" height="212" rx="10" fill="var(--panel)" stroke="var(--re-viz-green)" stroke-width="1.6"/>
+  <text x="396" y="72" font-size="13.5" font-weight="700" fill="var(--re-viz-green)">HSM — Application / Service Key Boundary</text>
+  <text x="396" y="90" font-size="11" fill="var(--text-dim)">PCIe Card · Network Appliance · USB · Cloud HSM</text>
+
+  <rect x="396" y="102" width="304" height="36" rx="6" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
+  <text x="408" y="124" font-size="11.2" fill="var(--text)">Authorized App (Root CA, Payment, Cloud)</text>
+
+  <!-- Request down / Signature up -->
+  <path d="M510 138 L510 164" stroke="var(--re-viz-amber)" stroke-width="1.8"/>
+  <polygon points="510,168 506,160 514,160" fill="var(--re-viz-amber)"/>
+  <text x="500" y="157" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--re-viz-amber)">Signing Request</text>
+
+  <path d="M590 168 L590 142" stroke="var(--re-viz-green)" stroke-width="1.8"/>
+  <polygon points="590,138 586,146 594,146" fill="var(--re-viz-green)"/>
+  <text x="600" y="157" font-size="10.5" font-weight="600" fill="var(--re-viz-green)">Signature</text>
+
+  <rect x="396" y="168" width="304" height="80" rx="8" fill="var(--panel-2)" stroke="var(--re-viz-green)" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="408" y="189" font-size="12" font-weight="700" fill="var(--re-viz-green)">HSM Protection Boundary</text>
+  <text x="408" y="207" font-size="11.5" fill="var(--text)">Non-Exportable Private Key อยู่ภายในขอบเขต</text>
+  <text x="408" y="224" font-size="10.5" fill="var(--text-dim)">ดำเนินการลงนาม/เข้ารหัสภายในโมดูลแล้วส่งเฉพาะผลลัพธ์กลับ</text>
+  <text x="408" y="240" font-size="10.5" fill="var(--text-dim)">(การ Backup/Wrapped Export ขึ้นกับรุ่นและนโยบายองค์กร)</text>
+</svg>
+<figcaption>รูปที่ 5.1.11: แยกบทบาทเชิงสถาปัตยกรรมระหว่าง TPM (ความเชื่อถือของอุปกรณ์/แพลตฟอร์ม) และ HSM (การบริหารกุญแจและปฏิบัติการคริปโตของบริการ)</figcaption>
+</figure>
+
+#### 1. TPM (Trusted Platform Module — ISO/IEC 11889)
+
+- **รูปแบบการติดตั้ง:** ไม่จำเป็นต้องเป็นชิปแยกบัดกรีบนเมนบอร์ดเสมอไป อาจเป็น **Discrete TPM** (ชิปแยก), **Integrated TPM** (รวมในชิปเซ็ต/CPU) หรือ **Firmware TPM (fTPM)** ที่ทำงานภายใน Trusted Execution Environment
+- **บทบาทหลัก:** สนับสนุน **Hardware Root of Trust** ของแพลตฟอร์ม สร้างและปกป้องกุญแจระดับเครื่อง รวมถึงช่วยปกป้องข้อมูลกุญแจของ **BitLocker** (โดยเมื่อผ่านเงื่อนไขสถานะบูตที่ตั้งไว้ กุญแจที่ใช้ถอดรหัสไดรฟ์จะถูกปล่อยให้ระบบปฏิบัติการนำไปใช้งาน ไม่ได้หมายความว่ากุญแจถอดรหัสไดรฟ์ทั้งหมดจะค้างอยู่ใน TPM ตลอดเวลา)
+- **แยก Measured Boot ออกจาก Secure Boot ให้ชัด:**
+  - **Measured Boot:** ซอฟต์แวร์บูตคำนวณค่าแฮชของส่วนประกอบบูตแต่ละชั้นแล้วบันทึกเก็บใน TPM เพื่อเป็น**หลักฐานตรวจสอบสภาพแพลตฟอร์ม** (เช่น ใช้ตัดสินใจว่าจะปล่อยกุญแจ BitLocker หรือไม่)
+  - **Secure Boot:** เฟิร์มแวร์ **UEFI** ตรวจสอบลายมือชื่อดิจิทัลและนโยบายก่อนอนุญาตให้โหลดส่วนประกอบบูต — **ทั้ง Measured Boot และ Secure Boot ไม่ได้รับประกันว่าระบบปฏิบัติการหลังบูตจะปลอดมัลแวร์ 100%**
+
+#### 2. HSM (Hardware Security Module)
+
+- **รูปแบบและงานหลัก:** มีหลายรูปแบบ เช่น การ์ด **PCIe**, อุปกรณ์เครือข่าย (**Network Appliance**), อุปกรณ์ **USB** และบริการ **Cloud HSM / KMS** ใช้สร้าง ปกป้อง ใช้งาน และบริหารวงจรกุญแจสำคัญขององค์กร เช่น **Root CA Keys**, กุญแจระบบชำระเงิน (**Payment Systems**) และกุญแจบริการคลาวด์
+- **การทำงานภายในขอบเขตป้องกัน:** แอปพลิเคชันที่ได้รับอนุญาตส่งคำขอให้ HSM ลงนามด้วย Private Key ที่ตั้งค่าไม่ให้ส่งออก (Non-Exportable) แล้วรับเฉพาะลายมือชื่อกลับมา ส่วนการสำรองกุญแจแบบปลอดภัยหรือ **Wrapped Export** ขึ้นอยู่กับความสามารถของโมดูลและนโยบายองค์กร
+- **เงื่อนไขมาตรฐานและฮาร์ดแวร์ที่ห้ามเหมารวม:**
+  - **FIPS 140 Validation:** ต้องตรวจใบรับรองเฉพาะของโมดูล รุ่นฮาร์ดแวร์/เฟิร์มแวร์ และโหมดการทำงานจริง **ไม่ใช่ HSM ทุกตัวที่ผ่านการรับรอง FIPS 140 Level 3 หรือ Level 4**
+  - **Tamper Protection &amp; Zeroization:** กลไกตรวจจับการงัดแงะและการล้างกุญแจอัตโนมัติ (Zeroization) ขึ้นกับการออกแบบและเงื่อนไขของแต่ละรุ่น ไม่ใช่อุปกรณ์ทุกตัวจะล้างกุญแจทันทีในทุกสถานการณ์
+  - **Throughput:** อัลกอริทึมที่รองรับและอัตราการประมวลผลขึ้นกับรุ่น ลักษณะงาน และการตั้งค่า ไม่มีตัวเลขรายการต่อวินาทีสากลที่ใช้แทน HSM ทุกเครื่องได้
+
+| มิติเปรียบเทียบ | TPM (Trusted Platform Module) | HSM (Hardware Security Module) |
 | :--- | :--- | :--- |
-| **รูปแบบ (Form)** | Discrete / Integrated / Firmware TPM | PCIe / Network / USB เป็นตัวอย่าง (examples) |
-| **ขอบเขตทั่วไป (Typical scope)** | ความเชื่อถือและกุญแจของแพลตฟอร์ม (Platform trust and keys) | งานกุญแจ/คริปโตของแอปหรือบริการ (Application/service key operations) |
-| **งานตัวอย่าง (Example use)** | Measured Boot, ปกป้องกุญแจ BitLocker (key protection) | จัดการกุญแจ (key management), Root CA, ธุรกรรมการเงิน (payments) |
-| **มาตรฐาน (Standards)** | ข้อกำหนด TPM: ISO/IEC 11889 (TPM specification) | ตรวจ FIPS 140 certificate ของโมดูลและโหมด (module/mode); ไม่ใช่ทุกตัวได้รับการรับรอง (not all are validated) |
-| **การป้องกัน (Protection)** | ขึ้นกับวิธีติดตั้งและแพลตฟอร์ม (Implementation/platform dependent) | การป้องกันการงัดแงะและ Zeroization ขึ้นกับรุ่น (Model-dependent tamper protection/zeroization) |
+| **บทบาทหลัก (Primary Purpose)** | **ความเชื่อถือและกุญแจของแพลตฟอร์ม** (Platform Trust &amp; Device Keys) | **งานกุญแจและปฏิบัติการคริปโตของแอป/บริการ** (Application / Service Key Operations) |
+| **รูปแบบ (Form Factors)** | Discrete, Integrated, หรือ Firmware TPM | PCIe, Network Appliance, USB, Cloud HSM |
+| **ตัวอย่างการใช้งาน** | Measured Boot, ปกป้องกุญแจ BitLocker ระดับเครื่อง | Root CA Keys, ระบบชำระเงิน, Enterprise / Cloud Key Management |
+| **มาตรฐานอ้างอิง** | ISO/IEC 11889 (ข้อกำหนด TPM) | ตรวจใบรับรอง FIPS 140 เฉพาะรุ่นและโหมด (ไม่ใช่ทุกตัวได้รับการรับรอง Level 3/4) |
+| **การป้องกันทางกายภาพ** | ขึ้นกับรูปแบบการติดตั้งและแพลตฟอร์ม | Tamper Protection และ Zeroization ขึ้นกับการออกแบบของแต่ละรุ่น |
 
-**เลือกตามหน้าที่ (Choose by purpose):** TPM เน้นความเชื่อถือของแพลตฟอร์ม ส่วน HSM เน้นงานกุญแจของแอป/บริการ จึงใช้แทนกันโดยอัตโนมัติไม่ได้ และฮาร์ดแวร์ไม่ได้รับประกันความปลอดภัยสมบูรณ์ / TPMs focus on platform trust; HSMs focus on application/service key operations. They are not automatically interchangeable, and hardware protection is not absolute security.
+> **สรุปการเลือกใช้งาน:** **TPM** ตอบโจทย์ความเชื่อถือของ*แพลตฟอร์ม/อุปกรณ์หนึ่งเครื่อง* ส่วน **HSM** ตอบโจทย์การปกป้องและปฏิบัติการกุญแจของ*แอปพลิเคชันหรือบริการร่วมหลายระบบ* จึงไม่สามารถใช้แทนกันโดยอัตโนมัติได้
 
+#### แบบฝึกเลือกใช้งาน TPM และ HSM (Hardware Security Selection Check)
+
+<div data-reading-quiz="d5-tpm-hsm-check" data-review-title="5.1.8 — TPM vs. HSM Check">
+<div data-review-question="d5-hw-hsm-ca" data-review-correct="hsm">
+<p lang="en" data-review-stem>A financial institution needs a dedicated hardware boundary to generate, protect, and sign with Root Certificate Authority (CA) and payment-processing keys across multiple backend services, selecting a model whose FIPS 140 validation matches its compliance policy. <strong>Which hardware security solution best fits this service-level key-management requirement?</strong></p>
+<p lang="th" data-review-stem-th hidden>สถาบันการเงินต้องการขอบเขตป้องกันระดับฮาร์ดแวร์เฉพาะทางเพื่อสร้าง ปกป้อง และใช้ลงนามด้วยกุญแจ Root Certificate Authority (CA) และกุญแจระบบประมวลผลการชำระเงินสำหรับบริการเบื้องหลังหลายระบบ โดยเลือกรุ่นที่มีการรับรอง FIPS 140 ตรงตามนโยบายความสอดคล้องขององค์กร <strong>โซลูชันความปลอดภัยระดับฮาร์ดแวร์ใดเหมาะสมกับงานบริหารกุญแจระดับบริการนี้มากที่สุด?</strong></p>
+<ol type="A"><li data-review-option="tpm" data-review-option-th="Trusted Platform Module (TPM)">Trusted Platform Module (TPM)</li><li data-review-option="hsm" data-review-option-th="Hardware Security Module (HSM)">Hardware Security Module (HSM)</li><li data-review-option="privacy" data-review-option-th="Privacy Filter สำหรับหน้าจอ">Privacy Screen Filter</li><li data-review-option="degauss" data-review-option-th="อุปกรณ์ Degaussing">Degaussing Equipment</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Hardware Security Module (HSM)</strong></p><p lang="th" data-review-explanation>HSM ออกแบบมาสำหรับงานสร้าง ปกป้อง และปฏิบัติการคริปโตของแอปพลิเคชันและบริการสำคัญ เช่น Root CA Keys และระบบชำระเงิน (โดยต้องตรวจสอบใบรับรอง FIPS 140 รุ่นฮาร์ดแวร์/เฟิร์มแวร์ และโหมดการทำงานของโมดูลที่เลือก) ส่วน TPM เน้นความเชื่อถือและกุญแจระดับแพลตฟอร์มของอุปกรณ์แต่ละเครื่อง</p></details>
+</div>
+<div data-review-question="d5-hw-boot" data-review-correct="measured-vs-secure">
+<p lang="en" data-review-stem>An endpoint security architect compares two startup controls on corporate laptops: one records cryptographic hashes of boot components inside the TPM as platform-state evidence, while the other uses UEFI firmware to verify component signatures against policy before loading them. <strong>Which pairing correctly identifies these two startup mechanisms?</strong></p>
+<p lang="th" data-review-stem-th hidden>สถาปนิกความปลอดภัยอุปกรณ์ปลายทางเปรียบเทียบมาตรการควบคุมการเริ่มระบบ 2 กลไกบนแล็ปท็อปองค์กร: กลไกแรกบันทึกค่าแฮชของส่วนประกอบบูตลงใน TPM เพื่อเป็นหลักฐานสภาพแพลตฟอร์ม ส่วนกลไกที่สองใช้เฟิร์มแวร์ UEFI ตรวจสอบลายมือชื่อของส่วนประกอบเทียบกับนโยบายก่อนอนุญาตให้โหลด <strong>คู่ชื่อใดระบุกลไกทั้งสองได้อย่างถูกต้อง?</strong></p>
+<ol type="A"><li data-review-option="secure-vs-measured" data-review-option-th="กลไกแรกคือ Secure Boot; กลไกที่สองคือ Measured Boot">First is Secure Boot; second is Measured Boot</li><li data-review-option="measured-vs-secure" data-review-option-th="กลไกแรกคือ Measured Boot; กลไกที่สองคือ Secure Boot">First is Measured Boot; second is Secure Boot</li><li data-review-option="both-hsm" data-review-option-th="ทั้งสองกลไกคือ HSM Zeroization">Both mechanisms are HSM Zeroization</li><li data-review-option="both-guarantee" data-review-option-th="กลไกแรกคือ Data Masking; กลไกที่สองรับประกันว่าเครื่องจะไม่มีมัลแวร์หลังบูต">First is Data Masking; second guarantees malware-free runtime after boot</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>First is Measured Boot; second is Secure Boot</strong></p><p lang="th" data-review-explanation>Measured Boot ทำหน้าที่วัดและบันทึกค่าแฮชของส่วนประกอบบูตลงใน TPM เพื่อเป็นหลักฐานสภาพแพลตฟอร์ม ส่วน Secure Boot ใช้เฟิร์มแวร์ UEFI ตรวจลายมือชื่อและบังคับนโยบายก่อนโหลด และทั้งสองกลไกไม่ได้รับประกันว่าระบบจะปลอดมัลแวร์ตลอดเวลาหลังบูต</p></details>
+</div>
+<div data-review-question="d5-hw-nuance" data-review-correct="model-dependent">
+<p lang="en" data-review-stem>During a procurement review, a vendor claims that every HSM automatically carries FIPS 140 Level 4 validation and immediately zeroizes keys on any anomaly, and that a TPM must always be a discrete soldered chip. <strong>Which evaluation best reflects accurate hardware-security principles?</strong></p>
+<p lang="th" data-review-stem-th hidden>ระหว่างการทบทวนจัดซื้อ ผู้ขายอ้างว่า HSM ทุกตัวได้รับการรับรอง FIPS 140 Level 4 โดยอัตโนมัติและล้างกุญแจทันทีเมื่อพบความผิดปกติใด ๆ รวมถึงอ้างว่า TPM ต้องเป็นชิปแยกที่บัดกรีบนเมนบอร์ดเสมอ <strong>การประเมินข้อใดสะท้อนหลักความมั่นคงปลอดภัยระดับฮาร์ดแวร์ได้อย่างถูกต้องที่สุด?</strong></p>
+<ol type="A"><li data-review-option="all-true" data-review-option-th="คำกล่าวอ้างทั้งหมดถูกต้องเป็นมาตรฐานบังคับของทุกผลิตภัณฑ์">All claims are accurate universal requirements across every product</li><li data-review-option="model-dependent" data-review-option-th="คำกล่าวอ้างคลาดเคลื่อน: การรับรอง FIPS 140 และ Zeroization ขึ้นกับรุ่นและโหมดที่ตรวจสอบได้ ส่วน TPM มีได้ทั้ง Discrete, Integrated และ Firmware TPM">The claims are inaccurate: FIPS 140 validation and zeroization depend on the specific model and mode, and TPMs can be discrete, integrated, or firmware-based</li><li data-review-option="tpm-replaces-hsm" data-review-option-th="TPM สามารถใช้แทน HSM ในศูนย์ข้อมูลระดับองค์กรได้โดยอัตโนมัติในทุกกรณี">A TPM automatically replaces an enterprise data-center HSM in every case</li><li data-review-option="bitlocker-trapped" data-review-option-th="BitLocker เก็บกุญแจถอดรหัสไดรฟ์ทุกชิ้นไว้ภายในชิป TPM ตลอดกาลโดยไม่เคยส่งให้ระบบปฏิบัติการ">BitLocker permanently traps all drive-decryption key material inside the TPM without ever releasing it to the OS</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>The claims are inaccurate: FIPS 140 validation and zeroization depend on the specific model and mode, and TPMs can be discrete, integrated, or firmware-based</strong></p><p lang="th" data-review-explanation>ไม่ใช่ HSM ทุกตัวที่ผ่าน FIPS 140 Level 3 หรือ Level 4 ต้องตรวจสอบใบรับรอง รุ่น และโหมดการทำงานจริง การตอบสนองต่อการงัดแงะและ Zeroization ขึ้นกับการออกแบบของรุ่นนั้น ๆ ส่วน TPM สามารถเป็นได้ทั้ง Discrete, Integrated หรือ Firmware TPM และ BitLocker อาจปล่อยกุญแจถอดรหัสไดรฟ์ให้ OS เมื่อผ่านเงื่อนไขที่กำหนด</p></details>
+</div>
+</div>
 
 </section>
 
