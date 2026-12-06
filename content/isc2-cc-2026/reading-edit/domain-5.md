@@ -970,374 +970,471 @@
 
 ## Objective 5.2: Understand Security Operations
 
-<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>การปฏิบัติการด้านความมั่นคงปลอดภัย (Security Operations) คือการเฝ้าระวัง วิเคราะห์ ตรวจจับ และรับมือกับภัยคุกคามที่เกิดขึ้นตลอด 24 ชั่วโมง โดยอาศัยข้อมูลโทรมาตร บันทึกเหตุการณ์ และเครื่องมืออัตโนมัติ:</p>
+นักวิเคราะห์ใน **Security Operations Center (SOC)** ต้องตอบให้ได้ว่าเกิดอะไรขึ้น หลักฐานชี้ไปทางไหน และควรตรวจสอบเรื่องใดก่อน บทนี้เริ่มจากการอ่านบันทึก แล้วใช้กรณีจำลองฝึกเชื่อมหลักฐานและตัดสินใจ เครื่องมือแต่ละชนิดมีหน้าที่ของตัวเองและใช้งานควบคู่กันได้
 
-<section class="reading-structure-pilot">
+[โครงร่าง ISC2 CC ฉบับ 1 กันยายน 2026](https://www.isc2.org/certifications/cc/cc-certification-exam-outline) ระบุ Logging and Monitoring, Security Event Triage, Threat Actors, Cyber Threat Intelligence และ Threat Frameworks รายละเอียดพอร์ต ผลิตภัณฑ์ และรหัส ATT&CK ในบทนี้เป็นตัวอย่างประกอบการทำงาน
 
-<h3 id="topic-5-2-logging-telemetry-audit">5.2.1 Logging, Telemetry &amp; Audit Trails: บันทึกเหตุการณ์และเส้นทางการตรวจสอบ</h3>
+<h3 id="topic-5-2-logging-telemetry-audit">5.2.1 Logging, Telemetry &amp; Audit Trails</h3>
 
-**Log (บันทึกเหตุการณ์)** คือประวัติการบันทึกกิจกรรม คำขอ การทำงาน และความผิดปกติที่เกิดขึ้นในระบบคอมพิวเตอร์ เครือข่าย หรือแอปพลิเคชันอย่างต่อเนื่อง โดยระบุวัน เวลา (Timestamp), บัญชีผู้ใช้, หมายเลข IP, และเหตุการณ์ที่เกิดขึ้น
+<strong>Log</strong> เป็นบันทึกเหตุการณ์ที่สังเกตได้ เช่น คำขอเชื่อมต่อ ผลการเข้าสู่ระบบ หรือข้อผิดพลาดของแอป <strong>Telemetry</strong> ครอบคลุมข้อมูลที่ระบบส่งเพื่อให้สังเกตการทำงานได้ เช่น Log ตัวนับ และกิจกรรมของโพรเซส
 
-<section class="reading-definition-unit">
-<h4>Logging vs. Monitoring: ความแตกต่างเชิงแนวคิดที่สำคัญ:</h4>
+#### ไฟร์วอลล์เดียวกัน สองหน้าที่
 
-- **Logging (การบันทึก):** คือกระบวนการจัดเก็บรวบรวมข้อมูลเหตุการณ์ที่เกิดขึ้นในระบบ (Recording Events) ลงในไฟล์หรือฐานข้อมูล
-- **Monitoring (การเฝ้าระวัง):** คือการติดตาม สังเกตการณ์ วิเคราะห์ และประเมินพฤติกรรมจากข้อมูล Log เหล่านั้นอย่างต่อเนื่องในเวลาจริง (Observing & Evaluating Behavior)
-- **ตัวอย่างข้อสอบชวนคิด:** ไฟร์วอลล์บันทึก Log ว่ามีการปฏิเสธการเชื่อมต่อจากหมายเลข IP หนึ่งเมื่อเวลา 10:15 น. (นี่คือ Logging) ในขณะที่ระบบ Monitoring ตรวจพบว่า IP เดียวกันนี้พยายามเชื่อมต่อเข้ามาหลายพันครั้งภายในเวลาเพียง 60 วินาที จึงส่งสัญญาณแจ้งเตือนการสแกนพอร์ต (นี่คือ Monitoring)
-- **ข้อสรุปสำคัญ:** *"การมี Log ไม่ได้หมายความว่ามีคนกำลังตรวจจับความผิดปกติ"* หากไม่มีการเฝ้าระวังและการตั้งเงื่อนไขเตือนภัยที่มีประสิทธิภาพ
+| Logging · บันทึกเหตุการณ์ | Monitoring · เฝ้าระวังพฤติกรรม |
+| --- | --- |
+| ไฟร์วอลล์บันทึกการปฏิเสธแต่ละครั้งลงไฟล์หรือส่งไปยังระบบจัดเก็บ | ระบบเฝ้าระวังนับการปฏิเสธจากต้นทางเดียวกันในหน้าต่าง 60 วินาที |
+| เปิดย้อนดูว่าเกิดอะไรขึ้นเมื่อเวลา 10:15 น. | ตัวอย่าง 2,140 รายการ เกินเกณฑ์จำลอง 1,000 รายการ จึงแจ้งเตือนให้ตรวจสอบการสแกนพอร์ต |
 
-</section>
+<figure class="reading-figure" data-teaching-focus="d52-firewall-log">
+<figcaption>หลักฐานจำลอง · Firewall log แบบ normalized</figcaption>
+<pre class="re-raw-log"><code>2026-11-05T10:15:00Z host=fw-01 event=connection src=192.0.2.24 dst=198.51.100.17 dport=443 proto=tcp action=deny
+2026-11-05T10:15:01Z host=fw-01 event=connection src=192.0.2.24 dst=198.51.100.17 dport=22 proto=tcp action=deny</code></pre>
+</figure>
 
-<section class="reading-definition-unit">
-<h4>6 แหล่ง Log สำคัญในระบบไอที (The 6 Essential Log Sources):</h4>
+การบันทึกเก็บหลักฐาน ส่วนการเฝ้าระวังต้องมีคนหรือกฎประเมินสัญญาณ จำนวนครั้งเพียงอย่างเดียวบอกได้ว่าควรตรวจต่อ ดูพอร์ตปลายทางและงานสแกนที่ได้รับอนุญาตประกอบด้วย
 
-1. **Authentication Logs:** บันทึกการเข้าสู่ระบบสำเร็จ (Login Success), ล้มเหลว (Login Failure), การล็อกบัญชี (Lockout), และการยกระดับสิทธิ์
-2. **Operating System Logs:** การเริ่มหรือหยุดบริการ (Service Start/Stop), ข้อผิดพลาดของเคอร์เนล, และการแก้ไขไฟล์ระบบ
-3. **Application Logs:** ข้อผิดพลาดในการประมวลผล, ธุรกรรมล้มเหลว, และการเปลี่ยนแปลงสิทธิ์ภายในแอปพลิเคชัน
-4. **Network &amp; Firewall Logs:** ข้อมูล Ingress/Egress, Source/Destination IP, Port, Protocol, และคำสั่ง Allow/Deny
-5. **Endpoint Security Logs:** บันทึกการตรวจพบมัลแวร์, การเปิดสคริปต์ที่น่าสงสัย, และข้อมูลโทรมาตรจากระบบ EDR
-6. **Cloud Audit Logs:** บันทึกการเรียกใช้ Cloud API (เช่น AWS CloudTrail), การปรับแต่งสิทธิ์ IAM, และการแก้ไข Infrastructure
+#### สำรวจแหล่ง Log
 
-</section>
+สถานการณ์และชื่อฟิลด์ในตัวสำรวจเป็นตัวอย่างจำลองในรูป normalized เพื่อฝึกอ่านหลักฐาน
 
-<h4 class="reading-concept-group-title">ความสำคัญของ Log และเส้นทางการตรวจสอบ (Audit Trails):</h4>
-
-- **กายวิภาคของ Log ที่มีคุณภาพ:** Log ที่สมบูรณ์ต้องมี 6 ข้อมูลหลักเสมอ: วันเวลา (Timestamp), อุปกรณ์ต้นกำเนิด (Source Host), ประเภทเหตุการณ์ (Event Type), ตัวตนของผู้ใช้/โปรเซส (Identity), ผลลัพธ์ (Success/Failure), และบริบทแวดล้อม (Context)
-- **การระบุผู้รับผิดชอบ (Accountability &amp; Non-repudiation):** ทำให้ทราบได้อย่างชัดเจนว่าใคร ทำอะไร ที่ไหน เมื่อไหร่ และอย่างไร
-- **ความสำคัญยิ่งยวดของ NTP (Network Time Protocol):** หากนาฬิกาของเซิร์ฟเวอร์แต่ละเครื่องไม่ตรงกัน การนำ Log จากไฟร์วอลล์และเซิร์ฟเวอร์มาเทียบเคียงลำดับเหตุการณ์จะผิดเพี้ยนไปหมด ดังนั้น ทุกระบบในองค์กรต้องซิงโครไนซ์เวลาผ่านเซิร์ฟเวอร์ NTP กลางที่มีการพิสูจน์ตัวตน (Cryptographic NTP Authentication) เพื่อป้องกันการปลอมแปลงเวลา (Time Spoofing) ซึ่งจะทำลายความน่าเชื่อถือของพยานหลักฐานดิจิทัล และต้องควบคุมการเข้าถึงเพื่อป้องกันการถูกใช้เป็นฐานโจมตีแบบ NTP Amplification DDoS
-- **กรณีศึกษาการสืบสวนย้อนหลังผ่าน Archive (Dwell Time):** การโจมตีของกลุ่มแฮกเกอร์ขั้นสูงที่เพิ่งตรวจพบในเดือนนี้ หลักฐานมักบ่งชี้ว่าผู้โจมตีแฝงตัวอยู่ในระบบมาตั้งแต่ 3 ถึง 6 เดือนก่อนหน้า (Dwell Time) การจัดเก็บ Log เก่า (Archiving) อย่างปลอดภัยด้วยสื่อแบบ Write-Once-Read-Many (WORM) จึงจำเป็นอย่างยิ่งในการสืบสวนย้อนรอยหาจุดเริ่มต้นของการบุกรุก
-
-<h4 class="reading-concept-group-title">4 ขั้นตอนการบริหารจัดการ Log (Four Stages of Logging):</h4>
-
-1. **Log Aggregation (การรวบรวมบันทึกเข้าสู่ศูนย์กลาง):** ส่ง Log จากอุปกรณ์ทั้งหมด (Firewalls, Servers, Switches, Endpoints) มารวมไว้ที่เซิร์ฟเวอร์กลาง ป้องกันไม่ให้แฮกเกอร์เข้าไปลบ Log บนเครื่องที่ถูกเจาะ
-2. **Alerting (การแจ้งเตือนภัย):** ตรวจจับเหตุการณ์ผิดปกติตามเกณฑ์ที่กำหนดและส่งการแจ้งเตือนไปยังเจ้าหน้าที่ SOC ทันที
-3. **Reporting (การจัดทำรายงาน):** สรุปแนวโน้ม สถิติการตรวจจับ และรายงานความสอดคล้องตามกฎหมายสำหรับผู้บริหารและผู้ตรวจสอบ
-4. **Archiving (การจัดเก็บถาวร):** จัดเก็บ Log เก่าลงในสื่อจัดเก็บระยะยาวที่มีคุณสมบัติ WORM เพื่อป้องกันการแก้ไข และเก็บรักษาไว้ตามระยะเวลาที่กฎหมายกำหนด (Retention Period) โดยไม่เก็บเกินความจำเป็นเพื่อจำกัดต้นทุนและความเสี่ยงด้านความเป็นส่วนตัว
-
-</section>
-
-<section class="reading-structure-pilot">
-
-<h3 id="topic-5-2-monitoring-siem-correlation">5.2.2 Security Monitoring, SIEM &amp; Telemetry Correlation: การเฝ้าระวังและระบบ SIEM</h3>
-
-<section class="reading-definition-unit">
-<h4>Agent-Based vs. Agentless Monitoring:</h4>
-
-- **Agent-Based Monitoring:** ติดตั้งโปรแกรมตัวแทน (Agent) ลงบนเครื่องเป้าหมายโดยตรง สามารถดึงข้อมูลระบบได้ละเอียด ลึกซึ้ง และมีประสิทธิภาพสูง แต่กินทรัพยากรเครื่องและต้องคอยอัปเดต Agent
-- **Agentless Monitoring:** ใช้โพรโทคอลมาตรฐานเครือข่ายในการดึงข้อมูลจากระยะไกล (เช่น SNMP, WMI, SSH, NetFlow) ไม่ต้องติดตั้งโปรแกรมเพิ่มในเครื่องเป้าหมาย แต่ข้อมูลที่ได้อาจไม่ละเอียดเท่ากับการมี Agent
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>SIEM (Security Information and Event Management):</h4>
-
-ระบบศูนย์กลางอัจฉริยะของศูนย์ปฏิบัติการเฝ้าระวังความมั่นคงปลอดภัย (SOC) ที่รวบรวมข้อมูล Log และเหตุการณ์จากอุปกรณ์ทุกชนิดมาจัดหมวดหมู่ให้เป็นมาตรฐานเดียวกัน (Normalization) และวิเคราะห์ความสัมพันธ์แบบเรียลไทม์
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>Event Correlation (การวิเคราะห์ความเชื่อมโยงของเหตุการณ์):</h4>
-
-หัวใจสำคัญที่สุดของ SIEM คือการนำเหตุการณ์ที่เกิดขึ้นแยกจากกันมาร้อยเรียงเข้าด้วยกัน:
-- *เหตุการณ์ที่ 1:* ไฟร์วอลล์ตรวจพบการสแกนพอร์ตจาก IP ภายนอก (ถือเป็นเหตุการณ์ความเสี่ยงต่ำ)
-- *เหตุการณ์ที่ 2:* เครื่องโดเมนคอนโทรลเลอร์บันทึกการล็อกอินล้มเหลว 50 ครั้งใน 1 นาที (เสี่ยงปานกลาง)
-- *เหตุการณ์ที่ 3:* มีการล็อกอินสำเร็จในครั้งที่ 51 นอกเวลาทำการ
-- *เหตุการณ์ที่ 4:* เครื่องปลายทางมีการรันคำสั่ง PowerShell ที่น่าสงสัย
-- **ผลลัพธ์ Correlation:** สมมติว่าเวลา 10:00–10:01 UTC เหตุการณ์ล็อกอินและ PowerShell เชื่อมกับบัญชี `analyst01` และเครื่อง `WS-01` พร้อม IP ต้นทางเดียวกัน ลำดับนี้สร้างสมมติฐานการบุกรุกที่ต้องตรวจสอบเวลา ตัวตน เครื่อง และคำสั่งจริง ก่อนยืนยันเหตุและจัดลำดับความเร่งด่วน / Correlate timestamps, account, host and source context; the sequence supports an investigation hypothesis, not automatic proof of compromise.
-
-</section>
-
-<div class="reading-semantic-diagram" data-diagram="siemTelemetryPipeline"></div>
-
-
-<div class="reading-example-box">
-  <div class="reading-example-title">สถานการณ์ตัวอย่างในโลกจริง (Realistic Operational Scenario): การตรวจจับการโจมตีข้ามเซิร์ฟเวอร์ด้วย SIEM Event Correlation</div>
-  <div class="reading-example-step"><strong>1. สถานการณ์เริ่มต้น (Initial Situation):</strong> องค์กรมีเซิร์ฟเวอร์ 5 เครื่องในระบบงาน และได้รับเหตุการณ์ล็อกอินล้มเหลว (Event ID 4625) เฉลี่ยวันละหลายร้อยครั้งจากผู้ใช้ทั่วไปที่พิมพ์รหัสผ่านผิด หากดูแยกทีละเครื่องจะไม่มีอะไรผิดปกติ</div>
-  <div class="reading-example-step"><strong>2. เหตุการณ์การโจมตีแบบ Password Spraying:</strong>
-    <ul>
-      <li>ผู้โจมตีสุ่มใช้รหัสผ่านยอดนิยมอย่าง "Winter2026!" ยิงทดสอบไปยังบัญชีพนักงาน 100 คนบนเซิร์ฟเวอร์ 5 เครื่องพร้อมกัน โดยเว้นช่วงไม่ให้บัญชีใดบัญชีหนึ่งถูกล็อก</li>
-      <li>เซิร์ฟเวอร์แต่ละเครื่องบันทึกเฉพาะล็อกอินล้มเหลวเครื่องละ 20 ครั้ง ซึ่งผู้ดูแลระบบแต่ละเครื่องมองว่าเป็นเหตุการณ์ปกติ (Isolated Log Noise)</li>
-    </ul>
-  </div>
-  <div class="reading-example-step"><strong>3. พลังของ SIEM Event Correlation (Connecting the Dots):</strong>
-    <ul>
-      <li>ระบบ SIEM ดึงล็อก (Log Ingestion &amp; Aggregation) จากเซิร์ฟเวอร์ทั้ง 5 เครื่อง, ไฟร์วอลล์, และ VPN Gateway มารวมที่ศูนย์กลาง</li>
-      <li><strong>Correlation Rule:</strong> มีการตั้งกฎว่า <em>"หากมี IP แอดเดรสเดียวกัน พยายามล็อกอินล้มเหลวด้วยรหัสผ่านเดียวกัน ไปยังบัญชีผู้ใช้มากกว่า 10 บัญชี ภายในเวลา 5 นาที ข้ามเครื่องเซิร์ฟเวอร์มากกว่า 2 เครื่อง ให้จัดเป็นภัยคุกคามระดับสูง"</em></li>
-      <li>เครื่องยนต์ Event Correlation ทำการจับคู่เวลา (Time-window), IP ต้นทาง และชื่อผู้ใช้ข้ามอุปกรณ์ทั้ง 5 เครื่องเข้าด้วยกัน แล้วสรุปเป็น <strong>High-Severity Alert: Distributed Password Spraying Attack</strong> ทันที</li>
-    </ul>
-  </div>
-  <div class="reading-example-step"><strong>4. การตอบสนองอัตโนมัติ (Automated Containment):</strong> ระบบ SIEM สั่งการไปยังไฟร์วอลล์เพื่อขึ้นบัญชีดำบล็อก IP ของผู้โจมตี และแจ้งเตือนให้นักวิเคราะห์ SOC ดำเนินการรีเซ็ตรหัสผ่านบัญชีพนักงานที่มีความเสี่ยง</div>
-  <div class="reading-example-takeaway">บทเรียนสำคัญ (Key Takeaway): Log Aggregation คือการรวบรวมล็อกมาไว้ที่เดียว แต่หัวใจสำคัญที่แท้จริงของ SIEM คือ Event Correlation ซึ่งเป็นการเชื่อมโยงความสัมพันธ์ของล็อกหลายร้อยรายการจากหลายอุปกรณ์เข้าด้วยกันตามเวลาและตรรกะ เพื่อตรวจจับการโจมตีที่ซับซ้อนซึ่งไม่สามารถมองเห็นได้จากการดูล็อกทีละเครื่อง</div>
+<div data-teaching-focus="d52-logs" data-soc-explorer="logs">
+<details class="re-self-check" name="d52-logs" open><summary><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"></path></svg> Authentication Logs</summary><p>การเข้าใช้สำเร็จ/ล้มเหลว การล็อกบัญชี และกิจกรรมที่เกี่ยวกับสิทธิ์เมื่อมีการบันทึก</p><pre class="re-raw-log"><code>2026-11-05T10:15:02Z host=dc-01 event=sign_in account=case-user outcome=failure reason=invalid_credentials</code></pre><p>ตรวจบัญชี ต้นทาง และรหัสผลก่อนเทียบ Log อื่น</p></details>
+<details class="re-self-check" name="d52-logs"><summary><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v12H4zM8 21h8m-4-5v5"></path></svg> Operating System Logs</summary><p>การเริ่มและหยุดบริการ ข้อผิดพลาด Kernel และการเปลี่ยนไฟล์ระบบตามการตั้งค่า</p><pre class="re-raw-log"><code>2026-11-05T10:15:03Z host=srv-01 event=service_stop service=example-service outcome=success</code></pre><p>เทียบเวลาหยุดบริการกับการอัปเดตและผลกระทบ</p></details>
+<details class="re-self-check" name="d52-logs"><summary><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 10h8m-8 4h8m-8 4h5"></path></svg> Application Logs</summary><p>ความผิดพลาด ธุรกรรมล้มเหลว และสิทธิ์ในแอปพลิเคชัน</p><pre class="re-raw-log"><code>2026-11-05T10:15:04Z host=app-01 event=transaction account=case-user request_id=demo-071 outcome=failure</code></pre><p>ใช้ Request ID หาว่าธุรกรรมค้างที่ส่วนใด</p></details>
+<details class="re-self-check" name="d52-logs"><summary><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h6v5H4zM14 14h6v5h-6zM10 8h7v6"></path></svg> Network and Firewall Logs</summary><p>ทราฟฟิก Ingress/Egress รวม Source/Destination IP, Port, Protocol และ Allow/Deny</p><pre class="re-raw-log"><code>2026-11-05T10:15:05Z host=fw-01 event=flow src=192.0.2.24 dst=198.51.100.17 dport=443 proto=tcp action=deny</code></pre><p>ยืนยันว่ามีการพยายามเชื่อมต่อและผลตามที่จุดตรวจเห็น</p></details>
+<details class="re-self-check" name="d52-logs"><summary><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 3v5c0 4-3 8-7 10-4-2-7-6-7-10V6zM9 12l2 2 4-4"></path></svg> Endpoint Security Logs</summary><p>ผลตรวจมัลแวร์ สคริปต์ผิดปกติ และ Telemetry จาก EDR</p><pre class="re-raw-log"><code>2026-11-05T10:15:06Z host=ws-01 event=process_start image=powershell.exe pid=4804 parent_pid=4216</code></pre><p>เชื่อม PID กับ Parent Process และกิจกรรมเครือข่าย</p></details>
+<details class="re-self-check" name="d52-logs"><summary><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 17a4 4 0 1 1 1-8 5 5 0 0 1 10 1 4 4 0 0 1 0 7H6z"></path></svg> Cloud Audit Logs</summary><p>การเรียก Cloud API การแก้ IAM และการเปลี่ยน Infrastructure เช่นที่ AWS CloudTrail รองรับ</p><pre class="re-raw-log"><code>2026-11-05T10:15:07Z event=policy_update actor=demo-role resource=demo-bucket outcome=success</code></pre><p>ตรวจตัวตน Resource และการอนุมัติของการแก้ไข</p></details>
 </div>
 
-</section>
+#### อ่านฟิลด์โดยเริ่มจากคำถาม
 
-<section class="reading-structure-pilot">
+| ฟิลด์ | ตัวอย่างในหลักฐาน | คำถามที่ตอบได้ |
+| --- | --- | --- |
+| Timestamp | `2026-11-05T10:15:00Z` | บันทึกเมื่อไร ใช้เขตเวลาใด |
+| Source Host | `host=fw-01` | อุปกรณ์ใดสร้างบันทึก แยกจาก IP ต้นทางของทราฟฟิก |
+| Event Type | `event=connection` | บันทึกกิจกรรมชนิดใด |
+| Identity | `account=case-user` ใน Authentication Log | บัญชีหรือโพรเซสใดเกี่ยวข้อง ไฟร์วอลล์ตัวอย่างไม่มีฟิลด์นี้ |
+| Outcome | `action=deny` | ระบบปฏิเสธหรืออนุญาต |
+| Context | `src`, `dst`, `dport`, `proto` | การเชื่อมต่อมาจากไหน ไปที่ไหน ผ่านอะไร |
 
-<h3 id="topic-5-2-edr-antivirus">5.2.3 Endpoint Detection &amp; Response (EDR) and Antivirus: การปกป้องเครื่องปลายทาง</h3>
+ฟิลด์ที่มีจริงขึ้นกับแหล่ง เหตุการณ์ และการตั้งค่าเก็บข้อมูล เลือกฟิลด์ตามคำถามและตรวจสอบความครอบคลุมก่อนสรุปผล
 
-<section class="reading-definition-unit">
-<h4>Traditional Antivirus (แอนติไวรัสแบบดั้งเดิม):</h4>
+#### ทดลองเรียงเวลาเมื่อแต่ละเครื่องเดินไม่ตรงกัน
 
-ทำงานโดยอาศัยการตรวจจับด้วย **ลายเซ็น (Signature-based Detection)** คือเปรียบเทียบไฟล์กับฐานข้อมูลไวรัสที่รู้จัก หากแฮกเกอร์เขียนมัลแวร์ใหม่ (Zero-day) หรือปรับเปลี่ยนโค้ดเล็กน้อย (Polymorphic Malware) แอนติไวรัสแบบเดิมจะไม่สามารถตรวจจับได้
+สลับสภาพการบันทึกของเหตุการณ์ชุดเดียวกัน ตารางเรียงจาก **เวลาที่ถูกบันทึก** แล้ว จะเห็นว่าลำดับที่ผู้ตรวจรับรู้อาจเปลี่ยนไป
 
-</section>
+<div data-teaching-focus="d52-ntp" data-soc-explorer="ntp">
+<details class="re-self-check" name="d52-ntp" open><summary>Unsynchronized clocks</summary><table><thead><tr><th scope="col">เวลาบันทึก (UTC)</th><th scope="col">แหล่ง</th><th scope="col">เหตุการณ์</th><th scope="col">คลาด</th></tr></thead><tbody><tr><th scope="row"><code>10:00:01</code></th><td>Endpoint</td><td>Process</td><td>-3 s</td></tr>
+<tr><th scope="row"><code>10:00:04</code></th><td>Domain Controller</td><td>Authentication</td><td>+2 s</td></tr>
+<tr><th scope="row"><code>10:00:07</code></th><td>Firewall</td><td>Connection</td><td>+7 s</td></tr></tbody></table><p>Endpoint ขึ้นก่อน Firewall เพราะนาฬิกาแต่ละเครื่องคลาดคนละทิศ</p></details>
+<details class="re-self-check" name="d52-ntp"><summary>Synchronized clocks</summary><table><thead><tr><th scope="col">เวลาบันทึก (UTC)</th><th scope="col">แหล่ง</th><th scope="col">เหตุการณ์</th><th scope="col">คลาด</th></tr></thead><tbody><tr><th scope="row"><code>10:00:00</code></th><td>Firewall</td><td>Connection</td><td>0 s</td></tr>
+<tr><th scope="row"><code>10:00:02</code></th><td>Domain Controller</td><td>Authentication</td><td>0 s</td></tr>
+<tr><th scope="row"><code>10:00:04</code></th><td>Endpoint</td><td>Process</td><td>0 s</td></tr></tbody></table><p>Firewall → Domain Controller → Endpoint กลับมาตรงกับลำดับตัวอย่าง</p></details>
+</div>
 
-<section class="reading-definition-unit">
-<h4>Next-Gen Antivirus (NGAV) &amp; EDR (Endpoint Detection and Response):</h4>
+**Clock drift** คือการที่นาฬิกาคลาดกันเมื่อเวลาผ่านไป ใช้แหล่งเวลาที่เชื่อถือได้ เช่น **Network Time Protocol (NTP)** และใช้การยืนยันตัวตนของแหล่งเวลา เช่น **Network Time Security (NTS)** เมื่อรองรับ การจำกัดการเข้าถึงบริการเวลาช่วยลดความเสี่ยงจากการนำบริการไปสะท้อนทราฟฟิก ส่วนการยืนยันตัวตนช่วยป้องกันการปลอมแหล่งเวลา การแปลง Timezone เป็น UTC ช่วยเทียบรูปแบบเวลา ส่วนการซิงก์นาฬิกาช่วยลดความคลาดที่ต้นทาง เก็บ Log ดั้งเดิมไว้เพื่อให้ตรวจสอบความคลาดของบันทึกเก่าได้ [IETF RFC 8915 – Network Time Security](https://datatracker.ietf.org/doc/html/rfc8915)
 
-เทคโนโลยีการปกป้องเครื่องปลายทางยุคใหม่ที่ก้าวข้ามข้อจำกัดของลายเซ็น:
-- **Heuristic &amp; Behavioral Analysis:** ตรวจสอบพฤติกรรมการทำงานของโปรแกรม เช่น การพยายามฉีดโค้ดเข้าไปในโพรเซสอื่น การแก้ไขรีจิสทรีสำคัญ หรือการพยายามเข้ารหัสไฟล์จำนวนมาก แม้จะไม่เคยรู้จักมัลแวร์ตัวนี้มาก่อนแต่หากพฤติกรรมเป็นอันตราย ระบบจะบล็อกทันที
-- **Continuous Telemetry Recording:** บันทึกประวัติกิจกรรมทุกอย่างที่เกิดขึ้นบนเครื่อง (Process Tree, การเชื่อมต่อเครือข่าย, การเปิดไฟล์) เพื่อใช้ในการสืบสวน
-- **Automated Host Isolation:** เมื่อตรวจพบภัยคุกคาม EDR สามารถตัดการเชื่อมต่อเครือข่ายของเครื่องนั้นโดยอัตโนมัติทันที เพื่อกักกันโรคไม่ให้แพร่ระบาดไปยังเครื่องอื่น
+#### จากบันทึกหลายเครื่องสู่หลักฐานสำหรับทีม
 
-</section>
+<figure class="reading-figure" data-teaching-focus="d52-archive">
+<svg id="d52-archive-svg" viewBox="0 0 280 175" width="540" height="338" role="img" aria-label="Firewall, server, switch และ endpoint ส่งบันทึกเข้าศูนย์กลาง ซึ่งรองรับ alerting, reporting และ archiving แบบแยกกัน">
+<text x="140" y="18" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Firewall · Server · Switch</text><text x="140" y="40" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Endpoint</text><line x1="140" y1="46" x2="140" y2="64" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="140,64 137,58 143,58" fill="var(--accent, #2563eb)" /><rect x="39" y="66" width="202" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="87" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Centralized Collection</text><line x1="140" y1="99" x2="46" y2="135" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="46,135 50.53019871035586,130.05254614526928 52.67608230999811,135.65568665544623" fill="var(--accent, #2563eb)" /><line x1="140" y1="99" x2="140" y2="135" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="140,135 137,129 143,129" fill="var(--accent, #2563eb)" /><line x1="140" y1="99" x2="234" y2="135" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="234,135 227.32391769000188,135.65568665544623 229.46980128964415,130.05254614526928" fill="var(--accent, #2563eb)" /><rect x="3" y="136" width="86" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="46" y="157" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Alerting</text><rect x="96" y="136" width="88" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="157" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Reporting</text><rect x="190" y="136" width="87" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="233.5" y="157" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Archiving</text>
+</svg>
+<figcaption>Firewall, server, switch และ endpoint ส่งบันทึกเข้าศูนย์กลาง ซึ่งรองรับ alerting, reporting และ archiving แบบแยกกัน</figcaption>
+</figure>
 
-</section>
+- **Aggregation** รวม Log จากไฟร์วอลล์ เซิร์ฟเวอร์ สวิตช์ และ Endpoint เพื่อค้นร่วมกัน และรักษาสำเนาที่เครื่องต้นทางแก้โดยตรงไม่ได้เมื่อจำกัดสิทธิ์เหมาะสม
+- **Alerting** ประเมินกฎหรือเกณฑ์และส่งสัญญาณให้ผู้รับผิดชอบ เช่น Login ล้มเหลว 20 ครั้งใน 5 นาที หรือ Antivirus ถูกปิดโดยไม่คาดคิด ตัวเลขเป็นเกณฑ์สมมติ
+- **Reporting** สรุปแนวโน้มและผลการทำงาน ทั้งรายงานตามรอบ (Scheduled) เช่น สถิติการพบมัลแวร์และ Login ล้มเหลว รายงานตามคำขอ (On-demand) และรายงานหลักฐานตามข้อกำหนด (Compliance)
+- **Archiving** รักษาข้อมูลตามช่วงเวลา (Retention) ที่กฎหมาย ข้อกำหนด สัญญา และนโยบายกำหนด เลือกระยะเวลาโดยดูประโยชน์สืบสวน ค่าใช้จ่าย และความเป็นส่วนตัว จำกัดสิทธิ์ เข้ารหัสตามความเหมาะสม ตรวจความสมบูรณ์และความพร้อมกู้คืน **Write Once, Read Many (WORM)** เป็นทางเลือกสำหรับลดการแก้ย้อนหลัง
 
-<section class="reading-structure-pilot">
+**Audit trail** คือชุดหลักฐานที่โยงว่าใครทำอะไร เมื่อไร ที่ไหน และได้ผลอย่างไร ใช้สนับสนุน **Accountability** ส่วนการพิสูจน์แบบ **Non-repudiation** ยังต้องอาศัยการยืนยันตัวตน ความสมบูรณ์ และหลักฐานประกอบตามกรณี หากเหตุหนึ่งถูกตรวจพบหลังเริ่มบุกรุก 3–6 เดือน บันทึกย้อนหลังอาจช่วยหาจุดเริ่มต้น ช่วงก่อนถูกตรวจพบเรียกว่า **Dwell time** และระยะจริงต่างกันตามเหตุการณ์
 
-<h3 id="topic-5-2-dlp-controls">5.2.4 Data Loss Prevention (DLP) Across Environments: การป้องกันข้อมูลรั่วไหล</h3>
+<h3 id="topic-5-2-monitoring-siem-correlation">5.2.2 Security Monitoring, SIEM &amp; Telemetry Correlation</h3>
+
+#### Agent-Based และ Agentless มองเห็นอะไร
+
+| Agent-Based · เก็บจากภายในเครื่อง | Agentless · เก็บผ่านช่องทางที่มี |
+| --- | --- |
+| ติดตั้ง Agent บนเครื่องที่ตรวจ เช่น Endpoint Agent ส่งเหตุการณ์โพรเซสและระบบไฟล์ | ระบบเก็บดึงผ่าน WMI, SSH, SNMP หรือ API และอาจรับ Flow จาก NetFlow exporter |
+| ได้รายละเอียดภายในมากขึ้นตามการตั้งค่า แลกกับ CPU หน่วยความจำ การติดตั้งและอัปเดต | ลดการลง Agent เพิ่ม ความละเอียดขึ้นกับอินเทอร์เฟซ สิทธิ์ และข้อมูลที่อุปกรณ์เปิดให้ |
+| จุดตรวจอยู่ที่ Agent บนเครื่อง | อุปกรณ์อาจยังมี SNMP Agent หรือบริการจัดการในตัว |
 
-**DLP (Data Loss Prevention)** คือชุดเทคโนโลยีที่ออกแบบมาเพื่อตรวจจับ ตรวจสอบ และป้องกันไม่ให้ข้อมูลสำคัญขององค์กรรั่วไหลออกไปภายนอกโดยไม่ได้รับอนุญาต โดยแบ่งการทำงานตามสถาปัตยกรรมออกเป็น 3 รูปแบบ:
+#### Security Information and Event Management (SIEM)
 
-- **Host-based / Endpoint DLP:** ติดตั้ง Agent บนคอมพิวเตอร์พนักงาน ทำหน้าที่ควบคุมการเสียบแฟลชไดรฟ์ USB, ป้องกันการก็อปปี้ข้อมูลลงคลิปบอร์ด, ควบคุมการสั่งพิมพ์เอกสาร และตรวจจับการถ่ายโอนไฟล์ลงสื่อภายนอก
-- **Network DLP:** ติดตั้งอุปกรณ์หรือพร็อกซีที่ขอบเขตเครือข่าย คอยสแกนข้อมูลที่กำลังเดินทางออกจากองค์กร (Egress Traffic) ผ่านโพรโทคอลอีเมล (SMTP), เว็บ (HTTP/HTTPS), หรือ FTP เพื่อตรวจหาแพทเทิร์นข้อมูลสำคัญ เช่น หมายเลขบัตรประชาชน หรือเลขบัตรเครดิต 16 หลัก
-- **Cloud DLP:** ตรวจสอบและบังคับใช้นโยบายความปลอดภัยบนพื้นที่จัดเก็บบนคลาวด์และแอปพลิเคชัน SaaS (เช่น Google Drive, OneDrive, AWS S3) เพื่อป้องกันการตั้งค่าแชร์ไฟล์เป็น Public สู่สาธารณะ
+แหล่งข้อมูลในตัวอย่างได้แก่ Firewall, Active Directory (AD), Endpoint Detection and Response (EDR) และ Cloud Audit
 
-</section>
+<figure class="reading-figure" data-teaching-focus="d52-pipeline">
+<svg id="d52-pipeline-svg" viewBox="0 0 280 255" width="540" height="492" role="img" aria-label="Firewall, AD, EDR และ Cloud Audit ซิงก์เวลาที่ต้นทางและส่งเหตุการณ์ให้ SIEM ประมวลผลก่อนส่ง Alert ไปให้ SOC ตรวจ จากนั้นจึงสืบสวนหรือยกระดับตามหลักฐาน">
+<rect x="52" y="5" width="176" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="26" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Firewall · AD · EDR · Cloud</text><rect x="52" y="58" width="176" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="79" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Ingest · Parse · Normalize</text><line x1="140" y1="37" x2="140" y2="57" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="140,57 137,51 143,51" fill="var(--accent, #2563eb)" /><rect x="52" y="111" width="176" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="132" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Correlate · Detect</text><line x1="140" y1="90" x2="140" y2="110" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="140,110 137,104 143,104" fill="var(--accent, #2563eb)" /><rect x="52" y="164" width="176" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="185" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Alert → SOC Triage</text><line x1="140" y1="143" x2="140" y2="163" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="140,163 137,157 143,157" fill="var(--accent, #2563eb)" />
+<path d="M140 196v19m-3-6 3 6 3-6" fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.6" stroke-dasharray="4 2" />
+<rect x="52" y="216" width="176" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" />
+<text x="140" y="237" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Investigate / Escalate</text>
+</svg>
+<figcaption>อุปกรณ์ซิงก์เวลาที่ต้นทางก่อนส่งข้อมูล เส้นประจาก SOC Triage หมายถึงสืบสวนหรือยกระดับตามหลักฐาน การตอบสนองใช้การอนุมัติตามนโยบายและอาจเชื่อม SOAR</figcaption>
+</figure>
 
-<section class="reading-structure-pilot">
+<strong>Ingestion และ aggregation</strong> รับและรวมข้อมูลไว้ที่เดียว <strong>Parsing</strong> อ่านฟิลด์จากรูปแบบต้นทาง <strong>Normalization</strong> ทำให้ชื่อฟิลด์และเวลาเทียบกันได้ <strong>Correlation</strong> ประเมินความสัมพันธ์ตามกฎ สถิติ หรือแบบจำลอง จากนั้น <strong>Alert generation</strong> สร้างรายการให้ SOC ตรวจ การตรวจจับใกล้เวลาจริงหรือย้อนหลังขึ้นกับระบบและความพร้อมของข้อมูล
 
-<h3 id="topic-5-2-snmp-traps-network-monitoring">5.2.5 Network Monitoring &amp; Protocol Traps: การเฝ้าระวังเครือข่ายและกับดักโพรโทคอล</h3>
+แหล่งข้อมูลซิงก์นาฬิกาของตัวเองก่อนส่ง ส่วน SIEM จัดเวลาที่ได้รับให้อยู่ในรูปเดียวกัน การเปรียบเทียบคุณภาพกฎต้องดูแหล่งที่เก็บได้ การปรับเกณฑ์เพื่อลด **Alert Fatigue** และผลที่นักวิเคราะห์ตรวจยืนยัน เครื่องมือช่วยจัดกลุ่มหรือจัดลำดับสัญญาณได้ตามข้อมูลที่เห็น
 
-**SNMP (Simple Network Management Protocol)** คือโพรโทคอลมาตรฐานที่ใช้ในการบริหารและเฝ้าระวังอุปกรณ์เครือข่าย (เราเตอร์ สวิตช์ ไฟร์วอลล์ และเซิร์ฟเวอร์):
+Splunk Enterprise Security, ArcSight และ QRadar เป็นตัวอย่างผลิตภัณฑ์ที่พบในเอกสารเรียน ใช้ชื่อเพื่อรู้จักประเภทเครื่องมือ ส่วนโจทย์หลักคืออธิบายว่าการรวมและเชื่อมสัญญาณช่วยตรวจจับอย่างไร
+
+#### ลองเชื่อมสัญญาณข้ามระบบ
 
-- **Polling (การดึงข้อมูลตามรอบ):** เซิร์ฟเวอร์บริหารจัดการ (SNMP Manager) จะส่งคำขอไปยังอุปกรณ์เป็นระยะ ๆ (เช่น ทุก 5 นาที) เพื่อสอบถามสถานะ
-- **SNMP Traps (การแจ้งเตือนฉับพลัน):** เมื่อเกิดเหตุการณ์วิกฤตบนอุปกรณ์เครือข่าย (เช่น สายลิงก์สัญญาณขาด, อุณหภูมิเครื่องสูงเกินเกณฑ์, หรือมีการพยายามล็อกอินผิดพลาด) อุปกรณ์จะทำหน้าที่เป็น Agent ส่งข้อความแจ้งเตือน **แบบฉับพลันโดยไม่ต้องรอให้ถาม (Unsolicited Alert)** ไปยัง SNMP Manager ทันทีผ่านพอร์ต **UDP 162**
-- **SNMPv3:** เป็นเวอร์ชันเดียวที่ปลอดภัยสำหรับองค์กร เนื่องจากเพิ่มระบบการยืนยันตัวตนและการเข้ารหัสลับข้อมูล (ต่างจาก SNMPv1 และ v2c ที่ส่งข้อมูลด้วยข้อความธรรมดาและใช้ Community String ที่คาดเดาง่าย)
+<table><thead><tr><th scope="col">UTC / Source</th><th scope="col">Event</th><th scope="col">Account / Host</th><th scope="col">Source context / Severity</th></tr></thead><tbody><tr><th scope="row"><code>10:00:00</code> · Firewall</th><td>Port-scan signal</td><td><code>—</code> · <code>WS-01</code></td><td><code>192.0.2.24</code> · Low</td></tr>
+<tr><th scope="row"><code>10:00:18</code> · Directory</th><td>50 failed authentications</td><td><code>case-user</code> · <code>WS-01</code></td><td><code>192.0.2.24</code> · Medium</td></tr>
+<tr><th scope="row"><code>10:00:41</code> · Directory</th><td>Successful login (51st)</td><td><code>case-user</code> · <code>WS-01</code></td><td><code>192.0.2.24</code> · Medium</td></tr>
+<tr><th scope="row"><code>10:00:58</code> · EDR</th><td>Suspicious PowerShell</td><td><code>case-user</code> · <code>WS-01</code></td><td><code>Session S-17</code> · Medium</td></tr></tbody></table>
+<div data-teaching-focus="d52-correlation" data-soc-explorer="correlation">
+<details class="re-self-check" name="d52-correlation" open><summary>Isolated Events</summary><p>หลักฐานจำลองที่อ่านทีละรายการ ระดับกำกับเป็นค่าฝึก ตัวสแกนและ PowerShell อาจมาจากงานที่ได้รับอนุญาต</p></details>
+<details class="re-self-check" name="d52-correlation"><summary>Correlated Events</summary>
+<p><strong>Potential Account Compromise</strong> · หน้าต่างเวลา 10:00:00–10:01:00 UTC</p>
+<table><thead><tr><th scope="col">หลักฐานที่พิจารณาร่วมกัน</th><th scope="col">บริบทที่ใช้เชื่อม</th></tr></thead><tbody><tr><td>Firewall + Directory</td><td><code>192.0.2.24</code> และ <code>WS-01</code></td></tr><tr><td>Directory + EDR</td><td><code>case-user</code> และ <code>WS-01</code></td></tr></tbody></table>
+<p>ตรวจยืนยันว่ากิจกรรม PowerShell อยู่ใน Session เดียวกันจริง ใช้หลักฐาน MFA เจ้าของ Session งานที่อนุมัติ และ Parent Process ประกอบก่อนยืนยันการบุกรุก เลือก Isolated Events เพื่อเล่นใหม่</p>
+</details>
+</div>
 
-</section>
+#### กรณี Password Spraying ข้ามห้าเซิร์ฟเวอร์
+
+สมมติ Windows Server ห้าเครื่อง แต่ละเครื่องมีความพยายามเข้าสู่ระบบล้มเหลว 20 ครั้ง แยกดูก็อาจคล้ายการพิมพ์ผิดปกติ เมื่อตรวจเหตุการณ์ **4625** จากเซิร์ฟเวอร์ทั้งห้า พร้อมบริบทไฟร์วอลล์และ VPN Gateway จึงพบ 100 บัญชีที่ได้รับผลกระทบ รูปแบบนี้เข้ากับสมมติฐาน **Password Spraying** ซึ่งมักลองรหัสจำนวนไม่มากกับหลายบัญชีและอาจไม่ถึงเกณฑ์ล็อกบัญชีแต่ละราย
+
+กฎสมมติสำหรับการฝึกใช้ **บัญชีต่างกันมากกว่า 10 บัญชี จากบริบทต้นทางเดียวกัน ใน 5 นาที บนเซิร์ฟเวอร์มากกว่า 2 เครื่อง** ร่วมกับจำนวนครั้งและผลการยืนยันตัวตนตามมา Authentication Log โดยทั่วไปไม่เก็บรหัสผ่านที่ลองกรอก การพบหลายเครื่องปลายทางบอกขอบเขตของเหตุ ส่วนคำว่า *distributed* ต้องมีหลักฐานถึงการกระจายแหล่งที่มา IP เดียวกันอาจเป็น NAT, Proxy หรือ VPN ของผู้ใช้หลายคน
+
+ให้ตรวจความสอดคล้องของเวลา บัญชี โฮสต์ และหลักฐานอื่น ก่อนตัดสินว่าเป็น Incident การบล็อก IP แยกเครื่อง หรือระงับและกู้คืนบัญชีทำเมื่อได้รับอนุมัติและประเมินผลกระทบแล้ว ระบบอาจเชื่อมกับ **Security Orchestration, Automation and Response (SOAR)** เพื่อประสานขั้นตอนตาม playbook และสิทธิ์ที่องค์กรกำหนด
+
+<h3 id="topic-5-2-edr-antivirus">5.2.3 Endpoint Detection &amp; Response (EDR) and Antivirus</h3>
+
+Antivirus เน้นตรวจและป้องกันมัลแวร์บนอุปกรณ์ **Next-Generation Antivirus (NGAV)** เพิ่มการวิเคราะห์พฤติกรรมหรือแบบจำลอง ส่วน **EDR** ช่วยเห็นเหตุการณ์ก่อนและหลังสัญญาณเตือนเพื่อสืบสวนและตอบสนอง ผลิตภัณฑ์จริงอาจรวมความสามารถเหล่านี้เข้าด้วยกัน
+
+| สิ่งที่ต้องการ | Traditional Antivirus | NGAV | EDR |
+| --- | --- | --- | --- |
+| Signature และ Heuristic | ลายเซ็นเป็นกลไกสำคัญ หลายรุ่นใช้ heuristic ด้วย | มักผสานลายเซ็นและ heuristic | อาจได้จากระบบรวมและข้อมูลตรวจจับ |
+| Behavioral Detection | ขึ้นกับรุ่น | มักเน้นพฤติกรรมผิดปกติ | มองพฤติกรรมในบริบทและค้นย้อนหลัง |
+| Telemetry ต่อเนื่อง | มักมีผลสแกนและการกักไฟล์ | ขึ้นกับรุ่นและบริการ | เก็บโพรเซส เครือข่าย หรือไฟล์ตามการตั้งค่า |
+| Investigation และ Response | สแกน กักหรือลบตามนโยบาย | ป้องกันหรือกักตามพฤติกรรม | ไล่สายเหตุการณ์ เก็บข้อมูลและสั่งตอบสนองตามสิทธิ์ |
+| Host Isolation | ไม่ใช่หน้าที่หลัก | ขึ้นกับผลิตภัณฑ์ | มีได้เมื่อผลิตภัณฑ์และนโยบายรองรับ |
+
+มัลแวร์ใหม่หรือมัลแวร์แบบ **Polymorphic** อาจไม่ตรงลายเซ็นเดิม สัญญาณเสริม เช่น การแก้ Registry สำคัญ การเขียนไฟล์เข้ารหัสจำนวนมาก หรือการฉีดโค้ดเข้าโพรเซสอื่น ช่วยตั้งสมมติฐานเมื่อเก็บข้อมูลได้ ไม่มีเทคนิคใดรับประกันตรวจพบภัยใหม่ทั้งหมด
+
+Antivirus มักสแกนแบบ **Real-time** และอัปเดตข้อมูลตรวจจับอัตโนมัติ **Quarantine** จำกัดการทำงานของไฟล์ต้องสงสัย ส่วนการยืนยันความปลอดภัยของทั้งเครื่องต้องตรวจหลักฐานเพิ่มเติม
+
+#### ตรวจ Process Tree และกิจกรรมเครือข่าย
+
+<figure class="reading-figure" data-teaching-focus="d52-process-tree">
+<svg id="d52-process-tree-svg" viewBox="0 0 280 162" width="540" height="312" role="img" aria-label="Explorer starts Word, Word starts PowerShell. PowerShell records an outbound connection as associated activity, not as a child process.">
+<g fill="none" stroke="var(--accent, #2563eb)" stroke-width="1.6"><rect x="24" y="3" width="142" height="31" rx="5"/><rect x="24" y="57" width="142" height="31" rx="5"/><rect x="24" y="111" width="142" height="31" rx="5"/><path d="M95 34v23m-4-6 4 6 4-6 M95 88v23m-4-6 4 6 4-6"/><path d="M166 127h28" stroke-dasharray="4 3"/></g>
+<g fill="currentColor" text-anchor="middle" font-size="14" font-weight="600"><text x="95" y="24">explorer.exe</text><text x="95" y="78">WINWORD.EXE</text><text x="95" y="132">powershell.exe</text><text x="235" y="123">Outbound</text><text x="235" y="143">connection</text></g>
+</svg>
+<figcaption>ลูกศรแสดง parent–child process เส้นประเชื่อมกิจกรรมเครือข่ายกับโพรเซสเจ้าของ</figcaption>
+</figure>
+
+เลือกหลักฐานจำลองเพื่อดู PID และคำถามที่ควรตรวจต่อ
+
+<div data-teaching-focus="d52-edr" data-soc-explorer="edr">
+<details class="re-self-check" name="d52-edr" open><summary>explorer.exe · PID 1092</summary><p>Parent ของ Word ในตัวอย่าง ตรวจว่าการเปิดเอกสารเกิดจาก Session ผู้ใช้ที่คาดไว้</p></details>
+<details class="re-self-check" name="d52-edr"><summary>WINWORD.EXE · PID 4216</summary><p>Parent PID 1092 · เปิดเอกสาร และเป็น Parent ของ PowerShell ตรวจแหล่งเอกสารและความสัมพันธ์ระหว่างเหตุการณ์</p></details>
+<details class="re-self-check" name="d52-edr"><summary>powershell.exe · PID 4804</summary><p>Parent PID 4216 · เริ่มโพรเซสหลังเปิดเอกสาร ความสัมพันธ์นี้ควรตรวจต่อ เทียบกับงานอัตโนมัติที่ได้รับอนุมัติ</p></details>
+<details class="re-self-check" name="d52-edr"><summary>Outbound connection · กิจกรรมของ PID 4804</summary><pre class="re-raw-log"><code>2026-11-05T10:00:59Z host=ws-01 pid=4804 dst=203.0.113.44 dport=443 event=connection</code></pre><p>หลักฐานจำลองแบบ normalized · การเชื่อมต่อเป็นกิจกรรมของโพรเซส ตรวจปลายทางและเวลาเทียบกับการสร้างโพรเซส</p></details>
+</div>
+
+#### ทดลองแยกเครื่อง
+
+<div data-teaching-focus="d52-isolation" data-soc-explorer="isolation">
+<details class="re-self-check" name="d52-isolation" open><summary>Connected</summary><figure class="reading-figure" data-teaching-focus="d52-host-connected">
+<svg id="d52-host-connected-svg" viewBox="0 0 280 135" width="540" height="260" role="img" aria-label="เครื่องต้องสงสัยเชื่อมต่อเครือข่ายเดียวกับ Peer และ Server">
+<rect x="4" y="8" width="118" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="63" y="29" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">WS-01</text><rect x="158" y="8" width="118" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="217" y="29" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Management</text><line x1="122" y1="24" x2="158" y2="24" stroke="var(--accent, #2563eb)" stroke-width="2" /><line x1="63" y1="40" x2="63" y2="68" stroke="var(--accent, #2563eb)" stroke-width="2" /><line x1="63" y1="68" x2="218" y2="68" stroke="var(--accent, #2563eb)" stroke-width="2" /><line x1="218" y1="68" x2="218" y2="98" stroke="var(--accent, #2563eb)" stroke-width="2" /><rect x="3" y="98" width="120" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="63" y="119" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Peer hosts</text><rect x="157" y="98" width="120" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="217" y="119" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Internal server</text><line x1="63" y1="68" x2="63" y2="98" stroke="var(--accent, #2563eb)" stroke-width="2" />
+</svg>
+<figcaption>เครื่องต้องสงสัยเชื่อมต่อเครือข่ายเดียวกับ Peer และ Server</figcaption>
+</figure></details>
+<details class="re-self-check" name="d52-isolation"><summary>Isolated</summary><figure class="reading-figure" data-teaching-focus="d52-host-isolated">
+<svg id="d52-host-isolated-svg" viewBox="0 0 280 135" width="540" height="260" role="img" aria-label="เครื่องต้องสงสัยถูกตัดจาก Peer และ Server แต่มีช่องทางจัดการที่อนุญาต">
+<rect x="4" y="8" width="118" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="63" y="29" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">WS-01</text><rect x="158" y="8" width="118" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="217" y="29" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Management</text><line x1="122" y1="24" x2="158" y2="24" stroke="var(--accent, #2563eb)" stroke-width="2" stroke-dasharray="4 3" /><line x1="63" y1="40" x2="63" y2="68" stroke="var(--accent, #2563eb)" stroke-width="2" stroke-dasharray="4 3" /><path d="M54 59l18 18m0-18L54 77" stroke="var(--accent, #2563eb)" stroke-width="2" /><line x1="218" y1="68" x2="218" y2="98" stroke="var(--accent, #2563eb)" stroke-width="2" /><rect x="3" y="98" width="120" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="63" y="119" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Peer hosts</text><rect x="157" y="98" width="120" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="217" y="119" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Internal server</text><line x1="63" y1="88" x2="63" y2="98" stroke="var(--accent, #2563eb)" stroke-width="2" /><line x1="63" y1="88" x2="218" y2="88" stroke="var(--accent, #2563eb)" stroke-width="2" />
+</svg>
+<figcaption>เครื่องต้องสงสัยถูกตัดจาก Peer และ Server แต่มีช่องทางจัดการที่อนุญาต</figcaption>
+</figure></details>
+</div>
 
-<section class="reading-structure-pilot">
+การแยกเครื่องจำกัดการสื่อสารเพื่อควบคุมการแพร่กระจายตามความสามารถที่มี บางระบบยังอนุญาตให้ติดต่อ EDR Management หรือช่องทางที่ระบุไว้ ต้องตรวจผลกระทบต่อธุรกิจ สิทธิ์อนุมัติ และแผนกลับมาเชื่อมต่อ การโต้ตอบนี้ใช้ภาพและข้อมูลจำลอง
 
-<h3 id="topic-5-2-alert-triage-prioritization">5.2.6 Alert Triage &amp; Risk Matrix Prioritization: การคัดกรองและการจัดลำดับความสำคัญ</h3>
+<h3 id="topic-5-2-dlp-controls">5.2.4 Data Loss Prevention (DLP) Across Environments</h3>
 
-ในแต่ละวัน ศูนย์ SOC อาจได้รับการแจ้งเตือนนับหมื่นรายการ การคัดกรองที่มีประสิทธิภาพจึงเป็นหัวใจสำคัญ:
+**Data Loss Prevention (DLP)** ตรวจข้อมูลอ่อนไหว เช่น ข้อมูลส่วนบุคคล (PII) ข้อมูลการเงิน ข้อมูลลูกค้า และทรัพย์สินทางปัญญา ระบุสถานะและตำแหน่งที่ต้องบังคับใช้ เช่น ข้อมูลในฐานข้อมูล (Data at Rest) เอกสารแนบที่กำลังส่ง (Data in Motion) หรือข้อมูลขณะคัดลอกไป USB (Data in Use บนเครื่องก่อนเขียนลงสื่อ)
 
-<section class="reading-definition-unit">
-<h4>Event vs. Alert vs. Incident: 3 คำสำคัญที่ห้ามสับสน:</h4>
+<figure class="reading-figure" data-teaching-focus="d52-dlp-architecture">
+<svg id="d52-dlp-architecture-svg" viewBox="0 0 280 140" width="540" height="270" role="img" aria-label="Endpoint DLP คุมที่อุปกรณ์, Network DLP ที่ Gateway, Cloud DLP ที่บริการคลาวด์ แต่ละตำแหน่งทำงานได้คู่ขนาน">
+<rect x="8" y="9" width="126" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="71" y="30" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Endpoint</text><text x="205" y="30" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">USB / Print</text><rect x="8" y="56" width="126" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="71" y="77" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Network gateway</text><text x="205" y="77" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Email / Web</text><rect x="8" y="103" width="126" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="71" y="124" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Cloud service</text><text x="205" y="124" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">File sharing</text>
+</svg>
+<figcaption>Endpoint DLP คุมที่อุปกรณ์, Network DLP ที่ Gateway, Cloud DLP ที่บริการคลาวด์ แต่ละตำแหน่งทำงานได้คู่ขนาน</figcaption>
+</figure>
 
-- **Event (เหตุการณ์ทั่วไป):** สิ่งที่เกิดขึ้นในระบบที่สามารถสังเกตและบันทึกได้ เช่น ผู้ใช้เข้าสู่ระบบสำเร็จ, การสร้างไฟล์ใหม่, การส่งคำขอ DNS ส่วนใหญ่เป็นกิจกรรมปกติ
-- **Alert (การแจ้งเตือน):** ข้อความเตือนที่ระบบสร้างขึ้นเมื่อตรวจพบ Event ที่ตรงตามเงื่อนไขหรือเกินขอบเขตที่ตั้งไว้ บ่งบอกว่าอาจมีความผิดปกติที่ต้องตรวจสอบ
-- **Incident (เหตุการณ์ความมั่นคงปลอดภัย):** เหตุการณ์ที่มีผลกระทบในทางลบ (Adverse Impact) หรือเป็นภัยคุกคามต่อความลับ (Confidentiality), ความถูกต้องสมบูรณ์ (Integrity), หรือความพร้อมใช้งาน (Availability) ของระบบและข้อมูล ต้องมีการเปิดกระบวนการ Incident Response รับมือทันที
-- **ตัวอย่างเชื่อมโยง:** ผู้ใช้พิมพ์รหัสผ่านถูกต้องเข้าสู่ระบบ = **Event**; มีการล็อกอินสำเร็จจากต่างประเทศในเวลาไล่เลี่ยกับการล็อกอินในกรุงเทพฯ = **Alert**; ตรวจพบว่าผู้โจมตีใช้รหัสผ่านที่ขโมยมาเข้าถึงฐานข้อมูลลูกค้าและดาวน์โหลดข้อมูล = **Incident**
+- **Endpoint DLP** ตรวจการคัดลอกไป USB/สื่อภายนอก การใช้ Clipboard การพิมพ์ และการโอนไฟล์บนเครื่อง
+- **Network DLP** ตรวจขาออก เช่น SMTP, HTTP/HTTPS และ FTP ในจุดที่มองเห็นข้อมูล อาจใช้แพทเทิร์น เช่น เลขบัตรประชาชนหรือเลขบัตรชำระเงิน 16 หลักร่วมกับบริบท สำหรับ HTTPS ต้องมีจุดมองเห็นที่ได้รับอนุญาต เช่น integration ที่ปลายทาง/แอป หรือการถอดรหัสตามนโยบาย
+- **Cloud DLP** ตรวจไฟล์และสิทธิ์แชร์ใน Cloud Storage และ SaaS เช่น Google Drive, OneDrive หรือ Amazon S3 ควบคุม Public Sharing ตามการเชื่อมต่อและสิทธิ์ที่ให้ไว้
 
-</section>
+#### ซ้อมเลือกจุดบังคับใช้ DLP
 
-<section class="reading-definition-unit">
-<h4>Event Correlation: การเชื่อมโยงเหตุการณ์หาความจริง:</h4>
+<div data-teaching-focus="d52-dlp" data-soc-explorer="dlp">
+<details class="re-self-check" name="d52-dlp" open><summary>คัดลอกข้อมูลลูกค้าไป USB</summary><p><strong>Endpoint DLP</strong> · บังคับที่เครื่องผู้ใช้ เมื่อไฟล์เข้าข่ายข้อมูลลูกค้า ให้บล็อกการเขียนลง USB และบันทึกเหตุ</p></details>
+<details class="re-self-check" name="d52-dlp"><summary>ส่งข้อมูลอ่อนไหวทางอีเมล</summary><p><strong>Network DLP</strong> · Email Gateway ที่มีสิทธิ์เห็นเนื้อหาพบ Spreadsheet ข้อมูลบัตรชำระเงินแนบไปยังอีเมลส่วนตัว จึงกักไว้ให้เจ้าหน้าที่ตรวจ หรือบล็อกตามนโยบาย</p></details>
+<details class="re-self-check" name="d52-dlp"><summary>เปิดแชร์ไฟล์ Cloud เป็น Public</summary><p><strong>Cloud DLP</strong> · บังคับที่บริการ SaaS หรือ Cloud Storage ยกเลิก Public Sharing และแจ้งเจ้าของไฟล์เพื่อกำหนดสิทธิ์ใหม่</p></details>
+</div>
 
-**Event Correlation** คือกระบวนการวิเคราะห์ความสัมพันธ์เชิงตรรกะและเวลาของเหตุการณ์หลายรายการที่บันทึกไว้ในระบบต่าง ๆ เพื่อตรวจจับการโจมตีที่ซับซ้อน ตัวอย่างลำดับเหตุการณ์ 5 ขั้นตอนที่ข้อสอบชอบยก:
+นโยบายอาจเลือก **Audit, Alert, Block, Quarantine, Restrict Sharing** หรือ **Require Approval** หลายจุดใช้ร่วมกันได้ เช่น อีเมลอาจถูกตรวจทั้งที่เครื่องผู้ส่งและที่ Email Gateway
 
-1. **Multiple Failed Logins:** ตรวจพบการล็อกอินล้มเหลวต่อเนื่อง 20 ครั้งภายใน 3 นาทีบนเครื่องผู้ใช้ (การสุ่มรหัสผ่าน / Password Guessing)
-2. **Successful Login:** มีการล็อกอินสำเร็จในครั้งถัดมา (บ่งชี้ว่า Credential ถูกเจาะสำเร็จ)
-3. **Privilege Escalation:** บัญชีดังกล่าวเปิด PowerShell และพยายามขอใช้สิทธิ์ระดับ Administrator (การยกระดับสิทธิ์โดยมิชอบ)
-4. **Access to Sensitive Files:** มีการเข้าถึงโฟลเดอร์ฐานข้อมูลการเงินของบริษัท (การเข้าถึงข้อมูลอ่อนไหว)
-5. **Correlation Alert:** SIEM รวบรวม 4 เหตุการณ์นี้และสรุปผลแจ้งเตือนเป็น **Potential Account Compromise (การถูกยึดครองบัญชี)** พร้อมเปิด Incident ทันที
+<h3 id="topic-5-2-snmp-traps-network-monitoring">5.2.5 Network Monitoring &amp; Protocol Traps</h3>
 
-</section>
+**Simple Network Management Protocol (SNMP)** ใช้บริหารและเฝ้าดูสวิตช์ เราเตอร์ ไฟร์วอลล์ และเซิร์ฟเวอร์ วิธีจำคือสังเกตว่าใครส่งข้อความแรก และปลายทางใดรับข้อความนั้น
 
-<section class="reading-definition-unit">
-<h4>6 สถานการณ์จำลองการใช้งานในศูนย์ SOC (Common SOC Use Cases):</h4>
+<div data-teaching-focus="d52-snmp" data-soc-explorer="snmp">
+<details class="re-self-check" name="d52-snmp" open><summary>Polling</summary><figure class="reading-figure" data-teaching-focus="d52-snmp-polling">
+<svg id="d52-snmp-polling-svg" viewBox="0 0 280 121" width="540" height="233" role="img" aria-label="Manager ส่งคำขอไปที่ UDP 161 ของอุปกรณ์และอุปกรณ์ส่งคำตอบกลับ">
+<rect x="2" y="6" width="118" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="61" y="27" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Manager</text><rect x="150" y="6" width="128" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="214" y="27" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Device / Agent</text><text x="140" y="62" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Request → UDP 161</text><line x1="61" y1="71" x2="214" y2="71" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="214,71 208,74 208,68" fill="var(--accent, #2563eb)" /><text x="140" y="100" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Response</text><line x1="214" y1="109" x2="61" y2="109" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="61,109 67,106 67,112" fill="var(--accent, #2563eb)" />
+</svg>
+<figcaption>Manager ส่งคำขอไปที่ UDP 161 ของอุปกรณ์และอุปกรณ์ส่งคำตอบกลับ</figcaption>
+</figure><p>Manager เริ่มตามรอบ เช่น ทุก 5 นาที เพื่ออ่านสถานะหรือค่าตัวนับ</p></details>
+<details class="re-self-check" name="d52-snmp"><summary>SNMP Trap</summary><figure class="reading-figure" data-teaching-focus="d52-snmp-trap">
+<svg id="d52-snmp-trap-svg" viewBox="0 0 280 85" width="540" height="164" role="img" aria-label="อุปกรณ์ส่ง Trap ไปยัง Manager ที่พอร์ต UDP 162">
+<rect x="2" y="6" width="118" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="61" y="27" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Manager</text><rect x="150" y="6" width="128" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="214" y="27" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Device / Agent</text><text x="140" y="62" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">Trap → UDP 162 ที่ Manager</text><line x1="214" y1="72" x2="61" y2="72" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="61,72 67,69 67,75" fill="var(--accent, #2563eb)" />
+</svg>
+<figcaption>อุปกรณ์ส่ง Trap ไปยัง Manager ที่พอร์ต UDP 162</figcaption>
+</figure><p>อุปกรณ์ส่งโดยไม่ต้องรอคำขอ เช่น Link Down อุณหภูมิหรือการใช้ CPU สูง อุปกรณ์ขัดข้อง หรือเหตุยืนยันตัวตนล้มเหลวที่ตั้งให้แจ้ง ข้อความ UDP อาจสูญหายได้ จึงใช้ร่วมกับการตรวจสถานะตามรอบ</p></details>
+</div>
 
-1. **Multiple Failed Logins:** การพยายามล็อกอินล้มเหลวซ้ำ ๆ บ่งชี้ถึงการโจมตีแบบ Brute-Force หรือ Password Spraying
-2. **Impossible Travel:** มีการเข้าสู่ระบบจาก 2 สถานที่ห่างไกลกันในเวลาสั้นเกินกว่าจะเดินทางได้จริง (เช่น กรุงเทพฯ และ ลอนดอน ในเวลาห่างกัน 30 นาที) แต่อาจเกิด False Positive ได้หากผู้ใช้เชื่อมต่อผ่าน Corporate VPN
-3. **Privilege Abuse:** บัญชีผู้ใช้ทั่วไปดำเนินการเปลี่ยนแปลงสิทธิ์ระบบโดยไม่มีเอกสาร Change Request รองรับ
-4. **Data Exfiltration:** ปริมาณข้อมูลส่งออกภายนอกพุ่งสูงผิดปกติในช่วงนอกเวลาทำการ โดยเฉพาะการเชื่อมต่อไปยัง IP ปลายทางที่ไม่รู้จัก
-5. **Suspicious PowerShell:** การสั่งรันคำสั่ง PowerShell แบบ Base64 Encoded หรือสั่งดาวน์โหลดไฟล์จากอินเทอร์เน็ตโดยตรงผ่านบรรทัดคำสั่ง
-6. **Malware Outbreak:** มีการแจ้งเตือนไฟล์ที่มี Hash ต้องสงสัยแพร่กระจายไปยังคอมพิวเตอร์หลายเครื่องในเครือข่ายพร้อมกัน
+<div class="d52-snmp-levels" role="group" aria-label="SNMP versions and security levels">
 
-</section>
+| Version / Level | การยืนยันและการรักษาความลับ |
+| --- | --- |
+| SNMPv1 | ใช้ Community string · ไม่เข้ารหัส |
+| SNMPv2c | ใช้ Community string · ไม่เข้ารหัส |
+| SNMPv3 `noAuthNoPriv` | ไม่ยืนยันข้อความ · ไม่เข้ารหัส |
+| SNMPv3 `authNoPriv` | ยืนยันข้อความและตรวจความสมบูรณ์ · ไม่เข้ารหัส |
+| SNMPv3 `authPriv` | ยืนยันข้อความ · เข้ารหัสข้อมูลส่วนที่ป้องกันได้ |
 
-<section class="reading-definition-unit">
-<h4>False Positive vs. False Negative: ข้อสอบออกบ่อยมาก:</h4>
+</div>
 
-- **False Positive (การแจ้งเตือนผิดพลาด):** ระบบแจ้งเตือนว่ามีภัยคุกคาม แต่ความจริงเป็นกิจกรรมปกติ (เช่น แจ้งเตือนว่าพนักงานส่งมัลแวร์ ทั้งที่เป็นเพียงการส่งสคริปต์รายงานประจำวัน) ผลกระทบ: ก่อให้เกิดภาวะ **Alert Fatigue (ความเหนื่อยล้าจากการแจ้งเตือน)** ทำให้นักวิเคราะห์ทำงานหนักเกินไปและอาจมองข้ามภัยจริง
-- **False Negative (การตรวจจับล้มเหลว / มองไม่เห็นภัย):** เกิดการโจมตีหรือมีมัลแวร์บุกรุกเข้ามาในระบบจริง แต่ระบบรักษาความปลอดภัย **ตรวจจับไม่พบและไม่มีการแจ้งเตือนใด ๆ** ผลกระทบ: **อาจปล่อยให้ภัยดำเนินต่อโดยไม่ถูกตรวจพบ แต่ความรุนแรงต้องประเมินตามผลกระทบและบริบท (Impact depends on context)** เพราะองค์กรจะไม่รู้ตัวว่าถูกเจาะระบบ
+Community string ใช้ร่วมกันเพื่อกำกับการเข้าถึงใน v1/v2c และเดินทางโดยไม่มีการเข้ารหัสในตัวโปรโตคอล สำหรับ SNMPv3 แบบ User-based Security Model เลือก `authPriv` เมื่อรองรับ ใช้อัลกอริทึมและสิทธิ์ที่เหมาะกับนโยบาย [IETF RFC 3417 – Transport mappings](https://datatracker.ietf.org/doc/html/rfc3417) · [IETF RFC 3414 – USM](https://datatracker.ietf.org/doc/html/rfc3414)
 
-</section>
+<h3 id="topic-5-2-alert-triage-prioritization">5.2.6 Alert Triage &amp; Risk Matrix Prioritization</h3>
 
-<section class="reading-definition-unit">
-<h4>การจัดลำดับความสำคัญตามเมทริกซ์ความเสี่ยง (Risk Matrix Prioritization):</h4>
+**Triage** คือการตรวจสอบเบื้องต้นว่าควรสนใจสัญญาณใดก่อน แยกสิ่งที่ระบบเห็นจากข้อสรุปที่ต้องอาศัยหลักฐาน
 
-การจัดลำดับการตอบสนองของศูนย์ SOC ต้องประเมินจากหลายปัจจัยร่วมกัน ได้แก่ **Severity, Business Impact, Likelihood, Business Criticality, Asset Exposure, และ Urgency**:
+เริ่มจากตรวจแหล่ง Alert และความครบของข้อมูล ตรวจบัญชีและทรัพย์สินที่เกี่ยวข้อง ประเมินขอบเขตและผลกระทบ แล้วพิจารณาว่าต้องเก็บหลักฐานใดก่อนยกระดับให้ทีม Incident Response
 
-| Urgency / Impact | High Impact (ผลกระทบสูง) | Medium Impact (ผลกระทบปานกลาง) | Low Impact (ผลกระทบต่ำ) |
-| :--- | :--- | :--- | :--- |
-| **High Urgency (เร่งด่วนสูง)** | **P1 (Critical):** โจมตีเซิร์ฟเวอร์หลัก | **P2 (Major):** ระบบงานสาขาย่อยติดขัด | **P3 (Moderate):** เครื่องพนักงาน 1 เครื่อง |
-| **Medium Urgency (เร่งด่วนปานกลาง)** | **P2 (Major):** ช่องโหว่สำคัญบนระบบหลังบ้าน | **P3 (Moderate):** การตั้งค่าผิดพลาดทั่วไป | **P4 (Minor):** โปรแกรมแจ้งเตือนข้อผิดพลาด |
-| **Low Urgency (เร่งด่วนต่ำ)** | **P3 (Moderate):** ระบบทดสอบถูกโจมตี | **P4 (Minor):** ข้อมูล Log ค้างส่ง | **P5 (Informational):** บันทึกสถิติเพื่อทบทวน |
+| สถานะ | กรณีเดียวกันในงาน SOC |
+| --- | --- |
+| **Event** · สิ่งที่สังเกตหรือบันทึกได้ | ผู้ใช้เข้าสู่ระบบตามปกติ เช่นเดียวกับการสร้างไฟล์หรือส่งคำขอ DNS ที่อาจเป็นกิจกรรมปกติ |
+| **Alert** · สัญญาณให้ตรวจ | ระบบพบการเข้าสู่ระบบจากกรุงเทพฯ และต่างประเทศห่างกันน้อยผิดปกติ |
+| **Incident** · เหตุที่กระทบหรือคุกคามความมั่นคงปลอดภัย | ตรวจยืนยันว่าผู้ไม่ได้รับอนุญาตเข้าถึงและดาวน์โหลดข้อมูลลูกค้า จึงใช้ Incident Response ตามแผน |
 
+Event และ Alert ส่วนหนึ่งเป็นกิจกรรมปกติ ขณะที่ Incident อาจเริ่มจากการตรวจด้วยคนหรือรายงานภายนอกโดยไม่มี Alert ประเมินผลต่อ Confidentiality, Integrity และ Availability เมื่อต้องตัดสินใจเปิดกระบวนการรับมือ
 
-- **เกณฑ์พิจารณาเปรียบเทียบ:** สัญญาณเตือน Suspicious Login บนเซิร์ฟเวอร์ Production Domain Controller ควรได้รับการตรวจสอบเร่งด่วน แต่ระดับ P1 ต้องประเมินหลักฐาน ขอบเขต และผลกระทบตามนโยบาย (Not every suspicious login is automatically P1) ในขณะที่การพยายามสแกนพอร์ตบนเซิร์ฟเวอร์ทดสอบในห้อง Lab ที่ไม่มีข้อมูลจริงจะถูกจัดเป็น **P4 หรือ P5**
+#### ติดตามสมมติฐานบัญชีถูกยึด
 
-</section>
+| สิ่งที่สังเกต | สิ่งที่ควรตรวจ |
+| --- | --- |
+| Login ล้มเหลว 20 ครั้งใน 3 นาที | มีบัญชีใดบ้าง ต้นทางเดียวกันจริงหรือไม่ เป็นการพิมพ์ผิดหรือบริการตั้งค่าไว้ผิดได้หรือไม่ |
+| มี Login สำเร็จครั้งถัดมา | ตรวจ Session, MFA และบริบทเวลาของบัญชี การสำเร็จยังไม่ยืนยันว่ารหัสผ่านถูกขโมย |
+| PowerShell ขอสิทธิ์ระดับ Administrator | ตรวจผลอนุมัติ สิทธิ์ที่ได้รับ และงานดูแลระบบที่อธิบายได้ |
+| เข้าถึงโฟลเดอร์การเงิน | ตรวจ Access Log ว่าเปิดหรืออ่านอะไร สิทธิ์เดิมรองรับหรือไม่ มีหลักฐานส่งข้อมูลออกหรือไม่ |
+| SIEM สร้าง Potential Account Compromise | รวมหลักฐานเพื่อรับรองหรือหักล้างสมมติฐาน จัดความเร่งด่วน แล้วพิจารณาเปิด Incident |
 
-</section>
+#### ตรวจผลการตรวจจับ 4 แบบ
 
-<section class="reading-structure-pilot">
+<div data-soc-explorer="confusion"><table><thead><tr><th scope="col">ผลตรวจ</th><th scope="col">มีภัยจริง</th><th scope="col">กิจกรรมปกติ</th></tr></thead><tbody><tr><th scope="row">มี Alert</th><td><details class="re-self-check" name="d52-confusion"><summary>True Positive</summary><p><strong>แจ้งเตือนและพบภัยจริง</strong> · ตรวจว่ากิจกรรมไฟล์ผิดนโยบายเป็นมัลแวร์จริง จึงเริ่มรับมือและเก็บหลักฐาน</p></details></td><td><details class="re-self-check" name="d52-confusion"><summary>False Positive</summary><p><strong>แจ้งเตือนแต่กิจกรรมปกติ</strong> · สคริปต์ทำรายงานที่อนุมัติไว้ถูกแจ้งเป็นมัลแวร์ งานตรวจเพิ่มและเกิด Alert Fatigue ได้เมื่อมีจำนวนมาก</p></details></td></tr>
+<tr><th scope="row">ไม่มี Alert</th><td><details class="re-self-check" name="d52-confusion"><summary>False Negative</summary><p><strong>ไม่มีสัญญาณทั้งที่เป็นภัย</strong> · มัลแวร์ทำงานโดยไม่มี Alert ภัยอาจดำเนินต่อจนพบจากทางอื่น ความรุนแรงยังขึ้นกับผลกระทบ</p></details></td><td><details class="re-self-check" name="d52-confusion"><summary>True Negative</summary><p><strong>ไม่มีสัญญาณและกิจกรรมปกติ</strong> · การเปิดแอปตามปกติไม่สร้าง Alert ทีมไม่ต้องตรวจรายการนี้</p></details></td></tr></tbody></table></div>
 
-<h3 id="topic-5-2-threat-actors-motivations">5.2.7 Threat Actors &amp; Motivations: ผู้ก่อภัยคุกคามและแรงจูงใจ</h3>
+#### จัดลำดับด้วยผลกระทบและความเร่งด่วน
 
-การเข้าใจแรงจูงใจและความสามารถของผู้โจมตี ช่วยให้องค์กรออกแบบมาตรการป้องกันได้อย่างตรงจุด:
+เมทริกซ์นี้แสดงตัวอย่างนโยบาย SOC โดย **Business Impact** คือสิ่งที่ธุรกิจเสียหาย ส่วน **Urgency** คือเวลาที่มีให้ลงมือ สองมิตินี้ใช้กำหนดลำดับตอบสนอง ส่วน Risk Matrix แบบ Likelihood × Impact ประเมินระดับความเสี่ยงด้วยอีกคำถามหนึ่ง
 
-<section class="reading-definition-unit">
-<h4>1. กลุ่มที่ได้รับการสนับสนุนจากรัฐบาล (Nation-State / APTs):</h4>
+<div class="re-interactive" data-re-interactive="soc-priority-matrix"></div>
 
-กลุ่มแฮกเกอร์ระดับสูงที่ได้รับทุนสนับสนุนจากรัฐบาลต่างชาติ (Advanced Persistent Threats) มีทรัพยากรมหาศาล ความเชี่ยวชาญสูงสุด และความอดทนในการฝังตัวระยะยาว แรงจูงใจหลัก: ผลประโยชน์ทางภูมิรัฐศาสตร์ การจารกรรมข้อมูลความลับระดับชาติ (Espionage) หรือการก่อวินาศกรรมโครงสร้างพื้นฐาน
+พิจารณา **Severity, Detection Confidence, Likelihood, Asset Exposure, Asset Criticality, Business Impact** ร่วมกับบัญชีที่เกี่ยวข้อง หลักฐานว่ากำลังเกิดการโจมตี และนโยบาย สัญญาณล็อกอินบน Production Domain Controller ควรตรวจเร็ว ระดับ P1 ต้องมีหลักฐานและผลกระทบตามเกณฑ์ ส่วนการสแกนพอร์ตบน Lab ที่ไม่มีข้อมูลจริงอาจได้ P4 หรือ P5 เช่นเดียวกับมัลแวร์บนเครื่องทดสอบที่อาจเร่งด่วนน้อยกว่า Ransomware บน Production Database เกณฑ์ P1–P5 เป็นตัวอย่างเฉพาะองค์กร
 
-</section>
+#### หกสัญญาณที่ SOC ควรตรวจอย่างไร
 
-<section class="reading-definition-unit">
-<h4>2. อาชญากรไซเบอร์ (Cybercriminals):</h4>
+<div data-teaching-focus="d52-use-cases" data-soc-explorer="use-cases">
+<details class="re-self-check" name="d52-use-cases" open><summary>Multiple Failed Logins</summary><p>ความล้มเหลวซ้ำอาจเกิดจากการเดารหัสหรือ Password Spraying ดูบัญชี เวลา และแหล่ง 4625 แยกผู้ใช้พิมพ์ผิดกับบริการที่ใช้รหัสเดิม</p></details>
+<details class="re-self-check" name="d52-use-cases"><summary>Impossible Travel</summary><p>กรุงเทพฯ กับลอนดอนห่างกัน 30 นาที ตรวจ Session, IP, บัญชีและเวลาเทียบระบบยืนยันตัวตน Corporate VPN อาจทำให้ตำแหน่งดูไกลกว่าจริง</p></details>
+<details class="re-self-check" name="d52-use-cases"><summary>Privilege Abuse</summary><p>บัญชีทั่วไปเริ่มงานผู้ดูแลโดยไม่ได้รับอนุญาต หรือเปลี่ยนสิทธิ์โดยไม่พบ Change Request ตรวจ Audit Log ว่าการกระทำเกิดจริง ใครอนุมัติ และมีงานฉุกเฉินที่บันทึกแยกไว้หรือไม่</p></details>
+<details class="re-self-check" name="d52-use-cases"><summary>Data Exfiltration</summary><p>ข้อมูลขาออกพุ่งนอกเวลางานไป IP ที่ไม่คุ้น ตรวจปริมาณ ทิศทาง เครื่องต้นทาง และชนิดข้อมูล เทียบการสำรองหรือซิงก์ที่อนุมัติ</p></details>
+<details class="re-self-check" name="d52-use-cases"><summary>Suspicious PowerShell</summary><p>พบ Script แบบ Encoded หรือการดาวน์โหลดที่ผิดบริบท ตรวจ Parent Process, Session, Script logging และบันทึกงาน Remote Management อาจชอบด้วยนโยบาย</p></details>
+<details class="re-self-check" name="d52-use-cases"><summary>Malware Outbreak</summary><p>หลาย Host รายงาน Hash เดียวกัน เทียบเวลาและผล EDR ว่าไฟล์ถูกรันหรือถูกกักหรือไม่ โปรแกรมที่องค์กรแจกจ่ายอาจเป็นสาเหตุร่วม</p></details>
+</div>
 
-กลุ่มอาชญากรรมที่มุ่งแสวงหา **ผลประโยชน์ทางการเงิน (Financial Gain)** เป็นหลัก ผ่านการปล่อยมัลแวร์เรียกค่าไถ่ (Ransomware), การขโมยข้อมูลบัตรเครดิตไปขายในดาร์กเว็บ, หรือการหลอกโอนเงินทางธุรกิจ (Business Email Compromise - BEC)
+<h3 id="topic-5-2-threat-actors-motivations">5.2.7 Threat Actors &amp; Motivations</h3>
 
-</section>
+ใช้แรงจูงใจ สิทธิ์เข้าถึง และรูปแบบเป้าหมายช่วยตั้งสมมติฐานของ **Threat Actor** ผลกระทบเพียงอย่างเดียวบอกประเภทผู้โจมตีไม่ได้
 
-<section class="reading-definition-unit">
-<h4>3. แฮกเกอร์นักกิจกรรม (Hacktivists):</h4>
+| กลุ่ม | แรงจูงใจและทรัพยากร | เป้าหมายและตัวอย่างกิจกรรม |
+| --- | --- | --- |
+| **Nation-State** | ผลประโยชน์ภูมิรัฐศาสตร์ จารกรรม หรือวินาศกรรม บางกลุ่มมีทุน เครื่องมือ และผู้เชี่ยวชาญสำหรับงานระยะยาว | รัฐบาล กองทัพ และโครงสร้างพื้นฐานสำคัญ |
+| **Cybercriminals** | ผลประโยชน์ทางการเงิน มีตั้งแต่ผู้กระทำรายย่อยถึงเครือข่ายจัดตั้ง | ธนาคาร ธุรกิจ โรงพยาบาล เช่น Ransomware ขโมยข้อมูลบัตรเพื่อขาย และ Business Email Compromise (BEC) |
+| **Hacktivists** | อุดมการณ์ทางการเมือง สังคม ศาสนา หรือสิ่งแวดล้อม ความสามารถและการรวมตัวแตกต่างกัน | องค์กรหรือหน่วยงานรัฐที่เป็นเป้าเชิงสัญลักษณ์ เช่น Website Defacement และ DDoS |
+| **Insiders** | พนักงาน คู่ค้า หรือผู้รับเหมาที่มีสิทธิ์และรู้ระบบจริง | ทรัพย์สินทางปัญญาหรือข้อมูลลูกค้า ผู้มีเจตนาร้ายอาจขโมยเพื่อขายหรือทำลายเพราะความแค้นหรืออุดมการณ์ ส่วนกรณีไม่เจตนาอาจหลงกดลิงก์ Phishing หรือตั้งค่าแชร์ผิด |
+| **Script Kiddies** | ลองของ เรียกร้องความสนใจ หรืออวดเพื่อน มักพึ่งเครื่องมือสำเร็จรูป | ระบบเปิดสู่สาธารณะที่มีจุดอ่อนชัดเจน เป้าหมายอาจถูกเลือกแบบไม่เจาะจง |
 
-บุคคลหรือกลุ่มบุคคลที่โจมตีระบบเพื่อขับเคลื่อน **อุดมการณ์ทางการเมือง สังคม ศาสนา หรือสิ่งแวดล้อม** เช่น การเจาะเว็บไซต์เพื่อเปลี่ยนหน้าประกาศ (Defacement) หรือการยิงถล่มด้วย DDoS เพื่อปิดกั้นการเข้าถึง
+<strong>Advanced Persistent Threat (APT)</strong> อธิบายภัยที่มีทรัพยากรและความต่อเนื่องเพื่อไปให้ถึงเป้าหมาย ส่วน <strong>Nation-State</strong> อธิบายความเกี่ยวข้องกับรัฐ กิจกรรมครั้งเดียวหรือการใช้เครื่องมือชนิดหนึ่งยังไม่เพียงพอสำหรับการระบุผู้กระทำ
 
-</section>
+แหล่งเรียนบางชุดยกกลุ่มหัวรุนแรงเป็นอีกตัวอย่างของผู้ก่อภัยที่อาจมุ่งสร้างความเสียหาย ความหวาดกลัว หรือผลทางอุดมการณ์ ต้องตรวจหลักฐานก่อนระบุแรงจูงใจหรือกลุ่มในเหตุจริง
 
-<section class="reading-definition-unit">
-<h4>4. บุคคลภายในองค์กร (Insiders):</h4>
-
-พนักงาน คู่ค้า หรือผู้รับเหมาที่มีสิทธิ์เข้าถึงระบบถูกต้องตามกฎหมาย:
-- **Malicious Insider (ผู้ไม่ประสงค์ดี):** ใช้สิทธิ์ที่ตนมีขโมยข้อมูลเพื่อขายหรือทำลายระบบเพื่อแก้แค้น
-- **Accidental / Negligent Insider (ความประมาทเลินเล่อ):** พนักงานทั่วไปที่เผลอกดลิงก์ฟิชชิ่ง หรือตั้งค่าความปลอดภัยผิดพลาดโดยไม่มีเจตนาร้าย
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>5. ผู้โจมตีมือใหม่ (Script Kiddies):</h4>
-
-ผู้โจมตีที่มีทักษะทางเทคนิคต่ำ ใช้เครื่องมือและสคริปต์สำเร็จรูปที่ดาวน์โหลดจากอินเทอร์เน็ตในการโจมตีเป้าหมายแบบสุ่ม แรงจูงใจ: ความคึกคะนอง เรียกร้องความสนใจ หรืออวดเพื่อน
-
-</section>
-
-| ประเภท Threat Actor | แรงจูงใจหลัก | ระดับความสามารถและทรัพยากร | เป้าหมายทั่วไป |
-| :--- | :--- | :--- | :--- |
-| **Nation-State (APT)** | จารกรรมข้อมูล, ผลประโยชน์ประเทศ | สูงสุด (งบประมาณและเครื่องมือระดับชาติ) | รัฐบาล, กองทัพ, โครงสร้างพื้นฐานสำคัญ |
-| **Cybercriminals** | **เงินและผลประโยชน์ทางเศรษฐกิจ** | ปานกลางถึงสูงมาก (จัดตั้งเป็นองค์กร) | ธนาคาร, องค์กรธุรกิจ, โรงพยาบาล |
-| **Hacktivists** | อุดมการณ์, การเมือง, สังคม | ต่ำถึงปานกลาง | องค์กรที่ขัดต่ออุดมการณ์, หน่วยงานรัฐ |
-| **Insiders** | เงิน, ความแค้น, หรือความประมาท | มีสิทธิ์เข้าถึงระบบภายในโดยตรง | ทรัพย์สินทางปัญญา, ฐานข้อมูลลูกค้า |
-| **Script Kiddies** | ความสนุก, อวดโอ้, ลองของ | ต่ำมาก (ใช้เครื่องมือสำเร็จรูป) | ระบบที่มีช่องโหว่ชัดเจนและเปิดสู่สาธารณะ |
-
-
-</section>
-
-<section class="reading-structure-pilot">
-
-<h3 id="topic-5-2-cti-iocs-pyramid">5.2.8 Cyber Threat Intelligence (CTI) &amp; Indicators of Compromise: ข่าวกรองภัยคุกคาม</h3>
-
-**CTI (Cyber Threat Intelligence)** คือข้อมูลข่าวกรองเกี่ยวกับภัยคุกคามและกลุ่มผู้โจมตีที่ผ่านการรวบรวม กลั่นกรอง วิเคราะห์บริบท และแปลงเป็นความรู้เชิงปฏิบัติการสำหรับช่วยตัดสินใจด้านความมั่นคงปลอดภัย (Actionable Security Knowledge)
-
-<section class="reading-definition-unit">
-<h4>6 คำถามหลักที่ CTI ช่วยให้องค์กรตอบได้:</h4>
-
-- **ใครอาจโจมตีเรา? (Who might attack us?):** ระบุกลุ่ม Threat Actor และแรงจูงใจ
-- **เรากำลังเผชิญภัยคุกคามใด? (What threats are we facing?):** แคมเปญการโจมตีที่มุ่งเป้ามายังอุตสาหกรรมเดียวกัน
-- **ผู้โจมตีใช้วิธีการใด? (How do attackers operate?):** กลยุทธ์และเครื่องมือที่ใช้บุกรุก
-- **ช่องโหว่ใดในระบบของเราที่ตกเป็นเป้าหมาย? (Which vulnerabilities are targeted?):** ช่องโหว่ที่มีโค้ดโจมตี (Exploit) แพร่หลาย
-- **ควรเฝ้าดู Indicators ใดในระบบ? (What indicators should be monitored?):** ค่าแฮช IP หรือโดเมนที่เกี่ยวข้อง
-- **ควรปรับมาตรการป้องกันอย่างไร? (How should defenses be adjusted?):** ปรับจูนไฟร์วอลล์และกฎ SIEM ให้ตรงเป้าหมาย
-
-<p class="reading-note-text"><em>ข้อแตกต่างระหว่างข้อมูลดิบกับข่าวกรอง:</em> รายการ IP อันตรายที่เป็นเพียงตัวเลขดิบคือ Data แต่เมื่อนำมาวิเคราะห์ระบุกลุ่มแฮกเกอร์ ความน่าเชื่อถือ และความเกี่ยวข้องกับระบบงานขององค์กร นั่นคือ <strong>Threat Intelligence</strong> ที่นำไปใช้ตัดสินใจได้จริง</p>
-
-</section>
-
-<h4 class="reading-concept-group-title">3 ระดับของข่าวกรองภัยคุกคาม (3 Levels of CTI):</h4>
-
-- **Strategic CTI (ระดับยุทธศาสตร์):** ภาพรวมความเสี่ยง แนวโน้มภัยคุกคาม และผลกระทบต่อธุรกิจ สำหรับผู้บริหารระดับสูง (CISO, Board of Directors) ใช้ตัดสินใจวางแผนงบประมาณและนโยบาย
-- **Operational CTI (ระดับปฏิบัติการ):** ข้อมูลเจาะลึกเกี่ยวกับกลุ่มแฮกเกอร์ เทคนิค และแคมเปญการโจมตีเฉพาะ สำหรับหัวหน้าทีมความปลอดภัยใช้ประเมินความพร้อมขององค์กร
-- **Tactical CTI (ระดับเทคนิค):** ตัวบ่งชี้ความเสียหายทางเทคนิค (IOCs) สำหรับส่งให้ระบบตรวจจับอัตโนมัติ (SIEM, Firewall, EDR) นำไปบล็อกการเชื่อมต่อทันที
-
-<section class="reading-definition-unit">
-<h5>5 ตัวบ่งชี้ความเสียหายทางเทคนิค (The 5 Core Indicators of Compromise - IOCs):</h5>
-
-IOC คือหลักฐานหรือร่องรอยทางดิจิทัลที่บ่งชี้ว่าระบบคอมพิวเตอร์ถูกบุกรุกหรือมีกิจกรรมอันตรายเกิดขึ้น ประกอบด้วย 5 รูปแบบหลัก:
-
-1. **Malicious IP Address:** หมายเลข IP ของเซิร์ฟเวอร์สั่งการ (Command &amp; Control - C2) หรือเครื่องที่ใช้โจมตี
-2. **Suspicious Domain Name:** ชื่อโดเมนที่แฮกเกอร์จดทะเบียนไว้เพื่อหลอกล่อหรือใช้สื่อสารกับมัลแวร์
-3. **Malicious URL:** ลิงก์ที่นำเหยื่อไปยังเว็บไซต์อันตราย หน้าฟิชชิ่ง หรือไฟล์ดาวน์โหลดมัลแวร์
-4. **File Hash (MD5, SHA-256):** ลายพิมพ์ดิจิทัลของไฟล์มัลแวร์ ใช้สำหรับตรวจสอบเทียบเคียงไฟล์ในระบบ
-5. **Unusual Registry Key Modification:** การแก้ไขค่าคีย์ในระบบรีจิสทรีของ Windows เพื่อให้มัลแวร์เริ่มทำงานอัตโนมัติทุกครั้งที่เปิดเครื่อง (Persistence)
-
-**กรณีศึกษาการล่าภัยคุกคามใน SOC (Threat Hunting Scenario):**
-Threat Intelligence Feed แจ้งเตือนหมายเลข IP อันตรายที่กลุ่มแฮกเกอร์เพิ่งใช้โจมตีสถาบันการเงิน &rarr; นักวิเคราะห์ SOC นำ IP ดังกล่าวไปค้นหาในประวัติ Log ของ SIEM ย้อนหลัง 30 วัน &rarr; ตรวจพบว่ามีเครื่องคอมพิวเตอร์ภายใน 2 เครื่องเคยติดต่อออกไปยัง IP นี้เมื่อสัปดาห์ก่อน &rarr; ทีม IR นำเครื่องดังกล่าวเข้าสู่กระบวนการตรวจพิสูจน์พยานหลักฐานทันที
-
-*ข้อควรระวังในการใช้งาน IOC:* หมายเลข IP มีการเปลี่ยนแปลงผู้ใช้งานได้ตลอดเวลา (Dynamic IP) และอาจเป็น IP ของบริการ Cloud/CDN ที่มีเว็บไซต์ปกติใช้งานร่วมกัน นักวิเคราะห์จึงต้องตรวจสอบช่วงเวลา (Timestamp), บริบท, และค่าความเชื่อมั่น (Confidence Score) ควบคู่กันเสมอ
-
-</section>
-
-<h4 class="reading-concept-group-title">The Pyramid of Pain (พีระมิดแห่งความเจ็บปวด โดย David Bianco):</h4>
-
-แบบจำลองที่อธิบายว่า การตรวจจับและบล็อกสิ่งใดที่สร้างความยากลำบากและเจ็บปวดต่อผู้โจมตีมากที่สุด:
-1. **Hash Values (ง่ายที่สุดสำหรับเรา / ไม่เจ็บปวดสำหรับแฮกเกอร์):** แฮกเกอร์เพียงเปลี่ยนโค้ด 1 บิต ค่าแฮชก็เปลี่ยนแล้ว
-2. **IP Addresses:** แฮกเกอร์เปลี่ยน IP พร็อกซีใหม่ได้ง่ายดาย
-3. **Domain Names:** จดโดเมนใหม่ได้ในราคาไม่กี่บาท
-4. **Network / Host Artifacts:** ร่องรอยที่สังเกตได้ในระบบ
-5. **Tools:** เครื่องมือที่แฮกเกอร์ใช้ (เช่น Mimikatz, Cobalt Strike) การตรวจจับได้ทำให้แฮกเกอร์ต้องหาเครื่องมือใหม่
-6. **TTPs (Tactics, Techniques &amp; Procedures - ยากที่สุดสำหรับเรา / เจ็บปวดสูงสุดสำหรับแฮกเกอร์):** พฤติกรรมและแบบแผนการโจมตี หากเราตรวจจับและบล็อกที่ระดับ TTPs ได้ แฮกเกอร์จะต้องเรียนรู้วิธีการโจมตีใหม่ทั้งหมด
-
-</section>
-
-<section class="reading-structure-pilot">
-
-<h3 id="topic-5-2-mitre-attack-framework">5.2.9 MITRE ATT&amp;CK Framework: TTPs กรอบโครงสร้างวิเคราะห์ภัยคุกคาม</h3>
-
-**MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge)** คือฐานความรู้ระดับโลกที่รวบรวมพฤติกรรมการโจมตีในโลกแห่งความเป็นจริงของแฮกเกอร์ โดยจัดหมวดหมู่อย่างเป็นระบบเพื่อให้นักวิเคราะห์ความมั่นคงปลอดภัยเข้าใจบริบทการโจมตีได้อย่างแม่นยำ
-
-<div class="reading-semantic-diagram" data-diagram="mitreAttackTacticTechnique"></div>
-
-<h4 class="reading-concept-group-title">การแบ่งระดับชั้น TTPs ใน MITRE ATT&amp;CK:</h4>
-
-<section class="reading-definition-unit">
-<h5>1. Tactics (ยุทธวิธี — ทำไม / The "WHY"):</h5>
-
-เป้าหมายสูงสุดที่ผู้โจมตีกำลังพยายามทำให้สำเร็จในแต่ละขั้นตอน เช่น:
-- **Initial Access:** ต้องการเจาะเข้าสู่เครือข่ายเป็นก้าวแรก
-- **Execution:** ต้องการสั่งรันโค้ดอันตรายบนเครื่องเหยื่อ
-- **Persistence:** ต้องการฝังตัวในระบบแม้เครื่องจะถูกรีสตาร์ต
-- **Lateral Movement:** ต้องการขยายการเข้าถึงจากเครื่องหนึ่งไปยังเซิร์ฟเวอร์เครื่องอื่น
-- **Exfiltration:** ต้องการขโมยส่งข้อมูลสำคัญออกนอกองค์กร
-
-</section>
-
-<section class="reading-definition-unit">
-<h5>2. Techniques (เทคนิค — ทำอย่างไร / The "HOW"):</h5>
-
-วิธีการหรือเทคนิคเฉพาะทางที่ผู้โจมตีนำมาใช้เพื่อให้บรรลุเป้าหมายของ Tactic นั้น เช่น:
-- ใน Tactic *Initial Access* อาจใช้เทคนิค **Phishing (T1566)**
-- ใน Tactic *Lateral Movement* อาจใช้เทคนิค **Pass the Hash (T1550.002)**
-- ใน Tactic *Execution* อาจใช้ Sub-technique **Command and Scripting Interpreter: PowerShell (T1059.001)**
-
-**ชื่อกับรหัส (Names and IDs):** PowerShell และ Spearphishing Link เป็น Sub-techniques ของ Command and Scripting Interpreter (T1059) และ Phishing (T1566) ตามลำดับ จึงใช้รหัสย่อยของตนเองเมื่อระบุชื่อเฉพาะ / PowerShell and Spearphishing Link have their own sub-technique IDs; T1059 and T1566 identify their parent techniques.
-
-</section>
-
-<section class="reading-definition-unit">
-<h5>3. Procedures (ขั้นตอนปฏิบัติการจริง — การลงมือทำ / The "EXECUTION"):</h5>
-
-การลงมือปฏิบัติจริงในโลกความจริง คำสั่งคอมมานด์ไลน์ที่พิมพ์ หรือสายพันธุ์มัลแวร์ที่ตรวจพบ เช่น กลุ่ม APT29 ใช้งานเครื่องมือ Mimikatz ในการดึงรหัสผ่าน หรือสคริปต์คำสั่งดาวน์โหลดไฟล์เพย์โหลดเฉพาะเจาะจง
-
-</section>
-
-</section>
+<h3 id="topic-5-2-cti-iocs-pyramid">5.2.8 Cyber Threat Intelligence (CTI) &amp; Indicators of Compromise</h3>
+
+<strong>CTI</strong> คือข้อมูลภัยที่ผ่านการประเมินและมีบริบทพอจะใช้ตัดสินใจ IP หนึ่งค่าให้สิ่งที่จะค้นหา เมื่อรู้ที่มา ช่วงเวลา ความเชื่อมั่น และความเกี่ยวข้องกับทรัพย์สินขององค์กร จึงเลือกได้ว่าจะเฝ้าดู ตรวจย้อนหลัง หรือขอให้ทีมประเมินมาตรการ
+
+<figure class="reading-figure" data-teaching-focus="d52-cti-flow">
+<svg id="d52-cti-flow-svg" viewBox="0 0 280 199" width="540" height="384" role="img" aria-label="ตัวอย่าง 203.0.113.44 ผ่านการประเมินแหล่ง เวลา และความเกี่ยวข้อง ก่อนนำไปตัดสินใจค้นบันทึกย้อนหลัง">
+<rect x="52" y="5" width="176" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="26" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">203.0.113.44 · Raw IP</text><rect x="52" y="58" width="176" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="79" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">เวลา · แหล่ง · ความมั่นใจ</text><line x1="140" y1="37" x2="140" y2="57" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="140,57 137,51 143,51" fill="var(--accent, #2563eb)" /><rect x="52" y="111" width="176" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="132" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">IOC เชื่อมกับบริบทองค์กร</text><line x1="140" y1="90" x2="140" y2="110" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="140,110 137,104 143,104" fill="var(--accent, #2563eb)" /><rect x="52" y="164" width="176" height="32" rx="6" fill="none" stroke="var(--accent, #2563eb)" /><text x="140" y="185" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">ค้น Log ในช่วงที่เกี่ยวข้อง</text><line x1="140" y1="143" x2="140" y2="163" stroke="var(--accent, #2563eb)" stroke-width="1.6" /><polygon points="140,163 137,157 143,157" fill="var(--accent, #2563eb)" />
+</svg>
+<figcaption>ตัวอย่าง 203.0.113.44 ผ่านการประเมินแหล่ง เวลา และความเกี่ยวข้อง ก่อนนำไปตัดสินใจค้นบันทึกย้อนหลัง</figcaption>
+</figure>
+
+CTI ช่วยถามว่า **ใคร** อาจมุ่งเป้ามาที่เรา, **แคมเปญใด** เกี่ยวกับภาคธุรกิจ, **พฤติกรรมหรือเครื่องมืออะไร** ที่พบ, **ช่องโหว่ใด** ถูกใช้ในทางที่ผิด, **Indicator ใด** ควรเฝ้าดู และ **ควรปรับมาตรการอย่างไร** เช่น ปรับกฎ SIEM ให้ตรงกับบริบท
+
+| ระดับในบทนี้ | ผู้ใช้และการตัดสินใจ |
+| --- | --- |
+| **Strategic** | CISO และคณะกรรมการใช้แนวโน้มกับผลกระทบต่อธุรกิจเพื่อกำหนดงบประมาณและนโยบาย |
+| **Operational** | หัวหน้าทีมใช้ข้อมูลกลุ่มผู้โจมตี แคมเปญ และเป้าหมายเพื่อประเมินความพร้อมและประสานงาน |
+| **Tactical** | ทีมปฏิบัติการใช้พฤติกรรม เทคนิค และสิ่งบ่งชี้เพื่อปรับการตรวจจับและตั้งคำถามในการสืบสวน |
+
+บางแนวทางแยก **Technical Intelligence** เป็นระดับที่สี่สำหรับ Indicator ที่เครื่องมือใช้ได้ เช่น IP และ Hash ตารางนี้ใช้การแบ่งสามระดับของต้นฉบับ [MITRE SOC Guide – สามระดับ](https://www.mitre.org/sites/default/files/2022-04/11-strategies-of-a-world-class-cybersecurity-operations-center.pdf#page=176) · [ENISA Threat Landscape – สี่ระดับ](https://www.enisa.europa.eu/sites/default/files/publications/WP2018%20O.1.2.1%20-%20ENISA%20Threat%20Landscape%202018.pdf#page=19)
+
+#### สำรวจ Indicators of Compromise (IOCs)
+
+IOC เป็นร่องรอยที่ช่วยตั้งสมมติฐานว่ามีกิจกรรมอันตรายหรือการบุกรุก หลักฐานแต่ละชนิดมีขอบเขตที่ใช้ยืนยันต่างกัน [NIST SP 800-150 – Cyber Threat Information Sharing](https://csrc.nist.gov/pubs/sp/800/150/final)
+
+<div data-teaching-focus="d52-ioc" data-soc-explorer="ioc">
+<details class="re-self-check" name="d52-ioc" open><summary>IP Address</summary><pre class="re-raw-log"><code>203.0.113.44</code></pre><p>ดู Network Flow, Firewall และ Proxy ว่า Host ใดติดต่อที่อยู่ของ C2 ที่รายงาน ตรวจช่วงเวลาและผู้ใช้ IP ร่วม</p></details>
+<details class="re-self-check" name="d52-ioc"><summary>Domain Name</summary><pre class="re-raw-log"><code>redirect.example.test</code></pre><p>ดู DNS และ Proxy คำขอค้นชื่ออาจมาจากเครื่องมือสแกนหรือใช้งานร่วม ควรตรวจคำตอบ DNS และการเชื่อมต่อจริง</p></details>
+<details class="re-self-check" name="d52-ioc"><summary>URL</summary><pre class="re-raw-log"><code>https://redirect.example.test/notice</code></pre><p>ดูรายการ URL ใน Email Gateway หรือ Proxy ที่มองเห็น Path เพื่อระบุหน้าที่เกี่ยวข้องกับ Phishing หรือไฟล์ต้องสงสัย การอยู่ในอีเมลไม่ได้แปลว่าเปิด</p></details>
+<details class="re-self-check" name="d52-ioc"><summary>File Hash</summary><pre class="re-raw-log"><code>2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</code></pre><p>SHA-256 ของ hello สำหรับการฝึก ใช้ EDR หรือคลังไฟล์ยืนยันว่า Bytes ตรงกับตัวอ้างอิง ไฟล์ถูกแก้จะเปลี่ยนค่า ระบบเดิมอาจพบ MD5 แต่ไม่เหมาะใช้ยืนยันความสมบูรณ์ในงานที่ต้องทนการชนกัน ส่วน Hash ที่ตรงบอกเพียงไฟล์ที่พบ ยังต้องตรวจว่ารันจริงหรือไม่</p></details>
+<details class="re-self-check" name="d52-ioc"><summary>Registry Modification</summary><pre class="re-raw-log"><code>HKCU\Software\ExampleTraining\DemoFlag</code></pre><p>ตัวอย่างคีย์ที่ไม่มีผลต่อการเริ่มระบบ ใช้ Endpoint Audit ดูผู้แก้ เวลา และโปรแกรมที่แก้ การแก้ตำแหน่งที่เกี่ยวกับ Auto-start ในเหตุจริงอาจบ่งชี้ Persistence หรือมาจากการอัปเดตที่ได้รับอนุมัติ</p></details>
+</div>
+
+<strong>กรณี Threat Hunting</strong> ฟีดรายงาน IP ที่เคยเกี่ยวกับการโจมตีสถาบันการเงิน SOC ค้นประวัติ SIEM ย้อนหลัง 30 วัน พบสองเครื่องเคยเชื่อมต่อในสัปดาห์ก่อน จากนั้นตรวจเวลาที่ Indicator มีผล ผู้ใช้ IP ในช่วงนั้น บริการที่เข้าถึง กระบวนการบนเครื่อง และความเชื่อมั่นของแหล่ง ก่อนส่งหลักฐานให้ทีม IR พิจารณาตรวจพิสูจน์ IP แบบ Dynamic, Cloud และ CDN อาจมีผู้ใช้หลายรายหรือเปลี่ยนผู้ครอบครอง
+
+#### Pyramid of Pain
+
+David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต้นทุนที่อาจเพิ่มแก่ผู้โจมตีเมื่อผู้ป้องกันตรวจจับหรือขัดขวางสิ่งนั้นได้** ระดับเป็นการเปรียบเทียบเชิงแนวคิด ใช้ประเมินการปรับตัวของผู้โจมตี ไม่ใช่ระดับความรุนแรงของ IOC หรือลำดับโจมตี [Pyramid of Pain ฉบับต้นทาง](https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html)
+
+<figure class="reading-figure" data-teaching-focus="d52-pyramid">
+<svg id="d52-pyramid-svg" viewBox="0 0 280 163" width="540" height="314" role="img" aria-label="Pyramid of Pain แบ่งหกชั้นจากฐาน Hash Values ขึ้นไปถึงพฤติกรรม TTPs">
+<polygon points="140,8 140,8 161,33 119,33" fill="var(--accent, #2563eb)" fill-opacity="0.57" stroke="var(--accent, #2563eb)" /><text x="140" y="28" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">6</text><polygon points="119,33 161,33 182,58 98,58" fill="var(--accent, #2563eb)" fill-opacity="0.48" stroke="var(--accent, #2563eb)" /><text x="140" y="53" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">5</text><polygon points="98,58 182,58 203,83 77,83" fill="var(--accent, #2563eb)" fill-opacity="0.39" stroke="var(--accent, #2563eb)" /><text x="140" y="78" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">4</text><polygon points="77,83 203,83 224,108 56,108" fill="var(--accent, #2563eb)" fill-opacity="0.3" stroke="var(--accent, #2563eb)" /><text x="140" y="103" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">3</text><polygon points="56,108 224,108 245,133 35,133" fill="var(--accent, #2563eb)" fill-opacity="0.21" stroke="var(--accent, #2563eb)" /><text x="140" y="128" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">2</text><polygon points="35,133 245,133 266,158 14,158" fill="var(--accent, #2563eb)" fill-opacity="0.12" stroke="var(--accent, #2563eb)" /><text x="140" y="153" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">1</text>
+</svg>
+<figcaption>6 อยู่ยอดพีระมิด · 1 อยู่ฐาน เลือกแต่ละระดับด้านล่างเพื่ออ่านความหมาย</figcaption>
+</figure>
+
+<div data-teaching-focus="d52-pyramid" data-soc-explorer="pyramid">
+<details class="re-self-check" name="d52-pyramid" open><summary>1 · Hash Values</summary><p>ต่ำที่สุดในแบบจำลอง · ไฟล์เปลี่ยนเพียงบิตเดียว ค่า Hash ก็เปลี่ยน</p></details>
+<details class="re-self-check" name="d52-pyramid"><summary>2 · IP Addresses</summary><p>ต่ำ · ที่อยู่หรือ Proxy อาจเปลี่ยนได้และมีคนใช้ร่วม</p></details>
+<details class="re-self-check" name="d52-pyramid"><summary>3 · Domain Names</summary><p>ต่ำถึงปานกลาง · ผู้โจมตีต้องเปลี่ยนชื่อที่อ้างถึงหรือจดชื่อใหม่</p></details>
+<details class="re-self-check" name="d52-pyramid"><summary>4 · Network / Host Artifacts</summary><p>ปานกลาง · เปลี่ยนร่องรอย เช่น ลักษณะ Traffic หรือรูปแบบไฟล์บน Host</p></details>
+<details class="re-self-check" name="d52-pyramid"><summary>5 · Tools</summary><p>สูง · ต้องเปลี่ยนหรือดัดแปลงเครื่องมือ เช่น เมื่อองค์กรตรวจพบร่องรอย Mimikatz หรือ Cobalt Strike</p></details>
+<details class="re-self-check" name="d52-pyramid"><summary>6 · Tactics, Techniques and Procedures</summary><p>สูงสุดในแบบจำลอง · หากตรวจพฤติกรรมได้แม้เปลี่ยนเครื่องมือ ผู้โจมตีต้องปรับวิธีทำงาน</p></details>
+</div>
+
+<h3 id="topic-5-2-mitre-attack-framework">5.2.9 MITRE ATT&amp;CK Framework: TTPs</h3>
+
+**MITRE ATT&CK (Adversarial Tactics, Techniques, and Common Knowledge)** เป็นฐานความรู้พฤติกรรมที่สังเกตจากเหตุจริง ทีมใช้ภาษากลางนี้จัดระเบียบข่าวกรอง เชื่อมหลักฐานเพื่อสืบสวน หาช่องว่างในการตรวจจับ และเลือกปรับมาตรการ ส่วน SIEM ทำหน้าที่รับและวิเคราะห์ Telemetry ขององค์กร
+
+| ระดับ | คำถามที่ใช้แยก |
+| --- | --- |
+| **Tactic** | WHY · ผู้โจมตีพยายามบรรลุเป้าหมายใด |
+| **Technique** | HOW · ใช้วิธีใดเพื่อไปถึงเป้าหมายนั้น |
+| **Sub-technique** | วิธีเฉพาะแบบใดภายใน Technique |
+| **Procedure** | มีหลักฐานว่าลงมือทำอย่างไรในกรณีที่สังเกต |
+
+ตัวอย่างเป้าหมาย ได้แก่ **Initial Access** เพื่อเข้าถึงครั้งแรก, **Execution** เพื่อรันโค้ด, **Persistence** เพื่อรักษาการเข้าถึง, **Lateral Movement** เพื่อขยายไปยังระบบอื่น และ **Exfiltration** เพื่อนำข้อมูลออก Tactic ไม่มีลำดับตายตัว Technique เดียวอาจอยู่ใต้หลาย Tactics แบบฝึกนี้เลือกหนึ่งความสัมพันธ์เพื่อให้เทียบระดับได้ง่าย
+
+ตัวอย่างเพิ่มเติมคือ **Privilege Escalation** เพื่อเพิ่มสิทธิ์ และ **Credential Access** เพื่อเข้าถึงข้อมูลรับรอง เช่น เมื่อหลักฐานเข้ากับ Technique *OS Credential Dumping* เอกสารรุ่นก่อนใช้ชื่อ **Defense Evasion** ในหัวข้อการหลีกเลี่ยงการตรวจจับ ส่วน [Enterprise Tactics ปัจจุบันของ MITRE](https://attack.mitre.org/tactics/enterprise/) แยก **Stealth** (ปกปิดกิจกรรม) กับ **Defense Impairment** (ลดความสามารถของระบบป้องกันและเฝ้าระวัง)
+
+#### ลองจับคู่หลักฐานกับ ATT&CK
+
+<div data-teaching-focus="d52-attack" data-soc-explorer="attack">
+<details class="re-self-check" name="d52-attack" open><summary>Initial Access · Phishing</summary><p><strong>Tactic</strong> · Initial Access</p><p><strong>Technique</strong> · <a href="https://attack.mitre.org/techniques/T1566/">Phishing (T1566)</a></p><p><strong>Sub-technique</strong> · <a href="https://attack.mitre.org/techniques/T1566/002/">Spearphishing Link (T1566.002)</a></p><p><strong>Procedure จำลอง</strong> · หลักฐานอีเมลจำลองแสดงข้อความที่มีลิงก์ไปยังหน้าเลียนแบบการลงชื่อเข้าใช้ ตรวจอีเมลและประวัติเปิดลิงก์</p></details>
+<details class="re-self-check" name="d52-attack"><summary>Execution · PowerShell</summary><p><strong>Tactic</strong> · Execution</p><p><strong>Technique</strong> · <a href="https://attack.mitre.org/techniques/T1059/">Command and Scripting Interpreter (T1059)</a></p><p><strong>Sub-technique</strong> · <a href="https://attack.mitre.org/techniques/T1059/001/">PowerShell (T1059.001)</a></p><p><strong>Procedure จำลอง</strong> · บันทึกโพรเซสจำลองแสดงว่า Word เริ่ม PowerShell ตรวจ Script logging เพื่อยืนยันว่ามีงานอะไรถูกรันจริง</p></details>
+<details class="re-self-check" name="d52-attack"><summary>Lateral Movement · Pass the Hash</summary><p><strong>Tactic</strong> · Lateral Movement</p><p><strong>Technique</strong> · <a href="https://attack.mitre.org/techniques/T1550/">Use Alternate Authentication Material (T1550)</a></p><p><strong>Sub-technique</strong> · <a href="https://attack.mitre.org/techniques/T1550/002/">Pass the Hash (T1550.002)</a></p><p><strong>Procedure จำลอง</strong> · การวิเคราะห์หลักฐานตัวอย่างพบการนำวัสดุยืนยันตัวตนแบบแฮชที่ถูกนำออกไปกลับมาใช้เพื่อเข้าถึงเครื่องอื่น ตรวจข้อสรุปกับหลักฐานยืนยันตัวตนและปลายทาง</p></details>
+</div>
+
+การจับคู่เป็นข้อเสนอจากหลักฐานที่มี ควรตรวจแหล่งและระดับความมั่นใจก่อนอ้าง Procedure หรือระบุกลุ่มผู้โจมตี กรณีที่แสดงเป็นเรื่องจำลองเพื่อฝึกจำแนกพฤติกรรม
+
+#### ทบทวนการตัดสินใจจากหลักฐาน
+
+<div data-reading-quiz="d52-security-operations-review" data-review-title="Security Operations Knowledge Check">
+<div data-review-question="d52-logging" data-review-correct="choice-2">
+<p lang="en" data-review-stem>A firewall records denied connections and stores the records. Nobody evaluates those events. <strong>Which capability is present?</strong></p>
+<p lang="th" data-review-stem-th hidden>ไฟร์วอลล์บันทึกและจัดเก็บการเชื่อมต่อที่ถูกปฏิเสธ โดยไม่มีการประเมินเหตุการณ์เหล่านั้น <strong>มีความสามารถใดอยู่</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="การเฝ้าระวังอย่างเดียว">Monitoring only</li><li data-review-option="choice-2" data-review-option-th="การบันทึกอย่างเดียว">Logging only</li><li data-review-option="choice-3" data-review-option-th="การเชื่อมโยง">Correlation</li><li data-review-option="choice-4" data-review-option-th="การรับมือเหตุการณ์">Incident response</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Logging only</strong></p><p lang="th" data-review-explanation>การเก็บบันทึกเป็น Logging ส่วน Monitoring ต้องประเมินสิ่งที่สังเกตได้</p></details>
+</div>
+<div data-review-question="d52-correlation" data-review-correct="choice-3">
+<p lang="en" data-review-stem>A collector already holds logs from five servers. The analyst wants to identify related failures across different accounts within five minutes. <strong>Which capability most directly helps?</strong></p>
+<p lang="th" data-review-stem-th hidden>ตัวเก็บมี Log จากห้าเซิร์ฟเวอร์ นักวิเคราะห์ต้องการหาเหตุยืนยันตัวตนล้มเหลวที่สัมพันธ์กันข้ามบัญชีภายในห้านาที <strong>ความสามารถใดช่วยได้โดยตรงที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="การเก็บถาวร">Archiving</li><li data-review-option="choice-2" data-review-option-th="การแยกฟิลด์">Parsing</li><li data-review-option="choice-3" data-review-option-th="การเชื่อมเหตุการณ์">Event correlation</li><li data-review-option="choice-4" data-review-option-th="การจัดทำรายงาน">Reporting</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Event correlation</strong></p><p lang="th" data-review-explanation>Correlation ใช้ฟิลด์ที่สังเกตได้เชื่อมหลายเหตุการณ์ การรวมไว้ที่เดียวช่วยให้เข้าถึงข้อมูล</p></details>
+</div>
+<div data-review-question="d52-agent" data-review-correct="choice-4">
+<p lang="en" data-review-stem>Monitoring software collects interface counters through a switch’s built-in management service without adding software to the switch. <strong>Which approach best describes this deployment?</strong></p>
+<p lang="th" data-review-stem-th hidden>ซอฟต์แวร์เฝ้าระวังอ่านค่าตัวนับผ่านบริการจัดการที่มีในสวิตช์โดยไม่ติดตั้งซอฟต์แวร์บนสวิตช์เพิ่ม <strong>แนวทางใดตรงกับการติดตั้งนี้ที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="การเฝ้าระวังแบบมี Agent">Agent-based monitoring</li><li data-review-option="choice-2" data-review-option-th="การแยกเครื่อง">Host isolation</li><li data-review-option="choice-3" data-review-option-th="การตรวจด้วยคน">Manual review</li><li data-review-option="choice-4" data-review-option-th="การเฝ้าระวังแบบ Agentless">Agentless monitoring</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Agentless monitoring</strong></p><p lang="th" data-review-explanation>ระบบเก็บไม่ต้องติดตั้ง Agent เพิ่ม อุปกรณ์ยังมีบริการจัดการในตัวได้</p></details>
+</div>
+<div data-review-question="d52-edr" data-review-correct="choice-1">
+<p lang="en" data-review-stem>An analyst needs to reconstruct a process’s parent and its network activity before responding. <strong>Which is most directly useful?</strong></p>
+<p lang="th" data-review-stem-th hidden>นักวิเคราะห์ต้องหาว่าโพรเซสเริ่มจากโพรเซสแม่ใดและติดต่อเครือข่ายอย่างไรก่อนตอบสนอง <strong>อะไรมีประโยชน์ตรงที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="Telemetry เพื่อสืบสวนของ EDR">EDR investigation telemetry</li><li data-review-option="choice-2" data-review-option-th="การสแกนด้วยลายเซ็นอย่างเดียว">Signature-only scan</li><li data-review-option="choice-3" data-review-option-th="นโยบายแชร์บนคลาวด์">Cloud sharing policy</li><li data-review-option="choice-4" data-review-option-th="ค่าตัวนับอินเทอร์เฟซ">Interface counters</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>EDR investigation telemetry</strong></p><p lang="th" data-review-explanation>EDR ช่วยลำดับโพรเซสและหลักฐานเครือข่ายตามการตั้งค่าและข้อมูลที่มี</p></details>
+</div>
+<div data-review-question="d52-dlp" data-review-correct="choice-2">
+<p lang="en" data-review-stem>A sensitive file is already in a SaaS repository. An employee changes its link to public. <strong>Which control can most directly restrict the sharing change?</strong></p>
+<p lang="th" data-review-stem-th hidden>ไฟล์อ่อนไหวอยู่ในคลัง SaaS แล้ว พนักงานเปลี่ยนลิงก์ให้เป็นสาธารณะ <strong>มาตรการใดจำกัดการเปลี่ยนสิทธิ์แชร์ได้ตรงที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="ข้อจำกัด USB">USB restrictions</li><li data-review-option="choice-2" data-review-option-th="Cloud DLP ที่เชื่อมกับคลังไฟล์">Cloud DLP integrated with the repository</li><li data-review-option="choice-3" data-review-option-th="การเฝ้าดู Flow เครือข่าย">Network flow monitoring</li><li data-review-option="choice-4" data-review-option-th="แอนติไวรัสที่เครื่องปลายทาง">Endpoint antivirus</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Cloud DLP integrated with the repository</strong></p><p lang="th" data-review-explanation>การบังคับใช้บนบริการคลาวด์เห็นการเปลี่ยนสิทธิ์แชร์ ณ จุดที่เกิดเหตุ</p></details>
+</div>
+<div data-review-question="d52-snmp" data-review-correct="choice-3">
+<p lang="en" data-review-stem>A switch must notify a manager of a link failure without waiting for a request. SNMPv3 message authentication and privacy are required. <strong>Which combination meets both requirements?</strong></p>
+<p lang="th" data-review-stem-th hidden>สวิตช์ต้องแจ้ง Manager เมื่อลิงก์ล่มโดยไม่รอคำขอ กำหนดให้ข้อความ SNMPv3 มี Authentication และ Privacy <strong>คู่ใดตรงข้อกำหนดทั้งสอง</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="Polling กับ authPriv">Polling with authPriv</li><li data-review-option="choice-2" data-review-option-th="Trap กับ noAuthNoPriv">Trap with noAuthNoPriv</li><li data-review-option="choice-3" data-review-option-th="Trap กับ authPriv">Trap with authPriv</li><li data-review-option="choice-4" data-review-option-th="Trap กับ authNoPriv">Trap with authNoPriv</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Trap with authPriv</strong></p><p lang="th" data-review-explanation>Trap เริ่มจากอุปกรณ์ ส่วน authPriv รองรับทั้งการยืนยันข้อความและการเข้ารหัส</p></details>
+</div>
+<div data-review-question="d52-triage" data-review-correct="choice-4">
+<p lang="en" data-review-stem>A geographic sign-in alert is generated. The analyst later verifies that an approved corporate VPN caused the unusual location. <strong>How should the detection outcome be classified?</strong></p>
+<p lang="th" data-review-stem-th hidden>เกิดการแจ้งเตือนตำแหน่งเข้าสู่ระบบ ต่อมานักวิเคราะห์ยืนยันว่าตำแหน่งผิดปกติเกิดจาก VPN องค์กรที่อนุมัติ <strong>ควรจำแนกผลการตรวจจับเป็นอะไร</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="ผลลบลวง">False negative</li><li data-review-option="choice-2" data-review-option-th="ผลลบจริง">True negative</li><li data-review-option="choice-3" data-review-option-th="ผลบวกจริง">True positive</li><li data-review-option="choice-4" data-review-option-th="ผลบวกลวง">False positive</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>False positive</strong></p><p lang="th" data-review-explanation>การแจ้งเตือนเกิดขึ้น แต่หลักฐานยืนยันว่ากิจกรรมปกติ ผลจึงเป็น False Positive</p></details>
+</div>
+<div data-review-question="d52-priority" data-review-correct="choice-1">
+<p lang="en" data-review-stem>Under the example SOC matrix in this lesson, an alert has medium business impact and needs immediate action. <strong>What is the initial priority?</strong></p>
+<p lang="th" data-review-stem-th hidden>ตามเมทริกซ์ SOC ตัวอย่างในบทนี้ Alert มีผลกระทบปานกลางและต้องลงมือทันที <strong>ควรให้ลำดับเบื้องต้นเท่าไร</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="P2">P2</li><li data-review-option="choice-2" data-review-option-th="P1">P1</li><li data-review-option="choice-3" data-review-option-th="P3">P3</li><li data-review-option="choice-4" data-review-option-th="P4">P4</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>P2</strong></p><p lang="th" data-review-explanation>จุดตัด Urgency สูงกับ Impact ปานกลางได้ P2 ใช้เป็นค่าเริ่มต้นตามตัวอย่างและตรวจหลักฐานตามนโยบายจริง</p></details>
+</div>
+<div data-review-question="d52-actor" data-review-correct="choice-2">
+<p lang="en" data-review-stem>An employee deliberately uses an authorized account to copy and sell customer records. <strong>Which actor type best fits the case?</strong></p>
+<p lang="th" data-review-stem-th hidden>พนักงานจงใจใช้บัญชีที่มีสิทธิ์เพื่อคัดลอกและขายข้อมูลลูกค้า <strong>ผู้ก่อเหตุประเภทใดตรงกับกรณีนี้ที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="ผู้ก่อภัยที่มีรัฐสนับสนุน">Nation-state actor</li><li data-review-option="choice-2" data-review-option-th="บุคคลภายในที่จงใจทำอันตราย">Malicious insider</li><li data-review-option="choice-3" data-review-option-th="บุคคลภายในที่ประมาท">Negligent insider</li><li data-review-option="choice-4" data-review-option-th="นักเคลื่อนไหวทางไซเบอร์">Hacktivist</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Malicious insider</strong></p><p lang="th" data-review-explanation>สิทธิ์ที่มีอยู่ทำให้เข้าข่าย Insider และเจตนาขายข้อมูลทำให้เข้าข่าย Malicious</p></details>
+</div>
+<div data-review-question="d52-ioc" data-review-correct="choice-3">
+<p lang="en" data-review-stem>A feed reports a shared cloud IP. Historical logs show two hosts connected to it last week. <strong>What should the analyst do next?</strong></p>
+<p lang="th" data-review-stem-th hidden>ฟีดรายงาน IP คลาวด์ที่ใช้ร่วมกัน Log ย้อนหลังพบสองเครื่องเชื่อมต่อกับ IP นี้เมื่อสัปดาห์ก่อน <strong>นักวิเคราะห์ควรทำอะไรต่อ</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="สรุปว่าทั้งสองเครื่องถูกบุกรุก">Declare both hosts compromised</li><li data-review-option="choice-2" data-review-option-th="ละทิ้ง Indicator">Discard the indicator</li><li data-review-option="choice-3" data-review-option-th="ตรวจช่วงเวลา บริบทของบริการ และความเชื่อมั่น">Validate timing, service context, and confidence</li><li data-review-option="choice-4" data-review-option-th="ใช้ IP ระบุตัวตนไฟล์">Treat the IP as unique file identity</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Validate timing, service context, and confidence</strong></p><p lang="th" data-review-explanation>การพบ IP เริ่มต้นการสืบสวน ใช้แหล่งข้อมูลและบริบทเพิ่มเพื่อให้ตัดสินใจได้</p></details>
+</div>
+<div data-review-question="d52-pyramid" data-review-correct="choice-4">
+<p lang="en" data-review-stem>A defense continues detecting an adversary’s behavior after its file hashes, infrastructure and tool names change. <strong>Which Pyramid of Pain level best describes the detection?</strong></p>
+<p lang="th" data-review-stem-th hidden>มาตรการยังตรวจพบพฤติกรรมผู้โจมตีหลัง Hash โครงสร้างพื้นฐาน และชื่อเครื่องมือเปลี่ยนไป <strong>ตรงกับระดับใดใน Pyramid of Pain ที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="Hash Values">Hash Values</li><li data-review-option="choice-2" data-review-option-th="IP Addresses">IP Addresses</li><li data-review-option="choice-3" data-review-option-th="Domain Names">Domain Names</li><li data-review-option="choice-4" data-review-option-th="Tactics, Techniques and Procedures">Tactics, Techniques and Procedures</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Tactics, Techniques and Procedures</strong></p><p lang="th" data-review-explanation>เมื่อมองเห็นพฤติกรรมแม้เครื่องมือและโครงสร้างพื้นฐานเปลี่ยนไป สิ่งที่ตรวจอยู่ระดับ TTPs</p></details>
+</div>
+<div data-review-question="d52-attack" data-review-correct="choice-1">
+<p lang="en" data-review-stem>A team maps PowerShell execution to the specific PowerShell behavior under Command and Scripting Interpreter. <strong>What does the more specific ATT&amp;CK entry represent?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมจับคู่การรัน PowerShell กับพฤติกรรม PowerShell ที่เจาะจงภายใต้ Command and Scripting Interpreter <strong>รายการ ATT&amp;CK ที่เจาะจงขึ้นแทนอะไร</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="Sub-technique">Sub-technique</li><li data-review-option="choice-2" data-review-option-th="Tactic">Tactic</li><li data-review-option="choice-3" data-review-option-th="Procedure ที่สังเกตจากเหตุหนึ่ง">Procedure observed in one case</li><li data-review-option="choice-4" data-review-option-th="การระบุผู้ก่อเหตุ">Actor attribution</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Sub-technique</strong></p><p lang="th" data-review-explanation>T1059.001 คือ Sub-technique ส่วน Execution เป็น Tactic และรายละเอียดที่สังเกตในเหตุหนึ่งเป็น Procedure</p></details>
+</div>
+</div>
 
 </section>
 
@@ -1345,20 +1442,52 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 ## Objective 5.3: Understand Incident Response (IR)
 
-<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>ไม่มีองค์กรใดที่ปลอดภัย 100% สิ่งสำคัญที่สุดเมื่อเกิดการบุกรุกคือความสามารถในการควบคุมความเสียหาย กู้คืนระบบ และรวบรวมหลักฐานอย่างเป็นระบบตามกระบวนการ Incident Response:</p>
+<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>ไม่มีมาตรการป้องกันใดที่รับประกันความปลอดภัยได้สมบูรณ์ 100% ความพร้อมขององค์กรจึงวัดกันที่ความสามารถในการตัดสินใจตอบสนองอย่างมีโครงสร้างเมื่อเกิดเหตุ ตั้งแต่การจำกัดความเสียหาย การรักษาหลักฐาน การกู้คืนบริการอย่างปลอดภัย ไปจนถึงการถอดบทเรียนเพื่อพัฒนาต่อเนื่อง</p>
 
 <section class="reading-structure-pilot">
 
 <h3 id="topic-5-3-ir-goals-terminology">5.3.1 Incident Response Goals &amp; Terminology: เป้าหมายและคำนิยามหลัก</h3>
 
-**Incident Response (IR - การตอบสนองต่อเหตุการณ์ความมั่นคงปลอดภัย)** คือกระบวนการที่มีแบบแผนและโครงสร้างชัดเจนในการตรวจจับ ควบคุมความเสียหาย กำจัดภัยคุกคาม และกู้คืนระบบงานให้กลับสู่ภาวะปกติอย่างรวดเร็ว
+**Incident Response (IR — การตอบสนองต่อเหตุการณ์ความมั่นคงปลอดภัย)** คือความสามารถและกระบวนการที่มีโครงสร้างขององค์กรในการระบุ สืบสวน จัดการ บรรเทาผลกระทบ กู้คืนระบบ และเรียนรู้จากเหตุการณ์ด้านความมั่นคงปลอดภัยไซเบอร์ เช่น การรั่วไหลของข้อมูล (**Data Breach**), การโจมตีด้วยมัลแวร์ (**Malware Attack**), แรนซัมแวร์ (**Ransomware**), การเข้าถึงโดยไม่ได้รับอนุญาต (**Unauthorized Access**) และการยึดครองบัญชี (**Account Compromise**)
 
-<h4 class="reading-concept-group-title">เป้าหมายหลักของการตอบสนองต่อเหตุการณ์ (IR Goals):</h4>
+จากพื้นฐานการเฝ้าระวังใน Objective 5.2 การตอบสนองต่อเหตุการณ์เชื่อมโยงต่อเนื่องจาก **Security Events** (เหตุการณ์ที่บันทึกได้) ที่ถูกคัดกรองเป็น **Alerts** (สัญญาณแจ้งเตือน) และผ่านกระบวนการ **Detection**, **Triage** และ **Investigation** จนยืนยันหรือยกระดับ (**Escalation**) เป็น **Security Incident** ที่ต้องเข้าสู่การจัดการอย่างเป็นทางการ
 
-- **จำกัดรัศมีความเสียหาย (Contain & Minimize Blast Radius):** หยุดยั้งไม่ให้ภัยคุกคามแพร่กระจายไปยังระบบสำคัญอื่น
-- **ฟื้นฟูระบบงานให้กลับสู่สภาพปกติโดยเร็ว (Restore Normal Operations):** ลดเวลาหยุดชะงักของธุรกิจ (Downtime)
-- **รักษาความสมบูรณ์ของหลักฐานดิจิทัล (Preserve Forensic Evidence):** บันทึกหลักฐานสำหรับการดำเนินคดีตามกฎหมาย
-- **ป้องกันการเกิดเหตุการณ์ซ้ำ (Prevent Recurrence):** ถอดบทเรียนและอุดช่องโหว่เพื่อไม่ให้เกิดเหตุซ้ำในอนาคต
+ในมุมมองทางธุรกิจ การมีกระบวนการ IR ที่พร้อมใช้งานช่วยองค์กรใน 5 มิติหลัก ได้แก่ ลดการหยุดชะงักทางธุรกิจ (**Reduce Business Disruptions**), ลดความเสียหายทางการเงิน (**Mitigate Financial Losses**), ปกป้องข้อมูลและโครงสร้างพื้นฐานไอที (**Protect Data &amp; IT Infrastructure**), เพิ่มความยืดหยุ่นในการรับมือและฟื้นตัว (**Enhance Cyber Resilience**) และสนับสนุนการปฏิบัติตามข้อกำหนดที่เกี่ยวข้อง (**Support Compliance**)
+
+<figure class="reading-figure" data-teaching-focus="d53-ir-goals">
+<svg id="d53-ir-goals-svg" viewBox="0 0 680 314" width="680" height="314" role="img" aria-label="Incident Response at the center connected radially to four complementary goals: Contain and Minimize Blast Radius, Restore Normal Operations, Preserve Forensic Evidence, and Prevent Recurrence. These are complementary objectives, not four sequential phases.">
+<line x1="252" y1="126" x2="188" y2="96" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="428" y1="126" x2="492" y2="96" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="252" y1="188" x2="188" y2="218" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="428" y1="188" x2="492" y2="218" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="242" y="114" width="196" height="86" rx="14" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+<text x="340" y="146" text-anchor="middle" fill="#ffffff" font-size="14.5" font-weight="700">Incident Response</text>
+<text x="340" y="168" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="500">4 เป้าหมายที่ทำงานเสริมกัน</text>
+<text x="340" y="187" text-anchor="middle" fill="#e2e8f0" font-size="12">(ไม่ใช่ 4 ขั้นตอนเรียงลำดับ)</text>
+<rect x="6" y="14" width="242" height="86" rx="10" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.8"/>
+<text x="127" y="42" text-anchor="middle" fill="var(--re-viz-red, #dc2626)" font-size="13" font-weight="700">Contain &amp; Minimize Blast Radius</text>
+<text x="127" y="64" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.2">จำกัดรัศมีความเสียหายและหยุดลุกลาม</text>
+<text x="127" y="84" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">แยกเครื่องติดเชื้อ · ระงับบัญชีถูกยึด</text>
+<rect x="432" y="14" width="242" height="86" rx="10" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.8"/>
+<text x="553" y="42" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="13" font-weight="700">Restore Normal Operations</text>
+<text x="553" y="64" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.2">ฟื้นฟูบริการหลักอย่างปลอดภัย</text>
+<text x="553" y="84" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">ลด Downtime · ตรวจความพร้อม</text>
+<rect x="6" y="214" width="242" height="86" rx="10" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.8"/>
+<text x="127" y="242" text-anchor="middle" fill="var(--re-viz-amber, #d97706)" font-size="13" font-weight="700">Preserve Forensic Evidence</text>
+<text x="127" y="264" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.2">รักษาความสมบูรณ์ของหลักฐานดิจิทัล</text>
+<text x="127" y="284" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">สืบสวนภายใน · กำกับดูแล · กฎหมาย</text>
+<rect x="432" y="214" width="242" height="86" rx="10" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="553" y="242" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="13" font-weight="700">Prevent Recurrence</text>
+<text x="553" y="264" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.2">ลดโอกาสเกิดเหตุซ้ำด้วยบทเรียน</text>
+<text x="553" y="284" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">อุดจุดอ่อน · ปรับปรุงแผนและ Control</text>
+</svg>
+<figcaption>เป้าหมายหลักทั้ง 4 ข้อของ Incident Response ทำงานส่งเสริมกันตลอดเหตุการณ์ ไม่ใช่ขั้นตอนที่ต้องเรียงลำดับ 1–4 แบบเส้นตรง</figcaption>
+</figure>
+
+- **จำกัดรัศมีความเสียหาย (Contain &amp; Minimize Blast Radius):** จำกัดจำนวนระบบและข้อมูลที่ได้รับผลกระทบ หยุดการแพร่กระจายของภัยคุกคาม และลดความเสียหายทางธุรกิจเพิ่มเติม เช่น การแยกเครื่องที่ติดมัลแวร์ออกจากเครือข่ายก่อนที่มัลแวร์จะลามไปยังเซิร์ฟเวอร์กลาง
+- **ฟื้นฟูระบบงานให้กลับสู่สภาพปกติ (Restore Normal Operations):** ลดระยะเวลาหยุดชะงักของธุรกิจ (**Downtime**), คืนบริการที่จำเป็นอย่างปลอดภัย และตรวจสอบความพร้อมของระบบก่อนเปิดใช้งานจริง
+- **รักษาความสมบูรณ์ของหลักฐานดิจิทัล (Preserve Forensic Evidence):** เก็บรักษาหลักฐานที่เกี่ยวข้องอย่างเป็นระบบเพื่อสนับสนุนการสืบสวนภายในและการตัดสินใจเชิงปฏิบัติการ ตลอดจนรองรับข้อกำหนดของหน่วยงานกำกับดูแล การดำเนินการทางวินัย หรือกระบวนการทางกฎหมายตามความเหมาะสม (ไม่ได้จำกัดเฉพาะการดำเนินคดีอาญาเท่านั้น)
+- **ลดโอกาสเกิดเหตุการณ์ซ้ำ (Prevent Recurrence):** ระบุปัจจัยต้นเหตุ ปรับปรุงจุดอ่อนของมาตรการควบคุม และทบทวนขั้นตอนรับมือให้ดีขึ้น ทั้งนี้การปรับปรุงมาตรการช่วยลดความเสี่ยงในอนาคตได้อย่างมีนัยสำคัญ แต่ไม่ได้รับประกันว่าเหตุการณ์จะไม่มีวันเกิดขึ้นอีกเลย
 
 </section>
 
@@ -1366,18 +1495,28 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 <h3 id="topic-5-3-irp-roles-csirt">5.3.2 Incident Response Plan (IRP) &amp; Roles: แผนและบทบาทหน้าที่ของทีม CSIRT</h3>
 
-**Incident Response Plan (IRP)** คือเอกสารแนวทางปฏิบัติที่ได้รับอนุมัติจากผู้บริหารระดับสูง ซึ่งระบุขั้นตอน ขั้นตอนการตัดสินใจ และความรับผิดชอบของบุคลากรเมื่อเกิดเหตุฉุกเฉิน
+**Incident Response Plan (IRP)** คือเอกสารกรอบแนวทางปฏิบัติระดับองค์กรที่ได้รับความเห็นชอบจากผู้บริหาร ซึ่งกำหนดโครงสร้างการตอบสนองเมื่อเกิดเหตุการณ์สำคัญ ครอบคลุมตั้งแต่ **การอนุมัติจากผู้บริหาร (Management Approval)**, **ความรับผิดชอบของแต่ละบทบาท**, **ขั้นตอนการยกระดับเหตุการณ์ (Escalation Procedures)**, **ขอบเขตอำนาจในการตัดสินใจ (Decision-Making Authority)**, **แนวทางการสื่อสารภายในและภายนอก**, **การประสานงานระหว่างทีม**, **รายชื่อและผังติดต่อฉุกเฉิน (Emergency Contact Information / Call Tree)** และ **แนวทางการจัดการเหตุการณ์**
 
-<h4 class="reading-concept-group-title">โครงสร้างทีมตอบสนองต่อเหตุการณ์ (CSIRT / CIRT):</h4>
+ในทางปฏิบัติ องค์กรมักแยก **IRP ภาพรวม** (กรอบนโยบาย บทบาท อำนาจตัดสินใจ และการประสานงาน) ออกจาก **Incident Playbooks** (คู่มือขั้นตอนเฉพาะประเภทเหตุการณ์ เช่น Ransomware Playbook หรือ Phishing Playbook) ทั้งนี้ **การมีแผนบนกระดาษเพียงอย่างเดียวไม่ได้รับประกันว่าการรับมือจะสำเร็จ** — ทีมต้องมีเครื่องมือที่ใช้งานได้จริง อำนาจตัดสินใจที่ชัดเจน และการฝึกซ้อมอย่างต่อเนื่อง
 
-ทีม **CSIRT (Computer Security Incident Response Team)** ต้องประกอบด้วยตัวแทนจากหลากหลายสายงาน ไม่ใช่เพียงทีมไอทีเท่านั้น:
+#### โครงสร้างทีมตอบสนองต่อเหตุการณ์ (CSIRT / CIRT)
 
-- **Incident Commander (ผู้บัญชาการเหตุการณ์):** ผู้มีอำนาจสูงสุดในการสั่งการและตัดสินใจในภาวะวิกฤต (เช่น อนุมัติตัดระบบงานสำคัญเพื่อหยุดการแพร่ระบาด)
-- **Technical Leads / Security Analysts:** ผู้เชี่ยวชาญด้านเทคนิค ทำหน้าที่วิเคราะห์ Log, กักกันมัลแวร์, และกู้คืนระบบ
-- **ฝ่ายกฎหมาย (Legal Counsel):** ให้คำแนะนำเกี่ยวกับข้อบังคับทางกฎหมาย การแจ้งเตือนหน่วยงานกำกับดูแล และการรักษาสิทธิ์ขององค์กร
-- **ฝ่ายสื่อสารองค์กรและประชาสัมพันธ์ (Public Relations / Communications):** ดูแลการแถลงข่าว การสื่อสารกับลูกค้า และการบริหารจัดการชื่อเสียงองค์กร ห้ามพนักงานทั่วไปให้ข่าวเด็ดขาด
-- **ฝ่ายทรัพยากรบุคคล (Human Resources):** มีส่วนร่วมในกรณีที่เหตุการณ์เกิดจากการกระทำของพนักงานภายในองค์กร
-- **ผู้บริหารระดับสูง (Executive Leadership):** รับทราบสถานการณ์และสนับสนุนทรัพยากร
+ทีม **CSIRT (Computer Security Incident Response Team)** หรือ **CIRT** เป็นความร่วมมือแบบข้ามสายงาน (Cross-functional) ไม่ใช่ภาระของฝ่ายไอทีเพียงลำพัง อย่างไรก็ตาม **ไม่ได้หมายความว่าทุกองค์กรต้องมีโครงสร้างทีมเหมือนกันทุกประการ** — ขอบเขตหน้าที่และอำนาจจริงขึ้นอยู่กับขนาดองค์กร โครงสร้างการกำกับดูแล แผน IRP และอำนาจที่ได้รับมอบหมาย (**Delegated Authority**)
+
+<div class="re-interactive" data-re-interactive="ir-csirt-explorer"></div>
+
+#### แนวทางการจำแนกบทบาทสำหรับข้อสอบ (Role-Based Examination Guidance)
+
+เมื่อเจอสถานการณ์ข้อสอบ ให้แยกประเภทความรับผิดชอบออกจากกันให้ชัดเจนระหว่าง **การลงมือทางเทคนิค**, **การประสานงานเชิงปฏิบัติการ**, **คำแนะนำทางกฎหมาย**, **การสื่อสารภายนอก**, **การจัดการด้านบุคลากร** และ **การกำกับดูแลเชิงกลยุทธ์**:
+
+| บทบาทในทีม CSIRT | มิติความรับผิดชอบหลัก | หน้าที่สำคัญและขอบเขตอำนาจ | ตัวอย่างสถานการณ์แนวข้อสอบ |
+| :--- | :--- | :--- | :--- |
+| **Incident Commander** | Operational Coordination | ประสานงานภาพรวมและตัดสินใจหรือยกระดับเหตุการณ์ **ภายในอำนาจที่ได้รับมอบหมายตามแผน IRP** (ไม่ได้มีอำนาจไร้ขีดจำกัดในทุกองค์กร) | ประสานทุกฝ่ายและอนุมัติตัดระบบที่ได้รับผลกระทบตามเกณฑ์ที่แผน IRP มอบอำนาจไว้ |
+| **Technical Leads / Security Analysts** | Technical Execution | วิเคราะห์ Log/หลักฐาน ประเมินขอบเขต ดำเนินการกักกัน กำจัดภัยคุกคาม และกู้คืนระบบตามที่ได้รับอนุมัติ | ตรวจวิเคราะห์ EDR Alert หาจำนวนโฮสต์ที่ติดเชื้อ และสั่ง Host Isolation |
+| **Legal Counsel** | Legal Advice &amp; Obligations | ให้คำแนะนำด้านกฎหมาย ข้อบังคับการแจ้งเตือนหน่วยงานกำกับดูแล สิทธิ์องค์กร และกรอบการรักษาหลักฐาน | ประเมินว่าเหตุข้อมูลรั่วไหลต้องแจ้งหน่วยงานกำกับดูแลภายในกรอบเวลาใด |
+| **Public Relations / Communications** | External Communications | จัดทำและเผยแพร่ข้อความสื่อสารภายนอกที่ได้รับอนุมัติต่อลูกค้า คู่ค้า และสื่อ บริหารผลกระทบต่อชื่อเสียง | เตรียมแถลงการณ์แจ้งสถานะบริการและช่องทางดูแลลูกค้าแทนการให้พนักงานทั่วไปให้ข่าวเอง |
+| **Human Resources (HR)** | Personnel Management | สนับสนุนเหตุการณ์ที่เกี่ยวข้องกับบุคลากรภายใน กระบวนการสอบสวนภายใน และขั้นตอนทางวินัย | ประสานขั้นตอนทางวินัยและการสัมภาษณ์เมื่อพบพนักงานละเมิดนโยบายโอนข้อมูลองค์กร |
+| **Executive Leadership** | Executive Oversight | กำกับดูแลความเสี่ยงระดับองค์กร จัดสรรทรัพยากร งบประมาณ และการตัดสินใจเชิงธุรกิจที่มีผลกระทบสูง | อนุมัติงบจ้างผู้เชี่ยวชาญ Forensics ภายนอกและตัดสินใจเชิงธุรกิจเมื่อกระทบสายการผลิตหลัก |
 
 </section>
 
@@ -1385,127 +1524,162 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 <h3 id="topic-5-3-irp-lifecycle-phases">5.3.3 The 6-Phase Incident Response Lifecycle: 6 ขั้นตอนวงจรการตอบสนองต่อเหตุการณ์</h3>
 
-บทเรียนนี้ใช้ **6 กิจกรรมเป็นแบบจำลองเพื่อการเรียน (Teaching Model)** ตามภาพและตัวอย่างด้านล่าง กิจกรรมอาจคาบเกี่ยว ย้อนกลับ หรือทำซ้ำตามเหตุการณ์ ไม่ใช่ลำดับบังคับสากลที่ NIST, ISO หรือ ISC2 กำหนดตรงกัน / The six activities below are this course's teaching model. They can overlap, repeat or be revisited; they are not a universal sequence jointly prescribed by NIST, ISO and ISC2.
+บทเรียนนี้ใช้ **6 กิจกรรมเป็นแบบจำลองเพื่อการเรียน (Course Teaching Model)** เพื่อช่วยให้ผู้เรียนแยกวัตถุประสงค์ของแต่ละการตัดสินใจได้ชัดเจน ในเหตุการณ์จริง กิจกรรมเหล่านี้ **อาจดำเนินควบคู่กัน (Overlap) ทำซ้ำ (Repeat) หรือย้อนกลับมาทำใหม่ (Revisit)** เมื่อพบหลักฐานเพิ่มเติม **ไม่ใช่ลำดับบังคับสากลที่ NIST, ISO และ ISC2 กำหนดตรงกันทุกขั้นตอน**
 
-**บริบท NIST ปัจจุบัน (Current NIST context):** NIST SP 800-61 Rev. 3 เชื่อม IR กับ CSF 2.0 โดย Detect, Respond และ Recover เป็นแกนการตอบสนอง ส่วน Govern, Identify และ Protect สนับสนุนความพร้อมและการจัดการความเสี่ยง พร้อมปรับปรุงจากบทเรียนอย่างต่อเนื่อง / NIST SP 800-61 Rev. 3 places incident response within CSF 2.0: Detect, Respond and Recover address incidents, supported by broader Govern, Identify and Protect activities and continuous improvement. นี่ไม่ใช่การเปลี่ยนเป็นขั้นตอนบังคับใหม่หกข้อ / These functions are not a replacement six-step mandatory pipeline.
+<div class="re-interactive" data-re-interactive="ir-lifecycle-explorer"></div>
 
-<div class="reading-semantic-diagram" data-diagram="irpLifecycle"></div>
+#### 1. Preparation (การเตรียมความพร้อม)
 
-<section class="reading-definition-unit">
-<h4>1. Preparation (การเตรียมความพร้อม):</h4>
+กิจกรรมที่ดำเนินการล่วงหน้าก่อนเกิดเหตุเพื่อสร้างความพร้อมเชิงระบบ (แม้จะมีความสำคัญอย่างยิ่งต่อความรวดเร็วและความแม่นยำ แต่ไม่ควรถือว่าเป็นกิจกรรมที่สำคัญที่สุดเพียงข้อเดียวในทุกสถานการณ์ เพราะความสำเร็จของการรับมือขึ้นกับทุกกิจกรรมที่ทำงานสอดคล้องกัน):
+- จัดทำและทบทวนแผน **IRP**, นโยบายความมั่นคงปลอดภัย และ Incident Playbooks
+- จัดตั้งและฝึกอบรมทีม **CSIRT** พร้อมจัดทำผังติดต่อสื่อสารยามฉุกเฉิน (**Emergency Call Tree**)
+- จัดเตรียมเครื่องมือเฝ้าระวัง, ระบบสำรองข้อมูลที่พร้อมใช้งาน, ชุดอุปกรณ์เก็บหลักฐานดิจิทัล (**Forensic Jump Bags**) และมาตรฐานการตั้งค่าความปลอดภัย (**Security Baselines**)
+- จัดฝึกซ้อมแผนรับมืออย่างสม่ำเสมอ เช่น **Tabletop Exercises** และ Technical Testing
+- **คำถามหลัก:** *องค์กรพร้อมรับมือเหตุการณ์อย่างมีประสิทธิภาพแล้วหรือยัง?* · **คำกริยาแนวข้อสอบ:** `Prepare`, `Train`, `Establish`, `Develop`, `Exercise`
 
-ขั้นตอนที่สำคัญที่สุดที่ต้องทำ **ก่อนเกิดเหตุการณ์จริง**:
-- จัดทำและทบทวนแผน IRP และนโยบายความมั่นคงปลอดภัย
-- จัดตั้งและอบรมทีม CSIRT พร้อมจัดทำผังการติดต่อสื่อสารยามฉุกเฉิน (Call Tree)
-- จัดเตรียมเครื่องมือสำหรับเก็บหลักฐานดิจิทัล (Forensic Jump Bags)
-- เสริมความแข็งแกร่งของระบบตามมาตรฐานขั้นต่ำ (Security Baselines) และซ้อมแผนรับมืออย่างสม่ำเสมอ
+#### 2. Detection &amp; Analysis (การตรวจจับและวิเคราะห์)
 
-</section>
+ต่อยอดจากแนวทางการเฝ้าระวังและคัดกรองสัญญาณใน Objective 5.2 เพื่อยืนยันข้อเท็จจริงและกำหนดขอบเขตของเหตุการณ์:
+- เฝ้าระวังและคัดกรองการแจ้งเตือน (**Alert Triage**) จาก **SIEM**, **EDR**, และ **Firewall**
+- ตรวจสอบยืนยัน **False Positive** และตรวจสอบความถูกต้องของตัวบ่งชี้ (**IOC Validation**) จากหลักฐานหลายแหล่ง
+- ประเมินขอบเขตของระบบและบัญชีที่ได้รับผลกระทบ (**Incident Scope**), ระดับความรุนแรงและผลกระทบทางธุรกิจ (**Severity &amp; Impact Assessment**) พร้อมเริ่มการสืบสวนบนฐานหลักฐาน
+- **คำถามหลัก:** *เกิดอะไรขึ้น และระบบใดบ้างที่ได้รับผลกระทบ?* · **คำกริยาแนวข้อสอบ:** `Identify`, `Investigate`, `Validate`, `Assess`, `Determine scope`
 
-<section class="reading-definition-unit">
-<h4>2. Detection &amp; Analysis (การตรวจจับและวิเคราะห์):</h4>
+#### 3. Containment (การควบคุมและจำกัดขอบเขตความเสียหาย)
 
-ขั้นตอนที่เริ่มเมื่อมีสัญญาณเตือนภัย:
-- เฝ้าระวังและคัดกรองการแจ้งเตือนจากระบบ SIEM, EDR, และไฟร์วอลล์
-- แยกแยะ False Positive ออกจากภัยคุกคามจริง
-- ประเมินขอบเขตของระบบที่ได้รับผลกระทบ (Scope) และกำหนดระดับความรุนแรงของเหตุการณ์
+เป้าหมายหลักคือหยุดยั้งความเสียหายที่กำลังดำเนินอยู่และป้องกันการแพร่กระจายไปยังระบบอื่น โดยแนวทางทางเทคนิคไม่ได้เหมือนกันทุกเหตุการณ์ — การเลือกมาตรการขึ้นอยู่กับ **ขอบเขตเหตุการณ์ (Scope)**, **หลักฐานที่มี**, **ผลกระทบทางธุรกิจ (Business Impact)**, **สิทธิ์การอนุมัติ (Authorization)**, **ความปลอดภัย (Safety)** และ **ข้อกำหนดการรักษาหลักฐาน (Evidence Preservation)**
 
-</section>
+การกักกันแบ่งออกเป็น 2 ระดับตามจังหวะเวลาและวัตถุประสงค์:
+- **Short-term Containment (การกักกันระยะสั้น):** การลงมือทันทีเพื่อจำกัดความเสียหายที่กำลังเกิดขึ้น เช่น สั่ง **EDR Host Isolation**, แยกเครือข่าย (**Network Isolation / Segmentation**), ตัดการเชื่อมต่อเครือข่ายเมื่อเหมาะสม, บล็อกปลายทางอันตรายบนไฟร์วอลล์ หรือระงับบัญชีที่ถูกยึดครอง
+- **Long-term Containment (การควบคุมระยะยาว):** การจัดสภาพแวดล้อมชั่วคราวที่ควบคุมความเสี่ยงและจำกัดสิทธิ์อย่างเข้มงวด เพื่อให้บริการทางธุรกิจที่จำเป็นเดินหน้าต่อไปได้ในระหว่างเตรียมการกำจัดต้นตอและกู้คืนถาวร **โดยห้ามนำเครื่องที่ติดเชื้อหรือยังไม่ปลอดภัยกลับมาต่อเข้าเครือข่าย Production โดยตรง**
 
-<section class="reading-definition-unit">
-<h4>3. Containment (การควบคุมและจำกัดขอบเขตความเสียหาย):</h4>
+<div class="re-interactive" data-re-interactive="ir-containment-compare"></div>
 
-เป้าหมายคือหยุดยั้งไม่ให้ความเสียหายลุกลามไปยังระบบอื่น แบ่งเป็น:
-- **Short-term Containment (การกักกันระยะสั้น):** ดึงสาย LAN, ปิดการเชื่อมต่อ Wi-Fi, สั่ง EDR กักกันโฮสต์ (Isolate Host), หรือบล็อก IP/Port บนไฟร์วอลล์ทันที
-- **Long-term Containment (การควบคุมระยะยาว):** จัดสภาพแวดล้อมชั่วคราวที่ควบคุมความเสี่ยง เพื่อให้บริการที่จำเป็นทำงานได้ในวงจำกัดระหว่างรอการแก้ไขถาวร / Maintain limited essential services in a controlled temporary environment while permanent remediation is arranged.
+#### 4. Eradication (การกำจัดภัยคุกคามและแก้ไขต้นตอ)
 
-</section>
+มุ่งกำจัดชิ้นส่วนภัยคุกคามและปิดจุดอ่อนที่ทำให้เหตุการณ์เกิดขึ้นหรือคงอยู่:
+- ลบมัลแวร์ เครื่องมือเจาะระบบ และ **Backdoors** หรือทำการล้างเครื่องและติดตั้งระบบปฏิบัติการใหม่จากอิมเมจที่เชื่อถือได้ (**Re-imaging**)
+- แก้ไขบัญชีที่ถูกบุกรุก, บังคับรีเซ็ตรหัสผ่าน และเพิกถอนเซสชันหรือโทเค็นที่ยังใช้งานอยู่ (**Session &amp; Token Revocation**) ตามความเหมาะสม
+- อุดช่องโหว่ (**Vulnerability Patching**) และแก้ไขการตั้งค่าที่เป็นสาเหตุต้นตอ (**Root-Cause Remediation**)
+- *ข้อสังเกตเชิงวิชาการ:* การสร้างระบบใหม่ (**Rebuilding / Re-imaging**) สามารถสนับสนุนได้ทั้ง **Eradication** (กำจัดสิ่งแปลกปลอมและกลไกแฝงออกจากเครื่อง) และ **Recovery** (เตรียมระบบสะอาดพร้อมคืนบริการ) ขึ้นอยู่กับวัตถุประสงค์และบริบทของงาน
+- **คำถามหลัก:** *เราจะกำจัดภัยคุกคามและแก้ไขเงื่อนไขที่เปิดทางให้โจมตีได้อย่างไร?* · **คำกริยาแนวข้อสอบ:** `Remove`, `Eliminate`, `Patch`, `Remediate`
 
-<section class="reading-definition-unit">
-<h4>4. Eradication (การกำจัดสาเหตุของภัยคุกคาม):</h4>
+#### 5. Recovery (การกู้คืนและคืนบริการอย่างปลอดภัย)
 
-เมื่อควบคุมพื้นที่เกิดเหตุได้แล้ว จึงเริ่มกำจัดต้นเหตุของปัญหาทั้งหมด:
-- ลบมัลแวร์ เครื่องมือเจาะระบบ และแบ็คดอร์ (Backdoors) ออกจากเครื่อง
-- ล้างระบบและติดตั้งระบบปฏิบัติการใหม่จากอิมเมจที่ปลอดภัย (Re-imaging)
-- ปิดหรือรีเซ็ตรหัสผ่านบัญชีผู้ใช้ทั้งหมดที่ถูกแฮกเกอร์ยึดครอง
-- อัปเดตแพตช์อุดช่องโหว่ที่เป็นจุดเริ่มต้นของการถูกเจาะระบบ
+นำระบบและบริการกลับเข้าสู่การทำงานปกติอย่างมีการควบคุม หลังยืนยันแล้วว่าจุดอ่อนเดิมได้รับการแก้ไขและระบบปลอดภัยพอที่จะเปิดใช้งาน:
+- กู้คืนข้อมูลจากระบบสำรองที่ตรวจสอบความสะอาดแล้ว (**Verified Backups**) — **ข้อควรระวังสำคัญ:** **Immutable Backup ไม่ได้แปลว่าเป็น Clean Backup โดยอัตโนมัติ** เพราะหากมัลแวร์แฝงอยู่ในระบบก่อนรอบสำรอง ข้อมูลที่ถูกสำรองไว้แบบแก้ไขไม่ได้ก็อาจมีไฟล์อันตรายติดมาด้วย จึงต้องตรวจสอบก่อนกู้คืนเสมอ
+- ดำเนินการตรวจสอบความสมบูรณ์ของระบบ (**System Integrity Checks**), ทดสอบการทำงาน (**Functional Testing**) และตรวจสอบความปลอดภัย (**Security Validation**)
+- นำระบบกลับเข้าสู่ **Production** แบบมีการควบคุม พร้อมเปิดการเฝ้าระวังอย่างใกล้ชิด (**Enhanced Monitoring**) เพื่อตรวจจับสัญญาณการกลับมาซ้ำ
+- **คำถามหลัก:** *บริการที่ได้รับผลกระทบปลอดภัยเพียงพอที่จะกลับเข้าสู่การทำงานปกติแล้วหรือยัง?* · **คำกริยาแนวข้อสอบ:** `Restore`, `Validate`, `Reconnect`, `Return to service`
 
-</section>
+#### 6. Post-Incident Review (การทบทวนหลังเหตุการณ์ / Lessons Learned)
 
-<section class="reading-definition-unit">
-<h4>5. Recovery (การกู้คืนระบบสู่สภาวะปกติ):</h4>
+ทบทวนเหตุการณ์เพื่อนำบทเรียนไปยกระดับการป้องกัน การตรวจจับ และแผนการตอบสนองในอนาคต:
+- จัดทำรายงานสรุปเหตุการณ์ (**Incident Reporting**), เรียบเรียงลำดับเวลา (**Timeline Reconstruction**) และวิเคราะห์สาเหตุรากเหง้า (**Root Cause Analysis — RCA**)
+- ปรับปรุงมาตรการควบคุมความปลอดภัย (**Control Improvements**), กฎการตรวจจับ (**Detection Improvements**), แผน **IRP / Playbooks** และการฝึกอบรมพนักงาน เพื่อสร้างวงจรพัฒนาอย่างต่อเนื่อง (**Continuous Improvement**)
+- *ข้อควรระวังเชิงปฏิบัติ:* การวิเคราะห์สาเหตุและการนำบทเรียนที่เป็นประโยชน์มาปรับปรุง **สามารถเริ่มทำได้ตั้งแต่ก่อนปิดเหตุการณ์อย่างเป็นทางการ** ไม่จำเป็นต้องรอจนทุกอย่างจบสิ้น และการนัดประชุมทบทวนภายใน **1–2 สัปดาห์** ในตัวอย่างเอกสารเรียนเป็นเพียงกรอบเวลาตัวอย่าง ไม่ใช่เส้นตายบังคับสากล
 
-นำระบบงานและข้อมูลกลับมาเปิดให้บริการอย่างปลอดภัย:
-- กู้คืนข้อมูลจากระบบสำรอง (Backup) ที่ตรวจสอบแล้วว่าสะอาดและไม่มีมัลแวร์แฝงอยู่
-- ทดสอบการทำงานและความปลอดภัยก่อนเปิดให้บริการแก่ผู้ใช้งานทั่วไป
-- เฝ้าระวังพฤติกรรมของระบบอย่างใกล้ชิดเพื่อป้องกันการกลับมาบุกรุกซ้ำ
+#### ความสัมพันธ์ระหว่างแบบจำลอง 6 กิจกรรมของบทเรียนกับ NIST SP 800-61 Rev. 3 และ CSF 2.0
 
-</section>
+ควรแยกให้ชัดเจนระหว่าง **แบบจำลองเพื่อการเรียน 6 กิจกรรม** (Course Teaching Model), **แบบจำลองรุ่นก่อนหน้า** (เช่น NIST SP 800-61 Rev. 2 แบบ 4 ขั้นตอน) และ **แนวทาง NIST ปัจจุบันคือ NIST SP 800-61 Rev. 3** (เผยแพร่ฉบับสมบูรณ์ เมษายน 2025) ซึ่งวางการตอบสนองต่อเหตุการณ์ไว้ภายใต้กรอบการบริหารความเสี่ยงของ **NIST Cybersecurity Framework (CSF) 2.0**
 
-<section class="reading-definition-unit">
-<h4>6. Post-Incident Review (การทบทวนหลังเหตุการณ์ / Lessons Learned):</h4>
+<figure class="reading-figure" data-teaching-focus="d53-nist-csf2">
+<svg id="d53-nist-csf2-svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="Comparison showing how the course 6-activity teaching model relates to NIST SP 800-61 Rev. 3 within NIST CSF 2.0, where Govern, Identify, and Protect continuously support Detect, Respond, and Recover alongside continuous improvement without acting as a mandatory 6-step pipeline.">
+<rect x="14" y="12" width="652" height="72" rx="10" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.6"/>
+<text x="340" y="37" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="13" font-weight="700">Course 6-Activity Teaching Model (แบบจำลองเพื่อการเรียน)</text>
+<text x="340" y="62" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">Preparation · Detection &amp; Analysis · Containment · Eradication · Recovery · Review</text>
+<line x1="340" y1="84" x2="340" y2="110" stroke="var(--text-dim, #64748b)" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="340,113 335,105 345,105" fill="var(--text-dim, #64748b)"/>
+<rect x="14" y="116" width="652" height="190" rx="10" fill="var(--panel, #ffffff)" stroke="var(--line, #cbd5e1)" stroke-width="1.6"/>
+<text x="340" y="140" text-anchor="middle" fill="var(--text, #0f172a)" font-size="13.5" font-weight="700">NIST SP 800-61 Rev. 3 (CSF 2.0 Community Profile)</text>
+<rect x="28" y="154" width="298" height="96" rx="9" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.8"/>
+<text x="177" y="177" text-anchor="middle" fill="var(--re-viz-amber, #d97706)" font-size="12.5" font-weight="700">Continuous Risk &amp; Readiness</text>
+<text x="177" y="200" text-anchor="middle" fill="var(--text, #0f172a)" font-size="13.5" font-weight="700">Govern · Identify · Protect</text>
+<text x="177" y="222" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">สนับสนุนความพร้อมและลดความเสี่ยง</text>
+<text x="177" y="240" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">(ทำต่อเนื่อง ไม่ต้องรอจบก่อนเกิดเหตุ)</text>
+<rect x="354" y="154" width="298" height="96" rx="9" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.8"/>
+<text x="503" y="177" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="12.5" font-weight="700">Core Incident Response</text>
+<text x="503" y="200" text-anchor="middle" fill="var(--text, #0f172a)" font-size="13.5" font-weight="700">Detect · Respond · Recover</text>
+<text x="503" y="222" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">ตรวจจับ วิเคราะห์ กักกัน กำจัด ฟื้นฟู</text>
+<text x="503" y="240" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">(ไม่ใช่ Pipeline 6 ขั้นตอนตายตัว)</text>
+<line x1="326" y1="202" x2="354" y2="202" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="354,202 347,197 347,207" fill="var(--re-viz-blue, #2563eb)"/>
+<polygon points="326,202 333,197 333,207" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="28" y="260" width="624" height="34" rx="7" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="340" y="282" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="12" font-weight="700">Continuous Improvement: บทเรียนจากเหตุการณ์ยกระดับทุกฟังก์ชันของ CSF 2.0</text>
+</svg>
+<figcaption>NIST SP 800-61 Rev. 3 เชื่อมงาน Incident Response เข้ากับทั้ง 6 ฟังก์ชันของ CSF 2.0 โดย Detect, Respond และ Recover เป็นแกนจัดการเหตุการณ์ ทำงานร่วมกับ Govern, Identify และ Protect อย่างต่อเนื่อง ไม่ใช่การบังคับลำดับ 6 ขั้นตอน</figcaption>
+</figure>
 
-การทบทวนอย่างเป็นทางการหลังเหตุการณ์ช่วยปรับปรุงระบบ แต่ไม่ต้องรอให้กู้คืนเสร็จจึงเริ่มใช้บทเรียนที่พบ / A formal post-incident review supports improvement; useful lessons can be applied before recovery finishes.
-- จัดประชุมตามกรอบเวลาที่องค์กรกำหนด เช่น ภายใน 1–2 สัปดาห์หลังเหตุการณ์ยุติในตัวอย่างนี้ ไม่ใช่กำหนดสากล / Use the organization's review schedule; one to two weeks is an example, not a universal deadline.
-- ตอบคำถามสำคัญ: อะไรเกิดขึ้นบ้าง? แผนที่เตรียมไว้ได้ผลหรือไม่? มีจุดบกพร่องตรงไหน?
-- จัดทำรายงานสรุปเหตุการณ์ฉบับสมบูรณ์ และนำข้อเสนอแนะกลับไปอัปเดตแผน IRP ในขั้นตอน Preparation เพื่อสร้างวงจรสู่การพัฒนาอย่างต่อเนื่อง
+#### ตารางคำกริยาชี้เป้าและการแยกแยะสำหรับข้อสอบ (Exam Verb Triggers)
 
-</section>
-
-<section class="reading-definition-unit">
-<h4>ตารางเปรียบเทียบคำกริยาชี้เป้าสำหรับข้อสอบ (Exam Verb Triggers):</h4>
-
-| ขั้นตอน IRP | คำกริยาชี้เป้าในโจทย์ (Exam Keywords) | คำถามหลัก | ตัวอย่างการกระทำในสถานการณ์จริง |
+| กิจกรรม (Teaching Model) | คำกริยาที่พบบ่อยในโจทย์ | คำถามหลักเพื่อการตัดสินใจ | ตัวอย่างการกระทำ |
 | :--- | :--- | :--- | :--- |
-| **Preparation** | Train, Establish playbook, Backup, Call tree | เตรียมพร้อมล่วงหน้าอย่างไร? | จัดตั้งทีม CSIRT, จัดทำ Playbook, จัดเตรียมเครื่องมือ Forensics |
-| **Detection &amp; Analysis** | Identify, Scope, Investigate, Assess impact | เกิดอะไรขึ้นและลามไปถึงไหน? | ตรวจสอบ Alert บน EDR, สำรวจว่าเซิร์ฟเวอร์กี่เครื่องติดมัลแวร์ |
-| **Containment** | **Stop spread**, **Isolate**, **Disconnect**, Quarantine | หยุดยั้งการลุกลามอย่างไร? | ดึงสาย LAN, สั่ง EDR ตัดขาดโฮสต์, บล็อกพอร์ตบนไฟร์วอลล์ |
-| **Eradication** | **Remove malware**, **Delete backdoor**, **Patch flaw** | กำจัดต้นตอของภัยอย่างไร? | สแกนลบโทรจัน, ปิดบัญชีลับที่แฮกเกอร์สร้าง, อุดช่องโหว่ซอฟต์แวร์ |
-| **Recovery** | **Restore**, **Rebuild**, **Return to service**, Reconnect | นำระบบกลับมาเปิดอย่างไร? | Restore ข้อมูลจาก Clean Backup, เปิดระบบให้ผู้ใช้กลับมาทำงาน |
-| **Post-Incident Review** | **Lessons learned**, Root cause analysis, Update IRP | เรียนรู้อะไรเพื่อไม่ให้เกิดซ้ำ? | ประชุมทบทวนเหตุการณ์, ปรับปรุงกฎตรวจจับ, อบรมพนักงาน |
+| **Preparation** | Prepare, Train, Establish, Develop, Exercise, Backup, Call tree | องค์กรพร้อมรับมือหรือยัง? | จัดตั้ง CSIRT, ทำ Playbook, เตรียม Forensic Jump Bag |
+| **Detection &amp; Analysis** | Identify, Investigate, Validate, Assess, Determine scope | เกิดอะไรขึ้นและกระทบแค่ไหน? | คัดกรอง EDR/SIEM Alert, ตรวจขอบเขตเซิร์ฟเวอร์ที่ได้รับผลกระทบ |
+| **Containment** | **Stop spread**, **Isolate**, **Disconnect**, Quarantine, Segment | หยุดการลุกลามอย่างไร? | สั่ง EDR กักกันโฮสต์, แยก VLAN, บล็อก C2 บน Firewall |
+| **Eradication** | **Remove**, **Eliminate**, **Patch**, **Remediate**, Delete backdoor | กำจัดต้นตอภัยอย่างไร? | ลบมัลแวร์/Backdoor, ปิดช่องโหว่ VPN, รีเซ็ตรหัสและเพิกถอน Token |
+| **Recovery** | **Restore**, **Validate**, **Reconnect**, **Return to service** | คืนบริการอย่างปลอดภัยได้หรือยัง? | กู้คืนจาก Verified Clean Backup, ตรวจความสมบูรณ์และเปิดใช้งาน |
+| **Post-Incident Review** | **Lessons learned**, Root cause analysis, Update IRP | เรียนรู้อะไรเพื่อปรับปรุง? | ทำ Timeline/RCA, ปรับกฎตรวจจับ/Patch Process และอัปเดต IRP |
 
+**การแยกแยะ 3 กิจกรรมที่ออกสอบบ่อยที่สุด:**
 
-</section>
+| กิจกรรม | วัตถุประสงค์หลัก (Primary Purpose) | การกระทำตัวอย่าง (Representative Action) |
+| :--- | :--- | :--- |
+| **Containment** | จำกัดความเสียหายเพิ่มเติมและหยุดการลุกลาม | แยกเครื่องที่ติดเชื้อออกจากเครือข่าย (Isolate affected host) |
+| **Eradication** | กำจัดภัยคุกคามและปิดจุดอ่อนที่เป็นต้นเหตุ | ลบมัลแวร์/Backdoor หรือติดตั้งแพตช์อุดช่องโหว่ |
+| **Recovery** | นำบริการกลับมาทำงานอย่างปลอดภัยและตรวจสอบแล้ว | กู้คืนข้อมูลจากสำรองที่ตรวจความสะอาดแล้วและเฝ้าระวังต่อ |
 
-<section class="reading-definition-unit">
-<h4>กรณีศึกษาจำลองสถานการณ์ Ransomware แบบครบวงจร 6 ขั้นตอน:</h4>
+*ข้อควรระวังในการทำข้อสอบ:* คำตอบที่ถูกต้องขึ้นอยู่กับ **วัตถุประสงค์และบริบทของการกระทำ** ในโจทย์ ไม่ใช่การท่องจำคำกริยาแบบตายตัว เพราะคำกริยาเดียวกัน (เช่น `Validate` หรือ `Rebuild`) อาจปรากฏได้ในมากกว่าหนึ่งกิจกรรมตามเป้าหมายของเหตุการณ์
 
-**สถานการณ์:** พนักงานแผนกบัญชีเปิดไฟล์เอกสารแนบในอีเมลหลอกลวง ทำให้มัลแวร์เรียกค่าไถ่ (Ransomware) เริ่มปฏิบัติการเข้ารหัสไฟล์และพยายามแพร่กระจายไปทั่วเครือข่าย:
+#### กรณีศึกษาจำลองสถานการณ์ Ransomware แบบเปรียบเทียบ (Synthetic Educational Scenarios)
 
-1. **Phase 1: Preparation:** องค์กรมีการสำรองข้อมูลแบบ Immutable Backup (แก้ไขไม่ได้) ไว้นอกสถานที่ มีเครื่องมือ EDR และมีคู่มือ Ransomware Playbook พร้อมใช้งาน
-2. **Phase 2: Detection &amp; Analysis:** ระบบ EDR ส่งสัญญาณเตือนเมื่อพบคำสั่งผิดปกติในการลบ Shadow Copies ทีมวิเคราะห์ประเมินขอบเขตพบเครื่องคอมพิวเตอร์ติดเชื้อแล้ว 3 เครื่อง
-3. **Phase 3: Containment:** เจ้าหน้าที่สั่ง EDR ตัดการเชื่อมต่อเครือข่ายของเครื่องทั้ง 3 เครื่องทันที (Isolate Hosts) เพื่อหยุดยั้งไม่ให้มัลแวร์เข้ารหัสไฟล์บน Network Share กลาง
-4. **Phase 4: Eradication:** ทีมงานตรวจพบช่องทางเข้าหลัก ลบไฟล์เพย์โหลดมัลแวร์ ทำการล้างเครื่องและลง OS ใหม่ (Re-imaging) และบล็อกโดเมน C2 บนเกตเวย์
-5. **Phase 5: Recovery:** กู้คืนไฟล์ข้อมูลของแผนกบัญชีจากระบบสำรองข้อมูลที่สะอาด ทดสอบการทำงาน และเปิดให้พนักงานใช้งานพร้อมเฝ้าระวังพฤติกรรมอย่างใกล้ชิด
-6. **Phase 6: Post-Incident Review:** ทีมงานประชุมสรุปเหตุการณ์ (PIR) ระบุสาเหตุรากเหง้า (RCA) ว่าระบบคัดกรองอีเมลปล่อยไฟล์แนบต้องสงสัยผ่านเข้ามา จึงทำการปรับปรุงกฎเกณฑ์ Mail Filter และส่งพนักงานเข้ารับการอบรม Phishing Simulation เพิ่มเติม
+สำรวจกรณีศึกษาจำลองทั้ง 2 สถานการณ์จากบทเรียน — สังเกตความแตกต่างของ **ช่องทางบุกรุกเริ่มต้น (Initial Access)** ซึ่งส่งผลโดยตรงต่อการเลือกวิธี **Eradication** และ **Post-Incident Review** ที่ถูกต้อง (ไม่ปะปนมาตรการแก้ไขข้ามกรณีกัน):
 
-</section>
+<div class="re-interactive" data-re-interactive="ir-ransomware-explorer"></div>
 
+**ตารางสรุปครบทั้ง 2 กรณีศึกษาจำลอง (Synthetic Comparison Summary — อ่านครบถ้วนแม้ไม่กดโต้ตอบ):**
 
-<div class="reading-example-box">
-  <div class="reading-example-title">สถานการณ์ตัวอย่างในโลกจริง (Realistic Operational Scenario): การรับมือวิกฤตแรนซัมแวร์ตามวงจร Incident Response Lifecycle 6 ขั้นตอน</div>
-  <div class="reading-example-step"><strong>1. Preparation (การเตรียมความพร้อม):</strong> องค์กรมีแผน IRP จัดตั้งทีม CSIRT มีการติดตั้งซอฟต์แวร์ EDR บนทุกเครื่อง และทำระบบสำรองข้อมูลแบบ Immutable Cloud Backup ตลอดจนซ้อมแผน Tabletop Exercise ทุกปี</div>
-  <div class="reading-example-step"><strong>2. Detection &amp; Analysis (การตรวจจับและวิเคราะห์):</strong>
-    <ul>
-      <li>เวลา 09:15 น. ระบบ EDR ตรวจพบลักษณะการเข้ารหัสไฟล์ผิดปกติบนเครื่องของแผนกจัดซื้อ และแจ้งเตือนมายัง SIEM</li>
-      <li>นักวิเคราะห์ SOC วิเคราะห์ Signature ยืนยันว่าคือแรนซัมแวร์ LockBit ที่พยายามเชื่อมต่อ C2 Server เพื่อดาวน์โหลดเพย์โหลดเพิ่มเติม</li>
-    </ul>
-  </div>
-  <div class="reading-example-step"><strong>3. Containment (การควบคุมและกักกันความเสียหาย):</strong>
-    <ul>
-      <li><strong>Short-term Containment:</strong> ทีม CSIRT สั่ง EDR กักกันเครื่อง (Network Isolation) ตัดสัญญาณ Wi-Fi และดึงสาย LAN ทันทีเพื่อหยุดการแพร่กระจายไปยังเซิร์ฟเวอร์ส่วนกลาง</li>
-      <li>บล็อกโดเมนและ IP ของ C2 Server บน External Firewall ทั่วทั้งองค์กร</li>
-    </ul>
-  </div>
-  <div class="reading-example-step"><strong>4. Eradication (การกำจัดต้นตอ):</strong>
-    <ul>
-      <li>ตรวจพบว่าผู้โจมตีเข้ามาทางช่องโหว่ VPN ที่ไม่ได้แพตช์ ทีมความปลอดภัยจึงทำการติดตั้งแพตช์อุดช่องโหว่ VPN ทันที</li>
-      <li>สั่งล้างระบบเครื่องที่ติดมัลแวร์ทั้งหมดและติดตั้งระบบปฏิบัติการใหม่จาก Gold Image ที่สะอาด (Re-imaging) พร้อมทั้งบังคับรีเซ็ตรหัสผ่านและโทเค็นเซสชันของบัญชีที่เกี่ยวข้องทั้งหมด</li>
-    </ul>
-  </div>
-  <div class="reading-example-step"><strong>5. Recovery (การกู้คืนระบบ):</strong> ทีม IT กู้คืนไฟล์ข้อมูลจากระบบ Immutable Backup ของคืนก่อนหน้า ทำการตรวจสอบความสมบูรณ์และสแกนหามัลแวร์ซ้ำ จากนั้นเปิดระบบให้พนักงานจัดซื้อกลับมาทำงานตามปกติ พร้อมเฝ้าระวังทราฟฟิกเครือข่ายอย่างใกล้ชิดตลอด 48 ชั่วโมง</div>
-  <div class="reading-example-step"><strong>6. Post-Incident Review / Lessons Learned (การทบทวนหลังเหตุการณ์):</strong> ทีม CSIRT และผู้บริหารประชุมทบทวนเหตุการณ์ บันทึก Timeline และช่องโหว่ นำข้อผิดพลาดมาปรับปรุงกระบวนการ Patch Management ให้มีระยะเวลาติดตั้งแพตช์เร็วขึ้น และจัดฝึกอบรมพนักงานเรื่องการสังเกตไฟล์แนบอันตรายเพิ่มเติม</div>
-  <div class="reading-example-takeaway">บทเรียนสำคัญ (Key Takeaway): กระบวนการรับมือเหตุการณ์ความมั่นคงปลอดภัยต้องดำเนินตาม 6 ขั้นตอนของ NIST SP 800-61 / ISC2: การเตรียมพร้อม &rarr; การตรวจจับและวิเคราะห์ &rarr; การกักกัน &rarr; การกำจัดต้นตอ &rarr; การกู้คืนระบบ &rarr; และการสรุปบทเรียน โดยห้ามข้ามขั้นตอนการกักกัน (Containment) ก่อนไปเริ่มกำจัดมัลแวร์ เพื่อป้องกันไม่ให้มัลแวร์ลุกลามไปยังระบบอื่น</div>
+| กิจกรรม | Case A: Malicious Email Attachment (แผนกบัญชี) | Case B: Unpatched VPN Vulnerability (แผนกจัดซื้อ) |
+| :--- | :--- | :--- |
+| **1. Preparation** | Immutable off-site backup, EDR, Ransomware Playbook | IRP, CSIRT, EDR, Immutable Cloud Backup, Tabletop Exercises |
+| **2. Detection &amp; Analysis** | EDR แจ้งเตือนคำสั่งลบ Shadow Copies; ตรวจขอบเขตพบติดเชื้อ 3 เครื่องในแผนกบัญชี | Alert สมมติเวลา 09:15 น. บนเครื่องจัดซื้อ (EDR + SIEM พบการเข้ารหัสผิดปกติ); *หมายเหตุ:* การระบุสายพันธุ์ (เช่น LockBit ในตัวอย่างสมมติ) ต้องอาศัยหลักฐานยืนยันหลายแหล่ง ไม่สรุปจากพฤติกรรมเข้ารหัสหรือ Signature เดียว |
+| **3. Containment** | สั่ง EDR แยกเครื่องติดเชื้อทั้ง 3 เครื่องทันทีเพื่อปกป้อง Network Share ส่วนกลาง | อนุมัติแยกโฮสต์แผนกจัดซื้อและบล็อกปลายทาง C2 ที่ตรวจสอบยืนยันแล้วบน External Firewall เพื่อปกป้องระบบอื่น |
+| **4. Eradication** | ตรวจช่องทางแนบไฟล์อีเมล ลบเพย์โหลด Re-image เครื่องทั้ง 3 และจำกัดโดเมน C2 | อุดช่องโหว่ VPN ที่ไม่ได้แพตช์, Re-image จาก Gold Image ที่สะอาด, รีเซ็ตรหัสผ่านและเพิกถอน Session/Token ทั้งหมด |
+| **5. Recovery** | กู้คืนไฟล์แผนกบัญชีจาก Clean Backup ที่ตรวจยืนยันแล้ว ทดสอบและเฝ้าระวังใกล้ชิด | ตรวจความสะอาดของ Immutable Backup คืนก่อนหน้า สแกนมัลแวร์ ตรวจความสมบูรณ์ คืนบริการพร้อมเฝ้าระวังใกล้ชิด (เช่น 48 ชม. ในตัวอย่างนี้) |
+| **6. Post-Incident Review** | ทบทวนระบบคัดกรองอีเมล ปรับกฎ Mail Filter และอบรม Phishing Awareness ให้ตรงช่องทางเข้าจริง | ทำ Timeline และปรับปรุงกระบวนการ Patch Management สำหรับอุปกรณ์ขอบเครือข่าย (ไม่ใช่เน้นการอบรมไฟล์แนบอีเมลเป็นมาตรการหลักของกรณีช่องโหว่ VPN) |
+
+<div data-reading-quiz="d53-ir-lifecycle-check" data-review-title="5.3.1–5.3.3 — Incident Response &amp; Lifecycle Decision Check">
+<div data-review-question="d53-q1-containment" data-review-correct="opt-b">
+<p lang="en" data-review-stem>A security analyst confirms that ransomware is actively spreading across several workstations. <strong>Which action should be taken to limit further damage?</strong></p>
+<p lang="th" data-review-stem-th hidden>นักวิเคราะห์ความปลอดภัยยืนยันว่า Ransomware กำลังแพร่กระจายข้ามเครื่องคอมพิวเตอร์หลายเครื่องอยู่ในขณะนี้ <strong>ควรดำเนินการใดเพื่อจำกัดความเสียหายเพิ่มเติม?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="กู้คืนไฟล์จากข้อมูลสำรองล่าสุด">Restore files from the latest backup.</li><li data-review-option="opt-b" data-review-option-th="แยกเครื่องคอมพิวเตอร์ที่ได้รับผลกระทบออกจากเครือข่าย">Isolate the affected workstations.</li><li data-review-option="opt-c" data-review-option-th="จัดประชุมสรุปบทเรียนหลังเหตุการณ์">Conduct a lessons-learned meeting.</li><li data-review-option="opt-d" data-review-option-th="ติดตั้งระบบปฏิบัติการใหม่บนทุกเครื่องที่ได้รับผลกระทบ">Reinstall all affected operating systems.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Isolate the affected workstations.</strong></p><p lang="th" data-review-explanation>เมื่อภัยคุกคามกำลังแพร่กระจาย วัตถุประสงค์เร่งด่วนคือ Containment เพื่อหยุดการลุกลามไปยังระบบอื่น ส่วนการกู้คืน Backup (A) เป็น Recovery ซึ่งเสี่ยงติดซ้ำหากยังไม่กักกันและกำจัดต้นตอ การลง OS ใหม่ (D) เป็น Eradication/Recovery หลังหยุดการลามแล้ว และ Lessons Learned (C) เป็น Post-Incident Review</p></details>
+</div>
+<div data-review-question="d53-q2-csirt-role" data-review-correct="opt-c">
+<p lang="en" data-review-stem>During a confirmed customer data breach, executives need advice on statutory breach-notification deadlines and legal obligations before issuing external statements. <strong>Which CSIRT role is most directly responsible for providing this guidance?</strong></p>
+<p lang="th" data-review-stem-th hidden>ระหว่างเหตุการณ์ข้อมูลลูกค้ารั่วไหลที่ได้รับการยืนยันแล้ว ผู้บริหารต้องการคำแนะนำเรื่องกำหนดเวลาแจ้งเหตุตามกฎหมายและข้อผูกพันทางกฎหมายก่อนออกแถลงการณ์ภายนอก <strong>บทบาทใดในทีม CSIRT รับผิดชอบให้คำแนะนำนี้โดยตรงที่สุด?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="Public Relations / Communications">Public Relations / Communications</li><li data-review-option="opt-b" data-review-option-th="Technical Leads / Security Analysts">Technical Leads / Security Analysts</li><li data-review-option="opt-c" data-review-option-th="Legal Counsel">Legal Counsel</li><li data-review-option="opt-d" data-review-option-th="Human Resources">Human Resources</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Legal Counsel</strong></p><p lang="th" data-review-explanation>ฝ่ายกฎหมายรับผิดชอบให้คำแนะนำด้านข้อผูกพันทางกฎหมายและเงื่อนไขการแจ้งเตือนหน่วยงานกำกับดูแลโดยตรง จากนั้นจึงประสานกับ PR/Communications ในการร่างและเผยแพร่ข้อความสื่อสารภายนอกที่ได้รับอนุมัติ</p></details>
+</div>
+<div data-review-question="d53-q3-eradication-vs-recovery" data-review-correct="opt-a">
+<p lang="en" data-review-stem>After isolating affected endpoints in a ransomware incident traced to an unpatched VPN appliance, responders patch the VPN vulnerability, remove persistence mechanisms, and revoke compromised session tokens. <strong>Which incident response activity do these actions primarily represent?</strong></p>
+<p lang="th" data-review-stem-th hidden>หลังจากแยกเครื่องปลายทางที่ได้รับผลกระทบในเหตุ Ransomware ที่สืบพบว่าเข้าผ่านอุปกรณ์ VPN ที่ไม่ได้แพตช์ ทีมตอบสนองจึงติดตั้งแพตช์อุดช่องโหว่ VPN ลบกลไกแฝงตัว และเพิกถอนโทเค็นเซสชันที่ถูกบุกรุก <strong>การดำเนินการเหล่านี้จัดอยู่ในกิจกรรมตอบสนองใดเป็นหลัก?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="Eradication">Eradication</li><li data-review-option="opt-b" data-review-option-th="Short-term Containment">Short-term Containment</li><li data-review-option="opt-c" data-review-option-th="Recovery">Recovery</li><li data-review-option="opt-d" data-review-option-th="Detection &amp; Analysis">Detection &amp; Analysis</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Eradication</strong></p><p lang="th" data-review-explanation>การลบกลไกแฝงตัว การอุดช่องโหว่ VPN ที่เป็นทางเข้า และการเพิกถอน Session/Token ที่ถูกยึดครองมีเป้าหมายเพื่อกำจัดภัยคุกคามและปิดต้นตอของเหตุการณ์ ก่อนเข้าสู่การกู้คืนและเปิดบริการในขั้น Recovery</p></details>
+</div>
+<div data-review-question="d53-q4-immutable-backup" data-review-correct="opt-d">
+<p lang="en" data-review-stem>An organization plans to restore a file server from an immutable cloud backup taken the night before ransomware encryption began. <strong>What should the team verify before returning the restored system to production?</strong></p>
+<p lang="th" data-review-stem-th hidden>องค์กรวางแผนกู้คืน File Server จาก Immutable Cloud Backup ที่สำรองไว้เมื่อคืนก่อนเริ่มเกิดการเข้ารหัสของ Ransomware <strong>ทีมงานควรตรวจสอบสิ่งใดก่อนนำระบบที่กู้คืนกลับเข้าสู่ Production?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="ข้ามการสแกนมัลแวร์เพราะ Immutable Backup รับประกันว่าข้อมูลปลอดภัยคุกคามเสมอ">Skip malware scanning because immutable backups guarantee malware-free data.</li><li data-review-option="opt-b" data-review-option-th="ต่อเครื่องเดิมที่ติดเชื้อกลับเข้าเครือข่าย Production เพื่อเปรียบเทียบไฟล์แบบเรียลไทม์">Reconnect the compromised host to production to compare files in real time.</li><li data-review-option="opt-c" data-review-option-th="รอจัดประชุมทบทวนหลังเหตุการณ์ครบ 2 สัปดาห์ก่อนเริ่มแก้ช่องโหว่ต้นเหตุ">Wait until a formal two-week post-incident meeting before fixing the root cause.</li><li data-review-option="opt-d" data-review-option-th="ยืนยันว่าช่องโหว่ต้นเหตุถูกแก้ไขแล้ว และตรวจสอบความสะอาดและความสมบูรณ์ของข้อมูลสำรองก่อนเปิดใช้งาน">Confirm the underlying weakness is remediated and validate backup cleanliness and system integrity.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Confirm the underlying weakness is remediated and validate backup cleanliness and system integrity.</strong></p><p lang="th" data-review-explanation>Immutable Backup ป้องกันการแก้ไขหรือลบข้อมูลสำรองหลังบันทึก แต่ไม่ได้การันตีว่าไม่มีมัลแวร์แฝงมาก่อนรอบสำรอง จึงต้องตรวจความสะอาด ความสมบูรณ์ และยืนยันว่าอุดจุดอ่อนต้นเหตุแล้วก่อนคืนสู่ Production</p></details>
+</div>
+<div data-review-question="d53-q5-nist-csf2" data-review-correct="opt-b">
+<p lang="en" data-review-stem>A governance team is aligning its incident response program with NIST SP 800-61 Rev. 3 and NIST CSF 2.0. <strong>Which statement most accurately describes this relationship?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมกำกับดูแลกำลังปรับโปรแกรม Incident Response ให้สอดคล้องกับ NIST SP 800-61 Rev. 3 และ NIST CSF 2.0 <strong>ข้อความใดอธิบายความสัมพันธ์นี้ได้ถูกต้องที่สุด?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="องค์กรต้องทำ Govern, Identify และ Protect ให้เสร็จสมบูรณ์ทั้งหมดก่อนจึงจะเริ่ม Detect หรือ Respond ได้">Organizations must finish Govern, Identify, and Protect completely before Detect or Respond can occur.</li><li data-review-option="opt-b" data-review-option-th="Detect, Respond และ Recover เป็นแกนจัดการเหตุการณ์ภายใต้ CSF 2.0 โดยมี Govern, Identify, Protect และการปรับปรุงต่อเนื่องช่วยสนับสนุน">Detect, Respond, and Recover address incidents within CSF 2.0, supported continuously by Govern, Identify, Protect, and continuous improvement.</li><li data-review-option="opt-c" data-review-option-th="NIST SP 800-61 Rev. 3 กำหนดให้ทุกองค์กรต้องปฏิบัติตามลำดับ 6 ขั้นตอนตายตัวห้ามข้ามหรือย้อนกลับ">NIST SP 800-61 Rev. 3 prescribes a rigid six-step mandatory pipeline that cannot overlap or repeat.</li><li data-review-option="opt-d" data-review-option-th="การเก็บรักษาหลักฐานดิจิทัลใช้เฉพาะเมื่อต้องการฟ้องร้องคดีอาญาในชั้นศาลเท่านั้น">Forensic evidence preservation applies only when pursuing criminal prosecution in court.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Detect, Respond, and Recover address incidents within CSF 2.0, supported continuously by Govern, Identify, Protect, and continuous improvement.</strong></p><p lang="th" data-review-explanation>NIST SP 800-61 Rev. 3 เชื่อม IR เข้ากับกรอบ CSF 2.0 โดย Detect, Respond และ Recover เป็นแกนจัดการเหตุการณ์ และทำงานสอดประสานอย่างต่อเนื่องกับ Govern, Identify, Protect และการปรับปรุงต่อเนื่อง ไม่ใช่ Pipeline 6 ขั้นตอนแบบบังคับตายตัว</p></details>
+</div>
 </div>
 
 </section>
@@ -1514,34 +1688,103 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 <h3 id="topic-5-3-evidence-handling-chain-of-custody">5.3.4 Evidence Handling, Chain of Custody &amp; Forensic Readiness: นิติวิทยาศาสตร์ดิจิทัล</h3>
 
-การเก็บรวบรวมหลักฐานดิจิทัลต้องเป็นไปตามหลักการทางกฎหมาย เพื่อให้สามารถใช้เป็นพยานหลักฐานในชั้นศาลได้:
+#### A. ความพร้อมด้านนิติวิทยาศาสตร์ดิจิทัล (Forensic Readiness)
 
-<section class="reading-definition-unit">
-<h4>ความสมบูรณ์ของพยานหลักฐาน (Evidence Integrity &amp; Bit-stream Image):</h4>
+**Forensic Readiness** คือความสามารถขององค์กรในการเก็บรักษาและใช้ประโยชน์จากหลักฐานดิจิทัลได้อย่างทันท่วงทีและน่าเชื่อถือเมื่อเกิดเหตุ องค์ประกอบสำคัญประกอบด้วย **บุคลากรที่ผ่านการฝึกอบรม**, **ขั้นตอนการเก็บหลักฐานที่เป็นมาตรฐาน**, **เครื่องมือที่เหมาะสมและตรวจสอบแล้ว**, **ชุดอุปกรณ์ฉุกเฉิน (Forensic Jump Bags)**, **คลังจัดเก็บหลักฐานที่ปลอดภัย**, **การจัดทำเอกสารอย่างต่อเนื่อง**, **การซิงโครไนซ์เวลา (Time Synchronization / NTP)**, **กรอบการอนุมัติที่ชัดเจน** และ **การควบคุมความสมบูรณ์ของหลักฐาน**
 
-ห้ามเปิดเครื่องหรือทำงานบนฮาร์ดดิสก์ของกลางโดยตรง เพราะการเปิดเครื่องจะเปลี่ยนแปลง Timestamp และข้อมูลในระบบ ต้องใช้อุปกรณ์ป้องกันการเขียนทับ (Write-Blocker) และทำสำเนาข้อมูลแบบบิตต่อบิต (Bit-stream Image หรือ Forensic Clone) จากนั้นคำนวณค่าแฮช (SHA-256) ของข้อมูลต้นฉบับและข้อมูลสำเนามาเทียบกัน หากค่าแฮชตรงกันจึงนำสำเนานั้นไปตรวจพิสูจน์
+หลักฐานดิจิทัลที่ได้รับการเก็บรักษาอย่างถูกต้องไม่ได้มีประโยชน์เฉพาะการดำเนินคดีในชั้นศาลเท่านั้น แต่ยังสนับสนุน **การสืบสวนภายใน (Internal Investigation)**, **การตัดสินใจเชิงปฏิบัติการของทีม IR**, **ข้อกำหนดของหน่วยงานกำกับดูแล** และ **กระบวนการทางกฎหมายหรือวินัย** เมื่อจำเป็น
 
-</section>
+#### B. ความสมบูรณ์ของหลักฐานและการทำสำเนาแบบบิตต่อบิต (Evidence Integrity &amp; Bit-stream Acquisition)
 
-<section class="reading-definition-unit">
-<h4>โซ่การเก็บรักษาพยานหลักฐาน (Chain of Custody):</h4>
+สำหรับการเก็บหลักฐานจากสื่อบันทึกข้อมูลแบบออฟไลน์ (Offline Storage Acquisition) เป้าหมายคือการหลีกเลี่ยงการแก้ไขข้อมูลต้นฉบับและสร้างสำเนาที่ตรวจสอบความถูกต้องได้เพื่อใช้ในการตรวจพิสูจน์:
 
-เอกสารบันทึกประวัติการครอบครองพยานหลักฐานอย่างต่อเนื่องตั้งแต่เริ่มเก็บกู้จนถึงชั้นศาล ต้องระบุอย่างละเอียดว่า: ใครเป็นผู้เก็บหลักฐาน, เก็บเมื่อไหร่, เก็บที่ไหน, ถูกส่งมอบให้ใคร, วันเวลาใด, และเพื่อวัตถุประสงค์อะไร หากเอกสาร Chain of Custody ขาดตอนหรือมีช่องว่าง ศาลอาจปฏิเสธไม่รับฟังพยานหลักฐานชิ้นนั้นทันที
+<figure class="reading-figure" data-teaching-focus="d53-offline-acquisition">
+<svg id="d53-offline-acquisition-svg" viewBox="0 0 680 226" width="680" height="226" role="img" aria-label="Illustrative offline storage acquisition workflow: Original Storage Device connects through a Write-Blocker to Bit-stream Acquisition, producing a Forensic Image and Preserved Reference Copy, verified by equivalent-data SHA-256 Hash Verification, before forensic examiners analyze only the Working Copy.">
+<rect x="10" y="10" width="660" height="30" rx="6" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.3"/>
+<text x="340" y="30" text-anchor="middle" fill="var(--re-viz-amber, #d97706)" font-size="12" font-weight="700">ILLUSTRATIVE OFFLINE STORAGE ACQUISITION WORKFLOW</text>
+<rect x="10" y="54" width="118" height="78" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.8"/>
+<text x="69" y="80" text-anchor="middle" fill="var(--re-viz-red, #dc2626)" font-size="12.5" font-weight="700">Original Media</text>
+<text x="69" y="99" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">สื่อต้นฉบับ</text>
+<text x="69" y="118" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Seal &amp; Store</text>
+<line x1="128" y1="93" x2="144" y2="93" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="147,93 140,88 140,98" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="147" y="54" width="116" height="78" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.8"/>
+<text x="205" y="80" text-anchor="middle" fill="var(--re-viz-amber, #d97706)" font-size="12.5" font-weight="700">Write-Blocker</text>
+<text x="205" y="99" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">กันการเขียนทับ</text>
+<text x="205" y="118" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Read-Only</text>
+<line x1="263" y1="93" x2="279" y2="93" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="282,93 275,88 275,98" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="282" y="54" width="124" height="78" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="344" y="80" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="12.5" font-weight="700">Bit-stream Image</text>
+<text x="344" y="99" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">สำเนาบิตต่อบิต</text>
+<text x="344" y="118" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">+ Ref Copy</text>
+<line x1="406" y1="93" x2="422" y2="93" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="425,93 418,88 418,98" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="425" y="54" width="114" height="78" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.8"/>
+<text x="482" y="80" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="12.5" font-weight="700">Hash Verify</text>
+<text x="482" y="99" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">เทียบ SHA-256</text>
+<text x="482" y="118" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Equal Stream</text>
+<line x1="539" y1="93" x2="555" y2="93" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="558,93 551,88 551,98" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="558" y="54" width="112" height="78" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="614" y="80" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="12.5" font-weight="700">Working Copy</text>
+<text x="614" y="99" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">วิเคราะห์บนสำเนา</text>
+<text x="614" y="118" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Not Original</text>
+<rect x="10" y="150" width="660" height="62" rx="8" fill="var(--panel, #ffffff)" stroke="var(--line, #cbd5e1)" stroke-width="1.4"/>
+<text x="340" y="175" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">Original Media (ซีลรักษา) · Preserved Reference Copy (สำเนาอ้างอิง) · Working Copy (วิเคราะห์เท่านั้น)</text>
+<text x="340" y="198" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">เทียบค่าแฮชบนข้อมูลที่สมมูลกัน (ไม่ใช่เทียบไฟล์ Container บีบอัดกับสื่อ Raw โดยตรง)</text>
+</svg>
+<figcaption>ขั้นตอนจำลองการทำสำเนาสื่อบันทึกแบบออฟไลน์ (Offline Bit-stream Acquisition) โดยใช้ Write-Blocker และวิเคราะห์เฉพาะบน Working Copy</figcaption>
+</figure>
 
-</section>
+- **บทบาทของ Write-Blocker:** อุปกรณ์ (หรือกลไกซอฟต์แวร์ในบางกรณี) ที่สกัดกั้นคำสั่งเขียนลงสื่อต้นฉบับ เพื่อช่วยลดความเสี่ยงในการเปลี่ยนแปลงข้อมูลหรือ Timestamp ระหว่างการอ่านทำสำเนา
+- **Forensic Image vs. File Backup:** การทำสำเนาแบบ **Bit-stream Acquisition (Forensic Image)** พยายามเก็บข้อมูลที่เข้าถึงได้ในระดับสื่อจัดเก็บ (Storage Level) รวมถึงพื้นที่นอกเหนือจากไฟล์ปกติที่มองเห็น (เช่น Unallocated Space หรือ Slack Space หากเทคโนโลยีสื่อและเครื่องมือรองรับ) ซึ่งต่างจากการ Backup ไฟล์ปกติที่คัดลอกเฉพาะไฟล์ที่ระบบไฟล์มองเห็น ทั้งนี้ข้อมูลที่เข้าถึงได้จริงขึ้นกับเทคโนโลยีสื่อจัดเก็บ (HDD/SSD/NVMe), อินเทอร์เฟซ, สภาพอุปกรณ์, การเข้ารหัส (Encryption) และเครื่องมือที่ใช้
+- **การเทียบค่าแฮชบนข้อมูลที่สมมูลกัน (Equivalent-Data Hash Comparison):** หากบันทึกเป็น Forensic Container (เช่น E01/AFF4 ที่มีการบีบอัดหรือมี Header/Metadata เพิ่มเติม) ต้องเทียบค่าแฮชของ **ข้อมูลต้นฉบับที่อ่านได้ (Acquired Data Stream)** กับค่าแฮชของข้อมูลภายในที่เครื่องมือ Forensics ตรวจสอบ ไม่ใช่เทียบแฮชของไฟล์ Container ทั้งก้อนกับสื่อ Raw โดยตรง
+- **Offline Acquisition vs. การเก็บหลักฐานรูปแบบอื่น:** **ไม่ควรสรุปว่าต้องปิดเครื่องเสมอหรือห้ามแตะต้องระบบที่เปิดอยู่เด็ดขาด** — ในโลกจริงต้องแยก **Offline Disk Acquisition** ออกจาก **Live System Acquisition** (การเก็บขณะระบบเปิดอยู่เพื่อรักษาข้อมูลที่หายเมื่อปิดไฟหรือข้อมูลบนดิสก์ที่เข้ารหัส), **Volatile Memory (RAM) Collection**, **Remote Evidence Collection** และ **Cloud Evidence Collection** (เช่น API snapshots และ Audit Logs) โดยชั่งน้ำหนักระหว่าง *การรักษาหลักฐานที่ผันผวนสูง* กับ *การลดการเปลี่ยนแปลงต่อระบบต้นฉบับ*
 
-<section class="reading-definition-unit">
-<h4>ลำดับความไม่เสถียรของข้อมูล (Order of Volatility - RFC 3227):</h4>
+#### C. ทดลองตรวจยืนยันความสมบูรณ์ของหลักฐานด้วย SHA-256
 
-ข้อมูลดิจิทัลมีอายุขัยต่างกัน เมื่อต้องเก็บหลักฐาน ผู้ตรวจสอบต้องเก็บ **ข้อมูลที่สูญหายได้ง่ายที่สุดก่อนเสมอ**:
-1. รีจิสทรีและแคชของหน่วยประมวลผล (CPU Registers & Cache) — *หายทันทีเมื่อไม่มีไฟ*
-2. ตารางเราติ้ง, ตาราง ARP, แคชเคอร์เนล, และหน่วยความจำแรม (RAM)
-3. ระบบไฟล์ชั่วคราวและ Swap Space
-4. ข้อมูลบนฮาร์ดดิสก์ถาวรและสื่อบันทึกข้อมูล (Hard Drives, SSDs)
-5. ข้อมูลการบันทึก Log บนเซิร์ฟเวอร์ระยะไกล
-6. สื่อสำรองข้อมูลแบบเทปหรือไดรฟ์ออฟไลน์ (Backups & Tapes) — *คงทนยาวนานที่สุด*
+ค่าแฮช SHA-256 ที่ตรงกัน (**Hash Match**) สนับสนุนอย่างแข็งแรงว่าชุดข้อมูลที่นำมาเปรียบเทียบไม่มีการเปลี่ยนแปลง ส่วนค่าแฮชที่ต่างกัน (**Hash Mismatch**) บ่งชี้ว่าข้อมูลแตกต่างกันและต้องสืบสวนหาสาเหตุ อย่างไรก็ตาม **ค่าแฮชที่ตรงกันไม่ได้พิสูจน์โดยลำพัง** ถึงความแท้จริงของแหล่งต้นกำเนิด ความชอบด้วยกฎหมายในการเก็บรวบรวม ความครบถ้วนของ Chain of Custody การระบุตัวผู้กระทำ (Attribution) หรือการรับฟังพยานหลักฐานในชั้นศาล
 
-</section>
+<div class="re-interactive" data-re-interactive="ir-evidence-hash"></div>
+
+#### D. โซ่การเก็บรักษาพยานหลักฐาน (Chain of Custody)
+
+**Chain of Custody** คือเอกสารบันทึกประวัติการครอบครองและการส่งมอบพยานหลักฐานอย่างต่อเนื่อง ตั้งแต่ขณะเก็บกู้จนถึงการเก็บรักษา การวิเคราะห์ และการนำเสนอ (หากมีกระบวนการทางกฎหมาย) โดยระบุรายละเอียดสำคัญ เช่น **รหัสหลักฐาน**, **วันเวลา**, **ผู้เก็บและผู้ส่งมอบ**, **ผู้รับมอบ**, **สถานที่**, **วัตถุประสงค์**, **สภาพของหลักฐาน/หมายเลขซีล** และ **หลักฐานการรับรองหรือลงนาม**
+
+หากตรวจพบช่องว่างในเอกสาร (Missing Custody Record) ทีมต้องสืบสวนข้อเท็จจริงและ **บันทึกช่องว่างที่เกิดขึ้นอย่างโปร่งใส ห้ามเติมชื่อ เวลา หรือปลอมแปลงบันทึกย้อนหลังเด็ดขาด** ทั้งนี้ **ความไม่สมบูรณ์ของโซ่การเก็บรักษาหลักฐานอาจส่งผลต่อความน่าเชื่อถือ น้ำหนักพยานหลักฐาน หรือการรับฟังพยานหลักฐาน ขึ้นอยู่กับข้อเท็จจริงและข้อกำหนดทางกฎหมายที่เกี่ยวข้อง** (ไม่ได้แปลว่าศาลในทุกเขตอำนาจจะต้องปฏิเสธพยานหลักฐานนั้นโดยอัตโนมัติเสมอไป)
+
+<div class="re-interactive" data-re-interactive="ir-chain-of-custody"></div>
+
+#### E. เปรียบเทียบ Hash Verification กับ Chain of Custody
+
+| มิติการเปรียบเทียบ | Hash Verification (การตรวจค่าแฮช) | Chain of Custody (โซ่การเก็บรักษาหลักฐาน) |
+| :--- | :--- | :--- |
+| **ลักษณะการควบคุม** | การตรวจยืนยันความสมบูรณ์เชิงเทคนิค (Technical integrity verification) | เอกสารประวัติการครอบครองและส่งมอบหลักฐาน (Documented handling history) |
+| **คำถามหลักที่ตอบ** | ชุดข้อมูลที่นำมาเทียบมีการเปลี่ยนแปลงหรือไม่? | ใครเป็นผู้ถือครองหลักฐาน เมื่อใด ที่ไหน และเพื่อวัตถุประสงค์ใด? |
+| **กลไกที่ใช้** | ค่าแฮชเชิงวิทยาการเข้ารหัส (Cryptographic digest เช่น SHA-256) | บันทึกการส่งมอบ, หมายเลขซีล และการลงนามรับรอง |
+| **สิ่งที่สนับสนุน** | ความสมบูรณ์ของข้อมูล (Integrity) | ความรับผิดชอบและการตรวจสอบย้อนกลับ (Accountability &amp; Traceability) |
+
+ทั้งสองกลไก **ทำงานเสริมซึ่งกันและกัน** และ **ไม่มีกลไกใดที่รับประกันการรับฟังพยานหลักฐานในชั้นศาลได้โดยลำพัง**
+
+#### F. ลำดับความไม่เสถียรของข้อมูล (Order of Volatility &amp; RFC 3227)
+
+หลัก **Order of Volatility** แนะนำให้พิจารณาเก็บหลักฐานที่สูญหายหรือเปลี่ยนแปลงได้เร็วที่สุดก่อนหลักฐานที่คงทนกว่า บทเรียนนี้สรุปเป็น **6 หมวดหลัก** เพื่อช่วยสร้างกรอบคิด โดยต้องทราบข้อเท็จจริงสำคัญ 2 ประการควบคู่กัน:
+1. **ความต่างจาก RFC 3227 ฉบับเต็ม:** เอกสาร **RFC 3227 (Section 2.1)** นำเสนอลำดับเป็น *ตัวอย่างประกอบ* และระบุหมวด **Physical Configuration &amp; Network Topology** ไว้ระหว่าง Remote Logging กับ Archival Media ด้วย (บทเรียนนี้จึงอธิบายความต่างนี้โดยตรง ไม่แอบอ้างว่ารายการ 6 ข้อคือสำเนาคำต่อคำของ RFC)
+2. **หลักการจัดลำดับ ไม่ใช่คำสั่งบังคับตายตัว:** การตัดสินใจเก็บจริงต้องคำนึงถึง **ความปลอดภัย (Safety)**, **สิทธิ์อนุมัติ (Authorization)**, **ความเกี่ยวข้องกับเหตุการณ์ (Relevance)**, **ความเป็นไปได้ทางเทคนิค (Feasibility — เช่น CPU Registers/Cache แทบเก็บไม่ได้ในงาน IR ปกติ)**, **ผลกระทบทางธุรกิจ**, **ผลข้างเคียงจากการเก็บ (Collection Side Effects)** และบริบทระบบสมัยใหม่ (เช่น Cloud, Ephemeral Containers, Disk Encryption และ Retention Limits ของ Remote Logs)
+
+<div class="re-interactive" data-re-interactive="ir-volatility-explorer"></div>
+
+**สรุป 6 หมวดหลักของ Order of Volatility (อ่านครบถ้วนแม้ไม่กดโต้ตอบ — เรียงจากผันผวนสูงไปคงทนกว่า):**
+
+| ลำดับ | หมวดหลักฐาน | ลักษณะความผันผวนและคุณค่าทางการสืบสวน | ข้อพิจารณาเชิงปฏิบัติและหมายเหตุ RFC 3227 |
+| :---: | :--- | :--- | :--- |
+| **1** | **CPU Registers &amp; Cache** | เปลี่ยนระดับนาโนวินาทีและหายทันทีเมื่อไม่มีไฟ สะท้อนคำสั่งระดับต่ำที่กำลังประมวลผล | ในงาน IR ทั่วไปแทบไม่สามารถดึงเก็บได้อย่างสมบูรณ์โดยไม่รบกวนระบบ (Routine IR infeasibility) |
+| **2** | **Routing Tables, ARP Cache, Kernel State &amp; RAM** | หายเมื่อปิดเครื่อง/รีสตาร์ต มีคุณค่าสูงมากสำหรับมัลแวร์ในหน่วยความจำ (Fileless), โพรเซส, การเชื่อมต่อสด และกุญแจบางชนิด | การเก็บ Memory Acquisition บนระบบเปิดอยู่ช่วยรักษาหลักฐานสำคัญ แต่ตัวเครื่องมือเองย่อมเปลี่ยนบางส่วนของ RAM จึงต้องบันทึกการกระทำไว้ |
+| **3** | **Temporary File Systems (&amp; Swap / Paging Context)** | ไฟล์ชั่วคราวถูกสร้างและลบบ่อย อาจพบสคริปต์ตัวกลางหรือเพย์โหลดที่แตกไฟล์ไว้ชั่วคราว | **ข้อแตกต่างสำคัญ:** RFC 3227 จัด *Temporary File Systems* ไว้ลำดับนี้ ส่วน **Swap Space / Pagefile** ในระบบปฏิบัติการสมัยใหม่มักอยู่บนดิสก์ถาวร (Disk-backed) แม้เนื้อหาเปลี่ยนตามการสลับหน่วยความจำ |
+| **4** | **Persistent Storage (HDDs &amp; SSDs)** | คงอยู่ได้แม้ปิดไฟ เก็บ OS, ไฟล์มัลแวร์, Local Logs และ Registry แต่ยังถูกเขียนทับ เข้ารหัส หรือเกิด TRIM บน SSD ได้ | หากเก็บแบบ Offline ใช้ Write-Blocker ทำ Bit-stream Image แต่ต้องคำนึงถึง Full-Disk Encryption ก่อนตัดสินใจปิดเครื่อง |
+| **5** | **Remote Logging &amp; Monitoring Data** | เก็บบนระบบรวมศูนย์/คลาวด์ (SIEM, Firewall, VPN, EDR, Cloud Audit) ช่วยเห็นภาพรวมข้ามระบบ | มีข้อจำกัดตามรอบ **Retention Policy / Log Rotation** ต้องรีบส่งออกหรือล็อกการเก็บรักษา (Preserve/Hold) ก่อนหมดอายุ |
+| **6** | **Archival Media, Backups &amp; Tapes** | คงทนและเปลี่ยนแปลงน้อยที่สุดใน 6 หมวดหลัก ใช้เทียบ Baseline หรือเป็นแหล่งกู้คืนหลังตรวจความสะอาด | **RFC 3227 Section 2.1** ยังระบุหมวด *Physical Configuration &amp; Network Topology* ไว้ก่อน Archival Media ด้วย |
 
 </section>
 
@@ -1549,36 +1792,116 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 <h3 id="topic-5-3-ir-exercises-tabletop-simulation">5.3.5 Incident Response Exercises: Tabletop vs. Technical Simulation: การฝึกซ้อมแผนรับมือเหตุฉุกเฉิน</h3>
 
-แผน IRP ที่เขียนไว้บนกระดาษแต่ไม่เคยซ้อม จะใช้งานไม่ได้จริงในยามวิกฤต องค์กรจึงต้องฝึกซ้อมอย่างสม่ำเสมอ:
+แผน IRP ที่ไม่เคยถูกทดสอบมักเปิดเผยจุดบกพร่องเอาในวันเกิดเหตุจริง การฝึกซ้อม (**Incident Response Exercises**) จึงมีเป้าหมายเพื่อทดสอบความพร้อมก่อนเกิดเหตุ และช่วยค้นหาปัญหาสำคัญ 7 ด้าน ได้แก่ **ช่องว่างในแผน IRP**, **ความรับผิดชอบไม่ชัดเจน**, **ปัญหาการสื่อสาร**, **ทรัพยากรไม่เพียงพอ**, **ขั้นตอนที่ไม่มีประสิทธิภาพ**, **จุดอ่อนทางเทคนิค** และ **ความจำเป็นในการฝึกอบรมเพิ่มเติม**
 
-<section class="reading-definition-unit">
-<h4>1. การฝึกซ้อมบนโต๊ะ (Tabletop Exercise - TTX):</h4>
+<div class="re-ir-dual-svg">
+<figure class="re-ir-figure-card" data-teaching-focus="d53-ttx-visual">
+<svg id="d53-ttx-svg" viewBox="0 0 340 202" width="340" height="202" role="img" aria-label="Tabletop Exercise discussion illustration showing Facilitator guiding Executives, IT and Security, Legal Counsel, and Public Relations around a scenario table without attacking production systems.">
+<rect x="88" y="68" width="164" height="62" rx="28" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="170" y="95" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="13" font-weight="700">Tabletop Scenario</text>
+<text x="170" y="114" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Discussion-Based</text>
+<rect x="92" y="12" width="156" height="34" rx="7" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.5"/>
+<text x="170" y="34" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">Facilitator (ผู้ดำเนินซ้อม)</text>
+<rect x="8" y="80" width="70" height="38" rx="7" fill="var(--panel-2, #f8fafc)" stroke="var(--line, #94a3b8)" stroke-width="1.4"/>
+<text x="43" y="103" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">Execs</text>
+<rect x="262" y="80" width="70" height="38" rx="7" fill="var(--panel-2, #f8fafc)" stroke="var(--line, #94a3b8)" stroke-width="1.4"/>
+<text x="297" y="103" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">IT / Sec</text>
+<rect x="28" y="150" width="128" height="38" rx="7" fill="var(--panel-2, #f8fafc)" stroke="var(--line, #94a3b8)" stroke-width="1.4"/>
+<text x="92" y="174" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">Legal Counsel</text>
+<rect x="184" y="150" width="128" height="38" rx="7" fill="var(--panel-2, #f8fafc)" stroke="var(--line, #94a3b8)" stroke-width="1.4"/>
+<text x="248" y="174" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">PR / Comms</text>
+<line x1="170" y1="46" x2="170" y2="68" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.5"/>
+</svg>
+<figcaption><strong>Tabletop Exercise (TTX):</strong> อภิปรายสถานการณ์สมมติร่วมกันหลายสายงาน ความเสี่ยงต่อระบบงานจริงต่ำมากเพราะไม่ต้องรันการโจมตีบนระบบ Production</figcaption>
+</figure>
 
-การฝึกซ้อมตามสถานการณ์จำลองเชิงอภิปราย (Discussion-based) ในห้องประชุม โดยมีผู้บริหาร ฝ่ายไอที ฝ่ายกฎหมาย และฝ่ายประชาสัมพันธ์เข้าร่วม:
-- มีผู้นำเสนอสถานการณ์วิกฤตสมมุติ (เช่น เกิดการโจมตีด้วย Ransomware และข้อมูลลูกค้ารั่วไหล)
-- ผู้เข้าร่วมประชุมร่วมกันอภิปรายบทบาท หน้าที่ ช่องทางการสื่อสาร และการตัดสินใจตามแผน IRP
-- **ข้อดี:** ค่าใช้จ่ายต่ำ, ไม่มีความเสี่ยงต่อระบบงานจริง, มุ่งเน้นการประเมินความพร้อมในการประสานงานและการตัดสินใจเชิงบริหาร
+<figure class="re-ir-figure-card" data-teaching-focus="d53-tech-sim-visual">
+<svg id="d53-tech-sim-svg" viewBox="0 0 340 202" width="340" height="202" role="img" aria-label="Controlled technical simulation lab diagram showing isolated Cyber Range and Purple Team test network governed by Authorization, Rules of Engagement, and Safety Controls verifying SIEM, EDR, and isolation scripts.">
+<rect x="10" y="10" width="320" height="182" rx="10" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.6" stroke-dasharray="5 3"/>
+<text x="170" y="33" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="12" font-weight="700">CONTROLLED LAB / CYBER RANGE</text>
+<rect x="22" y="48" width="132" height="50" rx="7" fill="var(--panel, #ffffff)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.5"/>
+<text x="88" y="70" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="700">Simulated Event</text>
+<text x="88" y="89" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Purple / Lab Test</text>
+<line x1="154" y1="73" x2="182" y2="73" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<polygon points="186,73 179,68 179,78" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="186" y="48" width="132" height="50" rx="7" fill="var(--panel, #ffffff)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.5"/>
+<text x="252" y="70" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="700">SIEM / EDR / Lab</text>
+<text x="252" y="89" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Detect &amp; Isolate</text>
+<rect x="22" y="114" width="296" height="62" rx="7" fill="var(--panel, #ffffff)" stroke="var(--line, #94a3b8)" stroke-width="1.4"/>
+<text x="170" y="139" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.2" font-weight="700">Safety Controls &amp; Rules of Engagement</text>
+<text x="170" y="161" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Scope · Written Approval · Monitoring</text>
+</svg>
+<figcaption><strong>Technical Testing / Simulation:</strong> ทดสอบเครื่องมือและทักษะภาคปฏิบัติในขอบเขตที่ควบคุมและได้รับอนุมัติ ไม่จำเป็นต้องโจมตีระบบ Production จริง</figcaption>
+</figure>
+</div>
 
-</section>
+#### 1. การฝึกซ้อมบนโต๊ะ (Tabletop Exercise — TTX)
 
-<section class="reading-definition-unit">
-<h4>2. การทดสอบและจำลองเชิงเทคนิค (Technical Testing / Live Simulation):</h4>
+การฝึกซ้อมเชิงอภิปราย (**Discussion-based**) โดยมีผู้ดำเนินซ้อม (**Facilitator**) นำเสนอสถานการณ์สมมติ (เช่น *"Ransomware เข้ารหัส Critical Servers หลายเครื่องและมีข้อมูลลูกค้ารั่วไหล"*) ให้ผู้บริหาร ฝ่ายไอที/ความปลอดภัย ฝ่ายกฎหมาย และฝ่ายสื่อสารองค์กรร่วมกันอภิปรายบทบาท การยกระดับเหตุการณ์ การตัดสินใจ การสื่อสารฉุกเฉิน และการตรวจสอบความสมบูรณ์ของแผน IRP คำถามสำคัญที่มักใช้ในวงอภิปราย ได้แก่ *จะเกิดอะไรขึ้น? ใครรับผิดชอบตอบสนอง? ต้องแจ้งใครบ้าง? ต้องดำเนินการใด? ควรแยกระบบใด? และต้องเก็บข้อมูล/หลักฐานใดบ้าง?*
 
-การทดสอบภาคปฏิบัติจริงในสภาพแวดล้อมจำลอง (Cyber Range, Purple Team, หรือ Live Fire):
-- ทีมเทคนิคต้องเผชิญหน้ากับการโจมตีเสมือนจริงบนระบบคอมพิวเตอร์และเครือข่าย
-- ตรวจสอบประสิทธิภาพของเครื่องมือ EDR, กฎการแจ้งเตือนของ SIEM, และสคริปต์กักกันโฮสต์
-- **ข้อดี:** ตรวจสอบความพร้อมทางเทคโนโลยีและทักษะของทีมวิศวกรได้อย่างแท้จริง มีความซับซ้อนและค่าใช้จ่ายสูงกว่า TTX
+TTX มีค่าใช้จ่ายค่อนข้างต่ำและ **มีความเสี่ยงต่อระบบปฏิบัติการจริงต่ำมาก (Very Low Direct Operational Risk)** เพราะไม่ต้องรันการโจมตีบนระบบ Production (อย่างไรก็ตาม ควรหลีกเลี่ยงการกล่าวแบบสุดโต่งว่า "เสี่ยงเป็นศูนย์" เพราะยังมีต้นทุนเวลาหรือข้อจำกัดด้านการประสานงานที่ต้องบริหาร)
 
-</section>
+#### 2. การทดสอบและจำลองเชิงเทคนิค (Technical Testing / Controlled Live Simulation)
 
-| มิติการเปรียบเทียบ | Tabletop Exercise (TTX) | Technical Testing / Simulation |
+การทดสอบภาคปฏิบัติจริง (**Hands-on**) เพื่อพิสูจน์ว่า Technical Controls และ Procedures ทำงานได้จริงตามที่ออกแบบไว้ ไม่ใช่มีอยู่แค่บนเอกสาร เช่น การทดสอบใน **Cyber Range**, การซ้อมร่วมแบบ **Purple Team**, หรือการทดสอบเชิงเทคนิคแบบควบคุม ได้แก่ **Backup Restoration Testing**, **Incident Detection Testing (SIEM/EDR)**, **Alerting Mechanism Testing**, **Network Isolation Testing**, **Account Disabling Testing**, **Malware Containment Testing** และ **Disaster Recovery Testing**
+
+การทดสอบเชิงเทคนิค **ไม่จำเป็นต้องโจมตีระบบ Production จริงเสมอไป** และต้องอยู่ภายใต้ **ขอบเขตที่ชัดเจน (Defined Scope)**, **การอนุมัติเป็นลายลักษณ์อักษร (Authorization)**, **สภาพแวดล้อมที่ควบคุมได้ (Controlled Environment)**, **มาตรการความปลอดภัย (Safety Controls)**, **กฎการปฏิบัติ (Rules of Engagement)** และ **การเฝ้าระวังอย่างใกล้ชิด**
+
+#### ตารางเปรียบเทียบ Tabletop Exercise กับ Technical Testing / Simulation
+
+| มิติการเปรียบเทียบ | Tabletop Exercise (TTX) | Technical Testing / Controlled Simulation |
 | :--- | :--- | :--- |
-| **รูปแบบการฝึกซ้อม** | อภิปรายจำลองสถานการณ์ในห้องประชุม (Discussion) | ลงมือปฏิบัติจริงบนระบบคอมพิวเตอร์ (Hands-on) |
-| **ผู้เข้าร่วมหลัก** | ผู้บริหาร, ผู้นำทีมไอที, กฎหมาย, ประชาสัมพันธ์ | นักวิเคราะห์ความปลอดภัย, วิศวกรระบบ, SOC |
-| **ความเสี่ยงต่อระบบจริง** | **ศูนย์ (ไม่มีความเสี่ยงต่อระบบงาน)** | ปานกลางถึงสูง (หากซ้อมบนระบบเครือข่ายจริง) |
-| **จุดเน้นหลัก** | การตัดสินใจ, บทบาทหน้าที่, การสื่อสาร | ความแม่นยำของเครื่องมือ, การจับสัญญาณ Log, ฝีมือช่าง |
-| **ความถี่ที่แนะนำ** | อย่างน้อยปีละ 1–2 ครั้ง | ซ้อมเป็นประจำหรือทำร่วมกับ Red/Blue Team |
+| **รูปแบบการฝึกซ้อม (Format)** | เชิงอภิปรายสถานการณ์สมมติ (Discussion-based) | ลงมือปฏิบัติและทดสอบระบบจริง/จำลอง (Hands-on) |
+| **ผู้เข้าร่วมหลัก (Participants)** | ผู้บริหาร, ผู้นำทีมไอที/ความปลอดภัย, ฝ่ายกฎหมาย, ฝ่ายสื่อสาร/PR | นักวิเคราะห์ SOC, วิศวกรความปลอดภัย, ผู้ดูแลระบบ, ทีม IR/Purple Team |
+| **วัตถุประสงค์หลัก (Primary Objective)** | ตรวจบทบาท อำนาจตัดสินใจ การยกระดับ และการสื่อสารตามแผน IRP | พิสูจน์การทำงานของเครื่องมือ (SIEM/EDR/Backup) สคริปต์ และทักษะทีมเทคนิค |
+| **เครื่องมือที่ใช้ (Tools)** | เอกสาร IRP, Playbooks, Call Tree, โจทย์สถานการณ์จำลอง | Cyber Range, สภาพแวดล้อมทดสอบ, SIEM/EDR, เครื่องมือ Backup/Isolation |
+| **ความเสี่ยงต่อระบบจริง (Operational Risk)** | ต่ำมาก (ไม่กระทบหรือเปลี่ยนแปลงระบบ Production โดยตรง) | ต่ำถึงสูงขึ้นอยู่กับสภาพแวดล้อม (Lab แยกเสี่ยงต่ำกว่าทดสอบใกล้ Production) |
+| **ความซับซ้อน (Complexity)** | ต่ำถึงปานกลาง | ปานกลางถึงสูง (ต้องตั้งค่าสภาพแวดล้อมและมาตรการความปลอดภัย) |
+| **ต้นทุนเปรียบเทียบ (Relative Cost)** | ค่อนข้างต่ำ | สูงกว่า TTX (เวลา วิศวกรรม สภาพแวดล้อมจำลอง หรือผู้เชี่ยวชาญภายนอก) |
+| **ผลลัพธ์ที่คาดหวัง (Expected Outcomes)** | ช่องว่างของแผน IRP, ความชัดเจนของบทบาท และ Action Items ปรับปรุงขั้นตอน | ผลยืนยันความแม่นยำของการตรวจจับ เวลาตอบสนอง และการแก้ไขจุดอ่อนทางเทคนิค |
 
+*ความถี่ในการฝึกซ้อม:* ตัวอย่างแนวปฏิบัติในเอกสารเรียนมักเสนอให้ทำ TTX ปีละ 1–2 ครั้งเป็นเกณฑ์อ้างอิงเบื้องต้น แต่ **ไม่ใช่ข้อกำหนดบังคับสากล** — ความถี่ที่เหมาะสมขึ้นอยู่กับระดับความเสี่ยง นโยบาย ข้อกำหนดทางกฎหมาย/มาตรฐาน และการเปลี่ยนแปลงสำคัญของระบบหรือขั้นตอนขององค์กร
+
+#### ทดสอบการตัดสินใจ: นิติวิทยาศาสตร์ดิจิทัลและการเลือกการฝึกซ้อม (Forensics &amp; Exercise Selection Scenarios)
+
+<div data-reading-quiz="d53-forensics-exercises-check" data-review-title="5.3.4–5.3.5 — Digital Forensics &amp; IR Exercise Selection Check">
+<div data-review-question="d53-q6-writeblocker" data-review-correct="opt-b">
+<p lang="en" data-review-stem>A forensic examiner needs to acquire an offline SSD removed from a suspected compromised workstation while preserving the original drive intact. <strong>Which sequence best reflects sound offline forensic acquisition practice?</strong></p>
+<p lang="th" data-review-stem-th hidden>ผู้ตรวจพิสูจน์หลักฐานดิจิทัลต้องเก็บข้อมูลจาก SSD แบบออฟไลน์ที่ถอดออกจากเครื่องต้องสงสัยโดยยังคงสภาพไดรฟ์ต้นฉบับไว้ <strong>ลำดับใดสะท้อนแนวปฏิบัติการเก็บหลักฐานแบบออฟไลน์ที่ถูกต้องที่สุด?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="เปิดเครื่องจาก SSD ต้นฉบับเพื่อคัดลอกไฟล์เอกสารสำคัญลงแฟลชไดรฟ์">Boot from the original SSD and copy key documents to a USB drive.</li><li data-review-option="opt-b" data-review-option-th="ต่อผ่าน Write-Blocker ทำ Bit-stream Image ตรวจเทียบค่าแฮชข้อมูลที่สมมูลกัน แล้ววิเคราะห์เฉพาะบน Working Copy">Connect through a write-blocker, create a bit-stream image, verify equivalent-data hashes, and analyze only a working copy.</li><li data-review-option="opt-c" data-review-option-th="คำนวณค่าแฮชของไฟล์ Container ที่บีบอัดแล้วไปเทียบกับสื่อ Raw ต้นฉบับโดยตรงเพื่อยืนยันว่าตรงกัน">Compare the hash of a compressed forensic container file directly against the raw source media to confirm a match.</li><li data-review-option="opt-d" data-review-option-th="ปิดเครื่องเป้าหมายทุกครั้งโดยไม่คำนึงถึงหลักฐานในหน่วยความจำหรือการเข้ารหัสดิสก์">Always power off every target device immediately regardless of volatile memory or disk encryption.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Connect through a write-blocker, create a bit-stream image, verify equivalent-data hashes, and analyze only a working copy.</strong></p><p lang="th" data-review-explanation>การเก็บแบบออฟไลน์ใช้ Write-Blocker เพื่อป้องกันการเขียนทับ สร้าง Bit-stream Image ตรวจยืนยันค่าแฮชบนข้อมูลที่สมมูลกัน และทำการวิเคราะห์เฉพาะบน Working Copy ส่วนตัวเลือก C ผิดเพราะไฟล์ Container ที่มี Metadata/Compression จะมีแฮชไม่ตรงกับ Raw Stream และตัวเลือก D ละเลยบริบท Live Acquisition/RAM/Encryption</p></details>
+</div>
+<div data-review-question="d53-q7-hash-vs-coc" data-review-correct="opt-c">
+<p lang="en" data-review-stem>During an internal audit of an incident case, the forensic image's SHA-256 hash matches the original acquisition digest, but a 24-hour transfer between the evidence locker and the lab is undocumented. <strong>Which conclusion is most accurate?</strong></p>
+<p lang="th" data-review-stem-th hidden>ระหว่างการตรวจสอบคดีเหตุการณ์ภายใน พบว่าค่าแฮช SHA-256 ของ Forensic Image ตรงกับค่าแฮชขณะเก็บหลักฐาน แต่ไม่มีบันทึกการส่งมอบช่วง 24 ชั่วโมงระหว่างคลังหลักฐานกับห้องปฏิบัติการ <strong>ข้อสรุปใดถูกต้องที่สุด?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="ค่าแฮชที่ตรงกันพิสูจน์การรับฟังหลักฐานในชั้นศาลได้สมบูรณ์แล้ว จึงไม่จำเป็นต้องสอบสวนช่องว่างบันทึก">The matching hash independently guarantees legal admissibility, so the missing transfer record needs no investigation.</li><li data-review-option="opt-b" data-review-option-th="เจ้าหน้าที่ควรเติมชื่อและเวลาย้อนหลังลงในแบบฟอร์มเพื่อให้ Chain of Custody ครบสมบูรณ์">Staff should backfill estimated names and timestamps into the form so the chain of custody appears complete.</li><li data-review-option="opt-c" data-review-option-th="ค่าแฮชสนับสนุนความสมบูรณ์ของข้อมูลที่เทียบ แต่ช่องว่าง Chain of Custody ต้องถูกสืบสวนและบันทึกอย่างโปร่งใสเพราะอาจกระทบน้ำหนักหรือการรับฟังหลักฐาน">The hash supports integrity of the compared data, but the custody gap must be investigated and documented transparently because it may affect evidentiary reliability, weight, or admissibility.</li><li data-review-option="opt-d" data-review-option-th="ศาลในทุกเขตอำนาจจะปฏิเสธพยานหลักฐานชิ้นนี้โดยอัตโนมัติทันทีโดยไม่พิจารณาข้อเท็จจริงอื่น">Courts in every jurisdiction will automatically reject the evidence immediately without considering surrounding facts.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>The hash supports integrity of the compared data, but the custody gap must be investigated and documented transparently because it may affect evidentiary reliability, weight, or admissibility.</strong></p><p lang="th" data-review-explanation>Hash Verification และ Chain of Custody เสริมซึ่งกันและกัน ค่าแฮชตรงกันไม่ได้พิสูจน์ Chain of Custody หรือการรับฟังในศาลโดยลำพัง ห้ามปลอมแปลงเอกสารย้อนหลัง และผลทางกฎหมายขึ้นอยู่กับข้อเท็จจริงและกฎหมายของแต่ละเขตอำนาจ</p></details>
+</div>
+<div data-review-question="d53-q8-volatility" data-review-correct="opt-a">
+<p lang="en" data-review-stem>Responders suspect fileless malware is executing in memory on a running server and must decide what to collect first within approved incident procedures. <strong>Following the Order of Volatility principle, which evidence source should generally be prioritized ahead of persistent disk storage?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมตอบสนองสงสัยว่ามีมัลแวร์แบบ Fileless ทำงานอยู่ในหน่วยความจำบนเซิร์ฟเวอร์ที่เปิดอยู่และต้องตัดสินใจว่าจะเก็บข้อมูลใดก่อนตามขั้นตอนที่ได้รับอนุมัติ <strong>ตามหลัก Order of Volatility แหล่งหลักฐานใดโดยทั่วไปควรได้รับลำดับความสำคัญก่อนสื่อบันทึกถาวร (Disk)?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="หน่วยความจำ RAM, ตารางเราติ้ง และสถานะเครือข่าย/เคอร์เนลที่กำลังทำงานอยู่">Active RAM, routing tables, and live kernel/network state.</li><li data-review-option="opt-b" data-review-option-th="เทปสำรองข้อมูลออฟไลน์ของเดือนที่ผ่านมา">Offline archival backup tapes from the previous month.</li><li data-review-option="opt-c" data-review-option-th="บันทึก Log ระยะไกลที่เก็บไว้บนระบบ SIEM กลาง">Remote logs stored on the central SIEM platform.</li><li data-review-option="opt-d" data-review-option-th="แผนผังโครงสร้างเครือข่ายทางกายภาพที่พิมพ์เก็บไว้">Printed physical network topology diagrams.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Active RAM, routing tables, and live kernel/network state.</strong></p><p lang="th" data-review-explanation>ข้อมูลใน RAM ตารางเราติ้ง และสถานะเคอร์เนลมีความผันผวนสูงกว่าดิสก์ถาวร Remote Logs และสื่อสำรองออฟไลน์ และจำเป็นอย่างยิ่งต่อการสืบสวนมัลแวร์ที่ทำงานในหน่วยความจำ ทั้งนี้ยังคงต้องคำนึงถึงความปลอดภัย สิทธิ์อนุมัติ และผลข้างเคียงจากการเก็บข้อมูลด้วย</p></details>
+</div>
+<div data-review-question="d53-q9-exercise-1" data-review-correct="opt-b">
+<p lang="en" data-review-stem>An organization wants to evaluate whether executives, legal counsel, and communications personnel understand their responsibilities during a data breach. <strong>Which type of incident response exercise is most appropriate?</strong></p>
+<p lang="th" data-review-stem-th hidden>องค์กรต้องการประเมินว่าผู้บริหาร ฝ่ายกฎหมาย และฝ่ายสื่อสารองค์กรเข้าใจความรับผิดชอบของตนระหว่างเหตุข้อมูลรั่วไหลหรือไม่ <strong>การฝึกซ้อมรับมือเหตุการณ์รูปแบบใดเหมาะสมที่สุด?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="Technical Simulation">Technical Simulation</li><li data-review-option="opt-b" data-review-option-th="Tabletop Exercise">Tabletop Exercise</li><li data-review-option="opt-c" data-review-option-th="Backup Restoration Testing">Backup Restoration Testing</li><li data-review-option="opt-d" data-review-option-th="Malware Containment Testing">Malware Containment Testing</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Tabletop Exercise</strong></p><p lang="th" data-review-explanation>เมื่อเป้าหมายคือประเมินความเข้าใจบทบาท การตัดสินใจ และการประสานงานระหว่างผู้บริหาร ฝ่ายกฎหมาย และฝ่ายสื่อสารองค์กร การฝึกซ้อมเชิงอภิปราย (Tabletop Exercise) ตอบโจทย์ตรงที่สุดและมีความเสี่ยงต่อระบบปฏิบัติการต่ำมาก</p></details>
+</div>
+<div data-review-question="d53-q10-exercise-2" data-review-correct="opt-c">
+<p lang="en" data-review-stem>A SOC manager wants to verify whether EDR detects simulated ransomware behavior and whether analysts can isolate affected endpoints effectively. <strong>Which exercise approach best meets this objective?</strong></p>
+<p lang="th" data-review-stem-th hidden>ผู้จัดการ SOC ต้องการตรวจสอบยืนยันว่าเครื่องมือ EDR สามารถตรวจจับพฤติกรรม Ransomware จำลองได้จริง และนักวิเคราะห์สามารถแยกเครื่องที่ได้รับผลกระทบได้อย่างมีประสิทธิภาพหรือไม่ <strong>แนวทางการฝึกซ้อมใดตอบโจทย์วัตถุประสงค์นี้ได้ดีที่สุด?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="Tabletop Exercise">Tabletop Exercise</li><li data-review-option="opt-b" data-review-option-th="Executive Call Tree Review">Executive Call Tree Review</li><li data-review-option="opt-c" data-review-option-th="Technical Simulation">Technical Simulation</li><li data-review-option="opt-d" data-review-option-th="Policy Document Walkthrough">Policy Document Walkthrough</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Technical Simulation</strong></p><p lang="th" data-review-explanation>การพิสูจน์การทำงานจริงของกฎตรวจจับ EDR และความสามารถในการสั่ง Isolate Host ต้องใช้การทดสอบภาคปฏิบัติเชิงเทคนิค (Technical Testing / Controlled Simulation) ในขอบเขตที่ได้รับอนุมัติ ไม่ใช่การพูดคุยบนกระดาษเพียงอย่างเดียว</p></details>
+</div>
+<div data-review-question="d53-q11-exercise-3" data-review-correct="opt-a">
+<p lang="en" data-review-stem>A newly established incident response team wants to validate escalation paths and emergency communications before investing in technical testing. <strong>Which exercise should the team conduct first?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมตอบสนองต่อเหตุการณ์ที่เพิ่งจัดตั้งขึ้นใหม่ต้องการตรวจสอบเส้นทางการยกระดับเหตุการณ์และการสื่อสารฉุกเฉินก่อนลงทุนทำ Technical Testing <strong>ทีมควรจัดฝึกซ้อมรูปแบบใดเป็นลำดับแรก?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="Tabletop Exercise">Tabletop Exercise</li><li data-review-option="opt-b" data-review-option-th="Live Fire Technical Simulation">Live Fire Technical Simulation</li><li data-review-option="opt-c" data-review-option-th="Production Network Isolation Drill">Production Network Isolation Drill</li><li data-review-option="opt-d" data-review-option-th="Disaster Recovery Failover Test">Disaster Recovery Failover Test</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Tabletop Exercise</strong></p><p lang="th" data-review-explanation>สำหรับทีมใหม่ที่ต้องการตรวจความชัดเจนของขั้นตอนการยกระดับเหตุการณ์ (Escalation) และการสื่อสารฉุกเฉินก่อนลงมือทดสอบทางเทคนิค Tabletop Exercise ช่วยค้นหาช่องว่างของแผนได้อย่างรวดเร็ว ต้นทุนต่ำ และลดความเสี่ยงต่อระบบงานจริง</p></details>
+</div>
+</div>
 
 </section>
 
@@ -1588,24 +1911,45 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 ## Objective 5.4: Understand Asset Protection
 
-<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>การปกป้องทรัพย์สินขององค์กรครอบคลุมการจัดการวงจรชีวิตฮาร์ดแวร์ ซอฟต์แวร์ และการควบคุมการเปลี่ยนแปลง การกำหนดมาตรฐานความปลอดภัย (Baselines) และกระบวนการ Patch Management ที่มีวินัย:</p>
+<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>การปกป้องทรัพย์สินขององค์กรตั้งอยู่บนหลักความชัดเจนของข้อมูลทรัพย์สิน การจัดการวงจรชีวิตและการหมดอายุการสนับสนุน การรักษาฐานการตั้งค่ามาตรฐาน (Security Baselines) การจัดการแพตช์บนฐานความเสี่ยง และการควบคุมการเปลี่ยนแปลงอย่างมีธรรมาภิบาล</p>
 
 <section class="reading-structure-pilot">
 
 <h3 id="topic-5-4-asset-lifecycle-management">5.4.1 Asset Lifecycle Management (ALM): การบริหารวงจรชีวิตทรัพย์สิน</h3>
 
-**Asset Lifecycle Management (ALM)** คือกระบวนการบริหารจัดการทรัพย์สินขององค์กรอย่างเป็นระบบตั้งแต่เริ่มต้นจัดหาไปจนถึงการปลดระวาง มีหลักการพื้นฐานคือ: *"เราไม่สามารถปกป้องสิ่งที่เราไม่รู้ว่ามีอยู่ได้"* องค์กรจึงต้องมีระบบบัญชีทรัพย์สิน (Asset Inventory / CMDB) ที่ถูกต้องและอัปเดตอยู่เสมอ
+**Asset Lifecycle Management (ALM)** คือกระบวนการระบุ จัดการ และปกป้องทรัพย์สินขององค์กรอย่างเป็นระบบ (ครอบคลุม Hardware, Software, Data, Servers และ Applications) ตั้งแต่การวางแผนจัดหาไปจนถึงการปลดระวาง หลักการพื้นฐานด้านความมั่นคงปลอดภัยคือ ***"เราไม่สามารถปกป้องสิ่งที่เราไม่รู้ว่ามีอยู่ได้ (You cannot protect what you do not know you have)"***
 
-<div class="reading-semantic-diagram" data-diagram="assetLifecycleAndEol"></div>
+การมองเห็นทรัพย์สินอย่างครบถ้วน (**Asset Visibility**), บันทึกข้อมูลทรัพย์สินที่แม่นยำ, ความชัดเจนของเจ้าของทรัพย์สิน (**Asset Ownership**), การระบุตัวตน, สถานะการสนับสนุน (**Support Status**), ข้อมูลการตั้งค่า, สถานะวงจรชีวิต (**Lifecycle Status**) และความรับผิดชอบ (**Accountability**) เป็นรากฐานให้องค์กรทำ Patch Management, Incident Response และ EOL Management ได้จริง
 
-<h4 class="reading-concept-group-title">6 ขั้นตอนของ Asset Lifecycle Management:</h4>
+#### ความแตกต่างระหว่าง Asset Inventory กับ CMDB
 
-1. **Plan (วางแผน):** ประเมินความต้องการทางธุรกิจ กำหนดคุณสมบัติด้านความมั่นคงปลอดภัย และคัดเลือกผู้ขาย (Vendor Risk Assessment)
-2. **Acquire (จัดซื้อและลงทะเบียน):** สั่งซื้ออุปกรณ์ ติดแท็กทรัพย์สิน (Asset Tag) และบันทึกข้อมูลเข้าสู่ฐานข้อมูลสินทรัพย์ (CMDB)
-3. **Deploy (ติดตั้งใช้งาน):** ติดตั้งระบบปฏิบัติการและซอฟต์แวร์ตามมาตรฐานความปลอดภัย (Security Baseline) ติดตั้งระบบ EDR และกำหนดสิทธิ์การเข้าถึง
-4. **Maintain (บำรุงรักษา):** อัปเดตซ่อมบำรุงตามรอบ ติดตั้ง Security Patches และตรวจสอบสุขภาพระบบ
-5. **Monitor (เฝ้าระวังและตรวจสอบ):** ตรวจสอบการเบี่ยงเบนของการตั้งค่า (Configuration Drift), สแกนหาช่องโหว่, และประเมินความสอดคล้องตามมาตรฐาน
-6. **Dispose (ปลดระวางและทำลาย):** ทำลายข้อมูลบนสื่อบันทึกตามมาตรฐาน NIST SP 800-88, บันทึกการจำหน่ายสินทรัพย์ออกจากบัญชี, และรีไซเคิลอย่างถูกวิธี
+- **Asset Inventory (บัญชีทรัพย์สิน):** มุ่งบันทึกว่าองค์กรมีทรัพย์สินใดอยู่บ้าง พร้อมคุณสมบัติสำคัญ เช่น รหัสทรัพย์สิน, เจ้าของ, รุ่นซอฟต์แวร์/ฮาร์ดแวร์, สถานที่, ความสำคัญทางธุรกิจ, สถานะการสนับสนุน และสถานะการใช้งาน
+- **Configuration Management Database (CMDB):** นอกจากข้อมูลรายการทรัพย์สินแล้ว ยังสามารถจัดเก็บ **Configuration Items (CIs)**, ความสัมพันธ์ (**Relationships**) และการพึ่งพากันของบริการ (**Service Dependencies**) เพื่อช่วยประเมินผลกระทบเมื่อต้องแก้ไขหรือรับมือเหตุการณ์ (ทั้งนี้ไม่ได้หมายความว่าทุกองค์กรต้องใช้ผลิตภัณฑ์ CMDB ยี่ห้อใดยี่ห้อหนึ่งโดยเฉพาะ)
+
+#### วงจรชีวิตทรัพย์สิน 6 ระยะ (Course Teaching Model)
+
+แบบจำลอง 6 ระยะด้านล่างเป็น **แบบจำลองเพื่อการเรียน (Course Teaching Model)** ไม่ใช่มาตรฐานสากลเพียงรูปแบบเดียว จุดสำคัญเชิงปฏิบัติคือระยะ **Maintain** และ **Monitor** **ดำเนินควบคู่และต่อเนื่องตลอดอายุการใช้งานของทรัพย์สิน** ไม่ใช่ต้องรอให้ Maintain จบก่อนแล้วจึงค่อยเริ่ม Monitor:
+
+<div class="re-interactive" data-re-interactive="ap-alm-explorer"></div>
+
+**สรุปสาระสำคัญทั้ง 6 ระยะ (อ่านครบถ้วนแม้ไม่กดโต้ตอบ):**
+1. **Plan (วางแผน):** กำหนดความต้องการทางธุรกิจและข้อกำหนดความปลอดภัย, สเปกทรัพย์สิน, แผนจัดซื้อ และประเมินความเสี่ยงผู้ขาย (**Vendor Risk Assessment**)
+2. **Acquire (จัดซื้อและขึ้นทะเบียน):** จัดซื้อ ตรวจรับ ติดแท็กทรัพย์สิน (**Asset Tag**), บันทึกลง Asset Inventory / CMDB และกำหนดเจ้าของทรัพย์สิน (**Asset Owner**)
+3. **Deploy (ติดตั้งใช้งาน):** ติดตั้ง OS/ซอฟต์แวร์ที่อนุมัติ, ปรับใช้ **Security Baselines** และ System Hardening, ติดตั้ง EDR ตามความเหมาะสม และกำหนดสิทธิ์เข้าถึง
+4. **Maintain (บำรุงรักษา — ทำต่อเนื่องคู่กับ Monitor):** ติดตั้ง Security Patches, อัปเดตซอฟต์แวร์/ฮาร์ดแวร์ และดูแลสุขภาพระบบ
+5. **Monitor (เฝ้าระวัง — ทำต่อเนื่องคู่กับ Maintain):** ตรวจจับ **Configuration Drift**, สแกนหาช่องโหว่, ประเมินความสอดคล้อง และติดตามสถานะการสนับสนุนจากผู้ผลิต (**EOL/EOS**)
+6. **Dispose (ปลดระวางอย่างควบคุม):** นำออกจากบริการ (**Decommissioning** — ทั้งนี้การหยุดใช้งาน **Retire** และการกำจัดอย่างปลอดภัย **Dispose** ไม่จำเป็นต้องเกิดขึ้นพร้อมกันในเหตุการณ์เดียว), ล้างหรือทำลายข้อมูลบนสื่ออย่างเหมาะสมตาม **NIST SP 800-88 Rev. 2** (เลือก Clear, Purge หรือ Destroy ตามชนิดสื่อและความเสี่ยง — *ไม่จำเป็นต้องทำลายทางกายภาพทุกชิ้น*; ดูรายละเอียดใน Objective 5.1 หัวข้อ 5.1.4), อัปเดตทะเบียนทรัพย์สิน, จัดทำเอกสารปลดระวาง และรีไซเคิลอย่างเหมาะสม
+
+#### ตัวอย่างบัญชีทรัพย์สินจำลอง (Synthetic Asset Inventory)
+
+| Asset ID | Hostname | Owner | Type / Criticality | Lifecycle Status | Support Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `AST-001` | `DC-01` | IT Operations | Directory Server · Critical | **In Service** | Supported |
+| `AST-002` | `FW-01` | Network Security | Perimeter Firewall · Critical | **In Service** | Supported |
+| `AST-003` | `FIN-PC-03` | Finance | Workstation · High | **In Service** | Supported |
+| `AST-004` | `LEGACY-01` | Production | Legacy Control Host · High | **In Service** | **Unsupported** |
+
+*ข้อสังเกตสำคัญ:* **Lifecycle Status** (สถานะการใช้งานจริงในองค์กร เช่น `In Service`, `Retired`, `Disposed`) เป็นคนละมิติกับ **Vendor Support Status** (`Supported` / `Unsupported`) — ทรัพย์สินที่หมดการสนับสนุนแล้วอย่าง `LEGACY-01` (`AST-004`) อาจยังคงอยู่ในสถานะ `In Service` และ **ห้ามตัดออกจากบัญชีทรัพย์สินปฏิบัติการโดยอัตโนมัติ** เพราะยิ่งต้องติดตามและใช้มาตรการควบคุมชดเชยอย่างเข้มงวด
 
 </section>
 
@@ -1613,24 +1957,35 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 <h3 id="topic-5-4-eol-eos-compensating-controls">5.4.2 End of Life (EOL) / End of Support (EOS) Risks &amp; Compensating Controls: อุปกรณ์หมดอายุการใช้งาน</h3>
 
-<section class="reading-definition-unit">
-<h4>EOL vs. EOS: ความแตกต่างที่สำคัญ:</h4>
+#### A. เปรียบเทียบ End of Life (EOL) กับ End of Support (EOS)
 
-- **End of Life (EOL):** ผู้ผลิตยุติการจัดจำหน่ายผลิตภัณฑ์และหยุดพัฒนาฟีเจอร์ใหม่ แต่อาจยังคงมีการปล่อยแพตช์ความปลอดภัยที่สำคัญอยู่
-- **End of Support (EOS):** ผู้ผลิต **ยุติการสนับสนุนทางเทคนิคและหยุดการออกแพตช์ความปลอดภัยทั้งหมดโดยสิ้นเชิง** อุปกรณ์หรือระบบปฏิบัติการที่เข้าสู่สภาวะ EOS (เช่น Windows 7 หรือ Windows Server 2008) จะกลายเป็นเป้าหมายที่เปราะบางที่สุด เพราะหากมีช่องโหว่ใหม่เกิดขึ้น ผู้ผลิตจะไม่ทำแพตช์อุดช่องโหว่นั้นอีกต่อไป
+| แนวคิด | ความหมายทั่วไปในบทเรียน | ข้อควรระวังเชิงปฏิบัติและคำศัพท์เฉพาะผู้ผลิต |
+| :--- | :--- | :--- |
+| **End of Life (EOL)** | ผลิตภัณฑ์ถึงหมุดหมายวงจรชีวิตที่ผู้ผลิตกำหนด เช่น ยุติการจำหน่ายหรือหยุดพัฒนาฟีเจอร์ใหม่ แต่อาจยังมีแพตช์ความปลอดภัยสำคัญบางส่วน | นิยาม EOL/EOS แตกต่างกันไปตามแต่ละผู้ผลิต บางรายใช้คำว่า End of Sale (EoS), End of Service Life (EOSL) หรือ Mainstream/Extended Support |
+| **End of Support (EOS)** | ผู้ผลิตยุติการสนับสนุนตามประเภทหรือช่วงเวลาที่กำหนด รวมถึงการหยุดออกแพตช์ความปลอดภัยตามรอบปกติ (ตัวอย่างเชิงประวัติศาสตร์ เช่น Windows 7 และ Windows Server 2008) | บางผลิตภัณฑ์อาจมีโปรแกรม **Extended Support** แบบมีค่าใช้จ่ายหรือออกแพตช์กรณีฉุกเฉินเป็นข้อยกเว้น จึงต้องตรวจสอบสถานะจริงจากนโยบาย Lifecycle ของผู้ผลิตเสมอ |
 
-</section>
+ระบบที่ไม่ได้รับแพตช์ความปลอดภัยตามรอบปกติมีความเสี่ยงสูงขึ้นมาก เพราะช่องโหว่ใหม่ที่ค้นพบอาจไม่ได้รับการแก้ไข ในทางปฏิบัติองค์กรอาจไม่สามารถเปลี่ยนระบบได้ทันที (เช่น เครื่องจักรในสายการผลิตอุตสาหกรรม หรือเครื่องมือแพทย์เฉพาะทางที่มีข้อจำกัดด้านฮาร์ดแวร์และการรับรอง) แนวทางจัดการสินทรัพย์ EOL จากบทเรียน ได้แก่ **Upgrade Software**, **Replace Device**, **Migrate to Supported Platform**, **Isolate System**, **Apply Compensating Controls** และ **Decommission Asset**
 
-<section class="reading-definition-unit">
-<h4>มาตรการควบคุมชดเชย (Compensating Controls) สำหรับระบบ EOS:</h4>
+#### B. จำลองการปกป้องระบบที่หมดการสนับสนุนด้วยมาตรการชดเชย (Legacy System Protection)
 
-ในบางกรณี องค์กรไม่สามารถเปลี่ยนอุปกรณ์ EOS ได้ทันที (เช่น เครื่องจักรในโรงงานผลิต หรือเครื่องมือแพทย์ที่มีมูลค่าหลายสิบล้านบาท) องค์กรจำเป็นต้องบังคับใช้ **Compensating Controls (มาตรการควบคุมชดเชย)** เพื่อบรรเทาความเสี่ยง:
-1. **Network Segmentation / Strict Isolation:** ตัดขาดอุปกรณ์ EOS ออกจากอินเทอร์เน็ตภายนอก และแยกไปอยู่ใน VLAN อิสระ (Isolated VLAN) เพื่อป้องกันการแพร่กระจายของมัลแวร์
-2. **Virtual Patching:** ติดตั้ง Web Application Firewall (WAF) หรือ Next-Gen IPS ขวางหน้า เพื่อตรวจจับและกรองโค้ดโจมตี (Exploit Payloads) ก่อนที่จะเดินทางไปถึงเครื่องที่มีช่องโหว่
-3. **Access Restriction:** ปิดพอร์ตและเซอร์วิสที่ไม่จำเป็นทั้งหมด และบังคับใช้ Least Privilege อย่างเข้มงวด
-4. **Enhanced Telemetry:** ส่งข้อมูล Log ของอุปกรณ์เข้า SIEM ตลอดเวลาเพื่อตรวจจับความผิดปกติอย่างใกล้ชิด
+<div class="re-interactive" data-re-interactive="ap-legacy-protection"></div>
 
-</section>
+**หลักการทำงานและขอบเขตของมาตรการควบคุมชดเชยทั้ง 4 ด้าน (อ่านครบถ้วนแม้ไม่กดโต้ตอบ):**
+1. **Network Segmentation / Strict Isolation:** แยก `LEGACY-01` ไว้ในเซ็กเมนต์จำกัดที่มี **Firewall / ACL** บังคับใช้อย่างเข้มงวด ปิดกั้นเส้นทางที่ไม่ได้รับอนุญาตจากอินเทอร์เน็ตและ Corporate LAN พร้อมอนุญาตเฉพาะเส้นทางธุรกิจหรือการบริหารจัดการที่จำเป็น (เช่น ผ่าน Authorized Jump Host) — *ข้อควรระวัง:* การแยก **VLAN เพียงอย่างเดียวไม่ได้รับประกันการแยกขาด** หากไม่มี Firewall/ACL ควบคุมการส่งต่อทราฟฟิกข้ามเซ็กเมนต์
+2. **Virtual Patching (Applicable WAF / IPS):** ตรวจกรองรูปแบบการโจมตีที่รองรับก่อนทราฟฟิกจะไปถึงบริการที่มีช่องโหว่ — *ข้อควรระวัง:* **WAF** เหมาะกับทราฟฟิกเว็บแอปพลิเคชัน/HTTP ที่รองรับ ส่วน **IPS** ขึ้นกับการมองเห็นทราฟฟิก โปรโตคอล ลายเซ็น และความสามารถในการตรวจจับ ทั้งสองไม่ใช่สิ่งทดแทนกันได้ในทุกโปรโตคอล และ Virtual Patching **ไม่ได้แก้ไขโค้ดที่มีช่องโหว่บนเครื่องเป้าหมาย**
+3. **Access Restriction &amp; Least Privilege:** ปิดพอร์ตและเซอร์วิสที่ไม่จำเป็น คงไว้เฉพาะบริการที่ต้องใช้งานจริง ควบคู่กับการจำกัดสิทธิ์บัญชีผู้ดูแลผ่าน Jump Host ตามหลัก Least Privilege (การจำกัดระดับบริการและการจำกัดสิทธิ์ตัวตนทำงานเสริมกัน)
+4. **Enhanced Telemetry:** ส่ง Log จากเครื่องและอุปกรณ์ควบคุมเข้าสู่ **SIEM / Log Collector** ซึ่งตั้งอยู่ใน Monitoring/Management Zone แยกต่างหากเพื่อตรวจจับและสืบสวนความผิดปกติ (SIEM ช่วยตรวจจับและตอบสนอง แต่ไม่ได้ป้องกันการโจมตีทั้งหมดโดยตรง)
+
+**ความเสี่ยงคงเหลือ (Residual Risk):** แม้จะเปิดใช้งานมาตรการชดเชยครบทั้ง 4 ข้อ **ช่องโหว่เดิมในซอฟต์แวร์ยังคงอยู่ (The underlying vulnerability remains)** มาตรการชดเชยไม่ใช่ตัวแทนถาวรของระบบที่ได้รับการสนับสนุนในทุกกรณี องค์กรต้องกำหนด **Risk Ownership**, ทบทวนความเสี่ยงเป็นระยะ และวางแผนเปลี่ยนถ่ายหรือปลดระวางในที่สุด
+
+#### C. เปรียบเทียบ Compensating Controls กับ Actual Patching
+
+| มิติ | Compensating Controls (มาตรการควบคุมชดเชย) | Actual Patching (การติดตั้งแพตช์จริง) |
+| :--- | :--- | :--- |
+| **กลไกหลัก** | ลดการเปิดรับความเสี่ยงหรือผลกระทบ (Reduce exposure or impact) | แก้ไขข้อบกพร่องของซอฟต์แวร์ตามขอบเขตที่แพตช์ครอบคลุม |
+| **สถานะช่องโหว่ต้นตอ** | ช่องโหว่เดิมในซอฟต์แวร์ยังคงอยู่ | เปลี่ยนแปลงซอฟต์แวร์ที่ได้รับผลกระทบเพื่อปิดช่องโหว่เป้าหมาย |
+| **บทบาทเชิงเวลา** | สนับสนุนการบรรเทาความเสี่ยงชั่วคราวเมื่อยังไม่สามารถแพตช์หรือเปลี่ยนระบบได้ | แก้ไขช่องโหว่เป้าหมายได้เมื่อการติดตั้งและการยืนยันสำเร็จ |
+| **การติดตามต่อ** | ต้องเฝ้าระวัง **Residual Risk**, มี Risk Owner และแผนเปลี่ยนถ่าย/ปลดระวาง | ต้องตรวจสอบยืนยันการติดตั้งและประสิทธิภาพหลังแพตช์ (Verify &amp; Audit) |
 
 </section>
 
@@ -1638,21 +1993,93 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 <h3 id="topic-5-4-configuration-management-baselines">5.4.3 Configuration Management, Baselines &amp; Drift: การจัดการการตั้งค่าและฐานความปลอดภัย</h3>
 
-**Configuration Management (การจัดการการตั้งค่า)** คือกระบวนการควบคุมและรักษาความสม่ำเสมอของการตั้งค่าฮาร์ดแวร์ ซอฟต์แวร์ และระบบเครือข่ายให้เป็นไปตามมาตรฐานที่ได้รับการอนุมัติ
+**Configuration Management (การจัดการการตั้งค่า)** คือกระบวนการกำหนด ควบคุม บำรุงรักษา และตรวจสอบการตั้งค่าของฮาร์ดแวร์ ซอฟต์แวร์ และระบบเครือข่ายให้สอดคล้องกับสถานะที่ได้รับอนุมัติ (**Desired State**) องค์ประกอบสำคัญประกอบด้วย **Baselines**, **Updates**, **Patches**, **Change Control** และ **Configuration Auditing**
 
-<section class="reading-definition-unit">
-<h4>Security Baselines (ฐานความมั่นคงปลอดภัยขั้นต่ำ):</h4>
+หากจัดการ Configuration ไม่ดี องค์กรจะเผชิญความเสี่ยงหลัก 4 ด้าน ได้แก่ **Unpatched Vulnerabilities** (ช่องโหว่ที่ไม่ได้แพตช์), **Insecure Configurations** (เปิดพอร์ตไม่จำเป็น ใช้รหัสผ่านเริ่มต้น หรือเข้ารหัสอ่อน), **Configuration Drift** (การตั้งค่าเบี่ยงเบนจาก Baseline) และ **Inconsistent System Behavior** (พฤติกรรมระบบไม่สม่ำเสมอหรือเกิดปัญหาความเข้ากันได้)
 
-ชุดการตั้งค่าความปลอดภัยมาตรฐานที่ผ่านการทดสอบและอนุมัติแล้วว่าต้องถูกนำไปปรับใช้กับอุปกรณ์ทุกเครื่องในองค์กร เช่น การปิดพอร์ตที่ไม่จำเป็น, การปิดสิทธิ์ Guest Account, การบังคับใช้นโยบายรหัสผ่านที่ซับซ้อน อ้างอิงตามมาตรฐานสากล เช่น **CIS Benchmarks** หรือ **DISA STIGs**
+#### A. Security Baselines (ฐานการตั้งค่าความมั่นคงปลอดภัยที่ได้รับอนุมัติ)
 
-</section>
+<figure class="reading-figure" data-teaching-focus="d54-security-baseline">
+<div class="re-ap-fig-scroll" tabindex="0" role="region" aria-label="Scrollable Security Baseline governance diagram">
+<svg id="d54-baseline-svg" viewBox="0 0 680 218" width="680" height="218" role="img" aria-label="Security Baseline governance flow showing external hardening guidance such as CIS Benchmarks, DISA STIGs, NIST SP 800-128, and vendor recommendations tailored into role-specific organizational approved baselines, applied to applicable system groups, and verified through configuration auditing.">
+<rect x="10" y="20" width="160" height="92" rx="9" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.8"/>
+<text x="90" y="45" text-anchor="middle" fill="var(--re-viz-amber, #d97706)" font-size="12.5" font-weight="700">External Guidance</text>
+<text x="90" y="66" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">CIS Benchmarks</text>
+<text x="90" y="84" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">DISA STIGs · NIST</text>
+<text x="90" y="102" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Vendor Settings</text>
+<line x1="170" y1="66" x2="196" y2="66" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="200,66 192,61 192,71" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="200" y="20" width="166" height="92" rx="9" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="283" y="46" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">Approved Baseline</text>
+<text x="283" y="68" text-anchor="middle" fill="#e2e8f0" font-size="12">ปรับตาม OS และบทบาท</text>
+<text x="283" y="87" text-anchor="middle" fill="#e2e8f0" font-size="12">Desired State ที่อนุมัติ</text>
+<text x="283" y="104" text-anchor="middle" fill="#e2e8f0" font-size="12">(Linux / Win / Firewall)</text>
+<line x1="366" y1="66" x2="392" y2="66" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="396,66 388,61 388,71" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="396" y="20" width="132" height="92" rx="9" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.8"/>
+<text x="462" y="47" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="12.5" font-weight="700">System Group</text>
+<text x="462" y="69" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">กลุ่มระบบเป้าหมาย</text>
+<text x="462" y="88" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Ports · Auth · Logs</text>
+<line x1="528" y1="66" x2="552" y2="66" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="556,66 548,61 548,71" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="556" y="20" width="114" height="92" rx="9" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="613" y="47" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="12.5" font-weight="700">Audit / Verify</text>
+<text x="613" y="69" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">ตรวจเทียบ</text>
+<text x="613" y="88" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">หา Drift</text>
+<rect x="10" y="132" width="660" height="70" rx="8" fill="var(--panel, #ffffff)" stroke="var(--line, #cbd5e1)" stroke-width="1.4"/>
+<text x="340" y="157" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">External Benchmarks ≠ Approved Org Baseline: ต้องปรับและทดสอบให้เหมาะกับ OS บทบาท และความเสี่ยงธุรกิจ</text>
+<text x="340" y="181" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">ตัวอย่าง: ปิดพอร์ตไม่จำเป็น · ปิด Guest (Win) · Auth (NIST 800-63B) · Audit Logs</text>
+</svg>
+</div>
+<figcaption>องค์กรนำแนวทางภายนอก (CIS Benchmarks, DISA STIGs, NIST SP 800-128, Vendor Settings) มาปรับและอนุมัติเป็น Security Baseline เฉพาะตามระบบปฏิบัติการและบทบาทของทรัพย์สิน</figcaption>
+</figure>
 
-<section class="reading-definition-unit">
-<h4>Configuration Drift (การเบี่ยงเบนของการตั้งค่า):</h4>
+- **แยกแนวทางภายนอกออกจาก Baseline ขององค์กร:** มาตรฐานอย่าง **CIS Benchmarks**, **DISA STIGs**, **NIST SP 800-128** และ Vendor-Recommended Settings (Microsoft, Cisco, AWS) เป็น *แนวทางอ้างอิง* ที่องค์กรต้องคัดเลือก ทดสอบ และอนุมัติให้เหมาะกับ **ระบบปฏิบัติการ, บทบาทของเครื่อง, ข้อกำหนดธุรกิจ และระดับความเสี่ยง** (เครื่องปลายทาง, เซิร์ฟเวอร์แอปพลิเคชัน, ไฟร์วอลล์ และอุปกรณ์เครือข่ายไม่ได้ใช้ Baseline ชุดเดียวกันทั้งหมด)
+- **หมายเหตุด้านนโยบายรหัสผ่านสมัยใหม่ (NIST SP 800-63B Rev. 4):** แม้เอกสารเรียนดั้งเดิมจะยกตัวอย่าง "นโยบายรหัสผ่านที่ซับซ้อน" แต่แนวทางสมัยใหม่อย่าง **NIST SP 800-63B Rev. 4** **ไม่แนะนำการบังคับกฎผสมอักขระแบบตายตัว (Composition Rules)** หรือการบังคับเปลี่ยนรหัสผ่านตามรอบเวลาโดยไม่มีหลักฐานการรั่วไหล แต่เน้น **ความยาวขั้นต่ำ** (เช่น อย่างน้อย 8 ตัวอักษรเมื่อใช้ร่วมกับ MFA หรือ 15 ตัวอักษรเมื่อใช้เป็นปัจจัยเดียว), การตรวจเทียบกับ **Breached/Common Password Blocklists** และการรองรับ Password Manager
 
-ปรากฏการณ์ที่การตั้งค่าของระบบค่อย ๆ เบี่ยงเบนออกจาก Baseline เดิมอย่างช้า ๆ อันเนื่องมาจากการแก้ไขเฉพาะหน้าของผู้ดูแลระบบ การติดตั้งซอฟต์แวร์เสริม หรือการทดสอบระบบที่ไม่มีการบันทึก การเกิด Drift ทำให้ระบบมีช่องโหว่ที่ไม่คาดคิด องค์กรจึงต้องใช้เครื่องมืออัตโนมัติ (เช่น Ansible, Puppet, Chef, Microsoft Intune) เพื่อตรวจสอบและดึงการตั้งค่าให้กลับสู่ Baseline ที่ถูกต้องตลอดเวลา
+#### B. Configuration Drift และการจำลองการตรวจจับ (Configuration Drift Simulator)
 
-</section>
+**Configuration Drift** คือภาวะที่การตั้งค่าจริงของระบบเบี่ยงเบนไปจาก Approved Security Baseline ซึ่งอาจเกิดขึ้น **อย่างค่อยเป็นค่อยไป** หรือ **เกิดขึ้นทันที** (เช่น ผู้ดูแลระบบปิดไฟร์วอลล์ชั่วคราวเพื่อแก้ปัญหาเฉพาะหน้าแล้วลืมเปิดกลับ) และอาจเกิดได้ทั้งจาก **การเปลี่ยนแปลงโดยไม่ได้รับอนุญาต**, **Human Error**, **การเปลี่ยนแปลงที่ได้รับอนุมัติแต่ยังไม่ได้อัปเดต Baseline** หรือ **ข้อยกเว้นที่มีเอกสารรับรอง (Documented Exception)**
+
+*ข้อควรระวังในการแก้ไข (Context-Aware Remediation):* **ไม่ควรสั่งย้อนค่าอัตโนมัติทุกครั้งที่พบความต่าง** — ต้องตรวจสอบก่อนว่าความต่างนั้นเป็นการแก้ไขโดยพลการหรือเป็น **Approved Change** ตัวอย่างเช่น หากทีมแอปพลิเคชันยื่น RFC และได้รับอนุมัติเปิดพอร์ตบริการใหม่สำหรับกลุ่มเซิร์ฟเวอร์ การดำเนินการที่ถูกต้องอาจเป็นการ **อัปเดต Approved Baseline** ให้ตรงกับสถานะใหม่ที่ได้รับอนุมัติ แทนการย้อนกลับไปปิดพอร์ตจนทำให้บริการล่ม
+
+*การแยกสถานะจริงออกจากผลสแกน (Actual vs. Detected State):* เมื่อมีการเปลี่ยนแปลงค่าบนเครื่องจริง ผลสแกนความสอดคล้องครั้งก่อนจะกลายเป็น **ข้อมูลเก่า (Stale)** ทันทีจนกว่าจะทำการสแกนใหม่ และสัดส่วนรายการที่ตรงกับ Baseline (เช่น 6/6 รายการตัวอย่าง) สะท้อนเฉพาะชุดรายการที่ตรวจสอบเท่านั้น **ไม่ได้เป็นการรับรองความปลอดภัยหรือการปฏิบัติตามข้อกำหนดทั้งหมดของระบบ**
+
+<div class="re-interactive" data-re-interactive="ap-config-drift"></div>
+
+#### C. เครื่องมือจัดการการตั้งค่า (Configuration Management Tools)
+
+องค์กรใช้เครื่องมืออัตโนมัติช่วยลดความผิดพลาดซ้ำๆ โดยแต่ละเครื่องมือมีรูปแบบและจุดเด่นแตกต่างกัน (ไม่ได้มีความสามารถหรือสถาปัตยกรรมเหมือนกันทั้งหมด):
+- **Ansible:** เครื่องมือ Automation/Configuration Management แบบ Agentless (มักทำงานผ่าน SSH/WinRM) เหมาะกับการกำหนดค่าและปรับใช้ Playbook ข้ามเซิร์ฟเวอร์และอุปกรณ์เครือข่าย
+- **Puppet / Chef:** แพลตฟอร์ม Configuration Management ที่นิยมใช้ Agent เพื่อบังคับใช้และตรวจสอบ Desired State บนเซิร์ฟเวอร์อย่างต่อเนื่อง
+- **Microsoft Intune / SCCM (MECM):** เครื่องมือบริหารจัดการ Endpoint และนโยบายอุปกรณ์ (MDM/Endpoint Management) สำหรับกระจายนโยบายความปลอดภัยและแพตช์ในสภาพแวดล้อมองค์กร
+
+<div data-reading-quiz="d54-asset-eol-drift-check" data-review-title="5.4.1–5.4.3 — Asset Visibility, Legacy Controls &amp; Configuration Drift Check">
+<div data-review-question="d54-q1-inventory-status" data-review-correct="opt-c">
+<p lang="en" data-review-stem>An enterprise asset review identifies a legacy server that no longer receives regular vendor security updates but is still running a manufacturing workflow. <strong>How should this asset be represented in asset records, and how does a CMDB extend a basic asset inventory?</strong></p>
+<p lang="th" data-review-stem-th hidden>การทบทวนทรัพย์สินองค์กรพบเซิร์ฟเวอร์รุ่นเก่าที่ไม่ได้รับแพตช์ความปลอดภัยตามรอบปกติจากผู้ผลิตแล้ว แต่ยังคงรันงานสายการผลิตอยู่ <strong>ควรบันทึกสถานะทรัพย์สินนี้อย่างไร และ CMDB แตกต่างจาก Asset Inventory พื้นฐานอย่างไร?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="จัดเป็น Retired โดยอัตโนมัติเพราะหมดการสนับสนุนจากผู้ผลิต และ CMDB ใช้แทนรายการทรัพย์สินสำหรับอุปกรณ์ที่รองรับเท่านั้น">Mark it Retired automatically because vendor support ended; a CMDB replaces inventories only for supported hardware.</li><li data-review-option="opt-b" data-review-option-th="ลบออกจากบัญชีทรัพย์สินปฏิบัติการเพื่อหลีกเลี่ยงรายงานไม่ผ่านเกณฑ์ ส่วน CMDB เก็บเฉพาะหมายเลขซีเรียล">Remove it from operational inventory to avoid compliance alerts; a CMDB stores only hardware serial numbers.</li><li data-review-option="opt-c" data-review-option-th="บันทึกเป็น In Service ควบคู่สถานะ Unsupported เพื่อติดตามความเสี่ยง ส่วน CMDB สามารถเก็บ Configuration Items ความสัมพันธ์ และการพึ่งพาของบริการเพิ่มเติมได้">Record it as In Service with Unsupported status so risks stay tracked; a CMDB can additionally capture Configuration Items, relationships, and service dependencies.</li><li data-review-option="opt-d" data-review-option-th="บันทึกเป็น Disposed จนกว่าจะซื้อเครื่องใหม่ ส่วน CMDB บังคับให้ทุกองค์กรต้องใช้ซอฟต์แวร์ยี่ห้อเดียวกัน">Classify it as Disposed until replacement arrives; a CMDB requires every organization to adopt a single vendor platform.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Record it as In Service with Unsupported status so risks stay tracked; a CMDB can additionally capture Configuration Items, relationships, and service dependencies.</strong></p><p lang="th" data-review-explanation>Lifecycle Status (In Service) ต้องแยกจาก Vendor Support Status (Unsupported) ห้ามตัดเครื่องที่ยังใช้งานออกจากบัญชีทรัพย์สิน และ CMDB ต่อยอดจาก Asset Inventory ด้วยการเก็บ Configuration Items, service dependencies และความสัมพันธ์ระหว่างองค์ประกอบ</p></details>
+</div>
+<div data-review-question="d54-q2-legacy-exposure" data-review-correct="opt-b">
+<p lang="en" data-review-stem>An organization operates a critical legacy industrial system that no longer receives regular security updates, and immediate replacement is not feasible. <strong>Which action would BEST reduce its exposure to network-based exploitation while a migration plan is prepared?</strong></p>
+<p lang="th" data-review-stem-th hidden>องค์กรใช้งานระบบอุตสาหกรรมรุ่นเก่าที่มีความสำคัญยิ่งยวดซึ่งไม่ได้รับอัปเดตความปลอดภัยตามรอบปกติแล้ว และยังไม่สามารถเปลี่ยนเครื่องใหม่ได้ทันที <strong>การดำเนินการใดช่วยลดการเปิดรับความเสี่ยงจากการโจมตีผ่านเครือข่ายได้ดีที่สุดระหว่างเตรียมแผนย้ายระบบ?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="ย้ายเครื่องไปไว้ใน VLAN แยกชื่อใหม่โดยไม่ตั้งกฎ Firewall หรือ ACL เพราะ VLAN รับประกันการแยกขาดสมบูรณ์">Move the host to a separate VLAN name without Firewall or ACL rules because VLAN tags guarantee isolation.</li><li data-review-option="opt-b" data-review-option-th="บังคับใช้ Network Segmentation ที่คุมด้วย Firewall/ACL ร่วมกับการจำกัดพอร์ตและสิทธิ์เข้าถึง พร้อมติดตามความเสี่ยงคงเหลือ">Enforce firewall/ACL-backed network segmentation and restricted least-privilege access while tracking residual risk.</li><li data-review-option="opt-c" data-review-option-th="ส่ง Log เข้า SIEM เพียงอย่างเดียวเพราะ SIEM ป้องกันการโจมตีช่องโหว่ทุกประเภทได้โดยตรง">Forward logs to a SIEM alone because SIEM directly blocks all vulnerability exploitation.</li><li data-review-option="opt-d" data-review-option-th="ติดตั้ง Virtual Patching แล้วปิดความเสี่ยงเป็นศูนย์เพราะช่องโหว่ในซอฟต์แวร์ถูกลบออกแล้ว">Deploy virtual patching and close the risk as zero because the software vulnerability has been removed.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Enforce firewall/ACL-backed network segmentation and restricted least-privilege access while tracking residual risk.</strong></p><p lang="th" data-review-explanation>การแยกเซ็กเมนต์เครือข่ายที่มี Firewall/ACL ควบคุมร่วมกับ Access Restriction ลดพื้นที่การโจมตีผ่านเครือข่ายได้โดยตรง ส่วน VLAN อย่างเดียวไม่รับประกันการแยกขาด, SIEM เน้นตรวจจับไม่บล็อกทุกการโจมตี และ Virtual Patching ไม่ได้ลบช่องโหว่เดิมในซอฟต์แวร์</p></details>
+</div>
+<div data-review-question="d54-q3-virtual-patching" data-review-correct="opt-d">
+<p lang="en" data-review-stem>A security team places an applicable IPS/WAF control in front of an unsupported legacy web application to mitigate known attack patterns. <strong>Which statement most accurately describes this compensating control?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมความปลอดภัยติดตั้งมาตรการ IPS/WAF ที่เหมาะสมไว้หน้าเว็บแอปพลิเคชันรุ่นเก่าที่หมดการสนับสนุนเพื่อบรรเทารูปแบบการโจมตีที่รู้จัก <strong>ข้อความใดอธิบายมาตรการควบคุมชดเชยนี้ได้ถูกต้องที่สุด?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="WAF และ IPS ใช้แทนกันได้สมบูรณ์กับทุกโปรโตคอลเครือข่ายโดยไม่ขึ้นกับการมองเห็นทราฟฟิก">WAF and IPS are completely interchangeable across all network protocols regardless of traffic visibility.</li><li data-review-option="opt-b" data-review-option-th="Virtual Patching แก้ไขโค้ดที่มีช่องโหว่บนเซิร์ฟเวอร์ปลายทางให้เหมือนการติดตั้งแพตช์จากผู้ผลิต">Virtual patching modifies the vulnerable code on the target server identically to a vendor patch.</li><li data-review-option="opt-c" data-review-option-th="การเปิดมาตรการชดเชยครบ 4 ข้อทำให้ไม่ต้องมีแผนปลดระวางหรือเจ้าของความเสี่ยงอีกต่อไป">Enabling four compensating controls eliminates the need for risk ownership or a retirement plan.</li><li data-review-option="opt-d" data-review-option-th="ช่วยกรองรูปแบบการโจมตีที่รองรับได้ แต่ช่องโหว่เดิมในซอฟต์แวร์ยังคงอยู่และต้องบริหารความเสี่ยงคงเหลือต่อไป">It mitigates supported attack patterns, but the underlying software vulnerability remains and requires ongoing residual-risk management.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>It mitigates supported attack patterns, but the underlying software vulnerability remains and requires ongoing residual-risk management.</strong></p><p lang="th" data-review-explanation>Virtual Patching ช่วยกรองทราฟฟิกโจมตีตามขอบเขตโปรโตคอลและการมองเห็นที่รองรับ แต่ไม่ได้แก้ไขช่องโหว่ต้นตอในตัวซอฟต์แวร์ จึงยังคงมีความเสี่ยงคงเหลือ (Residual Risk) และต้องมี Risk Owner กับแผนย้ายหรือปลดระวาง</p></details>
+</div>
+<div data-review-question="d54-q4-config-drift" data-review-correct="opt-a">
+<p lang="en" data-review-stem>A configuration audit reveals that several production servers have settings that differ from their approved security baseline. <strong>What condition has been detected, and what should happen before automatically reverting every difference?</strong></p>
+<p lang="th" data-review-stem-th hidden>การตรวจสอบการตั้งค่าพบว่าเซิร์ฟเวอร์ Production หลายเครื่องมีค่าที่แตกต่างไปจาก Approved Security Baseline <strong>ภาวะที่ตรวจพบเรียกว่าอะไร และควรทำสิ่งใดก่อนสั่งย้อนค่าความแตกต่างทุกจุดโดยอัตโนมัติ?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="Configuration Drift — ควรตรวจสอบว่าเป็นการแก้ไขโดยพลการหรือเป็นการเปลี่ยนแปลง/ข้อยกเว้นที่ได้รับอนุมัติก่อนตัดสินใจ Remediate หรืออัปเดต Baseline">Configuration Drift — verify whether deviations are unauthorized changes versus approved changes or documented exceptions before remediating or updating the baseline.</li><li data-review-option="opt-b" data-review-option-th="End of Support — ต้องสั่งปิดเครื่องทั้งหมดทันทีโดยไม่ต้องตรวจสอบบันทึกการเปลี่ยนแปลง">End of Support — shut down all affected servers immediately without checking change records.</li><li data-review-option="opt-c" data-review-option-th="Media Sanitization — ต้องทำลายฮาร์ดดิสก์ของเซิร์ฟเวอร์ทุกเครื่องที่ค่าไม่ตรง">Media Sanitization — physically destroy the storage drives of every non-matching server.</li><li data-review-option="opt-d" data-review-option-th="Configuration Drift — ต้องสั่งย้อนทุกความแตกต่างกลับอัตโนมัติเสมอแม้จะเป็นการเปลี่ยนแปลงที่ได้รับอนุมัติแล้ว">Configuration Drift — always revert every difference automatically even when backed by an approved change.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Configuration Drift — verify whether deviations are unauthorized changes versus approved changes or documented exceptions before remediating or updating the baseline.</strong></p><p lang="th" data-review-explanation>การเบี่ยงเบนจาก Baseline คือ Configuration Drift แต่อาจเกิดได้ทั้งจากความผิดพลาด/การแก้โดยพลการ หรือการเปลี่ยนแปลงที่ได้รับอนุมัติแต่ยังไม่ได้อัปเดต Baseline จึงต้องตรวจสอบบริบทก่อนตัดสินใจ Remediate, บันทึก Exception หรืออัปเดต Desired Baseline</p></details>
+</div>
+</div>
 
 </section>
 
@@ -1660,13 +2087,36 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 <h3 id="topic-5-4-patch-management-process">5.4.4 The 5-Step Patch Management Process: กระบวนการจัดการแพตช์ 5 ขั้นตอน</h3>
 
-**Patch Management (การจัดการแพตช์)** คือกระบวนการค้นหา จัดหา ทดสอบ และติดตั้งชุดอัปเดตซอฟต์แวร์ (Patches) เพื่อแก้ไขจุดบกพร่องและอุดช่องโหว่ความปลอดภัย โดยมี 5 ขั้นตอนมาตรฐาน:
+**Patch Management (การจัดการแพตช์)** คือกระบวนการระบุ ประเมินความเสี่ยง ทดสอบ ติดตั้ง และตรวจสอบยืนยันชุดอัปเดตซอฟต์แวร์เพื่อแก้ไขช่องโหว่และข้อบกพร่องอย่างเป็นระบบ (แนวทาง **NIST SP 800-40 Rev. 4** วางกรอบงานนี้เป็นการบำรุงรักษาเชิงป้องกันระดับองค์กรครอบคลุมเครื่องปลายทาง เซิร์ฟเวอร์ OT มือถือ และคลาวด์)
 
-1. **Identify &amp; Monitor (ตรวจหาช่องโหว่และติดตามข่าวสาร):** ติดตามการประกาศช่องโหว่ใหม่ (CVEs) และอัปเดตจากผู้ผลิตซอฟต์แวร์อย่างต่อเนื่อง
-2. **Evaluate &amp; Assess (ประเมินความเสี่ยงและจัดลำดับความสำคัญ):** วิเคราะห์ว่าช่องโหว่นั้นส่งผลกระทบต่อระบบงานในองค์กรหรือไม่ โดยจัดลำดับความเร่งด่วนตามความเสี่ยงและระดับความสำคัญของระบบ
-3. **Test in Sandbox / Staging (ทดสอบในสภาพแวดล้อมจำลอง):** ติดตั้งแพตช์บนเครื่องทดสอบที่ไม่ใช่ระบบจริง เพื่อตรวจสอบความเข้ากันได้ของระบบ (Compatibility) ป้องกันไม่ให้แพตช์ทำให้โปรแกรมทำงานผิดพลาด
-4. **Deploy &amp; Roll Out (ติดตั้งและทยอยปรับใช้):** วางแผนติดตั้งแพตช์ในช่วงเวลาบำรุงรักษาระบบ (Maintenance Window) เพื่อลดผลกระทบต่อผู้ใช้งาน พร้อมทั้งจัดเตรียมแผนสำรองสำหรับการกู้คืน (Rollback Plan) หากเกิดปัญหา
-5. **Verify &amp; Audit (ตรวจสอบยืนยันและประเมินผล):** สแกนระบบซ้ำเพื่อยืนยันว่าการติดตั้งแพตช์สำเร็จเรียบร้อย ช่องโหว่ถูกปิดสนิท และระบบทำงานได้อย่างมีเสถียรภาพ
+ควรแยกความสัมพันธ์ของ 4 งานที่ทำงานประสานกัน: **Vulnerability Management** (ค้นหา ประเมิน และติดตามช่องโหว่) → **Patch Management** (เตรียม ทดสอบ ติดตั้ง และยืนยันอัปเดตซอฟต์แวร์) → **Change Management** (ควบคุมการประเมิน อนุมัติ และลงมือเปลี่ยนระบบอย่างปลอดภัย) → **Configuration Management** (รักษาและตรวจยืนยันสถานะ Desired State หลังการเปลี่ยนแปลง)
+
+#### A. กระบวนการจัดการแพตช์ 5 ขั้นตอน (Course Teaching Model)
+
+แบบจำลอง 5 ขั้นตอนด้านล่างเป็น **แบบจำลองเพื่อการเรียน** (ไม่ใช่กรอบงานเดียวที่ใช้ได้จริง) ในโลกจริงอาจมีการย้อนกลับไปประเมินซ้ำหากทดสอบไม่ผ่านหรือพบปัญหาหลังติดตั้ง และ **Emergency Patch** สำหรับช่องโหว่วิกฤตที่ถูกโจมตีจริงอาจใช้กรอบเวลาและขั้นตอนอนุมัติแบบเร่งด่วนต่างจากแพตช์รอบปกติ:
+
+<div class="re-interactive" data-re-interactive="ap-patch-lifecycle"></div>
+
+**สรุป 5 ขั้นตอนและหลักฐานผลลัพธ์ (อ่านครบถ้วนแม้ไม่กดโต้ตอบ):**
+1. **Identify &amp; Monitor** (*Output: Affected Asset List*) — ติดตาม CVEs, Vendor Advisories และ Security Bulletins เทียบกับ Asset/Software Inventory
+2. **Evaluate &amp; Assess** (*Output: Prioritized Patch Plan*) — ประเมิน Applicability, Severity, Known Exploitation, Exposure และ Business Criticality
+3. **Test in Sandbox / Staging** (*Output: Test Results*) — ทดสอบ Compatibility, Functional Testing, Security Validation และ Operational Impact
+4. **Deploy &amp; Roll Out** (*Output: Deployment Records*) — ติดตั้งใน Maintenance Window แบบควบคุม/Phased Rollout พร้อม Rollback Plan และการสื่อสารผู้เกี่ยวข้อง
+5. **Verify &amp; Audit** (*Output: Verification Evidence*) — ตรวจยืนยันการติดตั้ง/เวอร์ชัน, สแกนประเมินช่องโหว่ซ้ำ, ตรวจ Service Health และเก็บหลักฐาน Audit *(หมายเหตุ: การผ่าน Verify ยืนยันเฉพาะแพตช์/ช่องโหว่เป้าหมาย ไม่ได้พิสูจน์ว่าระบบปราศจากช่องโหว่อื่นทั้งหมด)*
+
+#### B. การจัดลำดับความสำคัญแพตช์บนฐานความเสี่ยง (CVSS-Only vs. Contextual Risk-Based)
+
+ตามแนวทาง **FIRST CVSS** คะแนน **CVSS Base Score** วัด **ความรุนแรงเชิงเทคนิคพื้นฐาน (Intrinsic Technical Severity)** ไม่ใช่ความเสี่ยงทางธุรกิจทั้งหมดขององค์กร การจัดลำดับแพตช์ที่แม่นยำจึงต้องผสานบริบทความเสี่ยงและหลักฐานการโจมตีจริง (เช่น **CISA Known Exploited Vulnerabilities — KEV**) ควบคู่กับ Exposure, Asset Criticality, Business Impact, มาตรการควบคุมที่มีอยู่, ความพร้อมของแพตช์ และข้อจำกัดด้านปฏิบัติการ ทั้งนี้ **การยังไม่มีหลักฐานยืนยันการโจมตีไม่ได้พิสูจน์ว่าช่องโหว่นั้นจะไม่ถูกโจมตี**
+
+<div class="re-interactive" data-re-interactive="ap-patch-priority"></div>
+
+#### C. ห้องปฏิบัติการจำลองการติดตั้งแพตช์และการทำ Rollback (Staging vs. Production)
+
+ทดสอบทั้ง 3 สถานการณ์จำลอง (`v2.4.0 → v2.4.1`) เพื่อแยกความแตกต่างระหว่าง **Operational Recovery (กู้คืนบริการให้กลับมาใช้ได้)**, **Successful Patch Installation (ลงแพตช์เสร็จ)** และ **Vulnerability Remediation (ปิดช่องโหว่สำเร็จและยืนยันแล้ว)**
+
+*ข้อควรจำสำคัญเรื่อง Rollback:* เมื่อเกิดปัญหาบน Production แล้วต้องสั่งหยุด Rollout และทำ **Rollback** บริการอาจกลับมาทำงานได้ปกติ (Availability Restored) แต่ **การ Rollback ทำให้ช่องโหว่เดิมกลับมาเปิดอีกครั้ง** จึงห้ามบันทึกว่าแก้ไขช่องโหว่แล้ว ต้องประเมินความเสี่ยงใหม่และวางแผนแก้ไขรอบถัดไป นอกจากนี้ **ไม่ใช่ทุกแพตช์ที่สามารถถอนการติดตั้งได้อย่างปลอดภัย** กลยุทธ์ย้อนกลับจริงขึ้นกับลักษณะระบบ การเปลี่ยนแปลงข้อมูล และ Snapshot/Backup
+
+<div class="re-interactive" data-re-interactive="ap-patch-deploy"></div>
 
 </section>
 
@@ -1674,26 +2124,211 @@ Threat Intelligence Feed แจ้งเตือนหมายเลข IP อ
 
 <h3 id="topic-5-4-change-management-process">5.4.5 The 7-Step Change Management Process &amp; CAB: กระบวนการจัดการการเปลี่ยนแปลง</h3>
 
-**Change Management (การจัดการการเปลี่ยนแปลง)** คือกระบวนการควบคุมอย่างเป็นทางการเพื่อรองรับการเปลี่ยนแปลงระบบและสภาพแวดล้อมทางไอที เพื่อลดความเสี่ยงที่ระบบจะหยุดชะงัก (Downtime) หรือเกิดช่องโหว่ใหม่
+**Change Management (การจัดการการเปลี่ยนแปลง)** คือกระบวนการควบคุมอย่างเป็นทางการในการร้องขอ ประเมินผลกระทบและความเสี่ยง อนุมัติ ทดสอบ ติดตั้ง ตรวจสอบ และบันทึกการเปลี่ยนแปลงต่อระบบไอที (เช่น การติดตั้งซอฟต์แวร์, อัปเดตเฟิร์มแวร์, เปลี่ยน Firewall Rules, แก้ไขการตั้งค่าเครือข่าย, อัปเกรดแอปพลิเคชัน หรือปรับนโยบายความปลอดภัย) เป้าหมายคือ **ลดความเสี่ยง** การหยุดชะงักที่ไม่คาดคิด ปัญหาความปลอดภัย และความผิดพลาดจากการตั้งค่า — *ทั้งนี้ Change Management ช่วยลดและควบคุมความเสี่ยง แต่ไม่ได้รับประกันการหยุดชะงักเป็นศูนย์ (Zero Downtime)*
 
-<h4 class="reading-concept-group-title">7 ขั้นตอนของกระบวนการ Change Management:</h4>
+#### A. เวิร์กโฟลว์การจัดการการเปลี่ยนแปลง 7 ขั้นตอนพร้อมเส้นทางข้อยกเว้น (Normal Change Teaching Model)
 
-1. **Request for Change (RFC):** ผู้ขอยื่นเอกสารคำขอเปลี่ยนแปลงอย่างเป็นทางการ ระบุรายละเอียด เหตุผลทางธุรกิจ ผลกระทบที่คาดว่าจะเกิดขึ้น และขั้นตอนการย้อนกลับ (Rollback Plan)
-2. **Impact &amp; Risk Assessment:** ทีมวิศวกรประเมินผลกระทบและความเสี่ยงต่อความมั่นคงปลอดภัยและธุรกิจ
-3. **Review &amp; Approve by CAB:** นำคำขอเข้าสู่การพิจารณาของ **Change Advisory Board (CAB)** ซึ่งเป็นคณะกรรมการสหสาขาวิชาชีพเพื่อพิจารณาอนุมัติ
-4. **Schedule &amp; Plan:** กำหนดวัน เวลา และตารางเวลาการบำรุงรักษา (Maintenance Window) พร้อมแจ้งเตือนผู้มีส่วนได้ส่วนเสีย
-5. **Test &amp; Validate:** ดำเนินการทดสอบการเปลี่ยนแปลงในสภาพแวดล้อม Staging อย่างละเอียด
-6. **Implement &amp; Deploy:** ดำเนินการติดตั้งจริงตามขั้นตอนที่ได้รับอนุมัติอย่างเคร่งครัด
-7. **Post-Implementation Review (PIR):** ประเมินผลลัพธ์หลังการติดตั้งว่าบรรลุวัตถุประสงค์หรือไม่ และบันทึกข้อผิดพลาดเพื่อปิดคำขอเปลี่ยนแปลง
+<figure class="reading-figure" data-teaching-focus="d54-change-workflow">
+<div class="re-ap-fig-scroll" tabindex="0" role="region" aria-label="Scrollable 7-step Change Management workflow diagram">
+<svg id="d54-change-workflow-svg" viewBox="0 0 680 322" width="680" height="322" role="img" aria-label="Seven-step normal change management workflow showing Request for Change, Impact and Risk Assessment, Review and Approval by CAB or Change Authority, Schedule and Plan, Test and Validate, Implement and Deploy, and Post-Implementation Review, with distinct exception paths for revision required, rejected termination, failed testing returning for reassessment, and failed implementation triggering rollback and verification.">
+<!-- Row 1: Steps 1 -> 2 -> 3 -> 4 -->
+<rect x="10" y="18" width="144" height="58" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="82" y="42" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">1. Request (RFC)</text>
+<text x="82" y="61" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">เหตุผล + Rollback</text>
+<line x1="154" y1="47" x2="178" y2="47" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="182,47 174,42 174,52" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="182" y="18" width="146" height="58" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="255" y="42" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">2. Assess Risk</text>
+<text x="255" y="61" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Impact &amp; Deps</text>
+<line x1="328" y1="47" x2="352" y2="47" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="356,47 348,42 348,52" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="356" y="18" width="150" height="58" rx="8" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="431" y="42" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">3. Review / Approve</text>
+<text x="431" y="61" text-anchor="middle" fill="#e2e8f0" font-size="12">CAB / Authority</text>
+<line x1="506" y1="47" x2="530" y2="47" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="534,47 526,42 526,52" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="534" y="18" width="136" height="58" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="602" y="42" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">4. Schedule</text>
+<text x="602" y="61" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Window &amp; Notify</text>
+
+<!-- Exception branches from Step 3: Revision vs Rejected -->
+<path d="M 384 76 L 384 104 L 255 104 L 255 80" fill="none" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.8" stroke-dasharray="5 3"/>
+<polygon points="255,76 250,84 260,84" fill="var(--re-viz-amber, #d97706)"/>
+<text x="296" y="124" text-anchor="middle" fill="var(--re-viz-amber, #d97706)" font-size="12" font-weight="700">Revision Required (แก้คำขอ)</text>
+<line x1="472" y1="76" x2="472" y2="112" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="472,116 467,108 477,108" fill="var(--re-viz-red, #dc2626)"/>
+<rect x="412" y="116" width="132" height="32" rx="6" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.5"/>
+<text x="478" y="137" text-anchor="middle" fill="var(--re-viz-red, #dc2626)" font-size="12" font-weight="700">✕ Rejected (ยุติ)</text>
+
+<!-- Connector 4 -> 5 -->
+<path d="M 602 76 L 602 172" fill="none" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="602,176 597,168 607,168" fill="var(--re-viz-blue, #2563eb)"/>
+
+<!-- Row 2: Steps 5 -> 6 -> 7 (right to left) -->
+<rect x="526" y="176" width="144" height="58" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="598" y="200" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">5. Test &amp; Validate</text>
+<text x="598" y="219" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Staging Check</text>
+<line x1="526" y1="205" x2="460" y2="205" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="456,205 464,200 464,210" fill="var(--re-viz-blue, #2563eb)"/>
+<text x="491" y="196" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="12" font-weight="700">Pass</text>
+
+<rect x="298" y="176" width="158" height="58" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="377" y="200" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">6. Implement</text>
+<text x="377" y="219" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Deploy &amp; Monitor</text>
+<line x1="298" y1="205" x2="210" y2="205" stroke="var(--re-viz-green, #16a34a)" stroke-width="2"/>
+<polygon points="206,205 214,200 214,210" fill="var(--re-viz-green, #16a34a)"/>
+<text x="252" y="196" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="12" font-weight="700">Verified</text>
+
+<rect x="10" y="176" width="196" height="58" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.8"/>
+<text x="108" y="200" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="12.5" font-weight="700">7. Post-Impl Review</text>
+<text x="108" y="219" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Document · Close / Follow-up</text>
+
+<!-- Exception branches from Step 5 (Test Fail) & Step 6 (Impl Fail -> Rollback -> Verify -> PIR) -->
+<rect x="464" y="264" width="206" height="44" rx="7" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="567" y="283" text-anchor="middle" fill="var(--re-viz-amber, #d97706)" font-size="12" font-weight="700">Test Fails → Revise &amp; Re-assess</text>
+<text x="567" y="300" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">(ขอประเมินและอนุมัติใหม่ตามขอบเขต)</text>
+<line x1="598" y1="234" x2="598" y2="260" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="598,264 593,256 603,256" fill="var(--re-viz-amber, #d97706)"/>
+
+<rect x="10" y="264" width="424" height="44" rx="7" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.5"/>
+<text x="222" y="283" text-anchor="middle" fill="var(--re-viz-red, #dc2626)" font-size="12" font-weight="700">Impl Fails → Halt &amp; Approved Rollback → Verify &amp; Document in PIR</text>
+<text x="222" y="300" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">(ห้ามปิดงานเป็นสำเร็จเมื่อติดตั้งล้มเหลว ต้องยืนยันผล Rollback และบันทึก)</text>
+<line x1="377" y1="234" x2="377" y2="260" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="377,264 372,256 382,256" fill="var(--re-viz-red, #dc2626)"/>
+<path d="M 108 264 L 108 238" fill="none" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polygon points="108,234 103,242 113,242" fill="var(--re-viz-red, #dc2626)"/>
+</svg>
+</div>
+<figcaption>แบบจำลอง Normal Change 7 ขั้นตอนพร้อมเส้นทางข้อยกเว้น: แยก Revision Required ออกจาก Rejected (ยุติคำขอ), Test Fails ส่งกลับประเมินใหม่ และ Impl Fails ต้องทำ Rollback และตรวจยืนยันก่อนบันทึก PIR</figcaption>
+</figure>
+
+**รายละเอียด 7 ขั้นตอน (และข้อควรระวังเรื่องลำดับในโลกจริง):**
+1. **Request for Change (RFC):** ยื่นคำขอระบุรายละเอียด เหตุผลทางธุรกิจ ผลกระทบที่คาดไว้ ขั้นตอนดำเนินการ และ **Rollback Plan**
+2. **Impact &amp; Risk Assessment:** ประเมินความเสี่ยงด้านความปลอดภัย ผลกระทบต่อธุรกิจและความพร้อมใช้งาน (**Availability**), Dependencies และผลข้างเคียงที่อาจเกิด
+3. **Review &amp; Approval (CAB / Change Authority):** พิจารณาอนุมัติ ปฏิเสธ (**Rejected — ยุติคำขอ**) หรือส่งกลับแก้ไข (**Revision Required**)
+4. **Schedule &amp; Plan:** กำหนด **Maintenance Window**, แจ้งเตือนผู้มีส่วนได้ส่วนเสีย และเตรียมความพร้อมสำหรับการกู้คืน
+5. **Test &amp; Validate:** ทดสอบใน Staging ด้านการทำงาน ความเข้ากันได้ และความปลอดภัย (หากไม่ผ่านอาจต้องปรับคำขอและประเมิน/อนุมัติซ้ำ)
+6. **Implement &amp; Deploy:** ลงมือตามขั้นตอนที่อนุมัติพร้อมเฝ้าระวัง หากล้มเหลวต้องหยุดและทำ Rollback/Recovery แล้วตรวจยืนยันผลก่อนบันทึก
+7. **Post-Implementation Review (PIR):** ตรวจยืนยันผลลัพธ์ว่าบรรลุวัตถุประสงค์ บันทึกบทเรียน/ปัญหา และปิดคำขอหรือกำหนดงานติดตามต่อ
+
+*ข้อสังเกตเชิงปฏิบัติ:* 7 ขั้นตอนนี้เป็น **แบบจำลองเพื่อการเรียน** ไม่ใช่ลำดับบังคับเดียวสำหรับทุกองค์กร — ในหลายองค์กรอาจกำหนดให้ส่ง **Preliminary Staging Test Evidence** ตั้งแต่ก่อนอนุมัติขั้นสุดท้าย หรือใช้ **Conditional Approval** และด่านตรวจหลายระดับ
+
+#### B. จำลองการตรวจคำขอเปลี่ยนแปลงไฟร์วอลล์ (RFC &amp; CAB Review)
+
+<div class="re-interactive" data-re-interactive="ap-rfc-cab"></div>
+
+#### C. คณะกรรมการที่ปรึกษาการเปลี่ยนแปลง (Change Advisory Board — CAB) และประเภทการเปลี่ยนแปลง
+
+<figure class="reading-figure" data-teaching-focus="d54-cab-roles">
+<div class="re-ap-fig-scroll" tabindex="0" role="region" aria-label="Scrollable Change Advisory Board roles diagram">
+<svg id="d54-cab-svg" viewBox="0 0 680 184" width="680" height="184" role="img" aria-label="Illustrative multidisciplinary Change Advisory Board showing IT Operations reviewing availability, Security reviewing security risk, Business Owner reviewing business impact, and Service Owner reviewing service continuity, advising or participating in approval per organizational governance.">
+<rect x="220" y="10" width="240" height="44" rx="9" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6"/>
+<text x="340" y="37" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">CAB (Illustrative Roles)</text>
+<line x1="260" y1="54" x2="90" y2="82" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.6"/>
+<line x1="312" y1="54" x2="256" y2="82" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.6"/>
+<line x1="368" y1="54" x2="424" y2="82" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.6"/>
+<line x1="420" y1="54" x2="590" y2="82" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.6"/>
+<rect x="10" y="82" width="156" height="62" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.6"/>
+<text x="88" y="106" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">IT Operations</text>
+<text x="88" y="128" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Availability</text>
+<rect x="178" y="82" width="156" height="62" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.6"/>
+<text x="256" y="106" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">Security</text>
+<text x="256" y="128" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Security Risk</text>
+<rect x="346" y="82" width="156" height="62" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.6"/>
+<text x="424" y="106" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">Business Owner</text>
+<text x="424" y="128" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Business Impact</text>
+<rect x="514" y="82" width="156" height="62" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.6"/>
+<text x="592" y="106" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">Service Owner</text>
+<text x="592" y="128" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Service Continuity</text>
+<text x="340" y="170" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">องค์ประกอบ CAB แตกต่างตามองค์กร และอาจทำหน้าที่ให้คำปรึกษา แนะนำ หรือร่วมอนุมัติตามนโยบาย</text>
+</svg>
+</div>
+<figcaption>ตัวอย่างคณะกรรมการ CAB แบบสหสาขาวิชาชีพ — บทบาทและอำนาจอนุมัติขั้นสุดท้ายขึ้นอยู่กับโครงสร้างธรรมาภิบาลและประเภทการเปลี่ยนแปลงของแต่ละองค์กร</figcaption>
+</figure>
+
+**บริบทเสริมด้านประเภทการเปลี่ยนแปลง (Supplementary Context — นอกเหนือสไลด์หลักเพื่อความเข้าใจเชิงข้อสอบ):**
+- **Standard Change:** การเปลี่ยนแปลงที่กำหนดขั้นตอนไว้ชัดเจน ความเสี่ยงค่อนข้างต่ำ และได้รับการอนุมัติล่วงหน้า (**Pre-authorized**) ภายใต้กระบวนการที่กำหนด
+- **Normal Change:** การเปลี่ยนแปลงทั่วไปที่ต้องผ่านการประเมินผลกระทบและขออนุมัติตามนโยบาย Change Management
+- **Emergency Change:** การเปลี่ยนแปลงเร่งด่วน (เช่น อุดช่องโหว่ Zero-day หรือแก้เหตุล่มวิกฤต) ที่ใช้กระบวนการประเมินและอนุมัติแบบเร่งรัด — **ไม่ได้หมายความว่าข้ามธรรมาภิบาล การบันทึกหลักฐาน หรือความรับผิดชอบทั้งหมด**
+
+#### D. เปรียบเทียบ Configuration Management กับ Change Management และวงจรการอัปเดต Baseline
 
 | ประเด็นเปรียบเทียบ | Configuration Management (การจัดการการตั้งค่า) | Change Management (การจัดการการเปลี่ยนแปลง) |
 | :--- | :--- | :--- |
-| **บทบาทหลัก** | **Maintains Desired Configuration:** รักษาและคงสถานะความมั่นคงปลอดภัยที่ระบบควรจะเป็น | **Controls Changes to Systems:** ควบคุมกระบวนการปรับปรุง แก้ไข หรืออัปเกรดระบบ |
-| **คำถามสำคัญสำหรับข้อสอบ** | **What Configuration Should Be:** ระบบควรถูกตั้งค่าอย่างไรให้ปลอดภัยและสม่ำเสมอ | **How &amp; When Changes Occur:** การเปลี่ยนแปลงควรดำเนินการเมื่อใด มีขั้นตอนและใครอนุมัติ |
-| **รากฐานการทำงาน** | จัดทำ **Security Baselines** (CIS Benchmarks, STIGs) และ CMDB | ประเมินความเสี่ยง ทดสอบ Staging และอนุมัติผ่าน **CAB** |
-| **การตรวจจับและป้องกัน** | ตรวจจับ **Configuration Drift** (การเบี่ยงเบนจากฐานมาตรฐาน) | ป้องกันปัญหา Downtime, ผลกระทบต่อธุรกิจ และการแก้ไขโดยพลการ |
-| **ตัวอย่างในโลกจริง** | เทมเพลตการตั้งค่าพอร์ตและนโยบายบนไฟร์วอลล์ที่ได้รับอนุมัติแล้ว | เอกสาร RFC ยื่นขอเปิดพอร์ตบริการใหม่บนไฟร์วอลล์พร้อมแผน Rollback |
+| **บทบาทหลัก** | รักษาสถานะการตั้งค่าที่ต้องการ (**Maintains Desired Configuration**) | ควบคุมกระบวนการเปลี่ยนแปลงระบบ (**Controls System Changes**) |
+| **คำถามสำคัญสำหรับข้อสอบ** | ***What should the configuration be?*** (ระบบควรตั้งค่าอย่างไร) | ***How and when should changes occur?*** (เปลี่ยนอย่างไรและเมื่อใด) |
+| **แนวคิดและเอกสารหลัก** | Security Baseline, Desired State, Drift · Inventory, CMDB, Configuration Records | RFC, Risk Assessment, Authorization · Change Records, Test Evidence, Rollback Plan |
+| **การตรวจจับและป้องกัน** | ตรวจจับความเบี่ยงเบนจากการตั้งค่ามาตรฐาน (**Configuration Drift**) | ลดการเปลี่ยนแปลงที่ไม่ได้รับอนุญาต เสี่ยงสูง หรือทำให้เกิด Downtime |
+| **ตัวอย่างในโลกจริง** | ตรวจยืนยันกฎไฟร์วอลล์เทียบกับ Approved Firewall Baseline | ยื่น RFC ขออนุมัติเปิดกฎไฟร์วอลล์ใหม่พร้อม Rollback Plan |
 
+<figure class="reading-figure" data-teaching-focus="d54-baseline-update">
+<div class="re-ap-fig-scroll" tabindex="0" role="region" aria-label="Scrollable authorized baseline update workflow diagram">
+<svg id="d54-baseline-update-svg" viewBox="0 0 680 182" width="680" height="182" role="img" aria-label="Authorized baseline update flow showing Approved Baseline v1 leading to Proposed Change, Risk Assessment and Authorization, Testing and Controlled Implementation, Verification, and Approved Baseline v2 where applicable, noting that temporary exceptions remain separate from permanent baseline updates.">
+<rect x="8" y="24" width="114" height="66" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
+<text x="65" y="51" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="700">Baseline v1</text>
+<text x="65" y="71" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">(Approved)</text>
+<line x1="122" y1="57" x2="140" y2="57" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="144,57 137,52 137,62" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="144" y="24" width="118" height="66" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.8"/>
+<text x="203" y="51" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="700">Proposed RFC</text>
+<text x="203" y="71" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">&amp; Assess</text>
+<line x1="262" y1="57" x2="280" y2="57" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="284,57 277,52 277,62" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="284" y="24" width="122" height="66" rx="8" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.8"/>
+<text x="345" y="51" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Authorize &amp;</text>
+<text x="345" y="71" text-anchor="middle" fill="#e2e8f0" font-size="12">Test / Deploy</text>
+<line x1="406" y1="57" x2="424" y2="57" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
+<polygon points="428,57 421,52 421,62" fill="var(--re-viz-blue, #2563eb)"/>
+<rect x="428" y="24" width="106" height="66" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.8"/>
+<text x="481" y="51" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="700">Verify</text>
+<text x="481" y="71" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">ยืนยันผล</text>
+<line x1="534" y1="57" x2="552" y2="57" stroke="var(--re-viz-green, #16a34a)" stroke-width="2"/>
+<polygon points="556,57 549,52 549,62" fill="var(--re-viz-green, #16a34a)"/>
+<rect x="556" y="24" width="116" height="66" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.8"/>
+<text x="614" y="51" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="12" font-weight="700">Baseline v2</text>
+<text x="614" y="71" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">(If Desired)</text>
+<rect x="8" y="108" width="664" height="58" rx="8" fill="var(--panel, #ffffff)" stroke="var(--line, #cbd5e1)" stroke-width="1.4"/>
+<text x="340" y="132" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">ไม่ใช่ทุกการเปลี่ยนแปลงที่ได้รับอนุมัติจะต้องแก้ Security Baseline ถาวรเสมอไป</text>
+<text x="340" y="153" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">อัปเดตเป็น Baseline v2 เฉพาะเมื่อเปลี่ยนสถานะมาตรฐานที่ต้องการ (ข้อยกเว้นชั่วคราวบันทึกแยกเป็น Exception)</text>
+</svg>
+</div>
+<figcaption>การทำงานร่วมกันระหว่าง Change Management และ Configuration Management: เปลี่ยนจาก Baseline v1 สู่ v2 เฉพาะเมื่อการเปลี่ยนแปลงที่ได้รับอนุมัติปรับสถานะมาตรฐานที่ต้องการ</figcaption>
+</figure>
+
+**ตัวอย่างการทำงานเชื่อมโยงทั้งระบบ (End-to-End Integration):** เมื่อ **Vulnerability Management** ตรวจพบบริการที่มีช่องโหว่ → **Patch Management** ประเมินความเสี่ยงและเตรียม/ทดสอบอัปเดต → **Change Management** ควบคุมการอนุมัติ ตารางเวลา Rollback และการติดตั้ง → **Configuration Management** ตรวจยืนยันและรักษาสถานะมาตรฐานที่ได้รับอนุมัติ → และอัปเดต **Asset Inventory / CMDB** ให้เป็นปัจจุบัน
+
+<div data-reading-quiz="d54-patch-change-check" data-review-title="5.4.4–5.4.5 — Patch Management &amp; Change Governance Check">
+<div data-review-question="d54-q5-patch-priority" data-review-correct="opt-b">
+<p lang="en" data-review-stem>An internet-facing critical VPN gateway has a vulnerability with a CVSS Base score of 8.1 and confirmed active exploitation, while an isolated low-criticality lab server has a vulnerability with a CVSS Base score of 9.8 and no confirmed exploitation. <strong>Which prioritization approach best guides remediation order?</strong></p>
+<p lang="th" data-review-stem-th hidden>อุปกรณ์ VPN Gateway สำคัญยิ่งยวดที่เปิดสู่อินเทอร์เน็ตมีช่องโหว่คะแนน CVSS Base 8.1 ที่ยืนยันว่ามีการโจมตีจริงแล้ว ขณะที่เซิร์ฟเวอร์ห้องทดลองแยกเดี่ยวความสำคัญต่ำมีช่องโหว่คะแนน CVSS Base 9.8 ที่ยังไม่ยืนยันการโจมตี <strong>แนวทางการจัดลำดับความสำคัญใดเหมาะสมที่สุดในการกำหนดลำดับแก้ไข?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="ยึดคะแนน CVSS Base สูงสุดเสมอและแพตช์เซิร์ฟเวอร์ห้องทดลองก่อนทุกกรณี">Always patch the highest CVSS Base score first and remediate the isolated lab server before the VPN.</li><li data-review-option="opt-b" data-review-option-th="ใช้ Contextual Risk-Based Prioritization โดยพิจารณาความรุนแรง การโจมตีจริง Exposure และความสำคัญทางธุรกิจร่วมกัน">Apply contextual risk-based prioritization considering severity, confirmed exploitation, exposure, and business criticality together.</li><li data-review-option="opt-c" data-review-option-th="ยกเว้นการแพตช์เครื่องที่ยังไม่ยืนยันการโจมตีเพราะพิสูจน์แล้วว่าไม่สามารถถูกเจาะได้">Exempt systems without confirmed exploitation because absence of evidence proves they cannot be exploited.</li><li data-review-option="opt-d" data-review-option-th="เลื่อนการแพตช์ VPN ออกไปจนกว่าคะแนน CVSS Base จะถูกปรับขึ้นเกิน 9.0">Delay VPN patching until its CVSS Base score is revised above 9.0.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Apply contextual risk-based prioritization considering severity, confirmed exploitation, exposure, and business criticality together.</strong></p><p lang="th" data-review-explanation>CVSS Base วัดเพียงความรุนแรงเชิงเทคนิคพื้นฐาน ไม่ใช่ความเสี่ยงธุรกิจทั้งหมด การจัดลำดับความสำคัญต้องพิจารณาหลักฐานการโจมตีจริง (เช่น CISA KEV), Exposure, Asset Criticality และบริบทแวดล้อมร่วมกัน โดยไม่ละเลยว่าช่องโหว่ที่ยังไม่ยืนยันการโจมตีก็ยังอาจถูกโจมตีได้</p></details>
+</div>
+<div data-review-question="d54-q6-staging-test" data-review-correct="opt-c">
+<p lang="en" data-review-stem>Before deploying a security patch to a mission-critical production application, an engineer wants to determine whether the update will break application dependencies or degrade stability. <strong>Which patch management activity directly addresses this concern?</strong></p>
+<p lang="th" data-review-stem-th hidden>ก่อนติดตั้งแพตช์ความปลอดภัยบนแอปพลิเคชัน Production ที่มีความสำคัญยิ่งยวด วิศวกรต้องการตรวจสอบว่าชุดอัปเดตจะกระทบการพึ่งพาของแอปพลิเคชันหรือทำให้เสถียรภาพลดลงหรือไม่ <strong>กิจกรรมจัดการแพตช์ใดตอบโจทย์ความกังวลนี้โดยตรง?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="ติดตั้งแพตช์บน Production ทันทีแล้วรอดูการแจ้งปัญหาจากผู้ใช้งาน">Deploy directly to production and monitor user helpdesk tickets.</li><li data-review-option="opt-b" data-review-option-th="บันทึกเลขเวอร์ชันใหม่ใน Asset Inventory ก่อนเริ่มติดตั้ง">Update the software version in Asset Inventory prior to deployment.</li><li data-review-option="opt-c" data-review-option-th="ทดสอบแพตช์ด้านความเข้ากันได้และการทำงานในสภาพแวดล้อม Sandbox หรือ Staging ที่เหมาะสม">Test compatibility and functionality of the patch in an appropriate sandbox or staging environment.</li><li data-review-option="opt-d" data-review-option-th="ข้ามการทดสอบเพราะแพตช์ความปลอดภัยจากผู้ผลิตไม่เคยกระทบความเข้ากันได้">Skip testing because vendor security patches never affect compatibility.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Test compatibility and functionality of the patch in an appropriate sandbox or staging environment.</strong></p><p lang="th" data-review-explanation>การทดสอบใน Sandbox/Staging ช่วยตรวจพบปัญหาความเข้ากันได้และผลกระทบเชิงการทำงานก่อนนำแพตช์ขึ้น Production เพื่อป้องกันการหยุดชะงักของบริการหลัก</p></details>
+</div>
+<div data-review-question="d54-q7-prod-rollback" data-review-correct="opt-a">
+<p lang="en" data-review-stem>After passing staging tests, a security patch causes an unexpected critical service failure during phased production rollout. <strong>What should the operations team do next, and how does that affect vulnerability status?</strong></p>
+<p lang="th" data-review-stem-th hidden>หลังผ่านการทดสอบใน Staging แล้ว แพตช์ความปลอดภัยกลับทำให้เกิดความล้มเหลวของบริการวิกฤตอย่างไม่คาดคิดระหว่างการทยอยติดตั้งใน Production <strong>ทีมปฏิบัติการควรดำเนินการใดต่อไป และผลดังกล่าวกระทบสถานะช่องโหว่อย่างไร?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="หยุดการขยายผล ประเมินผลกระทบ ดำเนินการ Rollback/Recovery ตามแผนที่อนุมัติ ตรวจสุขภาพบริการ และประเมินความเสี่ยงใหม่เพราะช่องโหว่เดิมกลับมาเปิดอยู่">Halt further rollout, assess impact, execute the authorized rollback or recovery procedure, verify service health, and reassess risk because the original vulnerability remains exposed.</li><li data-review-option="opt-b" data-review-option-th="ดำเนินการติดตั้งให้ครบทุกเซิร์ฟเวอร์ที่เหลือต่อเพื่อให้ทุกเครื่องอยู่ในเวอร์ชันเดียวกัน">Continue deploying across remaining production servers so all nodes match the same version.</li><li data-review-option="opt-c" data-review-option-th="ดำเนินการ Rollback แล้วปิดรายการช่องโหว่ว่าแก้ไขสมบูรณ์แล้วเพราะบริการกลับมาออนไลน์">Execute rollback and mark the vulnerability fully remediated once the service returns online.</li><li data-review-option="opt-d" data-review-option-th="ปิดบันทึกการเปลี่ยนแปลงโดยไม่ต้องทำ Post-Implementation Review เพื่อลดความล่าช้า">Close the change record without documentation or Post-Implementation Review to save time.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Halt further rollout, assess impact, execute the authorized rollback or recovery procedure, verify service health, and reassess risk because the original vulnerability remains exposed.</strong></p><p lang="th" data-review-explanation>ต้องหยุดการขยายผลและกู้คืนบริการตามแผน Rollback/Recovery ที่ได้รับอนุมัติ พร้อมตรวจสุขภาพระบบ แต่ห้ามบันทึกว่าช่องโหว่ถูกแก้ไขแล้วเพราะการ Rollback ทำให้ระบบกลับไปสู่รุ่นเดิมที่มีช่องโหว่ จึงต้องประเมินความเสี่ยงและวางแผนแก้ไขใหม่</p></details>
+</div>
+<div data-review-question="d54-q8-firewall-change" data-review-correct="opt-d">
+<p lang="en" data-review-stem>A network engineer plans to modify a production firewall rule to permit HTTPS traffic from an authorized internal subnet to a new business application. <strong>Which governance process controls how this modification is assessed, authorized, tested, and documented?</strong></p>
+<p lang="th" data-review-stem-th hidden>วิศวกรเครือข่ายวางแผนแก้ไขกฎไฟร์วอลล์ Production เพื่ออนุญาตทราฟฟิก HTTPS จากซับเน็ตภายในที่ได้รับอนุญาตไปยังแอปพลิเคชันธุรกิจใหม่ <strong>กระบวนการกำกับดูแลใดควบคุมการประเมิน การอนุมัติ การทดสอบ และการบันทึกการแก้ไขนี้?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="Media Sanitization">Media Sanitization</li><li data-review-option="opt-b" data-review-option-th="Vulnerability Scanning">Vulnerability Scanning</li><li data-review-option="opt-c" data-review-option-th="Asset Disposal">Asset Disposal</li><li data-review-option="opt-d" data-review-option-th="Change Management">Change Management</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Change Management</strong></p><p lang="th" data-review-explanation>Change Management กำกับดูแลว่าการเปลี่ยนแปลงระบบจะเกิดขึ้นอย่างไรและเมื่อใด ตั้งแต่การยื่น RFC, Impact &amp; Risk Assessment, การพิจารณาอนุมัติ, การทดสอบ, การติดตั้งอย่างควบคุม ไปจนถึง Post-Implementation Review</p></details>
+</div>
+<div data-review-question="d54-q9-cm-vs-chg" data-review-correct="opt-c">
+<p lang="en" data-review-stem>An IT team has an approved temporary firewall exception for a one-week vendor migration and also maintains standard hardening templates for all firewalls. <strong>Which statement accurately distinguishes Configuration Management from Change Management and baseline updates?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมไอทีมีข้อยกเว้นกฎไฟร์วอลล์ชั่วคราวที่ได้รับอนุมัติสำหรับการย้ายระบบ 1 สัปดาห์ และยังคงรักษาเทมเพลตมาตรฐานความแข็งแกร่งของไฟร์วอลล์ทั้งหมด <strong>ข้อความใดแยกแยะ Configuration Management จาก Change Management และการอัปเดต Baseline ได้ถูกต้อง?</strong></p>
+<ol type="A"><li data-review-option="opt-a" data-review-option-th="การเปลี่ยนแปลงที่ได้รับอนุมัติทุกครั้งรวมถึงข้อยกเว้นชั่วคราวต้องถูกบันทึกเป็นการอัปเดต Security Baseline ถาวรเสมอ">Every approved change, including a temporary exception, must permanently modify the organization's security baseline.</li><li data-review-option="opt-b" data-review-option-th="Configuration Management และ Change Management เป็นกระบวนการที่แยกขาดจากกันและไม่ทำงานร่วมกัน">Configuration Management and Change Management are mutually exclusive processes that do not interact.</li><li data-review-option="opt-c" data-review-option-th="Configuration Management รักษาสถานะที่ควรจะเป็น (Desired State) ส่วน Change Management ควบคุมการเปลี่ยนแปลง และข้อยกเว้นชั่วคราวบันทึกแยกจาก Baseline ถาวรได้">Configuration Management maintains desired configuration states, Change Management controls how changes occur, and temporary exceptions can remain separate from permanent baseline updates.</li><li data-review-option="opt-d" data-review-option-th="คณะกรรมการ CAB มีอำนาจอนุมัติขั้นสุดท้ายเพียงผู้เดียวในทุกองค์กรสำหรับทุกประเภทการเปลี่ยนแปลง">The CAB always holds exclusive final approval authority across every organization and every change type.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Configuration Management maintains desired configuration states, Change Management controls how changes occur, and temporary exceptions can remain separate from permanent baseline updates.</strong></p><p lang="th" data-review-explanation>Configuration Management ตอบว่า "ระบบควรตั้งค่าอย่างไร" ส่วน Change Management ตอบว่า "การเปลี่ยนแปลงควรเกิดขึ้นอย่างไรและเมื่อใด" ทั้งสองทำงานเสริมกัน โดยจะอัปเดต Baseline ถาวรเฉพาะเมื่อสถานะมาตรฐานที่ต้องการเปลี่ยนไป ส่วนข้อยกเว้นชั่วคราวบันทึกแยกต่างหากได้ และอำนาจของ CAB ขึ้นกับธรรมาภิบาลและประเภทการเปลี่ยนแปลง</p></details>
+</div>
+</div>
 
 </section>
 

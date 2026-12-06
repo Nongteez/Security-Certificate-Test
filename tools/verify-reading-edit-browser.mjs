@@ -7,6 +7,7 @@ import { spawn } from 'node:child_process';
 import { loadAuthoringCases } from './fixtures/reading-authoring-lab.mjs';
 import { verifyReadingReview } from './fixtures/reading-review-browser.mjs';
 import { auditDomain1 } from './fixtures/domain-1-final-audit.mjs';
+import { verifyObjective52 } from './fixtures/objective-5-2-browser.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -602,17 +603,21 @@ async function runAuthoringLab() {
 }
 async function verifyObjectiveTeaching() {
   const selected = process.argv.find(arg => arg.startsWith('--topic='))?.split('=')[1];
-  const { domain1Objectives } = await import('../content/isc2-cc-2026/reading/domain-1.js');
   const objectiveId = process.argv.find(arg => arg.startsWith('--teaching-objective='))?.split('=')[1] || '1.1';
-  const objective = domain1Objectives.find(item => item.id === objectiveId);
+  const objectiveDomain = Number(objectiveId.split('.')[0]);
+  const inventory = await import(`../content/isc2-cc-2026/reading/domain-${objectiveDomain}.js`);
+  const objective = inventory[`domain${objectiveDomain}Objectives`]?.find(item => item.id === objectiveId);
   check(objective?.topics.some(topic => !selected || topic.id === selected), 'Unknown objective or topic');
   const baseline = process.argv.includes('--teaching-baseline');
   const checks = [];
   for (const topic of objective.topics.filter(topic => !selected || topic.id === selected)) {
     for (const theme of ['light', 'dark']) {
-      for (const [width, collapsed] of [[1440, false], [1440, true], [1024, false], [512, true]]) {
+      const variants = objectiveId === '5.2'
+        ? (baseline ? [[1440, false]] : [[1920, false], [1440, false], [1440, true], [1366, false], [1024, false], [768, false], [390, true], [320, true]])
+        : [[1440, false], [1440, true], [1024, false], [512, true]];
+      for (const [width, collapsed] of variants) {
         await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
-        await send('Page.navigate', { url: `http://localhost:${PORT}/?teaching=${theme}-${width}#/reading-edit/domain-1#${topic.id}` });
+        await send('Page.navigate', { url: `http://localhost:${PORT}/?teaching=${theme}-${width}#/reading-edit/domain-${objectiveDomain}#${topic.id}` });
         await waitFor(`document.querySelector('.reading-edit-content #${topic.id}')`);
         await evalJs(`(async () => {
           await document.fonts.ready;
@@ -634,10 +639,11 @@ async function verifyObjectiveTeaching() {
             text: content.textContent.length, top: start.getBoundingClientRect().top + scrollY,
             bottom: next.getBoundingClientRect().top + scrollY,
             svg: svgs.map(svg => ({ id: svg.id, minFont: Math.min(...[...svg.querySelectorAll('text')].map(text => parseFloat(getComputedStyle(text).fontSize) * svg.getBoundingClientRect().width / svg.viewBox.baseVal.width)),
-              clipped: [...svg.querySelectorAll('text')].some(text => { const box = text.getBBox(); return box.x < 0 || box.x + box.width > svg.viewBox.baseVal.width || box.y < 0 || box.y + box.height > svg.viewBox.baseVal.height; }) })) };
+              clipped: [...svg.querySelectorAll('text')].some(text => { const box = text.getBBox(); return box.x < 0 || box.x + box.width > svg.viewBox.baseVal.width || box.y < 0 || box.y + box.height > svg.viewBox.baseVal.height; }),
+              parentClipped: '${objectiveId}' === '5.2' && svg.getBoundingClientRect().width > svg.parentElement.clientWidth + 1 })) };
         })()`);
         check(!result.overflow && result.text > 100, JSON.stringify(result));
-        if (!baseline) for (const svg of result.svg) check(svg.minFont >= 12 && !svg.clipped, JSON.stringify(svg));
+        if (!baseline) for (const svg of result.svg) check(svg.minFont >= 12 && !svg.clipped && !svg.parentClipped, JSON.stringify(svg));
         checks.push(result);
         if (screenshotDir) {
           const { data } = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true,
@@ -714,7 +720,7 @@ async function verifyObjectiveTeaching() {
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
     await waitFor("document.querySelector('.reading-domain-info-popover').hidden && document.activeElement.id === 'btn-domain-info'");
   }
-  const summaryExists = objectiveId !== '1.3' && await evalJs("!!document.querySelector('.re-self-check summary')");
+  const summaryExists = !['1.3', '5.2'].includes(objectiveId) && await evalJs("!!document.querySelector('.re-self-check summary')");
   if (summaryExists) {
     await send('Page.bringToFront');
     await evalJs(`(() => { const summary = document.querySelector('.re-self-check summary'); summary.scrollIntoView({behavior:'instant',block:'center'}); summary.focus(); return { active: document.activeElement.outerHTML, details: summary.parentElement.outerHTML }; })()`);
@@ -734,6 +740,10 @@ async function verifyObjectiveTeaching() {
 
 try {
   if (process.argv.includes('--objective-teaching')) await verifyObjectiveTeaching();
+  else if (process.argv.includes('--objective-5-2-interactions')) {
+    await verifyObjective52({ port: PORT, send, evalJs, waitFor, check, screenshotDir });
+    check(consoleErrors.length === 0, JSON.stringify(consoleErrors));
+  }
   else if (process.argv.includes('--objective-navigation')) await verifyObjectiveNavigation();
   else if (process.argv.includes('--domain1-final-audit')) {
     await auditDomain1({ port: PORT, send, evalJs, waitFor, check, screenshotDir });
