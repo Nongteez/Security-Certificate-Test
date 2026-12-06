@@ -14,9 +14,12 @@
 import { state } from '../core/state.js';
 import { renderThemeToggle, attachThemeToggle } from './components/theme-toggle.js';
 import { mountReadingReview } from './components/reading-review.js';
+import { mountDomain5Review } from './components/reading-domain5-review.js';
 import { mountSocPriority } from './components/reading-soc-priority.js';
 import { mountIrWidgets, sha256Bytes, bytesToHex } from './components/reading-ir-widgets.js';
 import { mountAssetWidgets } from './components/reading-asset-widgets.js';
+import { mountNetworkArchWidgets } from './components/reading-network-arch-widgets.js';
+import { mountDomain4Review } from './components/reading-domain4-review.js';
 import { loadDomainReadingEdit as loadDomainReading, getDomainReadingEditCached as getDomainReadingCached } from '../core/reading-edit-loader.js';
 import { getReadingProgressStore, loadReadingProgress, saveReadingLocation, parseReadingDeepLink, resolveReadingLocation } from '../core/reading-edit-progress.js';
 import { domain1Objectives } from '../../content/isc2-cc-2026/reading/domain-1.js';
@@ -815,10 +818,13 @@ export function renderReadingEditScreen(container, onBack) {
   function mountInteractiveWidgets() {
     const content = container.querySelector('.reading-edit-content');
     if (!content) return;
+    mountDomain5Review(content, listen);
     mountReadingReview(content, reviewAttempts);
     mountSocPriority(content, listen);
     mountIrWidgets(content, listen);
     mountAssetWidgets(content, listen);
+    mountNetworkArchWidgets(content, listen);
+    mountDomain4Review(content, listen);
 
     // 1. Recovery Metrics Simulator (Topic 2.2.6)
     const rtoHost = content.querySelector('[data-re-interactive="recovery-metrics-sim"]');

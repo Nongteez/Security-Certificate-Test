@@ -698,232 +698,776 @@
 
 ## Objective 4.2: Understand Network Security Architecture
 
-<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>สถาปัตยกรรมความมั่นคงปลอดภัยเครือข่ายคือการวางโครงสร้างและกำหนดเขตแดนเพื่อควบคุมการไหลเวียนของข้อมูล ป้องกันไม่ให้ภัยคุกคามลุกลามเมื่อเกิดการบุกรุก:</p>
+<div class="re-na-intro">
+  <p class="re-na-intro-kicker" lang="en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8.2-7 9.5-4-1.3-7-4.9-7-9.5V6l7-3z"/></svg><span>Network Security Architecture &amp; Traffic Flow Lab</span></p>
+  <p>สถาปัตยกรรมความมั่นคงปลอดภัยเครือข่ายคือการวางโครงสร้าง ขอบเขตความเชื่อถือ ทิศทางทราฟฟิก และการบังคับใช้นโยบาย เพื่อควบคุมการเข้าถึงและจำกัดผลกระทบเมื่อเกิดการบุกรุก ในบทนี้คุณจะได้ฝึกวิเคราะห์และทดสอบเส้นทางเครือข่ายครบทั้ง 7 หัวข้อ</p>
+</div>
+
+<!-- ===================================================================== -->
+<!-- 4.2.1 Network Segmentation & Blast Radius Reduction                   -->
+<!-- ===================================================================== -->
 <h3 id="topic-4-2-segmentation-blast-radius">4.2.1 Network Segmentation &amp; Blast Radius Reduction: การแบ่งส่วนเครือข่าย</h3>
 
-<h4 class="reading-concept-group-title">Flat Network (เครือข่ายแบบราบเรียบ):</h4>
-เครือข่ายที่ไม่มีการแบ่งเขตควบคุมภายในอาจเปิดเส้นทางให้ผู้โจมตีเข้าถึงระบบอื่นได้กว้างขึ้น แต่ไม่ได้แปลว่าทุกเครื่องถูกเจาะแล้ว; ผลขึ้นกับการเข้าถึงและมาตรการที่มี / A flat network can expose more reachable systems, but does not prove every host is compromised; reachability and other controls matter.
+<h4 class="reading-concept-group-title">Flat Network (เครือข่ายแบบราบเรียบ)</h4>
 
-<h4 class="reading-concept-group-title">Network Segmentation (การแบ่งส่วนเครือข่าย):</h4>
-คือแนวปฏิบัติในการแบ่งเครือข่ายขนาดใหญ่ออกเป็นเครือข่ายย่อย ๆ (Subnetworks หรือ Segments) ที่แยกจากกันในเชิงตรรกะหรือทางกายภาพ และบังคับใช้การควบคุมทราฟฟิกข้ามเขตด้วยไฟร์วอลล์หรือ Access Control Lists (ACLs)
+<p><strong>Flat Network</strong> คือโครงสร้างเครือข่ายที่อุปกรณ์ทั้งหมดอยู่ในขอบเขตการเชื่อมต่อเดียวกันโดยไม่มีการแบ่งเขตควบคุมภายใน หากเครื่องใดเครื่องหนึ่งถูกบุกรุก ผู้โจมตีมักมีเส้นทางระดับเครือข่ายที่เข้าถึงเครื่องอื่นได้กว้างขึ้น อย่างไรก็ตาม <strong>ความสามารถในการเข้าถึงได้ (Reachability) ไม่เท่ากับว่าทุกเครื่องถูกบุกรุกแล้ว (Confirmed Compromise)</strong> เพราะผลลัพธ์จริงยังขึ้นกับบริการที่เปิดอยู่ การยืนยันตัวตน และมาตรการป้องกันบนเครื่องปลายทาง (Host Firewall หรือ EDR)</p>
 
-<h4 class="reading-concept-group-title">ประโยชน์หลักของการแบ่งส่วนเครือข่าย:</h4>
-- **Reduce Blast Radius (จำกัดรัศมีความเสียหาย):** ช่วยลดขอบเขตผลกระทบเมื่อขอบเขตถูกบังคับใช้และทดสอบ แต่ไม่รับประกันว่าจะอยู่ในเซกเมนต์เดียว / Enforced, tested boundaries can reduce impact; they do not guarantee single-segment containment.
-- **Limit Lateral Movement (จำกัดการเคลื่อนที่ในแนวราบ):** จำกัดเส้นทางตามนโยบายที่บังคับใช้จริง; เส้นทางที่ยังอนุญาตหรือจุดควบคุมที่ถูกเจาะอาจเปิดทางได้ ชื่อ VLAN อย่างเดียวไม่ใช่นโยบายบังคับใช้ / Enforcement limits reachable paths; allowed paths or compromised controls can still permit movement. A VLAN label alone is not enforcement.
-- **Traffic Isolation &amp; Performance:** การแยก Broadcast Domain เช่น VLAN อาจลด Broadcast ในแต่ละส่วน แต่ผลด้านประสิทธิภาพขึ้นกับการออกแบบและปริมาณงาน / Separating broadcast domains can reduce local broadcast traffic; performance depends on design and workload.
-- **Compliance &amp; Audit Scope:** การลดขอบเขต เช่น PCI DSS ต้องเป็นไปตามเงื่อนไขของมาตรฐานที่ใช้และตรวจยืนยันประสิทธิผลของการแยก ไม่ได้ลดขอบเขตโดยอัตโนมัติ / Scope reduction depends on applicable requirements and validated segmentation effectiveness; it is not automatic.
+<h4 class="reading-concept-group-title">Network Segmentation (การแบ่งส่วนเครือข่าย)</h4>
+
+<p><strong>Network Segmentation</strong> คือการแบ่งเครือข่ายขนาดใหญ่ออกเป็นเครือข่ายย่อย (Subnetworks หรือ Segments) ทั้งในเชิงตรรกะ (เช่น Subnet หรือ VLAN) หรือทางกายภาพ แล้วบังคับใช้นโยบายควบคุมทราฟฟิกข้ามเขตด้วย Firewall หรือ Access Control Lists (ACLs) ตัวอย่างเช่น การแบ่งเครือข่ายออกเป็น Employee (VLAN 10), Guest (VLAN 20) และ Server (VLAN 30) โดยกำหนดกฎให้ Guest ออกอินเทอร์เน็ตได้แต่เข้าถึง Internal Server ไม่ได้ และจำกัด Management Access เฉพาะผู้ดูแลระบบ</p>
+
+<div class="re-na-table-wrap" tabindex="0" role="region" aria-label="Comparison between Logical Separation and Enforced Security Policy">
+  <table class="re-na-table">
+    <thead>
+      <tr>
+        <th scope="col">มิติ</th>
+        <th scope="col">Logical Separation (การแยกกลุ่มเชิงตรรกะ)</th>
+        <th scope="col">Enforced Security Policy (การบังคับใช้นโยบาย)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>กลไกหลัก</strong></td>
+        <td>Subnetting, การกำหนด VLAN ID (Layer 2)</td>
+        <td>Firewall Rules, Layer 3 ACLs, Host/SDN Policy</td>
+      </tr>
+      <tr>
+        <td><strong>สิ่งที่ทำได้จริง</strong></td>
+        <td>จัดกลุ่มอุปกรณ์และแยก Broadcast Domain</td>
+        <td>อนุญาตหรือปฏิเสธทราฟฟิกตามต้นทาง ปลายทาง และพอร์ต</td>
+      </tr>
+      <tr>
+        <td><strong>ข้อจำกัด</strong></td>
+        <td>ชื่อ VLAN อย่างเดียวไม่บล็อกทราฟฟิกข้ามเขตหากเปิด Routing ไว้</td>
+        <td>ต้องตั้งค่าให้ถูกต้อง ทดสอบยืนยัน และเฝ้าระวังเส้นทางที่อนุญาตไว้</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="re-na-widget" data-re-interactive="na-segmentation-lab"></div>
+
+<h4 class="reading-concept-group-title">ประโยชน์หลักของการแบ่งส่วนเครือข่าย</h4>
+
+<div class="re-na-feature-list">
+  <div class="re-na-feature-item re-na-tone-red">
+    <div class="re-na-feature-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>
+      <h5>Reduce Blast Radius (จำกัดรัศมีความเสียหาย)</h5>
+    </div>
+    <p>ช่วยลดจำนวนระบบและข้อมูลที่ได้รับผลกระทบเมื่อเกิดการบุกรุก <em>ข้อจำกัด:</em> ขอบเขตต้องถูกบังคับใช้และทดสอบอย่างสม่ำเสมอ และไม่รับประกันว่าจะกักความเสียหายไว้ในเซกเมนต์เดียวได้เสมอ</p>
+  </div>
+  <div class="re-na-feature-item re-na-tone-teal">
+    <div class="re-na-feature-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M3 15h18"/><path d="M9 4v6"/><path d="M15 10v5"/><path d="M9 15v5"/></svg>
+      <h5>Limit Lateral Movement (จำกัดการเคลื่อนที่ในแนวราบ)</h5>
+    </div>
+    <p>ตัดเส้นทางที่ไม่ได้รับอนุญาตไม่ให้ผู้โจมตีขยายขอบเขตไปยังระบบสำคัญอื่น <em>ข้อจำกัด:</em> เส้นทางที่ยังอนุญาตไว้เพื่อธุรกิจหรือจุดควบคุมที่ถูกเจาะยังคงเปิดทางได้ และชื่อ VLAN อย่างเดียวไม่ใช่การบังคับใช้</p>
+  </div>
+  <div class="re-na-feature-item re-na-tone-blue">
+    <div class="re-na-feature-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6 12h4"/><path d="M14 12h4"/><path d="M8.5 10l2 2-2 2"/><path d="M15.5 10l-2 2 2 2"/></svg>
+      <h5>Traffic Isolation &amp; Performance (แยกทราฟฟิกและ Broadcast Domain)</h5>
+    </div>
+    <p>การแยก Broadcast Domain (เช่น ผ่าน VLAN) ช่วยลดทราฟฟิก Broadcast ในแต่ละส่วน <em>ข้อจำกัด:</em> ไม่รับประกันว่าประสิทธิภาพโดยรวมจะดีขึ้นเสมอ เพราะผลจริงขึ้นกับการออกแบบเส้นทางและปริมาณงาน</p>
+  </div>
+  <div class="re-na-feature-item re-na-tone-purple">
+    <div class="re-na-feature-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-3 8.2-7 9.5-4-1.3-7-4.9-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <h5>Compliance &amp; Audit Scope (จำกัดขอบเขตการตรวจสอบมาตรฐาน)</h5>
+    </div>
+    <p>ช่วยแยกระบบจัดเก็บข้อมูลสำคัญ (เช่น Cardholder Data Environment) ออกจากระบบสำนักงานทั่วไป <em>ข้อจำกัด:</em> การลดขอบเขตภายใต้ PCI DSS (v4.0/v4.0.1 Req. 11.4.5–11.4.6) ไม่เกิดขึ้นโดยอัตโนมัติ ต้องเป็นไปตามข้อกำหนดและผ่านการทดสอบเจาะระบบยืนยันประสิทธิผลของการแยกเขต</p>
+  </div>
+</div>
+
+<h4 class="reading-concept-group-title">ข้อจำกัดสำคัญและการประยุกต์กับอุปกรณ์ IoT / Embedded Systems</h4>
+
+<ul>
+  <li><strong>Segmentation ไม่ใช่การเข้ารหัส (Not Encryption):</strong> การแบ่งเขตเครือข่ายควบคุมเส้นทางเข้าถึง แต่ไม่ได้เข้ารหัสข้อมูลระหว่างส่ง</li>
+  <li><strong>การแยกอุปกรณ์ IoT / Embedded Systems:</strong> อุปกรณ์อย่าง Smart Cameras หรือเซ็นเซอร์โรงงานมักอัปเดตแพตช์และยืนยันตัวตนได้จำกัด จึงควรแยกไว้ใน Segment หรือ VLAN เฉพาะ ห้ามสื่อสารกับระบบการเงินหลักโดยไม่จำเป็น พร้อมจำกัดพอร์ตและเฝ้าระวังทราฟฟิก</li>
+</ul>
+
+<div class="re-na-callout"><strong>แนวทางทำข้อสอบ (4.2.1):</strong> หากโจทย์ถามวิธีลด Blast Radius หรือจำกัด Lateral Movement ใน Flat Network ให้เลือก <strong>Network Segmentation ที่มี Firewall/ACL บังคับใช้จริง</strong> — ระวังตัวลวงที่กล่าวว่าการตั้ง VLAN อย่างเดียวรับประกันความปลอดภัย หรือช่วยลดขอบเขต PCI DSS ได้อัตโนมัติโดยไม่ต้องทดสอบยืนยัน</div>
+
+<!-- ===================================================================== -->
+<!-- 4.2.2 Firewall Security Zones & Trust Boundaries                      -->
+<!-- ===================================================================== -->
 <h3 id="topic-4-2-firewall-zones">4.2.2 Firewall Security Zones &amp; Trust Boundaries: เขตความปลอดภัยและขอบเขตความเชื่อถือ</h3>
 
-ในการออกแบบความมั่นคงปลอดภัยเครือข่าย ไฟร์วอลล์จะแบ่งเครือข่ายออกเป็นโซนความปลอดภัย (Security Zones) โดยกำหนดระดับความเชื่อถือ (Trust Levels) ที่แตกต่างกัน:
+<p><strong>Firewall Security Zone</strong> คือการจัดกลุ่มอินเทอร์เฟซเครือข่าย ระบบ หรือทราฟฟิกตามระดับความน่าเชื่อถือเชิงสถาปัตยกรรม (Trust Levels) และข้อกำหนดด้านความปลอดภัย เพื่อให้ไฟร์วอลล์บังคับใช้นโยบายที่แตกต่างกันตรง <strong>ขอบเขตความเชื่อถือ (Trust Boundaries)</strong> ทั้งนี้ชื่อหรือสีของโซนไม่ได้รับประกันว่าทุกอุปกรณ์ในโซนนั้นปลอดภัยหรือเชื่อถือได้โดยอัตโนมัติ</p>
 
-<section class="reading-concept-unit">
-<h4>Untrusted Zone (Outside):</h4>
+<div class="re-na-zone-list">
+  <div class="re-na-zone-item re-na-tone-slate">
+    <div class="re-na-zone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.6 4.2 5.7 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.7-4.2-9s1.4-6.4 4.2-9z"/></svg></div>
+    <div class="re-na-zone-body">
+      <h4>Untrusted Zone</h4>
+      <p class="re-na-zone-sub">Outside / Public Network — เครือข่ายภายนอกที่ไม่มีความเชื่อถือ</p>
+      <p>เครือข่ายนอกการควบคุมขององค์กร เช่น อินเทอร์เน็ตสาธารณะและผู้ใช้ภายนอก ทราฟฟิกขาเข้าทุกเส้นทางต้องผ่านการตรวจสอบที่ขอบเขตภายนอกและถูกปฏิเสธโดยค่าเริ่มต้น (Default Deny) ยกเว้นบริการสาธารณะที่อนุมัติไว้ใน DMZ</p>
+    </div>
+  </div>
+  <div class="re-na-zone-item re-na-tone-amber">
+    <div class="re-na-zone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><circle cx="7.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="7.5" cy="16.5" r="0.9" fill="currentColor" stroke="none"/><path d="M11 6.5h5.5"/><path d="M11 16.5h5.5"/></svg></div>
+    <div class="re-na-zone-body">
+      <h4>Demilitarized Zone (DMZ)</h4>
+      <p class="re-na-zone-sub">DMZ / Limited Trust — เขตกันชนสำหรับบริการสาธารณะ</p>
+      <p>โซนที่มีระดับความเชื่อถือจำกัดสำหรับวางระบบที่ต้องรับการเชื่อมต่อจากภายนอก เช่น Web Server, Mail Gateway, Public DNS และ Reverse Proxy / WAF เพื่อแยกพื้นผิวโจมตีออกจากเครือข่ายภายใน</p>
+    </div>
+  </div>
+  <div class="re-na-zone-item re-na-tone-blue">
+    <div class="re-na-zone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></div>
+    <div class="re-na-zone-body">
+      <h4>Trusted / Internal Zone</h4>
+      <p class="re-na-zone-sub">Inside / Private Network — เครือข่ายภายในองค์กร</p>
+      <p>โซนสำหรับเครื่องคอมพิวเตอร์พนักงานและบริการสำนักงานภายใน <strong>ข้อพิจารณาด้านความปลอดภัย:</strong> ชื่อเรียกดั้งเดิมว่า <em>Trusted Zone</em> ไม่ได้หมายถึงการอนุญาตเข้าถึงทุกทรัพยากรโดยปริยาย (No Implicit Authorization) การสื่อสารข้ามโซนยังคงต้องมีนโยบายรองรับชัดเจน</p>
+    </div>
+  </div>
+  <div class="re-na-zone-item re-na-tone-purple">
+    <div class="re-na-zone-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="re-na-zone-body">
+      <h4>Restricted / Management Zone</h4>
+      <p class="re-na-zone-sub">Sensitive Resources / Restricted Access — ทรัพยากรสำคัญสูงและการบริหารระบบ</p>
+      <p>โซนที่จำกัดการเข้าถึงเข้มงวดที่สุด เช่น Out-of-Band Management Interfaces, Active Directory Domain Controllers และฐานข้อมูลการเงิน ในสถาปัตยกรรมองค์กรจริง <em>Restricted Data Zone</em> กับ <em>Management Zone</em> มักถูกแยกออกจากกันเป็นคนละโซน</p>
+    </div>
+  </div>
+</div>
 
-โซนภายนอกที่ไม่มีความน่าเชื่อถือ เช่น เครือข่ายอินเทอร์เน็ตสาธารณะ
+<div class="re-na-widget" data-re-interactive="na-firewall-policy"></div>
 
-</section>
+<h4 class="reading-concept-group-title">Stateful Firewall และการประเมินทิศทางทราฟฟิก</h4>
 
-<section class="reading-concept-unit">
-<h4>DMZ (Demilitarized Zone):</h4>
+<ul>
+  <li><strong>New Connection Initiation (การเปิดการเชื่อมต่อใหม่):</strong> ไฟร์วอลล์ตรวจจับคู่กฎแบบ Top-Down First-Match และปฏิเสธด้วย Default Deny หากไม่ตรงกฎอนุญาต ระดับความเชื่อถือของโซนเป็นเพียงบริบทเชิงสถาปัตยกรรม ไม่ได้ให้สิทธิ์ข้ามโซนโดยอัตโนมัติ</li>
+  <li><strong>Established Connection State &amp; Return Traffic (ทราฟฟิกตอบกลับ):</strong> เมื่อการเชื่อมต่อใหม่ได้รับอนุญาต ไฟร์วอลล์แบบ Stateful จะบันทึกสถานะไว้ใน State Table เพื่อให้แพ็กเก็ตตอบกลับของเซสชันเดียวกันวิ่งกลับเข้ามาได้ตามสถานะการเชื่อมต่อและนโยบาย</li>
+  <li><strong>Explicit Reverse-Direction Connection (การเปิดการเชื่อมต่อย้อนกลับใหม่):</strong> แตกต่างจาก Return Traffic โดยสิ้นเชิง หากเครื่องในโซนภายนอกหรือ DMZ เริ่มต้นเปิดการเชื่อมต่อใหม่เข้าสู่โซนภายใน จะถูกปฏิเสธทันทีเว้นแต่มีกฎอนุญาตเฉพาะที่จำเป็น</li>
+  <li><strong>Intra-Zone / Same-Zone Traffic (ทราฟฟิกภายในโซนเดียวกัน):</strong> การสื่อสารที่ต้นทางและปลายทางอยู่ในโซนเดียวกันไม่ถูกประเมินด้วยกฎไฟร์วอลล์ข้ามโซน แต่ต้องอาศัย Host Firewall, Switch ACL หรือ Micro-Segmentation</li>
+</ul>
 
-โซนกันชนที่มีระดับความน่าเชื่อถือจำกัด (Limited Trust) สำหรับวางระบบที่เปิดให้บริการแก่สาธารณะ
-
-</section>
-
-<section class="reading-concept-unit">
-<h4>Trusted Zone (Inside):</h4>
-
-โซนเครือข่ายภายในองค์กรที่มีความน่าเชื่อถือสูง เช่น เครื่องคอมพิวเตอร์พนักงานและเซิร์ฟเวอร์สำนักงาน
-
-</section>
-
-<section class="reading-concept-unit">
-<h4>Restricted / Management Zone:</h4>
-
-โซนความมั่นคงปลอดภัยสูงสุดที่มีการควบคุมเข้มงวดที่สุด เช่น เครือข่ายควบคุมระบบ (Out-of-Band Management), Active Directory Domain Controllers และฐานข้อมูลการเงิน
-
-</section>
-
-<h4 class="reading-concept-group-title">กฎพื้นฐานของการควบคุมทราฟฟิกระหว่างโซน:</h4>
-- ทราฟฟิกจากโซนที่มีความน่าเชื่อถือสูงไปยังโซนที่มีความน่าเชื่อถือต่ำกว่า จะได้รับอนุญาตตามนโยบาย (และไฟร์วอลล์แบบ Stateful จะอนุญาตให้ข้อมูลตอบกลับวิ่งกลับเข้ามาได้)
-- ทราฟฟิกจากโซนที่มีความน่าเชื่อถือต่ำไปยังโซนที่มีความน่าเชื่อถือสูงกว่า **จะถูกปฏิเสธโดยค่าเริ่มต้น (Default Deny)** เว้นแต่จะมีกฎอนุญาตเฉพาะเจาะจงที่จำเป็นอย่างยิ่งยวด
+<!-- ===================================================================== -->
+<!-- 4.2.3 Demilitarized Zone (DMZ) Architecture                           -->
+<!-- ===================================================================== -->
 <h3 id="topic-4-2-dmz-architecture">4.2.3 Demilitarized Zone (DMZ) Architecture: เขตปลอดทหารและเครือข่ายกันชน</h3>
 
-**DMZ (Demilitarized Zone)** คือเครือข่ายย่อยที่ถูกออกแบบมาเพื่อเป็น "เขตกันชน" ระหว่างเครือข่ายสาธารณะภายนอก (Internet) และเครือข่ายภายในองค์กร (Internal Private Network)
+<p><strong>DMZ (Demilitarized Zone)</strong> หรือ Screened Subnet คือเครือข่ายย่อยที่เป็นเขตกันชน แยกบริการที่ต้องเปิดให้สาธารณะเข้าถึง (เช่น Web Server บน HTTPS 443, Reverse Proxy / WAF, Mail Gateway บน SMTP 25 และ Public DNS บน Port 53) ออกจากทรัพยากรสำคัญในเครือข่ายภายใน (เช่น Database, Active Directory, ระบบ ERP/HR และเครื่องพนักงาน)</p>
 
-ตัวอย่างกฎ External Firewall: อนุญาต HTTPS443 ไปยังเว็บเซิร์ฟเวอร์ และเปิดบริการสาธารณะอื่น เช่น Mail/DNS เฉพาะพอร์ตและปลายทางที่นโยบายอนุมัติ ป้าย Policy Ports ในภาพไม่ใช่การกำหนดให้ทุก DMZ เปิดพอร์ตเหมือนกัน
+<figure class="reading-figure">
+  <div class="re-na-fig-scroll" tabindex="0" role="region" aria-label="DMZ Architecture Overview diagram showing Internet, External Firewall, DMZ services, Internal Firewall, and Internal Network">
+    <svg id="d42-dmz-overview-svg" viewBox="0 0 680 264" role="img" aria-label="DMZ Architecture Overview separating public HTTPS traffic terminating in DMZ from restricted internal policy paths">
+      <rect x="12" y="34" width="110" height="170" rx="12" fill="var(--na-slate-bg)" stroke="var(--na-slate)" stroke-width="1.8"/>
+      <g transform="translate(55,46)" stroke="var(--na-slate)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.6 4.2 5.7 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.7-4.2-9s1.4-6.4 4.2-9z"/></g>
+      <text x="67" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Internet</text>
+      <text x="67" y="110" text-anchor="middle" font-size="12" fill="var(--text-dim)">Untrusted</text>
+      <text x="67" y="132" text-anchor="middle" font-size="12" fill="var(--text-dim)">External Users</text>
+      <text x="67" y="150" text-anchor="middle" font-size="12" fill="var(--text-dim)">&amp; Threats</text>
 
-<div class="reading-semantic-diagram" data-diagram="dmzFirewallArchitecture"></div>
+      <line x1="122" y1="112" x2="152" y2="112" stroke="var(--na-green)" stroke-width="2.4"/>
+      <polygon points="154,112 146,107.5 146,116.5" fill="var(--na-green)"/>
 
-<h4 class="reading-concept-group-title">เป้าหมายทางสถาปัตยกรรมของ DMZ:</h4>
-- วางเฉพาะเซิร์ฟเวอร์ที่จำเป็นต้องเปิดให้สาธารณะภายนอกเข้าถึงได้ไว้ใน DMZ เช่น **Web Server (HTTPS:443), Mail Gateway (SMTP:25), Public DNS Server (Port 53), และ Reverse Proxy / WAF**
-- **ป้องกันเครือข่ายภายใน:** หากเว็บเซิร์ฟเวอร์ใน DMZ ถูกเจาะระบบ ผู้โจมตีจะติดอยู่เพียงใน DMZ และไม่สามารถเข้าถึงเครือข่ายภายในหรือฐานข้อมูลหลักได้โดยตรง เนื่องจากมีไฟร์วอลล์ภายใน (Internal Firewall) คอยสกัดกั้นทราฟฟิกขาเข้าจาก DMZ ไว้
+      <rect x="154" y="54" width="96" height="120" rx="11" fill="var(--na-teal-bg)" stroke="var(--na-teal)" stroke-width="2.2"/>
+      <g transform="translate(190,66)" stroke="var(--na-teal)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M3 14.5h18"/><path d="M9 4v5.5"/><path d="M15 9.5v5"/><path d="M9 14.5V20"/></g>
+      <text x="202" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--na-teal)">External FW</text>
+      <text x="202" y="126" text-anchor="middle" font-size="12" fill="var(--text)">FW-01</text>
+      <text x="202" y="146" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">Policy Ports</text>
+      <text x="202" y="162" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">e.g. TCP 443</text>
 
-<h4 class="reading-concept-group-title">รูปแบบการติดตั้ง DMZ:</h4>
-<section class="reading-concept-unit">
-<h5>Single-Firewall DMZ (Three-Homed Firewall):</h5>
+      <line x1="250" y1="112" x2="272" y2="112" stroke="var(--na-green)" stroke-width="2.4"/>
+      <polygon points="274,112 266,107.5 266,116.5" fill="var(--na-green)"/>
 
-ใช้ไฟร์วอลล์ 1 ตัวที่มีการ์ดเครือข่ายอย่างน้อย 3 พอร์ต เชื่อมต่อไปยัง Outside, DMZ และ Inside ช่วยประหยัดค่าใช้จ่าย
+      <rect x="274" y="20" width="152" height="196" rx="12" fill="var(--na-amber-bg)" stroke="var(--na-amber)" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="350" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--na-amber)">DMZ (Buffer)</text>
+      <rect x="284" y="54" width="132" height="32" rx="7" fill="var(--na-surface)" stroke="var(--na-amber)" stroke-width="1.4"/>
+      <text x="350" y="74" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Web Server (443)</text>
+      <rect x="284" y="92" width="132" height="32" rx="7" fill="var(--na-surface)" stroke="var(--na-amber)" stroke-width="1.4"/>
+      <text x="350" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Reverse Proxy / WAF</text>
+      <rect x="284" y="130" width="132" height="32" rx="7" fill="var(--na-surface)" stroke="var(--na-amber)" stroke-width="1.4"/>
+      <text x="350" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Mail Gateway (25)</text>
+      <rect x="284" y="168" width="132" height="32" rx="7" fill="var(--na-surface)" stroke="var(--na-amber)" stroke-width="1.4"/>
+      <text x="350" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Public DNS (53)</text>
 
-</section>
+      <line x1="426" y1="112" x2="446" y2="112" stroke="var(--na-red)" stroke-width="2.2" stroke-dasharray="5 4"/>
 
-<section class="reading-concept-unit">
-<h5>Dual-Firewall DMZ (Layered / Back-to-Back):</h5>
+      <rect x="446" y="54" width="96" height="120" rx="11" fill="var(--na-teal-bg)" stroke="var(--na-teal)" stroke-width="2.2"/>
+      <g transform="translate(482,66)" stroke="var(--na-teal)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18"/><path d="M3 14.5h18"/><path d="M9 4v5.5"/><path d="M15 9.5v5"/><path d="M9 14.5V20"/></g>
+      <text x="494" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--na-teal)">Internal FW</text>
+      <text x="494" y="126" text-anchor="middle" font-size="12" fill="var(--text)">FW-02</text>
+      <text x="494" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--na-red)">Default Deny</text>
+      <text x="494" y="162" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">Explicit Only</text>
 
-ใช้ไฟร์วอลล์ 2 ตัวกั้นระหว่าง Outside → DMZ (External Firewall) และ DMZ → Inside (Internal Firewall) โดยแนวปฏิบัติที่ดีที่สุดมักใช้ไฟร์วอลล์ต่างยี่ห้อกัน (Different Vendors) เพื่อป้องกันกรณีที่ยี่ห้อใดเกิดช่องโหว่ Zero-Day จะได้ไม่ส่งผลกระทบต่อไฟร์วอลล์ทั้งสองชั้นพร้อมกัน
+      <line x1="542" y1="112" x2="564" y2="112" stroke="var(--na-blue)" stroke-width="2"/>
 
-</section>
+      <rect x="564" y="20" width="106" height="196" rx="12" fill="var(--na-blue-bg)" stroke="var(--na-blue)" stroke-width="1.8"/>
+      <text x="617" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--na-blue)">Internal</text>
+      <text x="617" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Database</text>
+      <text x="617" y="108" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Active Directory</text>
+      <text x="617" y="140" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">ERP / HR</text>
+      <text x="617" y="172" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Staff PCs</text>
 
-<div class="reading-example-box">
-  <div class="reading-example-title">สถานการณ์ตัวอย่างในโลกจริง (Realistic Operational Scenario): การจำกัดวงความเสียหายเมื่อเว็บเซิร์ฟเวอร์ใน DMZ ถูกบุกรุก</div>
-  <div class="reading-example-step"><strong>1. สถานการณ์เริ่มต้น (Initial Situation):</strong> องค์กรธุรกิจติดตั้งระบบตามสถาปัตยกรรม Dual-Firewall DMZ โดยมี Public Web Server ให้บริการลูกค้าตั้งอยู่ใน DMZ ส่วนฐานข้อมูลลูกค้า (Internal Database) และระบบ Active Directory ตั้งอยู่ใน Trusted Internal Network หลังไฟร์วอลล์ชั้นใน</div>
-  <div class="reading-example-step"><strong>2. เหตุการณ์การบุกรุกจากภายนอก (External Compromise):</strong>
-    <ul>
-      <li>ผู้โจมตีจากอินเทอร์เน็ตใช้ช่องโหว่ Zero-Day บนเว็บแอปพลิเคชัน (พอร์ต 443 ผ่าน External Firewall) และสามารถยึดสิทธิ์ Web Shell บนเว็บเซิร์ฟเวอร์ใน DMZ ได้สำเร็จ</li>
-      <li>ผู้โจมตีพยายามสแกนหาเครื่องอื่นเพื่อเคลื่อนที่ในแนวราบ (Lateral Movement) หวังจะขโมยฐานข้อมูลลูกค้าโดยตรง</li>
-    </ul>
+      <rect x="16" y="228" width="648" height="26" rx="6" fill="var(--na-surface)" stroke="var(--na-border)" stroke-width="1.2"/>
+      <text x="340" y="245" text-anchor="middle" font-size="12" fill="var(--text-dim)">Public HTTPS terminates in DMZ · Internal links require explicit FW-02 policy</text>
+    </svg>
   </div>
-  <div class="reading-example-step"><strong>3. การสกัดกั้นด้วยสถาปัตยกรรม DMZ และ Internal Firewall (Containment):</strong>
-    <ul>
-      <li>ผู้โจมตีพยายามเชื่อมต่อไปยังฐานข้อมูลภายในผ่านพอร์ต 3306 (MySQL) และพอร์ต 445 (SMB) ของเครือข่ายภายใน</li>
-      <li><strong>กฎของ Internal Firewall:</strong> ไฟร์วอลล์ชั้นในบังคับใช้นโยบาย <strong>Default Deny</strong> โดยไม่อนุญาตให้เซิร์ฟเวอร์ใน DMZ เริ่มต้นเปิดการเชื่อมต่อ (Initiate Connection) เข้าสู่เครือข่ายภายในได้เลย เว้นแต่เป็นการตอบกลับทราฟฟิก หรือการเรียกใช้เฉพาะ API Port ที่ได้รับอนุญาตอย่างเข้มงวด</li>
-      <li>แพ็กเก็ตที่พยายามเชื่อมต่อโดยตรงถูก Internal Firewall ดรอปทิ้งทั้งหมด และส่งสัญญาณแจ้งเตือนไปยังระบบ SIEM</li>
-    </ul>
-  </div>
-  <div class="reading-example-step"><strong>4. ผลลัพธ์และบทเรียน (Security Impact):</strong> การบุกรุกถูกกักบริเวณ (Contained) ไว้เฉพาะใน DMZ เท่านั้น เครือข่ายภายในและฐานข้อมูลหลักไม่ได้รับความเสียหาย ทีม CSIRT สามารถตัดการเชื่อมต่อเว็บเซิร์ฟเวอร์ที่ถูกเจาะเพื่อล้างระบบและติดตั้งใหม่ได้อย่างปลอดภัย</div>
-  <div class="reading-example-takeaway">บทเรียนสำคัญ (Key Takeaway): วัตถุประสงค์หลักของ DMZ คือการสร้างเขตกันชนเพื่อวางเซิร์ฟเวอร์ที่ต้องเปิดสู่สาธารณะ หากเซิร์ฟเวอร์ใน DMZ ถูกยึด กฎไฟร์วอลล์ชั้นในที่บังคับใช้และทดสอบช่วยจำกัดการเข้าถึงเครือข่ายภายใน แต่เส้นทางที่อนุญาตหรือมาตรการที่ถูกเจาะยังเป็นความเสี่ยง (Enforced inner-boundary policy limits reachability; it does not guarantee containment)</div>
+  <figcaption><strong>โครงสร้างสถาปัตยกรรม DMZ (Dual-Firewall Topology):</strong> คำขอสาธารณะ เช่น HTTPS (TCP 443) ยุติการเชื่อมต่อภายใน DMZ ไม่ได้ทะลุเข้าเครือข่ายภายในโดยตรง ส่วนการเชื่อมต่อระหว่าง DMZ กับ Internal ต้องมีนโยบายเฉพาะที่ FW-02 อนุญาตเท่านั้น (พอร์ตบริการสาธารณะในภาพเป็นตัวอย่างตามนโยบาย ไม่ใช่ค่าบังคับทุกองค์กร)</figcaption>
+</figure>
+
+<h4 class="reading-concept-group-title">รูปแบบการติดตั้ง: Single-Firewall vs. Dual-Firewall DMZ</h4>
+
+<div class="re-na-widget" data-re-interactive="na-dmz-compare"></div>
+
+<div class="re-na-table-wrap" tabindex="0" role="region" aria-label="Single-Firewall vs Dual-Firewall DMZ comparison table">
+  <table class="re-na-table">
+    <thead>
+      <tr>
+        <th scope="col">มิติเปรียบเทียบ</th>
+        <th scope="col">Single-Firewall DMZ (Three-Homed)</th>
+        <th scope="col">Dual-Firewall DMZ (Back-to-Back)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>จำนวนอุปกรณ์ไฟร์วอลล์</strong></td><td>1 อุปกรณ์ (อาจทำ HA คู่กันเพื่อความพร้อมใช้งาน)</td><td>2 ชั้นแยกอิสระ (External FW-01 + Internal FW-02)</td></tr>
+      <tr><td><strong>อินเทอร์เฟซและขอบเขต</strong></td><td>อย่างน้อย 3 อินเทอร์เฟซ (Outside, DMZ, Inside) — ใช้ได้ทั้งการ์ดจริงหรือ <em>Logical Sub-interfaces / VLANs</em></td><td>แยกขอบเขตชั้นนอกและชั้นในบนอุปกรณ์คนละตัวชัดเจน</td></tr>
+      <tr><td><strong>การแยกนโยบาย (Policy Separation)</strong></td><td>รวมชุดกฎทุกโซนไว้บนอุปกรณ์เดียว</td><td>แยกชุดกฎภายนอกออกจากกฎปกป้องเครือข่ายภายใน</td></tr>
+      <tr><td><strong>ต้นทุน (Cost)</strong></td><td>ต่ำกว่า (ฮาร์ดแวร์และไลเซนส์น้อยกว่า)</td><td>สูงกว่า (อุปกรณ์ ไลเซนส์ และการบำรุงรักษา 2 ชุด)</td></tr>
+      <tr><td><strong>ความซับซ้อนในการดูแล</strong></td><td>ต่ำกว่า บริหารจุดเดียว</td><td>สูงกว่า โดยเฉพาะหากใช้ไฟร์วอลล์ต่างยี่ห้อ</td></tr>
+      <tr><td><strong>จุดพึ่งพาร่วม (Shared Dependencies)</strong></td><td>สูง — ช่องโหว่ Zero-Day หรือการตั้งค่าผิดบนตัวเดียวกระทบทุกโซน</td><td>ลดลงเมื่อแยกอุปกรณ์ (ต่างยี่ห้ออาจลด Common-Mode Risk บางส่วนแต่เพิ่มภาระจัดการ จึงไม่ใช่ข้อบังคับสากล)</td></tr>
+      <tr><td><strong>ข้อพิจารณาเมื่อเกิดความล้มเหลว</strong></td><td>Single Point of Failure / Misconfiguration หากไม่มี HA</td><td>หาก FW-01 ถูกข้ามผ่าน ยังมี FW-02 เป็นชั้นกั้นก่อนถึงเครือข่ายภายใน</td></tr>
+    </tbody>
+  </table>
 </div>
+
+<div class="re-na-widget" data-re-interactive="na-dmz-traffic-lab"></div>
+
+<h4 class="reading-concept-group-title">กรณีศึกษา: การจำกัดขอบเขตเมื่อเว็บเซิร์ฟเวอร์ใน DMZ ถูกบุกรุก</h4>
+
+<ol class="re-na-timeline">
+  <li><strong>1. Initial Situation (สถานการณ์เริ่มต้น):</strong> องค์กรวางระบบแบบ Dual-Firewall DMZ โดยมี Public Web Server ให้บริการลูกค้าอยู่ใน DMZ ส่วนฐานข้อมูลลูกค้า (Internal Database) และ Active Directory อยู่ใน Internal Network หลังไฟร์วอลล์ชั้นใน</li>
+  <li><strong>2. External Compromise (การบุกรุกจากภายนอก):</strong> ผู้โจมตีจากอินเทอร์เน็ตใช้ช่องโหว่ Zero-Day บนเว็บแอปพลิเคชันผ่านพอร์ต <code>TCP 443</code> (ซึ่งผ่าน External Firewall ตามนโยบาย) จนได้ Web Shell บนเว็บเซิร์ฟเวอร์ใน DMZ</li>
+  <li><strong>3. Attempted Lateral Movement (ความพยายามเคลื่อนที่ในแนวราบ):</strong> ผู้โจมตีสแกนและพยายามเชื่อมต่อตรงจาก DMZ ไปยังฐานข้อมูลภายในผ่าน <code>TCP 3306 (MySQL)</code> และบริการแชร์ไฟล์ <code>TCP 445 (SMB)</code></li>
+  <li><strong>4. Internal Firewall Enforcement (การสกัดกั้นที่ไฟร์วอลล์ชั้นใน):</strong> Internal Firewall บังคับใช้ <strong>Default Deny</strong> ไม่อนุญาตให้ DMZ เปิดการเชื่อมต่อใหม่เข้าสู่เครือข่ายภายใน (ยกเว้นพอร์ต API ที่อนุมัติเฉพาะหากมี) จึงดรอปแพ็กเก็ต 3306 และ 445 ทั้งหมดพร้อมส่งบันทึกเหตุการณ์ไปยัง SIEM</li>
+  <li><strong>5. Observed Security Impact (ผลกระทบที่สังเกตได้):</strong> เส้นทางตรงสู่ฐานข้อมูลและ SMB ถูกสกัดกั้นตามกฎ <strong>ข้อควรระวังเชิงวิชาการ:</strong> <em>บันทึกการ Deny บนไฟร์วอลล์พิสูจน์เพียงการบังคับใช้กฎเฉพาะข้อ ไม่ใช่หลักฐานอัตโนมัติว่าเครือข่ายภายในไม่ถูกบุกรุกผ่านเส้นทางอื่นที่อนุญาตไว้</em> ทีมต้องตรวจสอบหลักฐานเพิ่มเติมใน SIEM เสมอ</li>
+  <li><strong>6. CSIRT Response (การตอบสนองของทีม CSIRT):</strong> เมื่อได้รับสัญญาณแจ้งเตือนและตรวจยืนยันแล้ว ทีม CSIRT ตัดการเชื่อมต่อเว็บเซิร์ฟเวอร์ใน DMZ เพื่อเก็บหลักฐาน ล้างระบบ และติดตั้งใหม่พร้อมอุดช่องโหว่อย่างปลอดภัย</li>
+  <li><strong>7. Key Takeaway (บทเรียนสำคัญ):</strong> DMZ ช่วยแยกบริการสาธารณะและจำกัดความสามารถในการเข้าถึงเครือข่ายภายในเมื่อกฎไฟร์วอลล์ชั้นในถูกบังคับใช้และทดสอบแล้ว แต่ <em>ไม่ได้รับประกันการกักกันอย่างสมบูรณ์</em> หากมีเส้นทางอนุญาตที่ถูกนำไปใช้ในทางมิชอบหรือมาตรการควบคุมอื่นบกพร่อง</li>
+</ol>
+
+<!-- ===================================================================== -->
+<!-- 4.2.4 Virtual Local Area Networks (VLANs) & Routing                   -->
+<!-- ===================================================================== -->
 <h3 id="topic-4-2-vlans-routing">4.2.4 Virtual Local Area Networks (VLANs) &amp; Routing: เครือข่ายเสมือนระดับสวิตช์</h3>
 
-**VLAN (Virtual Local Area Network)** คือเทคโนโลยีในระดับ **Data Link Layer (Layer 2)** ที่ใช้สวิตช์ทางกายภาพเพียงตัวเดียวในการแบ่งแยกพอร์ตออกเป็นเครือข่ายเชิงตรรกะหลายเครือข่ายเสมือนมีสวิตช์แยกต่างหากจากกัน
+<h4 class="reading-concept-group-title">VLAN Definition และมาตรฐาน IEEE 802.1Q</h4>
 
-<h4 class="reading-concept-group-title">คุณลักษณะสำคัญของ VLAN:</h4>
-<section class="reading-concept-unit">
-<h5>มาตรฐาน IEEE 802.1Q:</h5>
+<p><strong>VLAN (Virtual Local Area Network)</strong> คือเทคโนโลยีระดับ Data Link Layer (Layer 2) ที่แบ่งพอร์ตบนสวิตช์ทางกายภาพออกเป็นหลายเครือข่ายเชิงตรรกะเสมือนแยกสวิตช์ออกจากกัน เมื่อส่งเฟรมข้าม Trunk Link สวิตช์จะแทรก <strong>IEEE 802.1Q Tag ขนาด 4 ไบต์ (32 บิต)</strong> ลงใน Ethernet Frame โดยการติดแท็กหรือไม่ติดแท็กขึ้นกับการตั้งค่าพอร์ต (Access Port vs. Trunk / Native VLAN)</p>
 
-สวิตช์จะทำการแท็กหมายเลข VLAN ID (ขนาด 12 บิต รองรับ VLAN ได้ตั้งแต่ 1 ถึง 4,094) ลงใน Ethernet Frame ระหว่างพอร์ตที่เป็น **Trunk Link**
+<figure class="reading-figure">
+  <div class="re-na-fig-scroll" tabindex="0" role="region" aria-label="IEEE 802.1Q Tagged Ethernet Frame field-layout illustration">
+    <svg id="d42-8021q-frame-svg" viewBox="0 0 680 248" role="img" aria-label="IEEE 802.1Q Ethernet frame layout expanding the 4-byte tag into 16-bit TPID 0x8100, 3-bit PCP, 1-bit DEI, and 12-bit VLAN ID">
+      <text x="340" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">IEEE 802.1Q Tagged Ethernet Frame (Field-Layout Illustration — Not Drawn to Scale)</text>
 
-</section>
+      <rect x="18" y="34" width="96" height="54" rx="7" fill="var(--na-slate-bg)" stroke="var(--na-slate)" stroke-width="1.6"/>
+      <text x="66" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">Dest MAC</text>
+      <text x="66" y="76" text-anchor="middle" font-size="12" fill="var(--text-dim)">6 Bytes</text>
 
-<section class="reading-concept-unit">
-<h5>แยก Broadcast Domain:</h5>
+      <rect x="118" y="34" width="96" height="54" rx="7" fill="var(--na-slate-bg)" stroke="var(--na-slate)" stroke-width="1.6"/>
+      <text x="166" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">Source MAC</text>
+      <text x="166" y="76" text-anchor="middle" font-size="12" fill="var(--text-dim)">6 Bytes</text>
 
-คอมพิวเตอร์ที่อยู่ใน VLAN ต่างกันจะไม่สามารถสื่อสารหากันได้ในระดับ Layer 2 และการส่งสัญญาณ Broadcast จะถูกกักไว้เฉพาะภายใน VLAN ของตนเองเท่านั้น
+      <rect x="218" y="30" width="114" height="62" rx="8" fill="var(--na-teal-bg)" stroke="var(--na-teal)" stroke-width="2.4"/>
+      <text x="275" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--na-teal)">802.1Q Tag</text>
+      <text x="275" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">4 Bytes (32 bits)</text>
 
-</section>
+      <rect x="336" y="34" width="110" height="54" rx="7" fill="var(--na-blue-bg)" stroke="var(--na-blue)" stroke-width="1.6"/>
+      <text x="391" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">EtherType/Len</text>
+      <text x="391" y="76" text-anchor="middle" font-size="12" fill="var(--text-dim)">2 Bytes</text>
 
-<section class="reading-concept-unit">
-<h5>Inter-VLAN Routing:</h5>
+      <rect x="450" y="34" width="136" height="54" rx="7" fill="var(--na-surface)" stroke="var(--na-border-strong)" stroke-width="1.6"/>
+      <text x="518" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">Payload (Data)</text>
+      <text x="518" y="76" text-anchor="middle" font-size="12" fill="var(--text-dim)">46–1500 Bytes</text>
 
-หากอุปกรณ์ต่าง VLAN ต้องการสื่อสารหากัน จำเป็นต้องส่งข้อมูลขึ้นไปยังอุปกรณ์ระดับ **Layer 3 (Router หรือ Layer 3 Switch)** เพื่อทำการจัดเส้นทาง ซึ่งเป็นจุดที่องค์กรสามารถติดตั้งไฟร์วอลล์หรือ Access Control Lists (ACLs) เพื่อควบคุมความปลอดภัยได้
+      <rect x="590" y="34" width="72" height="54" rx="7" fill="var(--na-slate-bg)" stroke="var(--na-slate)" stroke-width="1.6"/>
+      <text x="626" y="57" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">FCS</text>
+      <text x="626" y="76" text-anchor="middle" font-size="12" fill="var(--text-dim)">4 Bytes</text>
 
-</section>
+      <line x1="226" y1="92" x2="64" y2="128" stroke="var(--na-teal)" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <line x1="324" y1="92" x2="616" y2="128" stroke="var(--na-teal)" stroke-width="1.8" stroke-dasharray="5 3"/>
 
-<div class="reading-example-box">
-  <div class="reading-example-title">สถานการณ์ตัวอย่างในโลกจริง (Realistic Operational Scenario): การแบ่งแยก Workstation VLAN ออกจาก Server VLAN ด้วย Layer 3 Firewall</div>
-  <div class="reading-example-step"><strong>1. สถานการณ์เริ่มต้น (Initial Situation):</strong> สำนักงานแห่งหนึ่งมีพนักงาน 200 คนใช้อุปกรณ์คอมพิวเตอร์และโน้ตบุ๊ก โดยในเครือข่ายเดียวกันมีเซิร์ฟเวอร์เก็บข้อมูลการเงินและระบบเงินเดือนของบริษัท</div>
-  <div class="reading-example-step"><strong>2. การจัดทำ VLAN Segmentation (Logical Separation):</strong>
-    <ul>
-      <li>ผู้ดูแลระบบเครือข่ายทำการแยกเครือข่ายออกเป็น 2 VLANs บนสวิตช์หลัก: <strong>VLAN 10 (Workstations พนักงาน)</strong> และ <strong>VLAN 20 (Financial Servers)</strong></li>
-      <li>การทำ VLAN ช่วยแยก Broadcast Domain ทำให้การแพร่สัญญาณขยะหรือมัลแวร์แบบ ARP Spoofing ใน VLAN 10 ไม่สามารถล้นข้ามไปยัง VLAN 20 ได้ในระดับ Layer 2</li>
-    </ul>
+      <rect x="44" y="128" width="176" height="68" rx="8" fill="var(--na-teal-bg)" stroke="var(--na-teal)" stroke-width="2"/>
+      <text x="132" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="var(--na-teal)">TPID (16 bits)</text>
+      <text x="132" y="172" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">Value: 0x8100</text>
+      <text x="132" y="188" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">Tag Protocol ID</text>
+
+      <rect x="226" y="128" width="108" height="68" rx="8" fill="var(--na-amber-bg)" stroke="var(--na-amber)" stroke-width="1.8"/>
+      <text x="280" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="var(--na-amber)">PCP (3 bits)</text>
+      <text x="280" y="172" text-anchor="middle" font-size="12" fill="var(--text)">QoS Priority</text>
+      <text x="280" y="188" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">Levels 0–7</text>
+
+      <rect x="340" y="128" width="96" height="68" rx="8" fill="var(--na-amber-bg)" stroke="var(--na-amber)" stroke-width="1.8"/>
+      <text x="388" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="var(--na-amber)">DEI (1 bit)</text>
+      <text x="388" y="172" text-anchor="middle" font-size="12" fill="var(--text)">Drop Eligible</text>
+      <text x="388" y="188" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">(ex-CFI)</text>
+
+      <rect x="442" y="128" width="194" height="68" rx="8" fill="var(--na-purple-bg)" stroke="var(--na-purple)" stroke-width="2"/>
+      <text x="539" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="var(--na-purple)">VLAN ID / VID (12 bits)</text>
+      <text x="539" y="172" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text)">Usable: 1 – 4094</text>
+      <text x="539" y="188" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">0 = Priority · 4095 = Reserved</text>
+
+      <rect x="44" y="208" width="592" height="28" rx="6" fill="var(--na-surface)" stroke="var(--na-border)" stroke-width="1.2"/>
+      <text x="340" y="226" text-anchor="middle" font-size="12" fill="var(--text-dim)">16 + 3 + 1 + 12 = 32 bits (4 Bytes) · TCI = PCP + DEI + VID (16 bits)</text>
+    </svg>
   </div>
-  <div class="reading-example-step"><strong>3. การควบคุมความปลอดภัยที่จุด Inter-VLAN Routing (Layer 3 Enforcement):</strong>
-    <ul>
-      <li>พนักงานบางคนเข้าใจผิดว่าเพียงแค่ตั้ง VLAN แยกกันก็ปลอดภัยแล้ว แต่ในความเป็นจริง หากมี Router เชื่อมต่อระหว่าง VLAN ทราฟฟิกจะวิ่งข้ามหากันได้หากไม่มีการควบคุม</li>
-      <li>ผู้ดูแลระบบจึงกำหนดให้เส้นทาง Inter-VLAN Routing ต้องวิ่งผ่าน <strong>Next-Generation Firewall</strong> และกำหนด Access Control List (ACL): ห้ามเครื่องใน VLAN 10 เชื่อมต่อเข้าพอร์ตบริหารจัดการ (SSH/RDP) ของ VLAN 20 โดยเด็ดขาด และอนุญาตให้เข้าถึงเฉพาะพอร์ตแอปพลิเคชันการเงินที่ผ่านการยืนยันตัวตนแล้วเท่านั้น</li>
-    </ul>
-  </div>
-  <div class="reading-example-takeaway">บทเรียนสำคัญ (Key Takeaway): VLAN ช่วยแบ่งแยกทราฟฟิกในระดับ Layer 2 (Data Link) และแยก Broadcast Domain แต่ไม่ได้ทำหน้าที่เป็นตัวกรองความปลอดภัยโดยอัตโนมัติ การควบคุมความปลอดภัยระหว่าง VLAN ที่แท้จริงต้องอาศัยอุปกรณ์ระดับ Layer 3 (Router หรือ Firewall) ที่มี ACLs หรือนโยบายความปลอดภัยคอยตรวจสอบและคัดกรองทราฟฟิกข้าม VLAN</div>
+  <figcaption><strong>โครงสร้างแท็ก IEEE 802.1Q (Field-Layout Illustration — ไม่ได้วาดตามสัดส่วนจริง):</strong> แท็กขนาด 4 ไบต์ประกอบด้วย TPID 16 บิต (<code>0x8100</code>) และ TCI 16 บิต (PCP 3 บิต, DEI 1 บิต, VID 12 บิต) โดยหมายเลข VLAN ที่ใช้งานทั่วไปคือ 1–4094 ส่วน 0 ใช้ระบุ Priority-Tagged Frame (ไม่มี VLAN ID) และ 4095 ถูกสงวนไว้</figcaption>
+</figure>
+
+<h4 class="reading-concept-group-title">Broadcast Domain Separation, Inter-VLAN Routing และ Security Enforcement</h4>
+
+<ul>
+  <li><strong>Broadcast Domain Separation (Layer 2):</strong> อุปกรณ์คนละ VLAN อยู่ในคนละ Broadcast Domain จึงสื่อสารกันในระดับ Layer 2 โดยตรงไม่ได้ และจำกัดขอบเขตทราฟฟิก Broadcast รวมถึงการโจมตีระดับ Layer 2 อย่าง ARP Spoofing ไว้เฉพาะภายใน Broadcast Domain ที่เกี่ยวข้อง</li>
+  <li><strong>Inter-VLAN Routing (Layer 3):</strong> หากอุปกรณ์ต่าง VLAN ต้องการสื่อสารกัน ต้องส่งผ่านอุปกรณ์ระดับ Layer 3 (Router หรือ Layer 3 Switch) เพื่อจัดเส้นทาง</li>
+  <li><strong>Security Enforcement:</strong> Inter-VLAN Routing แตกต่างจากการบังคับใช้นโยบายความปลอดภัย หากเปิดเส้นทางข้าม VLAN โดยไม่มี Firewall หรือ ACL กำกับ ทราฟฟิกจะไหลข้ามหากันได้ตามปกติ และ <strong>การไม่มีเส้นทางจัดส่งข้าม VLAN (Missing Inter-VLAN Route) แตกต่างจากการถูกปฏิเสธด้วยกฎ Firewall Policy</strong> นอกจากนี้แม้เครือข่ายจะเชื่อมต่อถึงกันได้ (Network Reachability) ผู้ใช้ยังคงต้องผ่าน Authentication/Authorization ของแอปพลิเคชันอีกชั้น</li>
+</ul>
+
+<div class="re-na-widget" data-re-interactive="na-vlan-lab"></div>
+
+<h4 class="reading-concept-group-title">กรณีศึกษา: เครือข่ายสำนักงาน 200 คนกับการแยกเซิร์ฟเวอร์การเงิน</h4>
+
+<div class="re-na-callout">
+  <strong>สถานการณ์สำนักงาน 200 คน (VLAN 10 Workstations vs. VLAN 20 Financial Servers):</strong>
+  <ul>
+    <li><strong>การแยกเชิงตรรกะ (Layer 2):</strong> แบ่งพอร์ตสวิตช์เป็น VLAN 10 (Employee Workstations) และ VLAN 20 (Financial Servers) เพื่อแยก Broadcast Domain และจำกัดขอบเขต Broadcast รวมถึง ARP Spoofing ให้อยู่เฉพาะใน Layer 2 Domain ของตนเอง</li>
+    <li><strong>การบังคับใช้นโยบาย (Layer 3):</strong> ส่งทราฟฟิก Inter-VLAN Routing ผ่าน Next-Generation Firewall (NGFW) และ ACL เพื่อบล็อกพอร์ตบริหารจัดการ (<code>SSH 22</code>, <code>RDP 3389</code>) จาก VLAN 10 ทั้งหมด และอนุญาตเฉพาะพอร์ตแอปพลิเคชันการเงินที่ต้องผ่านการยืนยันตัวตน</li>
+    <li><strong>บทเรียนสำคัญ:</strong> การแยก VLAN เพียงอย่างเดียวไม่ใช่ขอบเขตความปลอดภัยที่สมบูรณ์หากขาดการบังคับใช้นโยบายที่ Layer 3</li>
+  </ul>
 </div>
+
+<!-- ===================================================================== -->
+<!-- 4.2.5 Micro-Segmentation & East-West Traffic Control                  -->
+<!-- ===================================================================== -->
 <h3 id="topic-4-2-microsegmentation">4.2.5 Micro-Segmentation &amp; East-West Traffic Control: การแบ่งส่วนเครือข่ายระดับย่อย</h3>
 
-ในศูนย์ข้อมูลคลาวด์และสถาปัตยกรรมแอปพลิเคชันยุคใหม่ ทราฟฟิกส่วนใหญ่ไม่ได้วิ่งเข้าออกจากภายนอก (North-South Traffic) แต่เป็นการสื่อสารระหว่างเซิร์ฟเวอร์ด้วยกันเองภายในศูนย์ข้อมูล (**East-West Traffic**)
+<h4 class="reading-concept-group-title">ทิศทางทราฟฟิก: North-South vs. East-West Traffic</h4>
 
-<h4 class="reading-concept-group-title">Micro-Segmentation:</h4>
-คือแนวปฏิบัติในการแบ่งส่วนความปลอดภัยลงลึกไปถึงระดับเวิร์กโหลดเดี่ยว (Workload-level), เครื่องเสมือนเดี่ยว (VM-level), หรือคอนเทนเนอร์เดี่ยว (Container-level) โดยอาศัยเทคโนโลยี Software-Defined Networking (SDN) และ Host-Based Firewalls
+<p>ในการวิเคราะห์การจราจรภายในศูนย์ข้อมูลและคลาวด์ เราแยกทิศทางทราฟฟิกออกเป็น 2 แกนหลัก คือ <strong>North-South Traffic</strong> (ทราฟฟิกขาเข้า/ขาออกที่ข้ามขอบเขตระหว่างเครือข่ายภายนอกกับศูนย์ข้อมูล) และ <strong>East-West Traffic</strong> (ทราฟฟิกที่สื่อสารระหว่างเซิร์ฟเวอร์หรือเวิร์กโหลดภายในด้วยกันเอง) ทั้งนี้ <em>สัดส่วนปริมาณระหว่าง East-West กับ North-South ขึ้นกับสถาปัตยกรรมและลักษณะเวิร์กโหลดของแต่ละองค์กร ไม่จำเป็นว่า East-West ต้องมากกว่าเสมอในทุกระบบ</em></p>
 
-<h4 class="reading-concept-group-title">ประโยชน์ในระบบ Multi-Tier Architecture:</h4>
-ในระบบเว็บแอปพลิเคชันแบบ 3 ชั้น (Web Tier → Application Tier → Database Tier):
-- Web Tier ได้รับอนุญาตให้สื่อสารกับ Application Tier เฉพาะพอร์ต API ที่กำหนดเท่านั้น
-- Web Tier **ไม่ได้รับอนุญาตให้เชื่อมต่อไปยัง Database Tier โดยตรง**
-- เซิร์ฟเวอร์ใน Web Tier ด้วยกันเองไม่สามารถสื่อสารข้ามหากันได้ (Peer-to-Peer Isolation) ทำให้เมื่อเว็บเซิร์ฟเวอร์เครื่องหนึ่งถูกเจาะระบบ ผู้โจมตีไม่สามารถเคลื่อนที่ในแนวราบไปยังเซิร์ฟเวอร์เครื่องอื่นในระดับเดียวกันได้
+<figure class="reading-figure">
+  <div class="re-na-fig-scroll" tabindex="0" role="region" aria-label="North-South vs East-West Traffic Direction comparison diagram">
+    <svg id="d42-ns-ew-traffic-svg" viewBox="0 0 680 260" role="img" aria-label="Diagram comparing vertical North-South ingress/egress traffic across perimeter boundary against horizontal East-West workload-to-workload traffic inside the data center">
+      <rect x="210" y="10" width="260" height="48" rx="10" fill="var(--na-slate-bg)" stroke="var(--na-slate)" stroke-width="1.8"/>
+      <g transform="translate(226,22)" stroke="var(--na-slate)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.6 4.2 5.7 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.7-4.2-9s1.4-6.4 4.2-9z"/></g>
+      <text x="356" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">External Network (Internet)</text>
+      <text x="356" y="49" text-anchor="middle" font-size="12" fill="var(--text-dim)">Users · Partners · External APIs</text>
+
+      <line x1="340" y1="58" x2="340" y2="110" stroke="var(--na-teal)" stroke-width="3"/>
+      <polygon points="340,114 335.5,105 344.5,105" fill="var(--na-teal)"/>
+      <polygon points="340,58 335.5,67 344.5,67" fill="var(--na-teal)"/>
+      <rect x="356" y="68" width="224" height="32" rx="7" fill="var(--na-teal-bg)" stroke="var(--na-teal)" stroke-width="1.4"/>
+      <text x="468" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--na-teal)">↕ North-South (Ingress / Egress)</text>
+
+      <rect x="24" y="114" width="632" height="134" rx="14" fill="var(--na-blue-bg)" stroke="var(--na-blue)" stroke-width="2" stroke-dasharray="7 4"/>
+      <text x="44" y="138" font-size="13" font-weight="700" fill="var(--na-blue)">Data Center / Cloud Application Boundary (Internal Workloads)</text>
+
+      <rect x="52" y="156" width="136" height="66" rx="9" fill="var(--na-surface)" stroke="var(--na-amber)" stroke-width="2"/>
+      <text x="120" y="184" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Web Tier</text>
+      <text x="120" y="204" text-anchor="middle" font-size="12" fill="var(--text-dim)">WEB-01 · WEB-02</text>
+
+      <line x1="188" y1="189" x2="268" y2="189" stroke="var(--na-purple)" stroke-width="3"/>
+      <polygon points="272,189 264,184.5 264,193.5" fill="var(--na-purple)"/>
+      <polygon points="188,189 196,184.5 196,193.5" fill="var(--na-purple)"/>
+
+      <rect x="272" y="156" width="136" height="66" rx="9" fill="var(--na-surface)" stroke="var(--na-blue)" stroke-width="2"/>
+      <text x="340" y="184" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">App Tier</text>
+      <text x="340" y="204" text-anchor="middle" font-size="12" fill="var(--text-dim)">APP-01 · APP-02</text>
+
+      <line x1="408" y1="189" x2="488" y2="189" stroke="var(--na-purple)" stroke-width="3"/>
+      <polygon points="492,189 484,184.5 484,193.5" fill="var(--na-purple)"/>
+      <polygon points="408,189 416,184.5 416,193.5" fill="var(--na-purple)"/>
+
+      <rect x="492" y="156" width="136" height="66" rx="9" fill="var(--na-surface)" stroke="var(--na-purple)" stroke-width="2"/>
+      <text x="560" y="184" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">DB Tier</text>
+      <text x="560" y="204" text-anchor="middle" font-size="12" fill="var(--text-dim)">DB-01 · DB-02</text>
+
+      <text x="340" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--na-purple)">↔ East-West Traffic (Internal Workload-to-Workload Communication)</text>
+    </svg>
+  </div>
+  <figcaption><strong>เปรียบเทียบ North-South กับ East-West Traffic:</strong> ไฟร์วอลล์ขอบเขตภายนอกคัดกรองเฉพาะทราฟฟิกแนวตั้ง (North-South) แต่ไม่อาจควบคุมการสื่อสารแนวนอน (East-West) ระหว่างเวิร์กโหลดภายในได้หากขาด Micro-Segmentation</figcaption>
+</figure>
+
+<h4 class="reading-concept-group-title">Micro-Segmentation และการควบคุมระดับเวิร์กโหลด</h4>
+
+<p><strong>Micro-Segmentation</strong> คือการบังคับใช้นโยบายความปลอดภัยลงลึกถึงระดับเวิร์กโหลดเดี่ยว (Workload-level), เครื่องเสมือน (VM-level) หรือคอนเทนเนอร์ (Container-level) โดยอาศัย Software-Defined Networking (SDN), Host-Based Firewalls และ Next-Generation Firewalls (NGFWs) ทำให้สร้างขอบเขตความปลอดภัยเชิงตรรกะได้โดยไม่ต้องแยกสวิตช์หรือเครือข่ายกายภาพสำหรับทุกเซิร์ฟเวอร์</p>
+
+<h4 class="reading-concept-group-title">หลักการควบคุมในสถาปัตยกรรม 3-Tier (Web → Application → Database)</h4>
+
+<ul>
+  <li><strong>Web Tier → Application Tier:</strong> อนุญาตเฉพาะพอร์ต API ที่กำหนด (เช่น <code>TCP 8443</code>) ตามหลัก Least-Privilege Communication</li>
+  <li><strong>Application Tier → Database Tier:</strong> อนุญาตให้เฉพาะ Application Tier เชื่อมต่อ Database Tier ผ่านพอร์ตฐานข้อมูลที่อนุมัติเท่านั้น</li>
+  <li><strong>Web Tier ✕→ Database Tier:</strong> ไม่อนุญาตให้เว็บเซิร์ฟเวอร์เชื่อมต่อตรงไปยังฐานข้อมูลโดยข้ามชั้น Application</li>
+  <li><strong>Peer-to-Peer Isolation:</strong> เซิร์ฟเวอร์ในชั้นเดียวกัน (เช่น <code>WEB-01</code> กับ <code>WEB-02</code>) ถูกจำกัดไม่ให้สื่อสารข้ามกันเองเพื่อลดโอกาส Lateral Movement ภายในซับเน็ตเดียวกัน</li>
+  <li><strong>ข้อจำกัดสำคัญ:</strong> ประสิทธิผลของ Micro-Segmentation ขึ้นกับการบังคับใช้และบำรุงรักษานโยบายอย่างถูกต้อง ไม่ได้รับประกันการป้องกัน Lateral Movement ได้ทั้งหมด เพราะเส้นทางที่อนุญาตไว้ (Residual Permitted Paths เช่น API 8443) หรือบัญชีที่มีสิทธิ์ข้ามเวิร์กโหลดยังคงต้องมีการยืนยันตัวตนและการเฝ้าระวังควบคู่เสมอ</li>
+</ul>
+
+<div class="re-na-widget" data-re-interactive="na-microseg-lab"></div>
+
+<!-- ===================================================================== -->
+<!-- 4.2.6 Defense in Depth Layered Strategy                               -->
+<!-- ===================================================================== -->
 <h3 id="topic-4-2-defense-in-depth">4.2.6 Defense in Depth Layered Strategy: การป้องกันแบบเชิงลึกหลายชั้น</h3>
 
-**Defense in Depth (หรือ Layered Defense)** คือปรัชญาและกลยุทธ์การออกแบบความมั่นคงปลอดภัยที่วางมาตรการควบคุมและป้องกันซ้อนกันหลายระดับชั้น เพื่อให้มั่นใจว่า **มาตรการที่เสริมกันอาจช่วยลดโอกาสและผลกระทบเมื่อบางส่วนล้มเหลว แต่ยังอาจมีจุดพึ่งพาร่วมหรือเส้นทางที่ผู้โจมตีใช้ได้ จึงไม่รับประกันว่าชั้นถัดไปจะป้องกันได้เสมอ / Complementary controls can reduce risk, but shared dependencies and remaining paths can still fail.**
+<p><strong>Defense in Depth (Layered Defense)</strong> คือกลยุทธ์การวางกลุ่มมาตรการควบคุมความมั่นคงปลอดภัยหลายด้านทำงานเสริมกัน (Complementary Control Groups) เพื่อลดการพึ่งพาจุดป้องกันเพียงชั้นเดียว (Single Point of Failure) ทั้ง 5 กลุ่มด้านล่าง <strong>ไม่ใช่ลำดับขั้นตายตัวที่ผู้โจมตีต้องผ่านทีละขั้นครบทุกชั้น</strong> (เช่น ภัยจากคนในหรือฟิชชิงอาจเข้าถึงชั้น Application หรือ Data โดยตรง) และมาตรการหลายชั้นอาจยังมีจุดพึ่งพาร่วม (Shared Dependencies) หรือความล้มเหลวร่วม (Common-Mode Failures) จึงช่วยลดความเสี่ยงแต่ไม่รับประกันการป้องกัน 100%</p>
 
-<div class="reading-semantic-diagram" data-diagram="defenseInDepthLayers"></div>
+<h4 class="reading-concept-group-title">5 กลุ่มมาตรการควบคุมที่ทำงานเสริมกัน (Complementary Control Groups)</h4>
 
-ลำดับชั้นการป้องกัน 5 ระดับ (ตัวอย่างกลุ่มมาตรการที่ทำงานร่วมกัน (Complementary Control Groups) ไม่ใช่จำนวนชั้นหรือเส้นทางตายตัว):
-<section class="reading-concept-unit">
-<h4>Perimeter Security (ชั้นขอบเขตภายนอก):</h4>
+<div class="re-na-feature-list">
+  <div class="re-na-feature-item re-na-tone-slate">
+    <div class="re-na-feature-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.8 2.6 4.2 5.7 4.2 9s-1.4 6.4-4.2 9c-2.8-2.6-4.2-5.7-4.2-9s1.4-6.4 4.2-9z"/></svg>
+      <h5>Perimeter Security (ชั้นขอบเขตภายนอก)</h5>
+    </div>
+    <p>คัดกรองภัยคุกคามขาเข้าจากอินเทอร์เน็ต — ตัวอย่าง: Edge Firewalls, DDoS Mitigation (Cloudflare/Akamai), Border Routers และ External IDS/IPS</p>
+  </div>
+  <div class="re-na-feature-item re-na-tone-teal">
+    <div class="re-na-feature-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M3 15h18"/><path d="M9 4v6"/><path d="M15 10v5"/><path d="M9 15v5"/></svg>
+      <h5>Network Security (ชั้นเครือข่ายภายใน)</h5>
+    </div>
+    <p>แบ่งเขตและจำกัดการเคลื่อนที่ของทราฟฟิกภายใน — ตัวอย่าง: DMZ, VLAN, Micro-Segmentation, Inter-VLAN ACLs และ VPN Enclaves</p>
+  </div>
+  <div class="re-na-feature-item re-na-tone-blue">
+    <div class="re-na-feature-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+      <h5>Endpoint Security (ชั้นเครื่องลูกข่ายและเซิร์ฟเวอร์)</h5>
+    </div>
+    <p>ปกป้องและตรวจจับพฤติกรรมผิดปกติบนอุปกรณ์ปลายทาง — ตัวอย่าง: EDR, Host Firewalls, Patch Management และ OS Hardening</p>
+  </div>
+  <div class="re-na-feature-item re-na-tone-amber">
+    <div class="re-na-feature-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><circle cx="7.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/><circle cx="7.5" cy="16.5" r="0.9" fill="currentColor" stroke="none"/><path d="M11 6.5h5.5"/><path d="M11 16.5h5.5"/></svg>
+      <h5>Application Security (ชั้นซอฟต์แวร์ประยุกต์)</h5>
+    </div>
+    <p>ป้องกันช่องโหว่ระดับแอปพลิเคชันและการสวมรอยตัวตน — ตัวอย่าง: WAF, Input Validation, Secure SDLC และ MFA</p>
+  </div>
+  <div class="re-na-feature-item re-na-tone-purple">
+    <div class="re-na-feature-head">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5C5 4.8 8.1 3.5 12 3.5s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3z"/><path d="M5 6.5v11c0 1.7 3.1 3 7 3s7-1.3 7-3v-11"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
+      <h5>Data Security (ชั้นข้อมูล · สินทรัพย์เป้าหมายหลัก)</h5>
+    </div>
+    <p>ปกป้องความลับ ความถูกต้อง และการกู้คืนข้อมูลโดยตรง — ตัวอย่าง: Encryption at Rest, Encryption in Transit, Least Privilege (PoLP) และ Immutable Backups</p>
+  </div>
+</div>
 
-ปราการด่านแรกคัดกรองภัยคุกคามจากอินเทอร์เน็ต เช่น Edge Firewalls, DDoS Mitigation (Cloudflare/Akamai), Border Routers, และ External IDS/IPS
+<div class="re-na-widget" data-re-interactive="na-defense-depth"></div>
 
-</section>
-
-<section class="reading-concept-unit">
-<h4>Network Security (ชั้นเครือข่าย):</h4>
-
-ควบคุมและกักบริเวณทราฟฟิกภายใน เช่น การแบ่ง VLAN, สถาปัตยกรรม DMZ, Micro-Segmentation, Inter-VLAN ACLs, และ VPN Enclaves
-
-</section>
-
-<section class="reading-concept-unit">
-<h4>Endpoint Security (ชั้นเครื่องลูกข่ายและเซิร์ฟเวอร์):</h4>
-
-ปกป้องอุปกรณ์ปลายทาง เช่น โปรแกรม Endpoint Detection and Response (EDR), Host-based Firewalls, การอัปเดตระบบปฏิบัติการ (Patch Management), และการปิดฟังก์ชันที่ไม่จำเป็น (System Hardening)
-
-</section>
-
-<section class="reading-concept-unit">
-<h4>Application Security (ชั้นซอฟต์แวร์ประยุกต์):</h4>
-
-ปกป้องโปรแกรมและข้อมูลขณะประมวลผล เช่น Web Application Firewall (WAF), การตรวจสอบข้อมูลนำเข้า (Input Validation), วงจรการพัฒนาซอฟต์แวร์ที่ปลอดภัย (Secure SDLC), และการยืนยันตัวตนแบบหลายปัจจัย (MFA)
-
-</section>
-
-<section class="reading-concept-unit">
-<h4>Data Security (ชั้นข้อมูล — หัวใจสำคัญที่สุด):</h4>
-
-ปกป้องทรัพย์สินสารสนเทศอันมีค่า เช่น การเข้ารหัสข้อมูลขณะพัก (Encryption at Rest) และขณะส่ง (Encryption in Transit), การบริหารจัดการสิทธิ์ขั้นต่ำ (PoLP), และการสำรองข้อมูลที่ไม่สามารถแก้ไขได้ (Immutable Backups)
-
-</section>
+<!-- ===================================================================== -->
+<!-- 4.2.7 Zero Trust Architecture (ZTA) in Networking                     -->
+<!-- ===================================================================== -->
 <h3 id="topic-4-2-zero-trust">4.2.7 Zero Trust Architecture (ZTA) in Networking: สถาปัตยกรรมแบบไม่ไว้วางใจสิ่งใด</h3>
 
-สถาปัตยกรรมแบบเดิมยึดแนวคิด **Perimeter Security ("Castle-and-Moat")** ซึ่งถือว่าผู้ใช้หรืออุปกรณ์ใดก็ตามที่อยู่ "ภายใน" เครือข่ายองค์กร เป็นสิ่งที่ไว้วางใจได้โดยปริยาย (Implicit Trust) แต่เมื่อเครือข่ายขยายตัวสู่คลาวด์และการทำงานจากระยะไกล ขอบเขตแบบเดิมจึงไม่สามารถปกป้องระบบได้อีกต่อไป
+<h4 class="reading-concept-group-title">Traditional Perimeter ("Castle-and-Moat") vs. Zero Trust Architecture</h4>
 
-<h4 class="reading-concept-group-title">Zero Trust Architecture (ZTA) ตามมาตรฐาน NIST SP 800-207:</h4>
-ยึดถือคติพจน์ประจำใจคือ **"Never Trust, Always Verify" (ไม่ไว้วางใจสิ่งใด ต้องตรวจสอบและยืนยันตัวตนทุกครั้งเสมอ)**
+<p>สถาปัตยกรรมขอบเขตแบบดั้งเดิม (<strong>Castle-and-Moat</strong>) มักเน้นการป้องกันหนักที่ขอบเขตภายนอกและอาจให้สิทธิ์เข้าถึงภายในกว้างกว่าเมื่อผ่านด่านหน้าเข้ามาแล้ว (ทั้งนี้ <em>เครือข่ายแบบดั้งเดิมก็สามารถใช้มาตรการควบคุมภายในที่เข้มงวดได้เช่นกัน</em> ความต่างสำคัญอยู่ที่จุดเน้นทางสถาปัตยกรรม) ขณะที่ <strong>Zero Trust Architecture (NIST SP 800-207)</strong> ยึดหลัก <strong>"Never Trust, Always Verify"</strong> โดยยกเลิกความเชื่อถือโดยปริยายจากตำแหน่งเครือข่าย และตรวจสอบสิทธิ์แบบเฉพาะทรัพยากรทุกเซสชัน</p>
 
-<h4 class="reading-concept-group-title">หลักการเสาหลักของ Zero Trust:</h4>
-<section class="reading-concept-unit">
-<h5>ไม่มีความไว้วางใจโดยปริยายจากตำแหน่งที่ตั้ง:</h5>
+<figure class="reading-figure">
+  <div class="re-na-fig-scroll" tabindex="0" role="region" aria-label="Comparison diagram between Traditional Perimeter Model and Zero Trust Model">
+    <svg id="d42-perimeter-vs-zt-svg" viewBox="0 0 680 250" role="img" aria-label="Side-by-side comparison of illustrative Traditional Perimeter model versus Zero Trust context-evaluated per-resource access">
+      <rect x="12" y="14" width="318" height="222" rx="12" fill="var(--na-slate-bg)" stroke="var(--na-slate)" stroke-width="1.8"/>
+      <text x="171" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--na-slate)">Traditional Perimeter (Illustrative)</text>
+      <rect x="26" y="56" width="76" height="58" rx="8" fill="var(--na-surface)" stroke="var(--na-slate)" stroke-width="1.6"/>
+      <text x="64" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">User /</text>
+      <text x="64" y="100" text-anchor="middle" font-size="12" fill="var(--text-dim)">Device</text>
 
-การเชื่อมต่อสาย LAN ในสำนักงาน หรือการต่อผ่าน VPN ภายใน ไม่ได้หมายความว่าจะได้รับความไว้วางใจ
+      <line x1="102" y1="85" x2="124" y2="85" stroke="var(--na-teal)" stroke-width="2.2"/>
+      <rect x="124" y="50" width="52" height="70" rx="7" fill="var(--na-teal-bg)" stroke="var(--na-teal)" stroke-width="1.8"/>
+      <text x="150" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--na-teal)">Edge</text>
+      <text x="150" y="99" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">VPN/FW</text>
 
-</section>
+      <line x1="176" y1="85" x2="196" y2="85" stroke="var(--na-amber)" stroke-width="2.2"/>
+      <rect x="196" y="50" width="120" height="120" rx="10" fill="var(--na-amber-bg)" stroke="var(--na-amber)" stroke-width="1.6" stroke-dasharray="5 3"/>
+      <text x="256" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--na-amber)">Internal Network</text>
+      <text x="256" y="96" text-anchor="middle" font-size="12" fill="var(--text)">App A · App B</text>
+      <text x="256" y="116" text-anchor="middle" font-size="12" fill="var(--text)">File Server · DB</text>
+      <text x="256" y="140" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">Broader Implicit</text>
+      <text x="256" y="156" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">Location Trust*</text>
+      <text x="171" y="198" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">*Real traditional nets can still add internal ACLs</text>
+      <text x="171" y="216" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">(Difference is architectural emphasis)</text>
 
-<section class="reading-concept-unit">
-<h5>ยืนยันตัวตนอย่างชัดเจนตามบริบท (Verify Explicitly):</h5>
+      <rect x="346" y="14" width="322" height="222" rx="12" fill="var(--na-teal-bg)" stroke="var(--na-teal)" stroke-width="2"/>
+      <text x="507" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--na-teal)">Zero Trust Architecture (NIST SP 800-207)</text>
+      <rect x="360" y="68" width="76" height="58" rx="8" fill="var(--na-surface)" stroke="var(--na-blue)" stroke-width="1.6"/>
+      <text x="398" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">User /</text>
+      <text x="398" y="111" text-anchor="middle" font-size="12" fill="var(--text-dim)">Device</text>
 
-การอนุญาตให้เข้าถึงทรัพยากรต้องประเมินปัจจัยหลากหลายด้านอย่างไดนามิก เช่น ตัวตนของผู้ใช้ (User Identity), ความสมบูรณ์ของอุปกรณ์ (Device Health), ตำแหน่งที่ตั้ง (Geolocation), และพฤติกรรมการใช้งาน
+      <line x1="436" y1="97" x2="454" y2="97" stroke="var(--na-teal)" stroke-width="2.2"/>
+      <rect x="454" y="54" width="84" height="86" rx="8" fill="var(--na-surface)" stroke="var(--na-teal)" stroke-width="2"/>
+      <text x="496" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="var(--na-teal)">PDP / PEP</text>
+      <text x="496" y="96" text-anchor="middle" font-size="11.5" fill="var(--text)">Context +</text>
+      <text x="496" y="112" text-anchor="middle" font-size="11.5" fill="var(--text)">Policy Check</text>
+      <text x="496" y="128" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">Per-Session</text>
 
-</section>
+      <line x1="538" y1="80" x2="564" y2="80" stroke="var(--na-green)" stroke-width="2.4"/>
+      <polygon points="566,80 558,75.5 558,84.5" fill="var(--na-green)"/>
+      <rect x="566" y="56" width="90" height="48" rx="8" fill="var(--na-green-bg)" stroke="var(--na-green)" stroke-width="1.8"/>
+      <text x="611" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="var(--na-green)">✓ Authorized</text>
+      <text x="611" y="94" text-anchor="middle" font-size="11.5" fill="var(--text)">Fin App Only</text>
 
-<section class="reading-concept-unit">
-<h5>การเข้าถึงด้วยสิทธิ์ขั้นต่ำเสมอ (Use Least Privileged Access):</h5>
+      <line x1="538" y1="126" x2="564" y2="126" stroke="var(--na-red)" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <rect x="566" y="112" width="90" height="48" rx="8" fill="var(--na-red-bg)" stroke="var(--na-red)" stroke-width="1.8"/>
+      <text x="611" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="var(--na-red)">✕ Denied</text>
+      <text x="611" y="150" text-anchor="middle" font-size="11.5" fill="var(--text)">Other Apps</text>
 
-กำหนดสิทธิ์แบบ Just-in-Time (JIT) และ Just-Enough-Access (JEA)
+      <text x="507" y="196" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">No Implicit Trust from Office LAN or VPN</text>
+      <text x="507" y="216" text-anchor="middle" font-size="11.5" fill="var(--text-dim)">Per-resource access · reevaluated on context change</text>
+    </svg>
+  </div>
+  <figcaption><strong>เปรียบเทียบ Traditional Perimeter กับ Zero Trust:</strong> Zero Trust ประเมินบริบทและให้สิทธิ์เฉพาะทรัพยากรที่จำเป็นเป็นรายเซสชัน แทนการเชื่อถือโดยอัตโนมัติเพียงเพราะอยู่หลัง VPN หรือสาย LAN ภายในสำนักงาน</figcaption>
+</figure>
 
-</section>
+<h4 class="reading-concept-group-title">หลักการสำคัญ 4 ประการของ Zero Trust</h4>
 
-<section class="reading-concept-unit">
-<h5>สันนิษฐานไว้ก่อนเสมอว่าระบบถูกเจาะแล้ว (Assume Breach):</h5>
+<div class="re-na-principle-list">
+  <div class="re-na-principle-item re-na-tone-red">
+    <div class="re-na-principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div>
+    <div class="re-na-principle-body">
+      <h5>No Implicit Trust</h5>
+      <p class="re-na-principle-sub">ไม่ไว้วางใจโดยปริยายจากตำแหน่งที่ตั้งเครือข่าย</p>
+      <p>การเชื่อมต่อผ่านสาย Office LAN หรือ VPN ภายในองค์กรไม่ได้ให้สิทธิ์เข้าถึงทรัพยากรใดโดยอัตโนมัติ เครือข่ายภายในถูกปฏิบัติเหมือนเครือข่ายที่อาจมีผู้โจมตีแฝงตัวอยู่</p>
+    </div>
+  </div>
+  <div class="re-na-principle-item re-na-tone-teal">
+    <div class="re-na-principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.6-3 8.2-7 9.5-4-1.3-7-4.9-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div class="re-na-principle-body">
+      <h5>Verify Explicitly</h5>
+      <p class="re-na-principle-sub">ตรวจสอบและยืนยันอย่างชัดเจนตามบริบท</p>
+      <p>ตัดสินใจอนุญาตโดยประเมินสัญญาณหลายมิติพร้อมกัน ได้แก่ User Identity (MFA), Device Health / Compliance, Application / Resource, Location และ Behavioral / Risk Signals</p>
+    </div>
+  </div>
+  <div class="re-na-principle-item re-na-tone-blue">
+    <div class="re-na-principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <div class="re-na-principle-body">
+      <h5>Least Privileged Access</h5>
+      <p class="re-na-principle-sub">ให้สิทธิ์เฉพาะทรัพยากรเท่าที่จำเป็นจริง</p>
+      <p>จำกัดสิทธิ์เป็นรายทรัพยากรตามความจำเป็นของงาน โดยอาจใช้แนวทางสนับสนุนอย่าง Just-in-Time (JIT) และ Just-Enough-Access (JEA) ซึ่งถือเป็นแนวทางสนับสนุนไม่ใช่ข้อบังคับตายตัวในทุกสถาปัตยกรรม Zero Trust</p>
+    </div>
+  </div>
+  <div class="re-na-principle-item re-na-tone-purple">
+    <div class="re-na-principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3L12 3z"/><path d="M12 9v4"/><circle cx="12" cy="16.5" r="0.8" fill="currentColor" stroke="none"/></svg></div>
+    <div class="re-na-principle-body">
+      <h5>Assume Breach</h5>
+      <p class="re-na-principle-sub">ออกแบบโดยสมมติว่าผู้โจมตีอาจอยู่ในเครือข่ายแล้ว</p>
+      <p>ผลักดันการจำกัดความเสียหาย การแบ่งส่วนเครือข่ายย่อย (Micro-Segmentation) การเข้ารหัสการสื่อสารต้นทางถึงปลายทาง การเฝ้าระวังเหตุการณ์ต่อเนื่อง และการทบทวนความเสี่ยงตกค้างอยู่เสมอ</p>
+    </div>
+  </div>
+</div>
 
-ออกแบบระบบโดยคิดเสมอว่าผู้โจมตีแฝงตัวอยู่ในเครือข่ายแล้ว เพื่อผลักดันให้เกิดการแบ่งส่วนเครือข่ายย่อย การเข้ารหัสข้อมูลแบบต้นทางถึงปลายทาง และการตรวจสอบบันทึกเหตุการณ์อย่างต่อเนื่อง
+<div class="re-na-widget" data-re-interactive="na-zero-trust-lab"></div>
 
-</section>
+<h4 class="reading-concept-group-title">สถาปัตยกรรมเชิงตรรกะตาม NIST SP 800-207: Policy Decision Point (PDP) vs. Policy Enforcement Point (PEP)</h4>
+
+<figure class="reading-figure">
+  <div class="re-na-fig-scroll" tabindex="0" role="region" aria-label="NIST SP 800-207 logical architecture separating Control Plane PDP from Data Plane PEP">
+    <svg id="d42-zt-pdp-pep-svg" viewBox="0 0 680 250" role="img" aria-label="NIST SP 800-207 Zero Trust logical components showing Control Plane Policy Decision Point (Policy Engine and Policy Administrator) instructing Data Plane Policy Enforcement Point">
+      <rect x="16" y="12" width="648" height="96" rx="12" fill="var(--na-purple-bg)" stroke="var(--na-purple)" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="32" y="32" font-size="12.5" font-weight="700" fill="var(--na-purple)">Control Plane (Decision &amp; Policy Signals — Not Mandatory Inline Packet Path)</text>
+
+      <rect x="34" y="44" width="184" height="52" rx="8" fill="var(--na-surface)" stroke="var(--na-blue)" stroke-width="1.6"/>
+      <text x="126" y="67" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">Contextual Signals (PIPs)</text>
+      <text x="126" y="85" text-anchor="middle" font-size="12" fill="var(--text-dim)">Identity · Device · Risk · Logs</text>
+
+      <line x1="218" y1="70" x2="254" y2="70" stroke="var(--na-purple)" stroke-width="2.2"/>
+      <polygon points="256,70 248,65.5 248,74.5" fill="var(--na-purple)"/>
+
+      <rect x="256" y="40" width="388" height="60" rx="9" fill="var(--na-surface)" stroke="var(--na-purple)" stroke-width="2"/>
+      <text x="450" y="59" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--na-purple)">Policy Decision Point (PDP)</text>
+      <rect x="272" y="66" width="168" height="26" rx="5" fill="var(--na-purple-bg)" stroke="var(--na-purple)" stroke-width="1.2"/>
+      <text x="356" y="83" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Policy Engine (Judge)</text>
+      <rect x="456" y="66" width="172" height="26" rx="5" fill="var(--na-purple-bg)" stroke="var(--na-purple)" stroke-width="1.2"/>
+      <text x="542" y="83" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">Policy Admin (Dispatcher)</text>
+
+      <path d="M 542 92 L 542 132 L 340 132 L 340 176" fill="none" stroke="var(--na-purple)" stroke-width="2.2" stroke-dasharray="4 3"/>
+      <polygon points="340,180 335.5,172 344.5,172" fill="var(--na-purple)"/>
+      <rect x="330" y="114" width="218" height="22" rx="5" fill="var(--na-surface)" stroke="none"/>
+      <text x="439" y="129" text-anchor="middle" font-size="12" font-weight="600" fill="var(--na-purple)">PA → PEP: Allow / Step-Up / Close</text>
+
+      <rect x="16" y="152" width="648" height="84" rx="12" fill="var(--na-teal-bg)" stroke="var(--na-teal)" stroke-width="1.8"/>
+      <text x="32" y="172" font-size="12.5" font-weight="700" fill="var(--na-teal)">Data Plane (Actual Traffic Enforcement)</text>
+
+      <rect x="34" y="182" width="152" height="44" rx="8" fill="var(--na-surface)" stroke="var(--na-blue)" stroke-width="1.8"/>
+      <text x="110" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">User &amp; Device</text>
+      <text x="110" y="218" text-anchor="middle" font-size="12" fill="var(--text-dim)">Employee-01</text>
+
+      <line x1="186" y1="204" x2="226" y2="204" stroke="var(--na-teal)" stroke-width="2.4"/>
+      <polygon points="228,204 220,199.5 220,208.5" fill="var(--na-teal)"/>
+
+      <rect x="228" y="180" width="224" height="48" rx="8" fill="var(--na-surface)" stroke="var(--na-teal)" stroke-width="2.2"/>
+      <text x="340" y="201" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--na-teal)">Policy Enforcement Point (PEP)</text>
+      <text x="340" y="218" text-anchor="middle" font-size="12" fill="var(--text-dim)">Gateway / Proxy / Agent</text>
+
+      <line x1="452" y1="204" x2="492" y2="204" stroke="var(--na-green)" stroke-width="2.4"/>
+      <polygon points="494,204 486,199.5 486,208.5" fill="var(--na-green)"/>
+
+      <rect x="494" y="182" width="152" height="44" rx="8" fill="var(--na-green-bg)" stroke="var(--na-green)" stroke-width="1.8"/>
+      <text x="570" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">Requested Resource</text>
+      <text x="570" y="218" text-anchor="middle" font-size="12" fill="var(--text-dim)">Financial Application</text>
+    </svg>
+  </div>
+  <figcaption><strong>ความสัมพันธ์ระหว่าง PDP และ PEP (NIST SP 800-207):</strong> <strong>Policy Decision Point (PDP)</strong> ทำงานบน Control Plane (ประกอบด้วย Policy Engine ที่ตัดสินใจ และ Policy Administrator ที่สั่งเปิด/ปิดเซสชัน) จึงไม่ได้เป็นอุปกรณ์ประมวลผลแพ็กเก็ต Inline โดยบังคับ ขณะที่ <strong>Policy Enforcement Point (PEP)</strong> ทำหน้าที่เปิด เฝ้าระวัง และยุติการเชื่อมต่อจริงบน Data Plane และระบบจะประเมินสิทธิ์ซ้ำเมื่อเริ่มเซสชันใหม่หรือบริบทเปลี่ยน ไม่ใช่การบังคับยืนยันตัวตนใหม่ทุกแพ็กเก็ต</figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+<!-- Knowledge Review (Objective 4.2 — 10 Scenarios)                       -->
+<!-- ===================================================================== -->
+<h3>Knowledge Review: ทบทวนความเข้าใจ Objective 4.2</h3>
+
+<p>ทดสอบการวิเคราะห์สถาปัตยกรรมความมั่นคงปลอดภัยเครือข่ายครบทั้ง 7 หัวข้อ (4.2.1–4.2.7) ผ่านโจทย์สถานการณ์ภาษาอังกฤษสไตล์ข้อสอบ ISC2 CC พร้อมปุ่มแปลภาษาไทยเสริมในทุกคำถามและตัวเลือก</p>
+
+<div data-reading-quiz="d42-network-arch-check" data-review-title="Objective 4.2 Knowledge Check: Network Security Architecture" data-review-intro="ประเมินความเข้าใจครบทั้ง 7 หัวข้อ (4.2.1–4.2.7) ในรูปแบบโจทย์สถานการณ์ภาษาอังกฤษสไตล์ ISC2 CC พร้อมปุ่มแปลไทยเสริมสำหรับทุกโจทย์และตัวเลือก">
+
+<article data-review-question="d42-q1" data-review-correct="b">
+<p lang="en" data-review-stem>An attacker compromises one workstation inside a flat office network containing two workstations, two application servers, and two database servers. <strong>Which statement most accurately describes the immediate security implication?</strong></p>
+<p lang="th" data-review-stem-th hidden>ผู้โจมตีสามารถยึดคอมพิวเตอร์พนักงานได้ 1 เครื่องภายในเครือข่ายสำนักงานแบบราบเรียบ (Flat Network) ซึ่งมีเครื่องพนักงาน 2 เครื่อง เซิร์ฟเวอร์แอปพลิเคชัน 2 เครื่อง และฐานข้อมูล 2 เครื่องอยู่ร่วมกัน <strong>ข้อใดอธิบายผลกระทบด้านความปลอดภัยที่เกิดขึ้นทันทีได้ถูกต้องที่สุด?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="อีก 5 เครื่องที่เหลือถือว่าถูกบุกรุกทันทีโดยอัตโนมัติเพราะอยู่บนสวิตช์เดียวกัน">All five remaining hosts are automatically compromised because they share the same switch.</li>
+  <li data-review-option="b" data-review-option-th="อีก 5 เครื่องอยู่ในสถานะที่อาจถูกเข้าถึงได้มากขึ้น (Potentially Reachable) แต่ไม่ได้พิสูจน์ว่าทุกเครื่องถูกบุกรุกแล้ว">The other five hosts are more broadly reachable, which increases blast-radius exposure without proving every host is already compromised.</li>
+  <li data-review-option="c" data-review-option-th="การตั้งชื่อ VLAN แยกให้แต่ละแผนกโดยไม่ตั้งกฎ Firewall/ACL จะป้องกันการเคลื่อนที่ในแนวราบได้ 100%">Assigning separate VLAN names without firewall or ACL enforcement guarantees complete prevention of lateral movement.</li>
+  <li data-review-option="d" data-review-option-th="การทำ Network Segmentation จะเข้ารหัสทราฟฟิกทั้งหมดระหว่างเซิร์ฟเวอร์โดยอัตโนมัติ">Implementing network segmentation automatically encrypts all traffic between servers.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ B:</strong> ใน Flat Network เครื่องอื่นมีโอกาสถูกเข้าถึงต่อได้กว้างขึ้น (Potentially Reachable) ทำให้ Blast Radius สูง แต่ <strong>Reachability ≠ Confirmed Compromise</strong> (ข้อ A ผิด) ขณะที่ชื่อ VLAN อย่างเดียวไม่ใช่การบังคับใช้นโยบาย (ข้อ C ผิด) และ Segmentation ไม่ใช่การเข้ารหัสข้อมูล (ข้อ D ผิด)</p>
+</details>
+</article>
+
+<article data-review-question="d42-q2" data-review-correct="c">
+<p lang="en" data-review-stem>A retail company separates its payment processing systems from corporate workstations to reduce its PCI DSS audit scope. <strong>What is required before those corporate systems can reliably be treated as out of scope?</strong></p>
+<p lang="th" data-review-stem-th hidden>บริษัทค้าปลีกแบ่งแยกระบบประมวลผลการชำระเงินออกจากเครื่องพนักงานสำนักงานเพื่อลดขอบเขตการตรวจประเมิน PCI DSS <strong>สิ่งใดจำเป็นก่อนที่จะถือได้อย่างน่าเชื่อถือว่าระบบสำนักงานอยู่นอกขอบเขต?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="การวางเครื่องพนักงานไว้คนละ VLAN ID ก็เพียงพอให้ลดขอบเขตโดยอัตโนมัติ">Placing workstations on a different VLAN ID automatically removes them from audit scope.</li>
+  <li data-review-option="b" data-review-option-th="การบันทึกแผนผังเครือข่ายลงเอกสารโดยไม่ต้องทดสอบการเชื่อมต่อจริง">Documenting a network diagram without actively testing boundary isolation.</li>
+  <li data-review-option="c" data-review-option-th="การบังคับใช้มาตรการแยกเขตตามข้อกำหนดที่เกี่ยวข้องและผ่านการทดสอบยืนยันประสิทธิผลของการแยกเขต">Enforcing segmentation controls per applicable requirements and validating their effectiveness through segmentation testing.</li>
+  <li data-review-option="d" data-review-option-th="การย้ายระบบชำระเงินทั้งหมดไปไว้ใน DMZ สาธารณะ">Relocating all payment databases into a public-facing DMZ.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ C:</strong> การลดขอบเขตภายใต้ PCI DSS (v4.0/v4.0.1 Req. 11.4.5–11.4.6) <strong>ไม่ได้เกิดขึ้นโดยอัตโนมัติ</strong> แต่ต้องมีการบังคับใช้นโยบายแยกเขตจริงและผ่านการทดสอบยืนยัน (Segmentation Validation Penetration Testing)</p>
+</details>
+</article>
+
+<article data-review-question="d42-q3" data-review-correct="a">
+<p lang="en" data-review-stem>An employee workstation in the Internal zone initiates an allowed HTTPS session to a web server in the DMZ through a stateful firewall. <strong>How does the stateful firewall typically handle return packets for that same session versus a new connection initiated from the DMZ toward the Internal zone?</strong></p>
+<p lang="th" data-review-stem-th hidden>เครื่องพนักงานใน Internal Zone เปิดการเชื่อมต่อ HTTPS ที่ได้รับอนุญาตไปยังเว็บเซิร์ฟเวอร์ใน DMZ ผ่าน Stateful Firewall <strong>โดยทั่วไป Stateful Firewall จะจัดการแพ็กเก็ตตอบกลับของเซสชันเดียวกันนี้ต่างจากการที่ DMZ เปิดการเชื่อมต่อใหม่เข้าสู่ Internal Zone อย่างไร?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="อนุญาตแพ็กเก็ตตอบกลับตาม State Table ของเซสชันที่เปิดไว้ แต่ปฏิเสธการเชื่อมต่อใหม่จาก DMZ โดยค่าเริ่มต้นเว้นแต่มีกฎอนุญาตเฉพาะ">It permits return packets matching the established session state, while denying new DMZ-initiated connections by default unless explicitly allowed by policy.</li>
+  <li data-review-option="b" data-review-option-th="อนุญาตทั้งแพ็กเก็ตตอบกลับและการเชื่อมต่อใหม่ทุกพอร์ตจาก DMZ กลับเข้า Internal โดยอัตโนมัติ">It automatically permits both return packets and any newly initiated DMZ-to-Internal connections on all ports.</li>
+  <li data-review-option="c" data-review-option-th="ปฏิเสธแพ็กเก็ตตอบกลับทั้งหมดจนกว่าจะเพิ่มกฎขาเข้าแบบถาวรจาก DMZ ไปยัง Internal">It drops all return packets unless a permanent inbound rule from DMZ to Internal is manually created.</li>
+  <li data-review-option="d" data-review-option-th="อนุญาตให้ Internal Zone เข้าถึงทุกพอร์ตของทุกโซนได้เสมอโดยไม่ต้องมีกฎนโยบาย">It grants the Internal zone unrestricted access to every port in all other zones without configured rules.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ A:</strong> Stateful Firewall ติดตามสถานะการเชื่อมต่อเพื่ออนุญาต Return Traffic ของเซสชันเดียวกัน แต่การเปิดการเชื่อมต่อใหม่ในทิศทางย้อนกลับ (Reverse-Direction Initiation) ยังคงต้องตรวจตามนโยบายและตก Default Deny หากไม่มีกฎอนุญาตเฉพาะ และ Trust Level ไม่ได้อนุญาตทุกพอร์ตโดยอัตโนมัติ (ข้อ D ผิด)</p>
+</details>
+</article>
+
+<article data-review-question="d42-q4" data-review-correct="d">
+<p lang="en" data-review-stem>During an incident, a compromised DMZ web server attempts to connect to an internal MySQL database on TCP 3306, and the internal firewall logs action=DENY. <strong>What does this firewall log alone confirm?</strong></p>
+<p lang="th" data-review-stem-th hidden>ระหว่างเกิดเหตุ เว็บเซิร์ฟเวอร์ใน DMZ ที่ถูกบุกรุกพยายามเชื่อมต่อไปยังฐานข้อมูล MySQL ภายในบน TCP 3306 และไฟร์วอลล์ชั้นในบันทึก action=DENY <strong>บันทึกไฟร์วอลล์รายการนี้เพียงอย่างเดียวยืนยันสิ่งใดได้?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="พิสูจน์ได้อย่างเด็ดขาดว่าไม่มีระบบใดในเครือข่ายภายในถูกบุกรุกเลย">It conclusively proves that no system anywhere in the internal network has been compromised.</li>
+  <li data-review-option="b" data-review-option-th="ยืนยันว่าช่องโหว่บนเว็บเซิร์ฟเวอร์ใน DMZ ถูกแก้ไขเรียบร้อยแล้ว">It confirms that the vulnerability on the DMZ web server has been remediated.</li>
+  <li data-review-option="c" data-review-option-th="แสดงว่าการเชื่อมต่อ HTTPS ขาเข้าจากอินเทอร์เน็ตต้องวิ่งผ่านฐานข้อมูลภายในเสมอ">It shows that inbound public HTTPS requests always traverse the internal database first.</li>
+  <li data-review-option="d" data-review-option-th="ยืนยันว่ากฎไฟร์วอลล์ชั้นในได้ปฏิเสธความพยายามเชื่อมต่อ TCP 3306 ครั้งนั้น แต่ยังต้องสืบสวนเส้นทางอื่นที่อาจได้รับอนุญาตต่อไป">It confirms that the internal firewall enforced policy against that specific TCP 3306 attempt, while other permitted paths still require investigation.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ D:</strong> บันทึก <code>action=DENY</code> พิสูจน์การบังคับใช้กฎเฉพาะเส้นทาง TCP 3306 ครั้งนั้น แต่ไม่ถือเป็นหลักฐานเบ็ดเสร็จว่าเครือข่ายภายในปลอดภัยทั้งหมด เพราะอาจมีเส้นทางที่อนุญาตไว้ (เช่น API 8443) หรือช่องทางอื่นที่ต้องตรวจสอบต่อใน SIEM</p>
+</details>
+</article>
+
+<article data-review-question="d42-q5" data-review-correct="b">
+<p lang="en" data-review-stem>An architecture team compares a three-homed single-firewall DMZ against a dual-firewall DMZ using two different firewall vendors. <strong>Which statement is most accurate?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมสถาปนิกเครือข่ายกำลังเปรียบเทียบ Single-Firewall DMZ (Three-Homed) กับ Dual-Firewall DMZ ที่ใช้ไฟร์วอลล์ต่างยี่ห้อกัน <strong>ข้อใดกล่าวได้ถูกต้องที่สุด?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="Single-Firewall DMZ จำเป็นต้องใช้การ์ดเครือข่ายทางกายภาพ 3 ใบเสมอและใช้ Logical Interfaces ไม่ได้">A three-homed firewall always requires three separate physical NICs and cannot use logical interfaces.</li>
+  <li data-review-option="b" data-review-option-th="การใช้ไฟร์วอลล์ต่างยี่ห้ออาจช่วยลดความเสี่ยง Common-Mode บางส่วนได้ แต่เพิ่มความซับซ้อนในการดูแลจึงไม่ได้เหมาะหรือบังคับในทุกองค์กร">Using different firewall vendors can reduce some common-mode risks, but adds operational complexity and is neither universally required nor always superior.</li>
+  <li data-review-option="c" data-review-option-th="การใช้ไฟร์วอลล์ต่างยี่ห้อรับประกันว่าจะไม่มีช่องโหว่ Zero-Day กระทบระบบได้อีก">Deploying two different firewall vendors guarantees that zero-day vulnerabilities cannot affect the architecture.</li>
+  <li data-review-option="d" data-review-option-th="Dual-Firewall DMZ ช่วยให้สามารถวางฐานข้อมูลลูกค้าไว้ใน DMZ ได้อย่างปลอดภัย">A dual-firewall DMZ makes it safe to host internal customer databases directly inside the DMZ.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ B:</strong> การใช้ไฟร์วอลล์ต่างยี่ห้อเป็น Trade-off ระหว่างการลด Common-Mode Risk กับภาระด้านทักษะและการบริหารจัดการ ไม่ใช่ข้อบังคับสากล ส่วน Three-Homed Firewall สามารถใช้ Logical Interfaces/VLANs ได้เมื่ออุปกรณ์รองรับ (ข้อ A ผิด)</p>
+</details>
+</article>
+
+<article data-review-question="d42-q6" data-review-correct="c">
+<p lang="en" data-review-stem>A company places 200 employee laptops in VLAN 10 and financial servers in VLAN 20, then enables Inter-VLAN Routing on a Layer 3 switch without configuring any ACLs or firewall rules. <strong>What is the most accurate assessment of this design?</strong></p>
+<p lang="th" data-review-stem-th hidden>บริษัทจัดวางแล็ปท็อปพนักงาน 200 เครื่องใน VLAN 10 และเซิร์ฟเวอร์การเงินใน VLAN 20 จากนั้นเปิด Inter-VLAN Routing บน Layer 3 Switch โดยไม่ได้ตั้งค่า ACL หรือกฎไฟร์วอลล์ใด ๆ <strong>ข้อใดประเมินสถาปัตยกรรมนี้ได้ถูกต้องที่สุด?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="การแยก VLAN เพียงอย่างเดียวจะบล็อก SSH และ RDP ข้าม VLAN ให้อัตโนมัติแม้เปิด Routing ไว้">VLAN separation alone automatically blocks SSH and RDP across VLANs even when routing is enabled.</li>
+  <li data-review-option="b" data-review-option-th="เครื่องใน VLAN 10 ยังคงติดต่อ VLAN 20 ไม่ได้เพราะ VLAN ต่างกันสื่อสารข้าม Layer 3 ไม่ได้">Hosts in VLAN 10 still cannot reach VLAN 20 because different VLANs can never communicate via Layer 3.</li>
+  <li data-review-option="c" data-review-option-th="Broadcast Domain ระดับ Layer 2 แยกจากกันแล้ว แต่ทราฟฟิกสามารถวิ่งข้าม VLAN ผ่าน Layer 3 ได้หากไม่ตั้งค่า ACL/Firewall ควบคุม">Layer 2 broadcast domains are separated, but cross-VLAN traffic remains reachable via Layer 3 unless restrictive ACL or firewall policies are enforced.</li>
+  <li data-review-option="d" data-review-option-th="แท็ก IEEE 802.1Q ขนาด 12 บิตจะเข้ารหัสแพ็กเก็ตการเงินระหว่างสวิตช์และเราเตอร์">The 12-bit IEEE 802.1Q VLAN ID encrypts financial packets between the switch and router.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ C:</strong> VLAN แยก Broadcast Domain ที่ Layer 2 แต่เมื่อเปิด Inter-VLAN Routing ที่ Layer 3 โดยไร้ ACL/Firewall ทราฟฟิกจะวิ่งข้ามหากันได้ตามปกติ จึงต้องบังคับใช้ Layer 3 Policy ควบคุมเสมอ และ 802.1Q ไม่ใช่การเข้ารหัส</p>
+</details>
+</article>
+
+<article data-review-question="d42-q7" data-review-correct="a">
+<p lang="en" data-review-stem>In a three-tier cloud web application, security architects want to prevent a compromised web server (WEB-01) from connecting directly to either the database tier (DB-01) or its sibling web server (WEB-02) in the same subnet. <strong>Which architectural control most directly addresses this requirement?</strong></p>
+<p lang="th" data-review-stem-th hidden>ในเว็บแอปพลิเคชันแบบ 3 ชั้นบนคลาวด์ สถาปนิกความปลอดภัยต้องการป้องกันไม่ให้เว็บเซิร์ฟเวอร์ที่ถูกเจาะ (WEB-01) เชื่อมต่อตรงไปยังชั้นฐานข้อมูล (DB-01) หรือเว็บเซิร์ฟเวอร์เพื่อนบ้าน (WEB-02) ในซับเน็ตเดียวกัน <strong>มาตรการทางสถาปัตยกรรมใดตอบโจทย์นี้ได้ตรงจุดที่สุด?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="Micro-Segmentation ด้วยนโยบายระดับเวิร์กโหลด (SDN / Host-Based Firewalls) เพื่อควบคุม East-West Traffic และแยก Peer-to-Peer">Micro-segmentation enforcing workload-level East-West policies and peer-to-peer isolation via SDN or host-based firewalls.</li>
+  <li data-review-option="b" data-review-option-th="Edge Border Router ที่ควบคุมเฉพาะทราฟฟิก North-South ขาเข้าจากอินเทอร์เน็ต">An edge border router filtering only North-South ingress traffic from the internet.</li>
+  <li data-review-option="c" data-review-option-th="DDoS Mitigation ภายนอกเพื่อลดทราฟฟิกปริมาณมาก">External DDoS mitigation services designed for volumetric floods.</li>
+  <li data-review-option="d" data-review-option-th="การเพิ่มขนาด Broadcast Domain ให้ทุกชั้นอยู่ในซับเน็ตเดียวกันโดยไม่มี Host Firewall">Expanding the broadcast domain so all tiers share one flat subnet without host firewalls.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ A:</strong> Micro-Segmentation บังคับใช้นโยบายในระดับเวิร์กโหลดเดี่ยว (VM/Container/Host) เพื่อควบคุม East-West Traffic ป้องกันทั้งการข้ามชั้นตรงไปยังฐานข้อมูลและ Peer-to-Peer Lateral Movement ภายในซับเน็ตเดียวกัน</p>
+</details>
+</article>
+
+<article data-review-question="d42-q8" data-review-correct="d">
+<p lang="en" data-review-stem>An organization implements edge firewalls, network segmentation, EDR, WAF/MFA, and encrypted immutable backups. <strong>Which statement best reflects the Defense in Depth principle?</strong></p>
+<p lang="th" data-review-stem-th hidden>องค์กรติดตั้ง Edge Firewalls, Network Segmentation, EDR, WAF/MFA และการสำรองข้อมูลเข้ารหัสแบบแก้ไขไม่ได้ (Immutable Backups) ร่วมกัน <strong>ข้อใดสะท้อนหลักการ Defense in Depth ได้ดีที่สุด?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="การมีมาตรการครบ 5 กลุ่มรับประกันการป้องกันการโจมตีได้ 100% เพราะผู้โจมตีต้องผ่านทีละชั้นตามลำดับเสมอ">Having five control groups guarantees 100% prevention because attackers must always pass through all five layers in sequence.</li>
+  <li data-review-option="b" data-review-option-th="สามารถคำนวณเปอร์เซ็นต์ความปลอดภัยได้โดยตรงจากจำนวนชั้นมาตรการที่เปิดใช้งาน">Security effectiveness can be calculated as an exact percentage based solely on the number of enabled layers.</li>
+  <li data-review-option="c" data-review-option-th="เมื่อเปิดใช้ Edge Firewall แล้วไม่จำเป็นต้องมีมาตรการระดับ Endpoint หรือ Data อีก">Once an edge firewall is deployed, endpoint and data-layer controls become unnecessary.</li>
+  <li data-review-option="d" data-review-option-th="กลุ่มมาตรการเสริมกันช่วยลดความเสี่ยงเมื่อบางส่วนล้มเหลว แต่ยังต้องคำนึงถึงจุดพึ่งพาร่วมและเส้นทางความเสี่ยงตกค้าง">Complementary control groups reduce risk when individual controls fail, while shared dependencies and residual attack paths must still be managed.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ D:</strong> Defense in Depth ใช้กลุ่มมาตรการที่เสริมกันเพื่อลด Single Point of Failure แต่ไม่ใช่ลำดับขั้นตายตัวที่ผู้โจมตีต้องผ่านครบทุกชั้นเสมอ ไม่มีสูตรเปอร์เซ็นต์จากจำนวนชั้น และยังต้องระวัง Shared Dependencies / Common-Mode Failures</p>
+</details>
+</article>
+
+<article data-review-question="d42-q9" data-review-correct="b">
+<p lang="en" data-review-stem>Employee-01 connects directly to the corporate Office LAN with a verified MFA identity and valid application permissions, but their laptop fails the device security compliance policy. <strong>Under an illustrative Zero Trust policy, what is the expected access decision for the Financial Application?</strong></p>
+<p lang="th" data-review-stem-th hidden>Employee-01 เชื่อมต่อผ่านสาย Office LAN ภายในสำนักงานใหญ่ ยืนยันตัวตน MFA ผ่าน และมีสิทธิ์ใช้งานแอปพลิเคชันถูกต้อง แต่แล็ปท็อปไม่ผ่านนโยบายความปลอดภัยของอุปกรณ์ (Non-Compliant) <strong>ภายใต้นโยบาย Zero Trust ตัวอย่าง ควรตัดสินการเข้าถึง Financial Application อย่างไร?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="อนุญาตให้เข้าถึงได้เพราะอุปกรณ์เสียบสาย LAN อยู่ในสำนักงานใหญ่แล้ว">Allow access because the device is physically connected to the trusted Office LAN.</li>
+  <li data-review-option="b" data-review-option-th="ปฏิเสธการเข้าถึงเพราะตำแหน่งเครือข่ายไม่สามารถข้ามเงื่อนไขความสมบูรณ์ของอุปกรณ์ที่จำเป็นได้">Deny access because network location does not override required device-compliance conditions.</li>
+  <li data-review-option="c" data-review-option-th="อนุญาตสิทธิ์ผู้ดูแลระบบทั้งหมดชั่วคราวจนกว่าจะอัปเดตอุปกรณ์เสร็จ">Grant temporary full administrative privileges until the device finishes updating.</li>
+  <li data-review-option="d" data-review-option-th="ข้ามการตรวจสอบทั้งหมดและพึ่งพา Perimeter Firewall เพียงอย่างเดียว">Bypass contextual checks and rely solely on the perimeter firewall.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ B:</strong> ใน Zero Trust (No Implicit Trust + Verify Explicitly) การอยู่บน Office LAN หรือ VPN ไม่สามารถยกเว้นเงื่อนไข Device Health / Compliance ได้ เมื่ออุปกรณ์ไม่ผ่านเกณฑ์ PDP จึงสั่ง PEP ปฏิเสธการเข้าถึง</p>
+</details>
+</article>
+
+<article data-review-question="d42-q10" data-review-correct="c">
+<p lang="en" data-review-stem>In NIST SP 800-207 Zero Trust Architecture, an organization separates contextual policy evaluation from the gateway that actually opens, monitors, and terminates user sessions. <strong>Which pairing accurately identifies those logical functions and session behavior?</strong></p>
+<p lang="th" data-review-stem-th hidden>ในสถาปัตยกรรม Zero Trust ตาม NIST SP 800-207 องค์กรแยกส่วนประเมินนโยบายตามบริบทออกจากเกตเวย์ที่ทำหน้าที่เปิด เฝ้าระวัง และยุติการเชื่อมต่อของผู้ใช้จริง <strong>คู่ใดระบุบทบาทเชิงตรรกะและลักษณะการประเมินเซสชันได้ถูกต้อง?</strong></p>
+<ol type="A">
+  <li data-review-option="a" data-review-option-th="PEP ประเมินนโยบายบน Control Plane และบังคับให้ผู้ใช้ยืนยันรหัสผ่านใหม่ทุกแพ็กเก็ตที่ส่ง">The PEP evaluates policy on the control plane and forces full user reauthentication on every single packet.</li>
+  <li data-review-option="b" data-review-option-th="PDP ต้องเป็นอุปกรณ์ประมวลผลแพ็กเก็ต Inline เสมอและบังคับใช้ JIT/JEA ในทุกสถาปัตยกรรมโดยไม่มีข้อยกเว้น">The PDP must always act as an inline packet-processing device and mandates JIT/JEA in every deployment.</li>
+  <li data-review-option="c" data-review-option-th="PDP (Policy Engine + Policy Administrator) ตัดสินใจบน Control Plane แล้วสั่งการ PEP บน Data Plane โดยประเมินสิทธิ์ใหม่เมื่อเริ่มเซสชันหรือบริบทเปลี่ยน">The PDP (Policy Engine and Policy Administrator) decides on the control plane and instructs the PEP on the data plane, reevaluating access per session or when context changes.</li>
+  <li data-review-option="d" data-review-option-th="การอนุญาตผ่าน PEP ครั้งเดียวจะให้สิทธิ์เข้าถึงทุกทรัพยากรภายในองค์กรตลอดทั้งวันโดยไม่ต้องตรวจบริบทอีก">A single PEP approval grants unrestricted access to all enterprise resources for the entire day regardless of risk changes.</li>
+</ol>
+<details class="re-self-check">
+<summary>ดูเฉลยและคำอธิบาย (Answer &amp; Explanation)</summary>
+<p lang="th" data-review-explanation><strong>คำตอบที่ถูกต้องคือ C:</strong> ตาม NIST SP 800-207 ส่วน <strong>PDP</strong> (Policy Engine + Policy Administrator) ตัดสินใจบน Control Plane และสั่งการ <strong>PEP</strong> ที่ทำหน้าที่เปิด/เฝ้าระวัง/ยุติเซสชันบน Data Plane โดยประเมินเป็นรายเซสชันหรือเมื่อบริบทเปลี่ยน (ไม่บังคับยืนยันตัวตนใหม่ทุกแพ็กเก็ต และ JIT/JEA เป็นแนวทางสนับสนุนไม่ใช่ข้อบังคับตายตัวทุกกรณี)</p>
+</details>
+</article>
+
+</div>
 
 </section>
 
@@ -1149,340 +1693,266 @@
 
 ## Domain 4 Summary, Key Distinctions &amp; Review Scenarios
 
-ส่วนนี้เป็นชุดเครื่องมือทบทวนและแบบฝึกปฏิบัติสถานการณ์จำลองระดับ Domain-wide เพื่อเสริมสร้างความเข้าใจเชิงลึกสำหรับทั้ง 3 วัตถุประสงค์ใน Domain 4:
-<h3 id="topic-4-review-scenarios">Domain 4 Review &amp; Practical Analysis</h3>
-<span id="topic-4-review-distinctions" class="reading-topic-anchor" aria-hidden="true"></span>
-<span id="topic-4-review-traps" class="reading-topic-anchor" aria-hidden="true"></span>
-<span id="topic-4-review-quickref" class="reading-topic-anchor" aria-hidden="true"></span>
-
-#### 1. ตารางเปรียบเทียบคำที่มักสับสนในข้อสอบ (Concept Distinctions)
-
-<div class="reading-distinction-grid">
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>1. Hub vs. Switch vs. Router vs. Layer 3 Switch</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Hub (L1) &amp; Switch (L2)</strong>
-        <div class="reading-distinction-desc">Hub ส่งข้อมูลกระจายทุกพอร์ต (1 Collision Domain) ในขณะที่ Switch แยกพอร์ตตาม MAC Address (แยก Collision Domain) แต่ทั้งคู่กั้น Broadcast ไม่ได้</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Router (L3) &amp; L3 Switch</strong>
-        <div class="reading-distinction-desc">Router จัดเส้นทางข้ามเครือข่ายตาม IP Address และทำหน้าที่กั้น Broadcast Domain ออกจากกัน ส่วน L3 Switch ทำงานสวิตชิ่งความเร็วสูงระดับฮาร์ดแวร์ควบคู่การเราต์</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>2. TCP vs. UDP</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">TCP (Transmission Control Protocol)</strong>
-        <div class="reading-distinction-desc">Connection-oriented, 3-way handshake, reliable ordered byte stream; การเชื่อมต่ออาจล้มเหลว และไม่ยืนยันว่าธุรกรรมในแอปสำเร็จ (Connection failure possible; no application-completion guarantee)</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">UDP (User Datagram Protocol)</strong>
-        <div class="reading-distinction-desc">Connectionless, ไม่มีการจับมือ, Best-effort โดยไม่มีการเรียงลำดับหรือส่งซ้ำใน UDP เอง; ความเร็วขึ้นกับเครือข่ายและแอป (Speed depends on network/application)</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>3. IPv4 vs. IPv6</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">IPv4 (32-bit Dotted-Decimal)</strong>
-        <div class="reading-distinction-desc">มี 4.3 พันล้านหมายเลข ต้องพึ่งพา Private IP และ NAT เพื่อประหยัดไอพี รองรับการส่งแบบ Broadcast</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">IPv6 (128-bit Hexadecimal)</strong>
-        <div class="reading-distinction-desc">มีหมายเลขมหาศาล (3.4 &times; 10<sup>38</sup>), ใช้ IPsec ได้เมื่อรองรับและกำหนดค่า; IPv6 ไม่ได้ป้องกันทราฟฟิกโดยอัตโนมัติ (IPsec requires actual use/configuration), กำหนดไอพีอัตโนมัติด้วย SLAAC และยกเลิก Broadcast โดยแทนที่ด้วย Multicast/Anycast</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>4. Packet Filtering vs. Stateful Inspection vs. NGFW</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Packet Filtering &amp; Stateful</strong>
-        <div class="reading-distinction-desc">Packet Filtering ตรวจแค่ IP/Port แบบ Stateless ส่วน Stateful บันทึกสถานะการเชื่อมต่อใน State Table เพื่ออนุญาตทราฟฟิกตอบกลับ</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Next-Generation Firewall (NGFW)</strong>
-        <div class="reading-distinction-desc">ตรวจลึกถึงระดับ Layer 7 (DPI), รู้จักตัวตนของแอปพลิเคชัน, มี IPS ฝังในตัว และสามารถถอดรหัสตรวจสอบทราฟฟิก SSL/TLS ได้</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>5. IDS (Detection) vs. IPS (Prevention)</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">IDS (Intrusion Detection System)</strong>
-        <div class="reading-distinction-desc">เชื่อมต่อแบบคู่ขนาน (Out-of-band / TAP port) ทำหน้าที่ตรวจจับและแจ้งเตือน (Alert/Log) เท่านั้น ไม่สามารถหยุดยั้งทราฟฟิกได้</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">IPS (Intrusion Prevention System)</strong>
-        <div class="reading-distinction-desc">เชื่อมต่อแบบขวางทางเดินข้อมูลโดยตรง (In-line) สามารถสั่งตัดการเชื่อมต่อหรือทิ้งแพ็กเก็ตอันตรายได้ทันทีในเวลาจริง</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>6. Network Segmentation vs. VLAN vs. DMZ vs. Micro-Segmentation</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Segmentation &amp; VLAN</strong>
-        <div class="reading-distinction-desc">Segmentation คือหลักการแบ่งเครือข่ายเพื่อลดขอบเขตความเสียหาย ส่วน VLAN คือการแบ่งส่วนในระดับ Layer 2 บนสวิตช์</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">DMZ &amp; Micro-Segmentation</strong>
-        <div class="reading-distinction-desc">DMZ คือเขตกันชนสำหรับบริการสาธารณะ ส่วน Micro-Segmentation คือการควบคุมทราฟฟิกแนวราบ (East-West) ลึกถึงระดับเวิร์กโหลด/โฮสต์</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>7. Blast Radius vs. Lateral Movement</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Blast Radius (รัศมีความเสียหาย)</strong>
-        <div class="reading-distinction-desc">ขอบเขตหรือความรุนแรงของผลกระทบที่อาจเกิดขึ้นต่อระบบ หากเซกเมนต์หรือส่วนประกอบนั้นถูกเจาะระบบสำเร็จ</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Lateral Movement (การเคลื่อนที่แนวราบ)</strong>
-        <div class="reading-distinction-desc">พฤติกรรมของผู้โจมตีในการขยายการควบคุมจากเครื่องเริ่มต้นที่ถูกแฮก ไปยังเครื่องหรือเซิร์ฟเวอร์อื่น ๆ ในเครือข่าย</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>8. Perimeter Security vs. Zero Trust Architecture (ZTA)</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Perimeter Security ("Castle-and-Moat")</strong>
-        <div class="reading-distinction-desc">ป้องกันขอบเขตภายนอกอย่างแน่นหนา แต่เชื่อถือผู้ใช้และอุปกรณ์ที่อยู่ภายในเครือข่ายโดยปริยาย (Implicit Trust)</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Zero Trust Architecture (ZTA)</strong>
-        <div class="reading-distinction-desc">ยึดหลัก "Never Trust, Always Verify" ยกเลิกความเชื่อถือจากตำแหน่งที่ตั้ง และตรวจสอบตัวตนตามบริบทอย่างเข้มงวดตลอดเวลา</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>9. IaaS vs. PaaS vs. SaaS vs. FaaS</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">IaaS &amp; PaaS</strong>
-        <div class="reading-distinction-desc">IaaS ลูกค้าดูแลตั้งแต่ OS, Patching และแอปพลิเคชัน ส่วน PaaS โดยทั่วไปผู้ให้บริการดูแล OS/แพลตฟอร์ม ลูกค้าดูแลโค้ด ข้อมูล และการตั้งค่าที่ตนควบคุม โดยมีรายละเอียดตามบริการ</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">SaaS &amp; FaaS</strong>
-        <div class="reading-distinction-desc">SaaS ผู้ให้บริการบริหารแอปพลิเคชัน/แพลตฟอร์ม ลูกค้ายังคงดูแลการจัดชั้นข้อมูลและนโยบาย/การตั้งค่า User Access ที่ตนควบคุม ส่วน FaaS ลูกค้าเขียนเฉพาะฟังก์ชันรันตามเหตุการณ์ (Serverless)</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>10. Security OF the Cloud vs. Security IN the Cloud</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Security OF the Cloud (หน้าที่ของ CSP)</strong>
-        <div class="reading-distinction-desc">การรักษาความมั่นคงปลอดภัยของโครงสร้างพื้นฐาน ศูนย์ข้อมูล ฮาร์ดแวร์ สายสัญญาณ และ Hypervisor</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Security IN the Cloud (หน้าที่ของลูกค้า)</strong>
-        <div class="reading-distinction-desc">การดูแลข้อมูล การกำหนดสิทธิ์การเข้าถึง (IAM) การตั้งค่าไฟร์วอลล์ และการป้องกันระบบปฏิบัติการที่ตนเองเช่าใช้งาน</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>11. Hybrid Cloud vs. Multi-Cloud</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Hybrid Cloud (สถาปัตยกรรมผสม)</strong>
-        <div class="reading-distinction-desc">การผสมผสานและทำงานร่วมกันอย่างแนบแน่นระหว่าง Private Cloud และ Public Cloud ตามตัวอย่างนี้; การใช้คำแบบผู้ให้บริการอาจรวม on-premises แบบเดิม แต่ต้องระบุบริบท</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Multi-Cloud (หลายผู้ให้บริการ)</strong>
-        <div class="reading-distinction-desc">การเลือกใช้บริการจากผู้ให้บริการคลาวด์สาธารณะ (CSPs) ตั้งแต่ 2 เจ้าขึ้นไปพร้อมกัน เพื่อหลีกเลี่ยงการถูกผูกขาด</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="reading-distinction-card">
-    <div class="reading-distinction-header"><span>12. AWS Security Group (Stateful) vs. Network ACL (Stateless)</span></div>
-    <div class="reading-distinction-body">
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Security Group (Stateful &middot; VM Level)</strong>
-        <div class="reading-distinction-desc">ใน AWS ผูกกับทรัพยากร/อินเทอร์เฟซ เป็น Stateful อนุญาตทราฟฟิกตอบกลับของ flow ที่อนุญาตอัตโนมัติ ใช้กฎ Allow; ไม่ใช่ข้อกำหนดเดียวกันของทุกผู้ให้บริการ</div>
-      </div>
-      <div class="reading-distinction-point">
-        <strong class="reading-distinction-term">Network ACL (Stateless &middot; Subnet Level)</strong>
-        <div class="reading-distinction-desc">ทำงานระดับเครือข่ายย่อย มีคุณสมบัติ Stateless ต้องกำหนดกฎขาเข้าและขาออกแยกกัน และมีทั้งกฎ Allow และ Deny</div>
-      </div>
-    </div>
-  </div>
+<div class="d4r-intro">
+  <p class="d4r-intro-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span lang="en">Network &amp; Cloud Security — Exam Review Lab</span></p>
+  <p>หน้าสรุปและทบทวนระดับโดเมนสำหรับ <strong>Domain 4 (Networking and Cloud Security Concepts)</strong> รวบรวมการเปรียบเทียบแนวคิดที่มักสับสน 12 คู่, ข้อควรระวังในการวิเคราะห์โจทย์ 16 ประเด็น, ตารางเชื่อมโยงคำสำคัญ 12 แนวคิด, แบบฝึกสถานการณ์จำลองภาษาอังกฤษพร้อมคำแปลไทย 12 ข้อ, กรณีศึกษาเชิงปฏิบัติ 2 ชุด และสรุปทบทวนก่อนสอบครบทั้ง Objectives 4.1, 4.2 และ 4.3</p>
 </div>
 
-#### 2. ข้อสังเกตและจุดจำสำคัญสำหรับข้อสอบ (Exam Traps)
+<span id="topic-4-review-scenarios" class="reading-topic-anchor" aria-hidden="true"></span>
 
-- ถ้าข้อสอบถามถึง **"ความรับผิดชอบที่ลูกค้ายังคงมีในทุกโมเดล: การจัดชั้นข้อมูลและการกำหนดสิทธิ์ที่ตนควบคุม"** → ให้เลือก **Data &amp; Information** หรือ **Identity &amp; Access Management (IAM)**
-- ถ้าข้อสอบถามถึง **"ใครรับผิดชอบการติดตั้ง Security Patch ให้กับระบบปฏิบัติการของ Virtual Machine ใน IaaS"** → ให้เลือก **Customer (ลูกค้าผู้ใช้บริการ)**
-- ถ้าข้อสอบถามถึง **"ใครรับผิดชอบการติดตั้ง Security Patch ให้กับระบบปฏิบัติการใน PaaS หรือ SaaS"** → ให้เลือก **Cloud Service Provider (CSP)**
-- ถ้าข้อสอบถามถึง **"การจัดวางเซิร์ฟเวอร์ที่เปิดให้สาธารณะภายนอกเข้าถึงได้ เพื่อป้องกันเครือข่ายภายใน"** → ให้เลือก **DMZ (Demilitarized Zone)**
-- ถ้าข้อสอบถามถึง **"ห้ามนำสิ่งใดไปวางไว้ใน DMZ โดยเด็ดขาด"** → ให้เลือก **Internal Database** หรือ **Active Directory / Domain Controller**
-- ถ้าข้อสอบถามถึง **"การแบ่งส่วนเครือข่ายเพื่อลดขอบเขตความเสียหายและหยุดยั้งการเคลื่อนที่ในแนวราบ"** → ให้เลือก **Network Segmentation** หรือ **Micro-Segmentation**
-- ถ้าข้อสอบถามถึง **"การควบคุมทราฟฟิกในแนวราบ (East-West Traffic) ระหว่างเซิร์ฟเวอร์ในระดับเวิร์กโหลดเดี่ยว"** → ให้เลือก **Micro-Segmentation**
-- ถ้าข้อสอบถามถึง **"อุปกรณ์ที่ทำหน้าที่แยก Collision Domain แต่ไม่สามารถแยก Broadcast Domain ได้"** → ให้เลือก **Switch (Layer 2)**
-- ถ้าข้อสอบถามถึง **"อุปกรณ์ที่ทำหน้าที่แยก Broadcast Domain ออกจากกันโดยเด็ดขาด"** → ให้เลือก **Router (Layer 3)**
-- ถ้าข้อสอบถามถึง **"โพรโทคอลที่ทำงานแบบ Connection-oriented และมีการทำ 3-Way Handshake"** → ให้เลือก **TCP**
-- ถ้าข้อสอบถามถึง **"โพรโทคอลที่ทำงานแบบ Connectionless น้ำหนักเบา และเหมาะกับการสตรีมวิดีโอหรือ DNS"** → ให้เลือก **UDP**
-- ถ้าข้อสอบถามถึง **"การเข้ารหัส Wi-Fi มาตรฐานสูงสุดที่ใช้กลไก SAE ป้องกันการสุ่มรหัสผ่านออฟไลน์"** → ให้เลือก **WPA3**
-- ถ้าข้อสอบถามถึง **"มาตรการใดต่อไปนี้ไม่ใช่การรักษาความปลอดภัย Wi-Fi ที่แท้จริง"** → ให้เลือก **MAC Filtering** หรือ **Disable SSID Broadcast (ซ่อนชื่อ Wi-Fi)**
-- ถ้าข้อสอบถามถึง **"ความแตกต่างระหว่าง IDS และ IPS"** → ตอบว่า **IDS ทำได้เพียงตรวจจับและแจ้งเตือน (Alert) ส่วน IPS สามารถสกัดกั้นและทิ้งแพ็กเก็ตได้ทันที (Inline Drop/Block)**
-- ถ้าข้อสอบถามถึง **"สถาปัตยกรรมที่เชื่อม Private Cloud เข้ากับ Public Cloud"** → ตอบ **Hybrid Cloud**
-- ถ้าข้อสอบถามถึง **"กลยุทธ์การใช้งานผู้ให้บริการคลาวด์หลายเจ้าพร้อมกันเพื่อป้องกัน Vendor Lock-in"** → ตอบ **Multi-Cloud**
+<!-- ===================================================================== -->
+<!-- Section 1 — Concept Distinctions (12 Comparison Groups + Cloud & AWS) -->
+<!-- ===================================================================== -->
+<h3 id="topic-4-review-distinctions">1. Concept Distinctions: เปรียบเทียบแนวคิดที่มักสับสนในข้อสอบ</h3>
 
-#### 3. ตารางสรุปคำสำคัญบ่งชี้แนวคิด (Keyword-to-Concept Matrix)
+<p>การแยกแยะความต่างเชิงเทคนิคและเงื่อนไขขอบเขตของแต่ละแนวคิดเป็นพื้นฐานสำคัญของ Domain 4 สำรวจครบทั้ง <strong>12 คู่แนวคิด</strong> โดยเลือกกรองตามหมวดหมู่ (Networking Fundamentals, Network Security Architecture และ Cloud Security) หรือสลับดูทั้งหมดพร้อมกัน</p>
 
-| <div class="reading-bilingual-term"><span class="reading-term-en">**Concept**</span><span class="reading-term-th">(แนวคิดสำคัญ)</span></div> | <div class="reading-bilingual-term"><span class="reading-term-en">**Exam Trigger Keywords**</span><span class="reading-term-th">(คำค้นพบในโจทย์ข้อสอบ)</span></div> | <div class="reading-bilingual-term"><span class="reading-term-en">**Core Purpose**</span><span class="reading-term-th">(วัตถุประสงค์หลัก)</span></div> | <div class="reading-bilingual-term"><span class="reading-term-en">**Practical Scenario Example**</span><span class="reading-term-th">(ตัวอย่างสถานการณ์จริง)</span></div> |
-| :--- | :--- | :--- | :--- |
-| **Segmentation** | "Blast radius", "Lateral movement", "Divide network" | ช่วยลดผลกระทบและจำกัดเส้นทางเมื่อบังคับใช้/ทดสอบนโยบาย (Risk reduction with enforced/tested policy) | แยกแผนกการเงินออกจากแผนกต้อนรับและตรวจเส้นทางที่อนุญาต/ปฏิเสธ |
-| **DMZ** | "Public-facing servers", "Buffer zone", "Isolate internal DB" | เป็นกันชนแยกบริการสาธารณะออกจากฐานข้อมูลภายใน | วาง Web Server และ Mail Gateway |
-| **Micro-Segmentation** | "East-West traffic", "Workload level", "Host-level firewall" | ควบคุมการสื่อสารระหว่างเซิร์ฟเวอร์ในศูนย์ข้อมูลอย่างละเอียด | กั้นไม่ให้ Web Tier คุยกับ Database ตรง |
-| **Defense in Depth** | "Multiple layers", "Complementary controls", "Example layers" | ใช้หลายมาตรการเสริมกันเพื่อลดผลกระทบเมื่อมาตรการหนึ่งล้มเหลว ไม่รับประกันความเป็นอิสระของทุกชั้น | มีทั้ง Perimeter FW, EDR, WAF และการเข้ารหัส |
-| **Zero Trust** | "Never trust always verify", "Implicit trust eliminated", "Context" | ไม่เชื่อถือใครจากตำแหน่งที่ตั้ง ตรวจสอบตัวตนทุกครั้ง | เครื่องในออฟฟิศยังคงต้องผ่าน MFA และตรวจความปลอดภัย |
-| **IaaS Responsibility** | "Customer patches OS", "Virtual machines", "Infrastructure" | ลูกค้าดูแลตั้งแต่ OS และแอปพลิเคชันขึ้นไป CSP ดูแลฮาร์ดแวร์ | เช่า AWS EC2 แล้วแอดมินต้องอัปเดตแพตช์วินโดวส์เอง |
-| **Customer Data Duty** | "Always customer responsibility", "Data classification", "IAM" | ลูกค้ายังคงรับผิดชอบการจัดชั้นข้อมูล การตัดสินใจให้สิทธิ์ และการตั้งค่าที่ตนควบคุม; CSP ดูแลบริการที่ตนบริหาร | ย้ายไฟล์ขึ้น SaaS แล้วตั้งค่าสิทธิ์หลวมจนข้อมูลรั่ว |
-| **Hybrid Cloud** | "On-premises + public", "Cloud bursting", "Local sensitive data" | เชื่อมคลาวด์ต่างชนิดกัน เช่น Private Cloud ในดาต้าเซ็นเตอร์ส่วนตัวกับ Public Cloud; Hybrid และ Multi-Cloud เกิดร่วมกันได้ | เก็บข้อมูลบัญชีไว้ที่ตึกตนเอง แต่รันประมวลผลบนคลาวด์ |
-| **Community Cloud** | "Shared regulatory requirements", "Specific mission", "Hospitals" | คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกำหนดหรือภารกิจเฉพาะร่วมกัน | กลุ่มโรงพยาบาล 5 แห่งแชร์ระบบประวัติผู้ป่วย |
-| **Multi-Cloud** | "Avoid vendor lock-in", "Multiple CSPs", "AWS + Azure" | ใช้คลาวด์สาธารณะมากกว่า 1 เจ้าเพื่อกระจายความเสี่ยง | ใช้เซิร์ฟเวอร์ AWS ร่วมกับระบบ AI ของ Google Cloud |
-| **WPA3 SAE** | "Simultaneous Authentication of Equals", "Prevent offline dictionary" | ป้องกันการโจมตีแบบสุ่มรหัสผ่านออฟไลน์ในเครือข่าย Wi-Fi | มาตรฐาน Wi-Fi ยุคใหม่ที่ทนทานต่อการดักจับ Handshake |
-| **AWS Security Group** | "Stateful", "Instance level", "Virtual firewall", "Allow only" | ควบคุมทราฟฟิกเข้าออกระดับเครื่องเสมือนบนคลาวด์แบบ Stateful | อนุญาต flow เข้าพอร์ต 443 แล้วทราฟฟิกตอบกลับของ flow นั้นผ่านได้อัตโนมัติ ไม่ใช่อนุญาตขาออกใหม่ทั้งหมด |
+<div class="d4r-widget" data-re-interactive="d4r-distinctions-explorer"></div>
 
-#### 4. สถานการณ์จำลองและแนวคิดการวิเคราะห์ (Review Scenarios)
+<h4>ความรับผิดชอบร่วมบนคลาวด์: Security OF vs. IN the Cloud</h4>
 
-:::scenario
-id: 1
-badge: Scenario 01
-topic: Network Segmentation & Blast Radius
-situation: ผู้ดูแลระบบความมั่นคงปลอดภัยพบว่า หากคอมพิวเตอร์ในแผนกต้อนรับ (Reception) ถูกมัลแวร์เรียกค่าไถ่ (Ransomware) โจมตี มัลแวร์จะสามารถแพร่กระจายผ่านระบบเครือข่ายไปยังเซิร์ฟเวอร์ฐานข้อมูลการเงิน (Financial Database) ได้โดยตรงเนื่องจากเครือข่ายทั้งหมดเชื่อมต่อกันเป็นผืนเดียว (Flat Network)
-question: สถาปัตยกรรมความมั่นคงปลอดภัยใดที่องค์กรควรนำมาใช้เพื่อจำกัดการแพร่กระจายของภัยคุกคาม และลดขอบเขตความเสียหาย (Blast Radius)?
-answer: Network Segmentation — การแบ่งส่วนเครือข่าย
-reasoning: Network Segmentation แบ่งเครือข่ายเป็นส่วนที่ควบคุมการสื่อสาร การบังคับใช้กฎ เช่น ACLs หรือไฟร์วอลล์ ช่วยจำกัดเส้นทางที่ไม่ได้รับอนุญาต ลดโอกาส Lateral Movement และขอบเขตความเสียหาย (Blast Radius) ผลขึ้นกับโครงสร้างเครือข่าย การบังคับใช้กฎ ทราฟฟิกที่อนุญาต และมาตรการอื่น ผู้โจมตีจึงอาจยังใช้เส้นทางที่อนุญาตหรือจุดควบคุมที่ถูกเจาะได้ การแยก VLAN อย่างเดียวไม่รับประกันการป้องกัน / Network segmentation divides networks into controlled parts. Enforced ACLs or firewalls can restrict unauthorized paths and reduce lateral movement and blast radius. Effectiveness depends on topology, rule enforcement, permitted traffic and other controls. Attackers may still use permitted paths or compromised controls; VLAN separation alone does not guarantee protection.
-:::
+<p>ความรับผิดชอบด้านความมั่นคงปลอดภัยบนคลาวด์แบ่งเป็น <strong>Security OF the Cloud</strong> (โครงสร้างพื้นฐานที่ผู้ให้บริการดูแล) และ <strong>Security IN the Cloud</strong> (ข้อมูล สิทธิ์ และการตั้งค่าที่ลูกค้าควบคุม) โดยขอบเขตจริงปรับเปลี่ยนตามโมเดลบริการ (IaaS, PaaS, SaaS, FaaS) การตั้งค่า และข้อตกลงบริการ</p>
 
-:::scenario
-id: 2
-badge: Scenario 02
-topic: DMZ (Demilitarized Zone) Architecture
-situation: บริษัทต้องการเปิดให้บริการเว็บเซิร์ฟเวอร์สาธารณะ (Public Web Server) แก่ลูกค้าภายนอกบนอินเทอร์เน็ต แต่กังวลว่าหากเว็บเซิร์ฟเวอร์ถูกเจาะระบบ ผู้โจมตีจะสามารถเข้าถึงฐานข้อมูลลูกค้าและระบบงานภายในของบริษัทได้ทันที
-question: องค์กรควรจัดวางเว็บเซิร์ฟเวอร์ที่เปิดสู่สาธารณะไว้ในส่วนใดของสถาปัตยกรรมเครือข่ายเพื่อความปลอดภัยสูงสุด?
-answer: DMZ (Demilitarized Zone) — เขตปลอดทหารหรือเครือข่ายกันชน
-reasoning: DMZ คือเครือข่ายกันชนที่แยกตัวออกจากทั้งอินเทอร์เน็ตภายนอก (Untrusted Zone) และเครือข่ายภายใน (Trusted Internal Network) โดยบริการที่เปิดให้สาธารณะเข้าถึงได้ (เช่น Web Server, DNS, Mail Gateway) จะต้องวางอยู่ใน DMZ เพื่อป้องกันไม่ให้ผู้ใช้งานภายนอกเชื่อมต่อเข้าสู่เครือข่ายภายในโดยตรง
-:::
+<div class="d4r-widget" data-re-interactive="d4r-cloud-responsibility"></div>
 
-:::scenario
-id: 3
-badge: Scenario 03
-topic: Micro-Segmentation & East-West Traffic
-situation: ในศูนย์ข้อมูลคลาวด์ของธนาคาร มีระบบเว็บแอปพลิเคชัน 3-Tier (Web, App, Database) แม้ระบบทั้งหมดจะอยู่ในเครือข่ายภายในเดียวกัน แต่ทีมวิศวกรต้องการบังคับใช้นโยบายความปลอดภัยให้แต่ละเวิร์กโหลดสื่อสารกันได้เฉพาะพอร์ตและโพรโทคอลที่จำเป็นอย่างยิ่งยวดเท่านั้น โดยไม่ให้เซิร์ฟเวอร์ Web สื่อสารกับเซิร์ฟเวอร์ Database โดยตรง
-question: การควบคุมความปลอดภัยระดับเวิร์กโหลดเพื่อจำกัดการจราจรในแนวราบ (East-West Traffic) เช่นนี้ เรียกว่าอะไร?
-answer: Micro-Segmentation — การแบ่งส่วนเครือข่ายระดับย่อย
-reasoning: Micro-Segmentation คือการควบคุมความปลอดภัยในระดับเวิร์กโหลดหรือโฮสต์ (Host-level / Workload-level) โดยอาศัยเทคโนโลยี Software-Defined Networking (SDN) หรือ Host-based Firewalls เพื่อควบคุมทราฟฟิกในแนวราบ (East-West Traffic) ระหว่างเซิร์ฟเวอร์ แม้จะอยู่ในเครือข่ายย่อยเดียวกันก็ตาม
-:::
+<h4>การกรองทราฟฟิกบนคลาวด์: Stateful Security Group vs. Stateless Network ACL</h4>
 
-:::scenario
-id: 4
-badge: Scenario 04
-topic: Defense in Depth (Layered Defense)
-situation: องค์กรได้ติดตั้งไฟร์วอลล์ที่มีประสิทธิภาพสูงที่ขอบเขตเครือข่ายภายนอกแล้ว แต่ผู้บริหารฝ่ายความมั่นคงปลอดภัยยังสั่งการให้ติดตั้งโปรแกรม EDR บนเครื่องปลายทาง เข้ารหัสข้อมูลในฐานข้อมูล บังคับใช้การยืนยันตัวตนแบบหลายปัจจัย (MFA) และจัดอบรมสร้างความตระหนักรู้แก่พนักงานอย่างต่อเนื่อง
-question: กลยุทธ์การป้องกันความมั่นคงปลอดภัยที่ใช้การควบคุมหลายชั้นซ้อนกัน เพื่อไม่ให้ความล้มเหลวของจุดใดจุดหนึ่งทำให้ระบบพังทลาย เรียกว่าอะไร?
-answer: Defense in Depth — กลยุทธ์การป้องกันแบบเชิงลึกหลายชั้น
-reasoning: Defense in Depth (Layered Defense) คือหลักการวางมาตรการควบคุมความมั่นคงปลอดภัยหลายระดับชั้น (Perimeter, Network, Endpoint, Application, Data) เพื่อให้หากมาตรการชั้นใดชั้นหนึ่งล้มเหลว มาตรการในชั้นถัดไปยังคงสามารถตรวจจับ ป้องกัน และบรรเทาภัยคุกคามได้ ป้องกัน Single Point of Failure
-:::
+<p>ทดลองปรับกฎขาเข้า (Inbound HTTPS TCP 443) และกฎตอบกลับขาออก (Outbound Ephemeral Response) ระหว่าง <strong>AWS Security Group (Stateful ระดับอินเทอร์เฟซ/ทรัพยากร)</strong> กับ <strong>AWS Network ACL (Stateless ระดับซับเน็ต)</strong> เพื่อสังเกตความแตกต่างของทราฟฟิกตอบกลับ</p>
 
-:::scenario
-id: 5
-badge: Scenario 05
-topic: Zero Trust Architecture (ZTA)
-situation: พนักงานคนหนึ่งนำแล็ปท็อปของบริษัทมาเชื่อมต่อสาย LAN ในสำนักงานใหญ่ แต่เมื่อพยายามเข้าถึงฐานข้อมูลลูกค้า ระบบยังคงร้องขอให้ยืนยันตัวตนผ่าน MFA ตรวจสอบความสมบูรณ์ของระบบปฏิบัติการ และประเมินพิกัดสถานที่ก่อนจะอนุญาตให้เข้าถึงข้อมูลได้เฉพาะส่วนที่จำเป็น
-question: สถาปัตยกรรมความมั่นคงปลอดภัยที่ยกเลิกแนวคิดความเชื่อถือโดยปริยายจากตำแหน่งที่ตั้งเครือข่าย และยึดหลัก "ไม่เชื่อถือใคร ต้องตรวจสอบทุกครั้งเสมอ" คืออะไร?
-answer: Zero Trust Architecture (ZTA) — สถาปัตยกรรมแบบไม่ไว้วางใจสิ่งใด
-reasoning: Zero Trust Architecture (NIST SP 800-207) มีหลักการพื้นฐานคือ "Never Trust, Always Verify" โดยไม่เชื่อถือผู้ใช้หรืออุปกรณ์ใด ๆ แม้ว่าจะอยู่ภายในเครือข่ายภายในองค์กรก็ตาม ทุกคำขอเข้าถึงทรัพยากรจะต้องได้รับการยืนยันตัวตนและตรวจสอบสิทธิ์ตามบริบท (Context) อย่างเข้มงวดตลอดเวลา
-:::
+<div class="d4r-widget" data-re-interactive="d4r-aws-traffic-lab"></div>
 
-:::scenario
-id: 6
-badge: Scenario 06
-topic: IaaS Shared Responsibility (OS Patching)
-situation: บริษัทได้เช่าเครื่อง Virtual Machine (VM) บนระบบคลาวด์แบบ IaaS จากผู้ให้บริการ ต่อมาพบว่าระบบปฏิบัติการ (OS) ของ VM นั้นมีช่องโหว่ร้ายแรงที่ต้องติดตั้ง Security Patch ทันที
-question: ภายใต้โมเดลความรับผิดชอบร่วมบนระบบคลาวด์ (Shared Responsibility Model) หน้าที่ในการติดตั้งและอัปเดตแพตช์ระบบปฏิบัติการของ VM ใน IaaS เป็นของฝ่ายใด?
-answer: Customer (ผู้ใช้บริการคลาวด์)
-reasoning: ในโมเดล Infrastructure as a Service (IaaS) ผู้ให้บริการคลาวด์ (CSP) รับผิดชอบโครงสร้างพื้นฐานทางกายภาพและ Hypervisor เท่านั้น ส่วนระบบปฏิบัติการ (Guest OS), ซอฟต์แวร์แอปพลิเคชัน, ข้อมูล และการตั้งค่าความปลอดภัย เป็นความรับผิดชอบของลูกค้า (Customer) ทั้งหมด
-:::
+<!-- ===================================================================== -->
+<!-- Section 2 — Exam Traps Explorer (16 Entries)                          -->
+<!-- ===================================================================== -->
+<h3 id="topic-4-review-traps">2. Exam Traps: ความเข้าใจผิดและจุดที่ควรระวังในการวิเคราะห์โจทย์</h3>
 
-:::scenario
-id: 7
-badge: Scenario 07
-topic: PaaS Shared Responsibility (Application Code)
-situation: ทีมนักพัฒนาซอฟต์แวร์เลือกใช้บริการ Platform as a Service (PaaS) ในการรันเว็บแอปพลิเคชัน โดยผู้ให้บริการคลาวด์เป็นผู้ดูแลระบบปฏิบัติการและรันไทม์ (Runtime Environment) ให้ทั้งหมด ต่อมาพบว่าแอปพลิเคชันถูกโจมตีด้วยช่องโหว่ SQL Injection ในซอร์สโค้ด
-question: ฝ่ายใดเป็นผู้รับผิดชอบต่อความมั่นคงปลอดภัยของโค้ดโปรแกรม (Application Code) ภายใต้โมเดล PaaS?
-answer: Customer (ผู้ใช้บริการคลาวด์)
-reasoning: ในโมเดล Platform as a Service (PaaS) ผู้ให้บริการคลาวด์ดูแลฮาร์ดแวร์, เครือข่าย, OS และ Middleware ให้ แต่โค้ดของแอปพลิเคชัน (Source Code), การจัดการข้อมูล (Data) และการกำหนดสิทธิ์ผู้ใช้งาน (User Access) ยังคงเป็นความรับผิดชอบของลูกค้าอย่างเต็มที่
-:::
+<p>รวบรวมความเข้าใจผิดและเงื่อนไขสำคัญครบทั้ง <strong>16 ประเด็น</strong> จากเนื้อหา Domain 4 สามารถค้นหาทั้งภาษาอังกฤษและภาษาไทยหรือกรองตามวัตถุประสงค์การเรียนรู้ได้ คลิกแต่ละรายการเพื่ออ่านคำอธิบายที่ถูกต้อง ข้อยกเว้น และแนวทางวิเคราะห์สถานการณ์</p>
 
-:::scenario
-id: 8
-badge: Scenario 08
-topic: Customer Responsibility Across Cloud Models
-situation: องค์กรจัดเก็บข้อมูลความลับของลูกค้าไว้ในบริการคลาวด์แบบ Software as a Service (SaaS) ต่อมาผู้ดูแลระบบขององค์กรได้ตั้งค่าสิทธิ์ให้โฟลเดอร์ดังกล่าวเป็นแบบ "Public Accessible" ส่งผลให้บุคคลภายนอกสามารถดาวน์โหลดข้อมูลความลับออกไปได้
-question: ในสถานการณ์นี้ ใครต้องแก้ไขสิทธิ์แชร์ที่องค์กรตั้งค่าผิด (Customer-Controlled Sharing Permission)?
-answer: Customer (ผู้ใช้บริการที่ต้องแก้ไขสิทธิ์แชร์ซึ่งองค์กรตั้งค่าผิด)
-reasoning: ในสถานการณ์นี้ลูกค้าตั้งค่าสิทธิ์แชร์เป็น Public Accessible จึงต้องแก้ไขสิทธิ์ที่ตนควบคุม ลูกค้ายังคงรับผิดชอบการจัดชั้นข้อมูลและนโยบายการเข้าถึง ขณะที่ CSP ยังต้องรักษาความปลอดภัยของบริการ Storage และ IAM ที่ตนบริหาร ขอบเขตจริงขึ้นอยู่กับบริการและข้อตกลง
-:::
+<div class="d4r-widget" data-re-interactive="d4r-traps-explorer"></div>
 
-:::scenario
-id: 9
-badge: Scenario 09
-topic: Hybrid Cloud Deployment Model
-situation: สถาบันการเงินแห่งหนึ่งจัดเก็บฐานข้อมูลบัญชีเงินฝากของลูกค้าไว้บน Private Cloud ในศูนย์ข้อมูลของตนเองเพื่อปฏิบัติตามกฎหมาย แต่ใช้คลาวด์สาธารณะ (Public Cloud) ในการรันระบบวิเคราะห์ข้อมูลขนาดใหญ่ที่ต้องการพลังประมวลผลสูง โดยมีการเชื่อมต่อเครือข่ายอย่างปลอดภัยระหว่างสองระบบ
-question: รูปแบบการติดตั้งระบบคลาวด์ (Cloud Deployment Model) ที่ผสมผสานระหว่างศูนย์ข้อมูลส่วนตัว (Private) และคลาวด์สาธารณะ (Public) เข้าด้วยกันอย่างแนบแน่น เรียกว่าอะไร?
-answer: Hybrid Cloud — คลาวด์แบบผสมผสาน
-reasoning: Hybrid Cloud คือการผสมผสานและทำงานร่วมกันระหว่าง Public Cloud และ Private Cloud ตามตัวอย่างนี้ (คำแบบผู้ให้บริการอาจรวม on-premises แบบเดิมด้วย แต่ไม่ใช่ทุกระบบ on-premises เป็น Private Cloud) โดยข้อมูลและแอปพลิเคชันสามารถถ่ายโอนและแบ่งปันการทำงานร่วมกันได้อย่างราบรื่นและปลอดภัย ช่วยให้องค์กรได้ทั้งความยืดหยุ่นและการปฏิบัติตามกฎระเบียบ
-:::
+<!-- ===================================================================== -->
+<!-- Section 3 — Keyword-to-Concept Matrix (12 Concepts + Recall Mode)     -->
+<!-- ===================================================================== -->
+<h3 id="topic-4-review-quickref">3. Keyword-to-Concept Matrix: ตารางเชื่อมโยงคำสำคัญและโหมดฝึกทบทวน</h3>
 
-:::scenario
-id: 10
-badge: Scenario 10
-topic: Community Cloud Deployment Model
-situation: โรงพยาบาลและคลินิกเฉพาะทาง 5 แห่งในภูมิภาค ร่วมกันลงทุนเช่าโครงสร้างพื้นฐานระบบคลาวด์เพื่อแลกเปลี่ยนข้อมูลประวัติการรักษาของผู้ป่วย โดยระบบคลาวด์นี้จำกัดการเข้าถึงเฉพาะสมาชิกทั้ง 5 แห่งที่มีพันธสัญญาทางกฎหมายและมาตรฐานความปลอดภัยด้านสาธารณสุขเดียวกันเท่านั้น
-question: โมเดลการติดตั้งคลาวด์ที่สร้างขึ้นเพื่อใช้งานร่วมกันเฉพาะกลุ่มองค์กรที่มีภารกิจ กฎหมาย หรือข้อกำหนดความปลอดภัยร่วมกัน เรียกว่าอะไร?
-answer: Community Cloud — คลาวด์สำหรับกลุ่มองค์กรเฉพาะ
-reasoning: Community Cloud คือโครงสร้างพื้นฐานระบบคลาวด์ที่สร้างขึ้นและแชร์กันเฉพาะกลุ่มองค์กร (Community) ที่มีข้อกำหนด วัตถุประสงค์ นโยบาย หรือภาระผูกพันด้านกฎหมายความปลอดภัยร่วมกัน โดยไม่เปิดให้บุคคลภายนอกหรือสาธารณชนทั่วไปเข้าใช้งาน
-:::
+<p>ตารางรวบรวมคำสำคัญภาษาอังกฤษที่ช่วยระบุบริบทของ <strong>12 แนวคิดหลัก</strong> ใน Domain 4 (รวมถึง Community Cloud, WPA3 SAE และ AWS Security Group) ใช้โหมด <strong>Quick Reference</strong> เพื่อทบทวนอย่างรวดเร็ว หรือสลับเป็น <strong>Recall Practice</strong> เพื่อฝึกนึกคำตอบจากคำสำคัญก่อนเปิดเฉลย</p>
 
-:::scenario
-id: 11
-badge: Scenario 11
-topic: Multi-Cloud Strategy & Risk Mitigation
-situation: บริษัทสตาร์ทอัพด้านเทคโนโลยีเลือกใช้บริการเซิร์ฟเวอร์ประมวลผลจาก Amazon Web Services (AWS) ขณะเดียวกันก็เลือกใช้บริการปัญญาประดิษฐ์จาก Google Cloud Platform (GCP) และใช้บริการจัดการตัวตนจาก Microsoft Azure เพื่อลดความเสี่ยงจากการพึ่งพาผู้ให้บริการรายเดียว
-question: กลยุทธ์การใช้งานผู้ให้บริการคลาวด์มากกว่าหนึ่งรายเพื่อป้องกันการผูกขาด (Vendor Lock-in) และเพิ่มความยืดหยุ่น เรียกว่าอะไร?
-answer: Multi-Cloud — กลยุทธ์การใช้คลาวด์หลายผู้ให้บริการ
-reasoning: Multi-Cloud คือการที่องค์กรเลือกใช้บริการจากผู้ให้บริการคลาวด์ (CSP) ตั้งแต่ 2 รายขึ้นไปพร้อมกัน เพื่อกระจายความเสี่ยง หลีกเลี่ยงการถูกผูกขาดจากผู้ให้บริการรายเดียว (Vendor Lock-in) และสามารถเลือกใช้ฟีเจอร์ที่ดีที่สุดจากแต่ละคลาวด์ได้
-:::
+<div class="d4r-widget" data-re-interactive="d4r-keyword-matrix"></div>
 
-:::scenario
-id: 12
-badge: Scenario 12
-topic: IoT Security & OT/ICS Segmentation
-situation: ในโรงงานอุตสาหกรรม มีการติดตั้งกล้องวงจรปิดอัจฉริยะ (Smart IP Cameras) และเซ็นเซอร์วัดอุณหภูมิเครื่องจักร (IoT Sensors) จำนวนมาก อุปกรณ์เหล่านี้มีระบบปฏิบัติการขนาดเล็กที่อัปเดตแพตช์ได้ยาก และมักมีรหัสผ่านเริ่มต้นติดมากับโรงงาน
-question: มาตรการความมั่นคงปลอดภัยเครือข่ายที่สำคัญที่สุดในการป้องกันไม่ให้อุปกรณ์ IoT ตกเป็นช่องทางในการโจมตีระบบคอมพิวเตอร์หลักของโรงงานคืออะไร?
-answer: Isolate IoT on a Dedicated VLAN / Segment — การแยกอุปกรณ์ IoT ไว้ในเครือข่ายเฉพาะ
-reasoning: อุปกรณ์ IoT และ Embedded Systems มักมีข้อจำกัดด้านฮาร์ดแวร์ อัปเดตแพตช์ยาก และมีความมั่นคงปลอดภัยต่ำ แนวปฏิบัติที่ดีที่สุด (Best Practice) ตามมาตรฐาน ISC2 คือการแยกอุปกรณ์เหล่านี้ไว้ในเครือข่ายย่อยเฉพาะ (Dedicated IoT VLAN / Isolated Segment) พร้อมทั้งจำกัดการสื่อสารเข้าออกด้วยไฟร์วอลล์อย่างเข้มงวด
-:::
+<!-- ===================================================================== -->
+<!-- Section 4 — Domain 4 Knowledge Review (12 Bilingual Exam Questions)   -->
+<!-- ===================================================================== -->
+<h3>4. Domain 4 Knowledge Review: แบบฝึกสถานการณ์จำลอง (12 ข้อ)</h3>
+
+<p>ฝึกวิเคราะห์โจทย์สถานการณ์ภาษาอังกฤษสไตล์ข้อสอบ ISC2 CC ครบทั้ง 12 สถานการณ์ครอบคลุม Objectives 4.1–4.3 พร้อมปุ่มแปลภาษาไทยเสริมทุกข้อและทุกตัวเลือก คำเฉลยจะแสดงเหตุผลของตัวเลือกที่เหมาะสมและเหตุผลที่ตัวเลือกอื่นไม่ตรงบริบทหลังส่งคำตอบ</p>
+
+<div data-reading-quiz="d4-summary-review-check" data-review-title="Domain 4 Knowledge Review: Network &amp; Cloud Security" data-review-intro="ประเมินความเข้าใจครบทั้ง 12 สถานการณ์ของ Domain 4 ในรูปแบบโจทย์ภาษาอังกฤษพร้อมปุ่มแปลภาษาไทยเสริมทุกคำถามและตัวเลือก">
+
+  <div data-review-question="d4r-q01-segmentation" data-review-correct="b">
+    <p lang="en" data-review-stem>A security administrator discovers that if a reception desk workstation is infected with ransomware, the malware has direct network paths to the financial database server because all departments share a single flat network. <strong>Which architectural control most directly helps limit threat propagation and reduce the potential blast radius?</strong></p>
+    <p lang="th" data-review-stem-th hidden>ผู้ดูแลระบบความมั่นคงปลอดภัยพบว่าหากเครื่องคอมพิวเตอร์ที่แผนกต้อนรับติดมัลแวร์เรียกค่าไถ่ (Ransomware) มัลแวร์จะมีเส้นทางเครือข่ายตรงไปยังเซิร์ฟเวอร์ฐานข้อมูลการเงินเนื่องจากทุกแผนกอยู่ในเครือข่ายแบบราบเรียบ (Flat Network) เดียวกัน <strong>การควบคุมเชิงสถาปัตยกรรมใดช่วยจำกัดการแพร่กระจายของภัยคุกคามและลดขอบเขตความเสียหาย (Blast Radius) ได้ตรงจุดที่สุด?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="เปิดใช้งานการเข้ารหัสบนลิงก์เครือข่ายโดยคงโครงสร้างเครือข่ายแบบราบเรียบเดิมไว้">Enabling link-layer encryption while retaining the shared flat network topology</li>
+      <li data-review-option="b" data-review-option-th="บังคับใช้ Network Segmentation แยกส่วนเครือข่ายพร้อมกฎไฟร์วอลล์หรือ ACL ควบคุมทราฟฟิกข้ามเขต">Implementing network segmentation with enforced firewall or ACL rules between zones</li>
+      <li data-review-option="c" data-review-option-th="ปิดการประกาศชื่อ Wi-Fi (Hidden SSID) และเปิด MAC Filtering บนสวิตช์แผนกต้อนรับ">Disabling wireless SSID broadcasts and enabling MAC address filtering at reception</li>
+      <li data-review-option="d" data-review-option-th="เพิ่มแบนด์วิดท์ของสวิตช์หลักเพื่อรองรับปริมาณทราฟฟิก Broadcast จากทุกแผนก">Increasing core switch bandwidth to accommodate broadcast traffic from all departments</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.2 — Network Segmentation:</strong> การแบ่งส่วนเครือข่ายพร้อมบังคับใช้กฎไฟร์วอลล์หรือ ACL ช่วยจำกัดเส้นทางที่ไม่ได้รับอนุญาตระหว่างแผนกต้อนรับกับฐานข้อมูลการเงิน ลดโอกาส Lateral Movement และลด Blast Radius ทั้งนี้การแยก VLAN อย่างเดียวโดยไม่บังคับใช้นโยบายไม่รับประกันการกั้นทราฟฟิก ส่วนการเข้ารหัส (A) ไม่ได้ตัดเส้นทางเข้าถึง Hidden SSID/MAC Filtering (C) ไม่ใช่มาตรการกั้นเครือข่าย และเพิ่มแบนด์วิดท์ (D) ไม่ช่วยจำกัดการแพร่กระจาย</p></details>
+  </div>
+
+  <div data-review-question="d4r-q02-dmz" data-review-correct="a">
+    <p lang="en" data-review-stem>An organization plans to host a public web server for external internet customers but wants to isolate that exposed host from internal customer databases and corporate systems if the web server is compromised. <strong>Where in the network architecture should the public-facing web server be placed?</strong></p>
+    <p lang="th" data-review-stem-th hidden>องค์กรวางแผนเปิดให้บริการเว็บเซิร์ฟเวอร์สาธารณะแก่ลูกค้าภายนอกบนอินเทอร์เน็ต แต่ต้องการแยกเครื่องที่เปิดรับความเสี่ยงนี้ออกจากฐานข้อมูลลูกค้าและระบบงานภายในหากเว็บเซิร์ฟเวอร์ถูกบุกรุก <strong>ควรจัดวางเว็บเซิร์ฟเวอร์สาธารณะไว้ในส่วนใดของสถาปัตยกรรมเครือข่าย?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="จัดวางในเขตกันชน Demilitarized Zone (DMZ) ที่คั่นระหว่างอินเทอร์เน็ตกับเครือข่ายภายใน">In a Demilitarized Zone (DMZ) separated from both the internet and internal networks</li>
+      <li data-review-option="b" data-review-option-th="จัดวางใน Restricted Management Zone ร่วมกับฐานข้อมูลลูกค้าเพื่อลดความหน่วง">In the restricted management zone alongside internal databases to minimize latency</li>
+      <li data-review-option="c" data-review-option-th="จัดวางใน Trusted Internal LAN เดียวกับเครื่องพนักงานเพื่อให้ง่ายต่อการบำรุงรักษา">In the trusted internal LAN alongside employee workstations for simpler maintenance</li>
+      <li data-review-option="d" data-review-option-th="จัดวางนอกขอบเขตไฟร์วอลล์ทั้งหมดโดยไม่ผ่านการกรองทราฟฟิกขาเข้า">Outside all perimeter firewalls without inbound filtering so customers connect directly</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.2 — DMZ Architecture:</strong> DMZ ทำหน้าที่เป็นเขตกันชนสำหรับบริการสาธารณะ (เช่น Web Server, Mail Gateway, Public DNS) แยกออกจากทั้งอินเทอร์เน็ตและเครือข่ายภายใน พร้อมมี Internal Firewall ควบคุมเส้นทางเข้าสู่ฐานข้อมูลอย่างเข้มงวด การวางใน Restricted Zone (B) หรือ Internal LAN (C) นำพื้นผิวโจมตีสาธารณะเข้าไปปะปนกับสินทรัพย์ลับ ส่วนการวางนอกไฟร์วอลล์ทั้งหมด (D) ขาดการกรองทราฟฟิกขาเข้า</p></details>
+  </div>
+
+  <div data-review-question="d4r-q03-microseg" data-review-correct="d">
+    <p lang="en" data-review-stem>A bank operates a three-tier web application (Web, Application, and Database servers) inside the same internal cloud network. Engineers must enforce workload-level rules so each server communicates only over required ports and web servers cannot directly contact database servers. <strong>Which security approach directly provides this granular East-West traffic control?</strong></p>
+    <p lang="th" data-review-stem-th hidden>ธนาคารรันระบบเว็บแอปพลิเคชันแบบ 3-Tier (Web, Application และ Database) อยู่ในเครือข่ายคลาวด์ภายในเดียวกัน ทีมวิศวกรต้องการบังคับใช้กฎระดับเวิร์กโหลดให้แต่ละเซิร์ฟเวอร์สื่อสารเฉพาะพอร์ตที่จำเป็นและไม่ให้ Web Server ติดต่อ Database Server โดยตรง <strong>แนวทางความมั่นคงปลอดภัยใดให้การควบคุม East-West Traffic อย่างละเอียดระดับนี้โดยตรง?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="Network Address Translation (NAT) ที่เราเตอร์ขอบเขตภายนอก">Network Address Translation (NAT) configured on the external border router</li>
+      <li data-review-option="b" data-review-option-th="การติดตั้ง Passive Intrusion Detection System บนพอร์ต Mirror เพื่อแจ้งเตือนอย่างเดียว">Deploying a passive intrusion detection sensor on a mirrored switch port for alerts</li>
+      <li data-review-option="c" data-review-option-th="การใช้ Perimeter Edge Firewall กั้นเฉพาะทราฟฟิก North-South ที่ขอบเครือข่าย">Relying solely on a perimeter edge firewall to filter North-South traffic</li>
+      <li data-review-option="d" data-review-option-th="การทำ Micro-Segmentation เพื่อบังคับใช้นโยบายระดับเวิร์กโหลดควบคุม East-West Traffic">Applying micro-segmentation to enforce granular workload-level East-West policies</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.2 — Micro-Segmentation:</strong> Micro-Segmentation บังคับใช้นโยบายความปลอดภัยในระดับเวิร์กโหลด/โฮสต์ผ่าน SDN, Host Firewall หรือ NGFW เพื่อควบคุมทราฟฟิกแนวราบ (East-West) ระหว่างเซิร์ฟเวอร์แม้ในซับเน็ตเดียวกัน เช่น ห้าม Web Tier ติดต่อ DB Tier โดยตรง ขณะที่ NAT (A) และ Perimeter Firewall (C) ทำงานที่ขอบเขตภายนอก ส่วน Passive IDS (B) ตรวจจับแจ้งเตือนแต่ไม่บังคับสกัดกั้น</p></details>
+  </div>
+
+  <div data-review-question="d4r-q04-did" data-review-correct="c">
+    <p lang="en" data-review-stem>Even after deploying a perimeter firewall, an organization adds endpoint detection and response (EDR), database encryption, multi-factor authentication (MFA), and ongoing security awareness training so that a failure in one safeguard does not leave assets completely unprotected. <strong>Which security strategy is illustrated by combining these complementary controls?</strong></p>
+    <p lang="th" data-review-stem-th hidden>แม้จะติดตั้งไฟร์วอลล์ที่ขอบเขตเครือข่ายแล้ว องค์กรยังเสริมมาตรการ EDR บนเครื่องปลายทาง การเข้ารหัสฐานข้อมูล การยืนยันตัวตนแบบหลายปัจจัย (MFA) และการอบรมสร้างความตระหนักรู้ต่อเนื่อง เพื่อไม่ให้จุดบกพร่องเพียงจุดเดียวทำให้สินทรัพย์ไร้การป้องกัน <strong>กลยุทธ์ความมั่นคงปลอดภัยใดที่สะท้อนจากการวางมาตรการเสริมกันหลายด้านเช่นนี้?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="Security through Obscurity โดยซ่อนรายละเอียดสถาปัตยกรรมระบบ">Security through obscurity by concealing internal system details from users</li>
+      <li data-review-option="b" data-review-option-th="Single-point perimeter consolidation เพื่อรวมศูนย์การป้องกันไว้ที่จุดเดียว">Single-point perimeter consolidation to centralize all protection at one boundary</li>
+      <li data-review-option="c" data-review-option-th="Defense in Depth โดยใช้มาตรการควบคุมหลายกลุ่มทำงานเสริมกัน">Defense in depth using multiple complementary control groups across layers</li>
+      <li data-review-option="d" data-review-option-th="Stateless packet filtering เพื่อลดภาระการประมวลผลของอุปกรณ์เครือข่าย">Stateless packet filtering to minimize processing overhead on network devices</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.2 — Defense in Depth:</strong> Defense in Depth (Layered Defense) วางมาตรการควบคุมหลายกลุ่มเสริมกัน (Perimeter, Network, Endpoint, Application, Data และคน) เพื่อลดการพึ่งพา Single Point of Failure แม้จะไม่รับประกันการป้องกัน 100% หรือความเป็นอิสระสมบูรณ์ของทุกชั้น ส่วน Obscurity (A) ไม่ใช่กลยุทธ์หลักที่เชื่อถือได้ การรวมศูนย์จุดเดียว (B) ขัดกับหลักการโดยตรง และ Stateless Filtering (D) เป็นเพียงกลไกกรองแพ็กเก็ตชนิดหนึ่ง</p></details>
+  </div>
+
+  <div data-review-question="d4r-q05-zerotrust" data-review-correct="b">
+    <p lang="en" data-review-stem>An employee plugs a corporate laptop into a wired LAN port inside headquarters. When accessing the customer database, the system still requires MFA, verifies device health compliance, evaluates contextual risk, and grants access only to the requested resource. <strong>Which architecture enforces access decisions without granting implicit trust based on network location?</strong></p>
+    <p lang="th" data-review-stem-th hidden>พนักงานเสียบสาย LAN ของแล็ปท็อปบริษัทภายในสำนักงานใหญ่ แต่เมื่อพยายามเข้าถึงฐานข้อมูลลูกค้า ระบบยังคงบังคับใช้ MFA ตรวจสอบความสมบูรณ์ของอุปกรณ์ ประเมินบริบทความเสี่ยง และให้สิทธิ์เฉพาะทรัพยากรที่ร้องขอ <strong>สถาปัตยกรรมใดบังคับใช้การตัดสินใจเข้าถึงโดยไม่ให้ความเชื่อถือโดยปริยายจากตำแหน่งเครือข่าย?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="Castle-and-Moat Perimeter Trust ที่อนุญาตสิทธิ์กว้างหลังผ่านด่านขอบนอก">Castle-and-moat perimeter trust granting broad internal access after edge login</li>
+      <li data-review-option="b" data-review-option-th="Zero Trust Architecture (ZTA) ที่ตรวจสอบตัวตน อุปกรณ์ และบริบทก่อนให้สิทธิ์เฉพาะทรัพยากร">Zero Trust Architecture (ZTA) verifying identity, device posture, and context per resource</li>
+      <li data-review-option="c" data-review-option-th="Broadcast domain extension เพื่อขยายการเชื่อมต่อระหว่างสำนักงานกับฐานข้อมูล">Broadcast domain extension bridging office workstations directly to databases</li>
+      <li data-review-option="d" data-review-option-th="Anonymous guest networking ที่ข้ามการยืนยันตัวตนสำหรับอุปกรณ์ที่ต่อสายภายใน">Anonymous guest networking that bypasses authentication on wired office ports</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.2 — Zero Trust Architecture (NIST SP 800-207):</strong> Zero Trust ยึดหลัก "Never Trust, Always Verify" โดยยกเลิกความเชื่อถือโดยปริยายจากตำแหน่งเครือข่าย (แม้เสียบสาย LAN ในสำนักงานใหญ่) และให้ Policy Decision Point / Policy Enforcement Point ตรวจสอบ Identity, Device Posture, Context และ Least Privilege เป็นรายเซสชัน/รายทรัพยากร ตัวเลือก A, C และ D ล้วนเปิดสิทธิ์กว้างเกินความจำเป็น</p></details>
+  </div>
+
+  <div data-review-question="d4r-q06-iaas-patch" data-review-correct="a">
+    <p lang="en" data-review-stem>An organization rents virtual machines under an Infrastructure as a Service (IaaS) cloud model. A critical security vulnerability is disclosed in the guest operating system running on those virtual machines. <strong>Under the cloud Shared Responsibility Model, who is primarily responsible for applying the guest OS security patch?</strong></p>
+    <p lang="th" data-review-stem-th hidden>องค์กรเช่าเครื่อง Virtual Machine ภายใต้โมเดลคลาวด์แบบ Infrastructure as a Service (IaaS) ต่อมาพบช่องโหว่ความปลอดภัยร้ายแรงในระบบปฏิบัติการ (Guest OS) ที่ทำงานบนเครื่องเสมือนเหล่านั้น <strong>ภายใต้โมเดลความรับผิดชอบร่วม (Shared Responsibility Model) ฝ่ายใดมีหน้าที่หลักในการติดตั้ง Security Patch ให้ Guest OS?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="ลูกค้าผู้ใช้บริการคลาวด์ (Customer) ซึ่งเป็นผู้ควบคุมและดูแล Guest OS บน IaaS">The cloud customer, who manages and maintains the guest operating system in IaaS</li>
+      <li data-review-option="b" data-review-option-th="ผู้ให้บริการคลาวด์ (CSP) เพราะเป็นเจ้าของศูนย์ข้อมูลและไฮเปอร์ไวเซอร์">The cloud service provider (CSP), because it owns the datacenter and hypervisor</li>
+      <li data-review-option="c" data-review-option-th="ผู้ให้บริการอินเทอร์เน็ต (ISP) ที่เชื่อมต่อเครือข่ายเข้าสู่ระบบคลาวด์">The internet service provider (ISP) routing network traffic to the cloud region</li>
+      <li data-review-option="d" data-review-option-th="ผู้ตรวจสอบภายนอก (External Auditor) ที่ตรวจรับรองมาตรฐานคลาวด์">The external compliance auditor certifying the cloud platform infrastructure</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.3 — IaaS Shared Responsibility:</strong> ในโมเดล IaaS ผู้ให้บริการคลาวด์ (CSP) ดูแลศูนย์ข้อมูล ฮาร์ดแวร์ เครือข่ายกายภาพ และ Hypervisor (Security OF the Cloud) ขณะที่ลูกค้าดูแลตั้งแต่ Guest OS, การแพตช์ระบบปฏิบัติการ, แอปพลิเคชัน, การตั้งค่าไฟร์วอลล์เสมือน และข้อมูล (Security IN the Cloud) ตัวเลือก B สับสนขอบเขต IaaS กับ PaaS/SaaS ส่วน ISP (C) และ Auditor (D) ไม่มีหน้าที่แพตช์ VM ของลูกค้า</p></details>
+  </div>
+
+  <div data-review-question="d4r-q07-paas-code" data-review-correct="c">
+    <p lang="en" data-review-stem>A development team deploys a custom web application on a Platform as a Service (PaaS) offering where the cloud provider manages the underlying operating system and runtime environment. Attackers later exploit a SQL injection flaw in the custom source code. <strong>Which party is responsible for remediating the vulnerability in the application code?</strong></p>
+    <p lang="th" data-review-stem-th hidden>ทีมพัฒนานำเว็บแอปพลิเคชันที่เขียนขึ้นเองไปรันบนบริการแบบ Platform as a Service (PaaS) โดยผู้ให้บริการคลาวด์ดูแลระบบปฏิบัติการและสภาพแวดล้อมรันไทม์เบื้องหลังให้ ต่อมาผู้โจมตีใช้ช่องโหว่ SQL Injection ในซอร์สโค้ดของแอปพลิเคชัน <strong>ฝ่ายใดรับผิดชอบในการแก้ไขช่องโหว่ในซอร์สโค้ดแอปพลิเคชันนี้?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="ผู้ให้บริการคลาวด์ (CSP) เนื่องจากควบคุมแพลตฟอร์มรันไทม์ของ PaaS ทั้งหมด">The cloud service provider (CSP), because it manages the PaaS runtime platform</li>
+      <li data-review-option="b" data-review-option-th="ผู้ผลิตระบบปฏิบัติการของเครื่องโฮสต์ที่อยู่เบื้องหลังแพลตฟอร์มคลาวด์">The operating system vendor supplying the underlying cloud host platform</li>
+      <li data-review-option="c" data-review-option-th="ลูกค้าผู้ใช้บริการ (Customer) ซึ่งเป็นเจ้าของและผู้ดูแลซอร์สโค้ดและข้อมูลของแอป">The cloud customer, who owns and secures the custom application code and data</li>
+      <li data-review-option="d" data-review-option-th="ผู้ให้บริการโดเมน DNS ที่ชี้ชื่อเว็บแอปพลิเคชันมายังแพลตฟอร์มคลาวด์">The external DNS registrar directing customer domains to the cloud platform</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.3 — PaaS Shared Responsibility:</strong> ในโมเดล PaaS แม้ CSP จะดูแลฮาร์ดแวร์ ระบบปฏิบัติการ และแพลตฟอร์มรันไทม์พื้นฐานให้ แต่ซอร์สโค้ดแอปพลิเคชัน (เช่น การป้องกัน SQL Injection ด้วย Parameterized Queries) ข้อมูล และนโยบายการเข้าถึงที่ลูกค้าควบคุมยังคงเป็นความรับผิดชอบของลูกค้า (C) เต็มที่ ตัวเลือก A, B และ D ไม่ได้เขียนหรือควบคุมตรรกะซอร์สโค้ดของแอปพลิเคชัน</p></details>
+  </div>
+
+  <div data-review-question="d4r-q08-saas-perm" data-review-correct="d">
+    <p lang="en" data-review-stem>An enterprise stores confidential customer records inside a Software as a Service (SaaS) file-sharing platform. An internal administrator mistakenly sets a sensitive folder to publicly accessible, allowing unauthorized external downloads. <strong>Who is responsible for correcting this customer-controlled sharing misconfiguration?</strong></p>
+    <p lang="th" data-review-stem-th hidden>องค์กรจัดเก็บข้อมูลความลับของลูกค้าไว้บนแพลตฟอร์มแชร์ไฟล์แบบ Software as a Service (SaaS) ต่อมาผู้ดูแลระบบภายในองค์กรตั้งค่าสิทธิ์โฟลเดอร์สำคัญเป็นแบบเปิดสาธารณะ (Publicly Accessible) ทำให้บุคคลภายนอกดาวน์โหลดข้อมูลได้ <strong>ใครมีหน้าที่รับผิดชอบในการแก้ไขการตั้งค่าสิทธิ์แชร์ที่ผิดพลาดนี้?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="ผู้ให้บริการ SaaS เท่านั้น เพราะลูกค้าไม่มีหน้าที่ด้านความมั่นคงปลอดภัยใน SaaS">Only the SaaS provider, because customers hold no security duties in SaaS</li>
+      <li data-review-option="b" data-review-option-th="ผู้ใช้งานภายนอกที่ดาวน์โหลดเอกสารเนื่องจากขาดสิทธิ์อนุญาต">The external users who accessed the link without written authorization</li>
+      <li data-review-option="c" data-review-option-th="ผู้ผลิตเว็บเบราว์เซอร์ที่ผู้ดูแลระบบใช้เปิดหน้าตั้งค่าคอนโซลคลาวด์">The web browser vendor used by the administrator to open the console</li>
+      <li data-review-option="d" data-review-option-th="ลูกค้าผู้ใช้บริการ (Customer) ที่รับผิดชอบการจัดชั้นข้อมูลและสิทธิ์แชร์ที่ตนควบคุม">The cloud customer, who remains responsible for data governance and sharing settings</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.3 — Customer Responsibility Across All Cloud Models:</strong> แม้ในโมเดล SaaS ที่ CSP ดูแลโครงสร้างและซอฟต์แวร์แอปพลิเคชันทั้งหมด ลูกค้ายังคงรับผิดชอบการจัดชั้นข้อมูล (Data Classification) และสิทธิ์แชร์/บัญชีผู้ใช้ที่ตนควบคุม (IAM) จึงต้องแก้ไขการตั้งค่า Public Sharing ที่ผิดพลาดนี้ ทั้งนี้ CSP ยังคงมีหน้าที่ดูแลความปลอดภัยของแพลตฟอร์ม Storage และ IAM พื้นฐานตามสัญญา ตัวเลือก A ผิดตรงที่ระบุว่าลูกค้าไม่มีหน้าที่เลยใน SaaS</p></details>
+  </div>
+
+  <div data-review-question="d4r-q09-hybrid" data-review-correct="b">
+    <p lang="en" data-review-stem>A financial institution keeps regulated customer deposit databases in its own private cloud while integrating securely with a public cloud to run high-capacity analytics workloads when demand peaks. <strong>Which cloud deployment model best describes this integrated architecture?</strong></p>
+    <p lang="th" data-review-stem-th hidden>สถาบันการเงินแห่งหนึ่งจัดเก็บฐานข้อมูลเงินฝากลูกค้าที่มีข้อกำหนดทางกฎหมายไว้บน Private Cloud ของตนเอง พร้อมเชื่อมต่ออย่างปลอดภัยกับ Public Cloud เพื่อรันงานวิเคราะห์ข้อมูลขนาดใหญ่เมื่อมีความต้องการประมวลผลสูง <strong>รูปแบบการติดตั้งระบบคลาวด์ (Cloud Deployment Model) ใดอธิบายสถาปัตยกรรมที่เชื่อมประสานกันนี้ได้ดีที่สุด?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="Community Cloud ที่ใช้งานร่วมกันเฉพาะกลุ่มสถาบันการเงินหลายแห่ง">Community Cloud shared exclusively among peer banking institutions</li>
+      <li data-review-option="b" data-review-option-th="Hybrid Cloud ที่เชื่อมผสาน Private Cloud กับ Public Cloud ให้ทำงานร่วมกัน">Hybrid Cloud integrating distinct private and public cloud environments</li>
+      <li data-review-option="c" data-review-option-th="Single-tenant Public Cloud ที่ย้ายฐานข้อมูลทั้งหมดออกจากศูนย์ข้อมูลส่วนตัว">Single-tenant Public Cloud migrating all core databases out of private infrastructure</li>
+      <li data-review-option="d" data-review-option-th="Pure Multi-Cloud ที่ใช้ผู้ให้บริการคลาวด์สาธารณะหลายเจ้าโดยไม่มี Private Cloud">Pure Multi-Cloud combining multiple public cloud providers with no private cloud</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.3 — Hybrid Cloud (NIST SP 800-145):</strong> Hybrid Cloud คือการเชื่อมผสานโครงสร้างพื้นฐานคลาวด์ต่างชนิดกันตั้งแต่ 2 แบบขึ้นไป (ในกรณีนี้คือ Private Cloud + Public Cloud) ที่ยังคงเอกเทศแต่สามารถถ่ายโอนข้อมูลและเวิร์กโหลดร่วมกันได้อย่างปลอดภัย (เช่น Cloud Bursting) ส่วน Community Cloud (A) เป็นการแชร์ระหว่างหลายองค์กรที่มีข้อกำหนดร่วมกัน และ Multi-Cloud (D) เน้นการใช้หลายผู้ให้บริการคลาวด์พร้อมกัน</p></details>
+  </div>
+
+  <div data-review-question="d4r-q10-community" data-review-correct="c">
+    <p lang="en" data-review-stem>Five regional hospitals and specialty clinics jointly fund a shared cloud infrastructure dedicated to exchanging patient medical records under the same healthcare privacy regulations and security policies, excluding the general public. <strong>Which cloud deployment model matches this arrangement?</strong></p>
+    <p lang="th" data-review-stem-th hidden>โรงพยาบาลและคลินิกเฉพาะทาง 5 แห่งในภูมิภาคร่วมกันลงทุนใช้โครงสร้างพื้นฐานคลาวด์ร่วมกันสำหรับแลกเปลี่ยนประวัติการรักษาผู้ป่วยภายใต้กฎหมายคุ้มครองข้อมูลสุขภาพและนโยบายความปลอดภัยเดียวกัน โดยไม่เปิดให้บุคคลทั่วไปเข้าใช้ <strong>รูปแบบการติดตั้งคลาวด์ใดตรงกับโครงสร้างนี้?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="Public Cloud ที่เปิดให้สาธารณชนทั่วไปเช่าใช้งานร่วมกัน">Public Cloud provisioned for open use by the general public</li>
+      <li data-review-option="b" data-review-option-th="Private Cloud ที่จำกัดการใช้งานเฉพาะโรงพยาบาลเพียงแห่งเดียว">Private Cloud provisioned for exclusive use by a single hospital</li>
+      <li data-review-option="c" data-review-option-th="Community Cloud ที่สร้างขึ้นเพื่อใช้งานร่วมกันเฉพาะกลุ่มองค์กรที่มีข้อกำหนดร่วมกัน">Community Cloud shared by organizations with common mission and regulatory needs</li>
+      <li data-review-option="d" data-review-option-th="Multi-Cloud ที่โรงพยาบาลแห่งเดียวเช่าใช้หลายผู้ให้บริการสาธารณะ">Multi-Cloud where one organization consumes services from multiple public providers</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.3 — Community Cloud (NIST SP 800-145):</strong> Community Cloud ถูกจัดเตรียมเพื่อใช้งานร่วมกันเฉพาะกลุ่มองค์กรที่มีพันธกิจ ข้อกำหนดทางกฎหมาย หรือมาตรฐานความมั่นคงปลอดภัยร่วมกัน (เช่น กลุ่มโรงพยาบาล 5 แห่งในโจทย์) โดยไม่เปิดให้สาธารณชนทั่วไป (A) ไม่ใช่ขององค์กรเดี่ยว (B) และไม่ได้กล่าวถึงกลยุทธ์หลายผู้ให้บริการคลาวด์ (D)</p></details>
+  </div>
+
+  <div data-review-question="d4r-q11-multicloud" data-review-correct="a">
+    <p lang="en" data-review-stem>A technology startup runs compute servers on Amazon Web Services (AWS), artificial intelligence workloads on Google Cloud Platform (GCP), and identity services on Microsoft Azure to reduce reliance on any single provider. <strong>Which cloud strategy is the startup implementing?</strong></p>
+    <p lang="th" data-review-stem-th hidden>บริษัทสตาร์ทอัพด้านเทคโนโลยีรันเซิร์ฟเวอร์ประมวลผลบน AWS ใช้บริการปัญญาประดิษฐ์บน Google Cloud Platform (GCP) และใช้ระบบจัดการตัวตนบน Microsoft Azure เพื่อลดการพึ่งพาผู้ให้บริการรายเดียว <strong>กลยุทธ์ระบบคลาวด์ใดที่บริษัทกำลังนำมาใช้?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="Multi-Cloud Strategy โดยใช้งานผู้ให้บริการคลาวด์หลายรายพร้อมกัน">Multi-Cloud strategy utilizing services from multiple cloud service providers</li>
+      <li data-review-option="b" data-review-option-th="Community Cloud ที่แชร์โครงสร้างกับสตาร์ทอัพคู่แข่งภายใต้กฎเดียวกัน">Community Cloud sharing infrastructure with peer startups under one regulator</li>
+      <li data-review-option="c" data-review-option-th="Single-provider Private Cloud ที่ตั้งอยู่ภายในสำนักงานของบริษัทเอง">Single-provider Private Cloud hosted exclusively inside the company office</li>
+      <li data-review-option="d" data-review-option-th="Stateless Network ACL ที่รวมศูนย์กฎเครือข่ายข้ามทุกภูมิภาคโดยอัตโนมัติ">Stateless Network ACL strategy unifying security policies across all regions</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.3 — Multi-Cloud:</strong> Multi-Cloud คือการใช้บริการจากผู้ให้บริการคลาวด์หลายเจ้าพร้อมกัน (เช่น AWS + GCP + Azure) เพื่อเลือกใช้จุดเด่นของแต่ละคลาวด์และช่วยลดการพึ่งพาผู้ให้บริการรายเดียว (ทั้งนี้ไม่รับประกันว่าจะขจัด Vendor Lock-in ได้ทั้งหมด และมักเพิ่มความซับซ้อนในการบริหารจัดการ) ตัวเลือก B, C และ D ไม่ตรงกับบริบทการใช้หลายผู้ให้บริการ</p></details>
+  </div>
+
+  <div data-review-question="d4r-q12-iot-seg" data-review-correct="d">
+    <p lang="en" data-review-stem>An industrial facility operates numerous smart IP cameras and machine temperature sensors (IoT/OT devices) that have limited firmware patching capability and frequently ship with weak default credentials. <strong>Which network security control most directly limits these devices from becoming a pivot path into core corporate systems?</strong></p>
+    <p lang="th" data-review-stem-th hidden>โรงงานอุตสาหกรรมติดตั้งกล้องวงจรปิดอัจฉริยะ (Smart IP Cameras) และเซ็นเซอร์วัดอุณหภูมิเครื่องจักร (IoT/OT) จำนวนมาก ซึ่งอัปเดตเฟิร์มแวร์ได้ยากและมักมีรหัสผ่านเริ่มต้นที่อ่อนแอ <strong>การควบคุมความมั่นคงปลอดภัยเครือข่ายใดช่วยจำกัดไม่ให้อุปกรณ์เหล่านี้กลายเป็นช่องทางเจาะเข้าสู่ระบบหลักขององค์กรได้ตรงที่สุด?</strong></p>
+    <ol>
+      <li data-review-option="a" data-review-option-th="เชื่อมต่ออุปกรณ์ IoT ทั้งหมดเข้ากับเครือข่ายการเงินหลักเพื่อให้ตรวจสอบ Log ง่ายขึ้น">Connecting all IoT devices directly to the core financial LAN for simpler logging</li>
+      <li data-review-option="b" data-review-option-th="เปิดใช้งานพอร์ตบริหารจัดการของเซิร์ฟเวอร์หลักให้เซ็นเซอร์เรียกใช้ได้โดยตรง">Opening management ports on core servers so sensors can communicate directly</li>
+      <li data-review-option="c" data-review-option-th="ซ่อนชื่อ SSID ของเครือข่ายไร้สายโดยไม่ต้องแยกระบบหรือเปลี่ยนรหัสผ่านเริ่มต้น">Hiding the wireless SSID without isolating segments or changing default credentials</li>
+      <li data-review-option="d" data-review-option-th="แยกอุปกรณ์ IoT ไว้ใน Segment หรือ Dedicated VLAN เฉพาะพร้อมบังคับใช้กฎไฟร์วอลล์เข้มงวด">Isolating IoT devices on a dedicated VLAN or segment with strict firewall enforcement</li>
+    </ol>
+    <details><summary>คำตอบและเหตุผล</summary><p lang="th" data-review-explanation><strong>Objective 4.1 &amp; 4.2 — IoT/OT Segmentation with Enforcement:</strong> อุปกรณ์ IoT และ Embedded Systems มักมีข้อจำกัดด้านแพตช์และฮาร์ดแวร์ จึงควรแยกไว้ใน Dedicated IoT VLAN/Segment ที่บังคับใช้กฎ Firewall/ACL เข้มงวด (ห้ามเชื่อมต่อระบบหลักโดยไม่จำเป็น) ควบคู่การเปลี่ยนรหัสผ่านเริ่มต้นและเฝ้าระวังทราฟฟิกตามแนวทาง NIST/CISA ตัวเลือก A และ B ยิ่งขยายพื้นผิวโจมตี ส่วนการซ่อน SSID (C) เป็นเพียงความคลุมเครือไม่ใช่การแยกเขตความปลอดภัย</p></details>
+  </div>
+
+</div>
+
+<!-- ===================================================================== -->
+<!-- Section 5 — Integrated Practical Analysis (2 Supplemental Cases)      -->
+<!-- ===================================================================== -->
+<h3>5. Integrated Practical Analysis: กรณีศึกษาเชิงปฏิบัติแบบบูรณาการ</h3>
+
+<p>แบบฝึกปฏิบัติเสริม 2 กรณีด้านล่างออกแบบมาเพื่อฝึกทดลองและเชื่อมโยงความรู้ข้าม Objectives 4.1–4.3 โดย <strong>ไม่นับรวมในคะแนน Knowledge Review</strong> และสามารถปรับเปลี่ยนคำตอบหรือรีเซ็ตเพื่อทดลองใหม่ได้อิสระ</p>
+
+<div class="d4r-widget" data-re-interactive="d4r-case-arch"></div>
+
+<div class="d4r-widget" data-re-interactive="d4r-case-cloud"></div>
+
+<!-- ===================================================================== -->
+<!-- Section 6 — Final Pre-Exam Summary (Immediately Visible Reference)    -->
+<!-- ===================================================================== -->
+<h3>6. Final Pre-Exam Summary: สรุปทบทวนก่อนสอบ Domain 4</h3>
+
+<p>สรุปประเด็นสำคัญแบบกระชับสำหรับทบทวนรวดเร็วครบทั้ง 3 วัตถุประสงค์ของ Domain 4 โดยไม่ต้องเปิดอ่านบทเรียนเต็มซ้ำ</p>
+
+<div class="d4r-summary-group">
+  <div class="d4r-summary-head d4r-sum-blue">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="15" width="18" height="5" rx="1.5"/><path d="M12 9v6M7 6.5h.01M7 17.5h.01"/></svg>
+    <h4>Networking Fundamentals — Objective 4.1</h4>
+  </div>
+  <ul class="d4r-summary-list">
+    <li><strong>Hub, Switch, Router, Layer 3 Switch:</strong> Hub (L1) แชร์ 1 Collision/Broadcast Domain · L2 Switch แยก Collision Domain ต่อพอร์ต (Full-Duplex สมัยใหม่ลดการชนกัน) และแยก Broadcast Domain ได้เมื่อแบ่ง VLAN · Router และ L3 Switch (L3) กั้น Broadcast Domain และจัดเส้นทางตาม IP</li>
+    <li><strong>TCP vs. UDP:</strong> TCP (Connection-oriented, 3-Way Handshake, Ordered Byte Stream, Retransmission — แต่ไม่การันตีความสำเร็จระดับแอป) · UDP (Connectionless, Best-effort Datagrams — ความเร็วขึ้นกับเครือข่าย แอปอาจทำ Reliability เองได้เช่น QUIC และ DNS ใช้ทั้ง UDP/TCP)</li>
+    <li><strong>IPv4 vs. IPv6:</strong> IPv4 (32-bit, มี Broadcast, ไม่จำเป็นต้องใช้ NAT เสมอไป) · IPv6 (128-bit, ตัด Broadcast แทนด้วย Multicast/Anycast, รองรับ SLAAC/DHCPv6 และต้องเปิดตั้งค่า IPsec เองไม่ได้เข้ารหัสอัตโนมัติ)</li>
+    <li><strong>Firewall Inspection Approaches:</strong> Packet Filtering (Stateless L3–L4) → Stateful Inspection (ติดตาม State Table อนุญาต Return Traffic) → NGFW (App-ID/DPI/IPS ขึ้นกับรุ่นและสิทธิ์การใช้งาน; TLS Inspection ต้องตั้งค่าเพิ่ม)</li>
+    <li><strong>IDS vs. IPS:</strong> IDS (Passive/Out-of-Band ตรวจจับและแจ้งเตือน) · IPS (Inline สกัดกั้นและทิ้งแพ็กเก็ตอันตรายทันที ทั้งนี้โหมดใช้งานจริงปรับได้ตามผลิตภัณฑ์)</li>
+    <li><strong>Wireless Security:</strong> WPA3-Personal ใช้ SAE ป้องกัน Offline Dictionary Attack (ต่างจาก WPA3-Enterprise ที่ใช้ 802.1X/EAP) · Hidden SSID และ MAC Filtering ไม่ใช่การป้องกันเชิงการเข้ารหัสที่แท้จริง</li>
+  </ul>
+</div>
+
+<div class="d4r-summary-group">
+  <div class="d4r-summary-head d4r-sum-teal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    <h4>Network Security Architecture — Objective 4.2</h4>
+  </div>
+  <ul class="d4r-summary-list">
+    <li><strong>Segmentation &amp; VLAN:</strong> Segmentation คือหลักการแบ่งเครือข่ายเพื่อลดผลกระทบ ส่วน VLAN (IEEE 802.1Q) คือการแยกเชิงตรรกะระดับ Layer 2 ซึ่งต้องมี Firewall/ACL บังคับใช้ข้ามเขตจึงจะกั้นทราฟฟิกได้จริง (รวมถึงการแยกอุปกรณ์ IoT/OT)</li>
+    <li><strong>DMZ:</strong> เขตกันชนสำหรับบริการสาธารณะ (Web, Mail, DNS) แยกออกจากเครือข่ายภายใน ห้ามวางฐานข้อมูลลับหรือ Active Directory ไว้ใน DMZ</li>
+    <li><strong>Micro-Segmentation:</strong> ควบคุมทราฟฟิกแนวราบ (East-West) ระดับเวิร์กโหลดด้วย SDN, Host Firewall หรือ NGFW แม้ในซับเน็ตเดียวกัน (เช่น ห้าม Web Tier ติดต่อ DB ตรง)</li>
+    <li><strong>Blast Radius vs. Lateral Movement:</strong> Blast Radius คือขอบเขตผลกระทบที่อาจเกิด (แยกจาก Confirmed Compromise) ส่วน Lateral Movement คือการที่ผู้โจมตีเคลื่อนที่ขยายการควบคุมไปยังระบบอื่น</li>
+    <li><strong>Defense in Depth:</strong> วางมาตรการหลายกลุ่มเสริมกันเพื่อลด Single Point of Failure โดยตระหนักถึงจุดพึ่งพาร่วมและความเสี่ยงตกค้าง (ไม่รับประกันความปลอดภัย 100%)</li>
+    <li><strong>Zero Trust Architecture (NIST SP 800-207):</strong> ยกเลิก Implicit Trust จากตำแหน่งเครือข่าย ประเมินสิทธิ์รายทรัพยากรจาก Identity, Device Posture และบริบทผ่าน PDP/PEP และประเมินซ้ำเมื่อบริบทเปลี่ยน</li>
+  </ul>
+</div>
+
+<div class="d4r-summary-group">
+  <div class="d4r-summary-head d4r-sum-purple">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a4.5 4.5 0 0 1-.4-8.98A6 6 0 0 1 18.2 9.4 4 4 0 0 1 17.5 19Z"/></svg>
+    <h4>Cloud Security — Objective 4.3</h4>
+  </div>
+  <ul class="d4r-summary-list">
+    <li><strong>Service Models (IaaS, PaaS, SaaS, FaaS):</strong> IaaS (ลูกค้าแพตช์ Guest OS เอง) · PaaS (CSP ดูแล Managed OS/Runtime ลูกค้าดูแล App Code/Data) · SaaS (CSP ดูแลแอป ลูกค้ายังดูแลข้อมูลและสิทธิ์แชร์) · FaaS (ลูกค้าดูแล Function Code, Dependencies, IAM Role, Triggers และ Data)</li>
+    <li><strong>Shared Responsibility:</strong> Security OF the Cloud = CSP (ศูนย์ข้อมูล ฮาร์ดแวร์ Hypervisor) · Security IN the Cloud = Customer (ข้อมูล สิทธิ์ การตั้งค่า เวิร์กโหลด) โดยรายละเอียดปรับตามบริการและสัญญา</li>
+    <li><strong>Deployment Models:</strong> Hybrid Cloud (Private + Public เชื่อมประสานกัน; On-Premises เดิมไม่ใช่ Private Cloud อัตโนมัติ) · Community Cloud (แชร์เฉพาะกลุ่มองค์กรที่มีข้อกำหนดหรือภารกิจร่วมกัน เช่น โรงพยาบาล) · Multi-Cloud (ใช้หลาย CSP เช่น AWS + Azure + GCP ช่วยลดพึ่งพารายเดียวแต่ไม่การันตีหมด Lock-in และเพิ่มความซับซ้อน)</li>
+    <li><strong>AWS Security Group vs. Network ACL:</strong> Security Group ระดับ ENI/Instance แบบ Stateful (Allow-only, Return Traffic ของ flow ที่อนุญาตผ่านอัตโนมัติ) · Network ACL ระดับ Subnet แบบ Stateless (Allow + Deny เรียงตาม Rule Number และต้องเปิดกฎ Outbound Ephemeral Ports แยก)</li>
+  </ul>
+</div>
 
 </section>
