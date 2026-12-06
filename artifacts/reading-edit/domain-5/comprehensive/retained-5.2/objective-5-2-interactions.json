@@ -1,0 +1,1285 @@
+{
+  "states": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "logs",
+      "title": " Authentication Logs",
+      "text": " Authentication Logsการเข้าใช้สำเร็จ/ล้มเหลว การล็อกบัญชี และกิจกรรมที่เกี่ยวกับสิทธิ์เมื่อมีการบันทึก2026-11-05T10:15:02Z host=dc-01 event=sign_in account=case-user outcome=failure reason=invalid_credentialsตรวจบัญชี ต้นทาง และรหัสผลก่อนเทียบ Log อื่น"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "logs",
+      "title": " Operating System Logs",
+      "text": " Operating System Logsการเริ่มและหยุดบริการ ข้อผิดพลาด Kernel และการเปลี่ยนไฟล์ระบบตามการตั้งค่า2026-11-05T10:15:03Z host=srv-01 event=service_stop service=example-service outcome=successเทียบเวลาหยุดบริการกับการอัปเดตและผลกระทบ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "logs",
+      "title": " Application Logs",
+      "text": " Application Logsความผิดพลาด ธุรกรรมล้มเหลว และสิทธิ์ในแอปพลิเคชัน2026-11-05T10:15:04Z host=app-01 event=transaction account=case-user request_id=demo-071 outcome=failureใช้ Request ID หาว่าธุรกรรมค้างที่ส่วนใด"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "logs",
+      "title": " Network and Firewall Logs",
+      "text": " Network and Firewall Logsทราฟฟิก Ingress/Egress รวม Source/Destination IP, Port, Protocol และ Allow/Deny2026-11-05T10:15:05Z host=fw-01 event=flow src=192.0.2.24 dst=198.51.100.17 dport=443 proto=tcp action=denyยืนยันว่ามีการพยายามเชื่อมต่อและผลตามที่จุดตรวจเห็น"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "logs",
+      "title": " Endpoint Security Logs",
+      "text": " Endpoint Security Logsผลตรวจมัลแวร์ สคริปต์ผิดปกติ และ Telemetry จาก EDR2026-11-05T10:15:06Z host=ws-01 event=process_start image=powershell.exe pid=4804 parent_pid=4216เชื่อม PID กับ Parent Process และกิจกรรมเครือข่าย"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "logs",
+      "title": " Cloud Audit Logs",
+      "text": " Cloud Audit Logsการเรียก Cloud API การแก้ IAM และการเปลี่ยน Infrastructure เช่นที่ AWS CloudTrail รองรับ2026-11-05T10:15:07Z event=policy_update actor=demo-role resource=demo-bucket outcome=successตรวจตัวตน Resource และการอนุมัติของการแก้ไข"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "ntp",
+      "title": "Unsynchronized clocks",
+      "text": "Unsynchronized clocksเวลาบันทึก (UTC)แหล่งเหตุการณ์คลาด10:00:01EndpointProcess-3 s\n10:00:04Domain ControllerAuthentication+2 s\n10:00:07FirewallConnection+7 sEndpoint ขึ้นก่อน Firewall เพราะนาฬิกาแต่ละเครื่องคลาดคนละทิศ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "ntp",
+      "title": "Synchronized clocks",
+      "text": "Synchronized clocksเวลาบันทึก (UTC)แหล่งเหตุการณ์คลาด10:00:00FirewallConnection0 s\n10:00:02Domain ControllerAuthentication0 s\n10:00:04EndpointProcess0 sFirewall → Domain Controller → Endpoint กลับมาตรงกับลำดับตัวอย่าง"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "correlation",
+      "title": "Isolated Events",
+      "text": "Isolated Eventsหลักฐานจำลองที่อ่านทีละรายการ ระดับกำกับเป็นค่าฝึก ตัวสแกนและ PowerShell อาจมาจากงานที่ได้รับอนุญาต"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "correlation",
+      "title": "Correlated Events",
+      "text": "Correlated Events\nPotential Account Compromise · หน้าต่างเวลา 10:00:00–10:01:00 UTC\nหลักฐานที่พิจารณาร่วมกันบริบทที่ใช้เชื่อมFirewall + Directory192.0.2.24 และ WS-01Directory + EDRcase-user และ WS-01\nตรวจยืนยันว่ากิจกรรม PowerShell อยู่ใน Session เดียวกันจริง ใช้หลักฐาน MFA เจ้าของ Session งานที่อนุมัติ และ Parent Process ประกอบก่อนยืนยันการบุกรุก เลือก Isolated Events เพื่อเล่นใหม่\n"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "edr",
+      "title": "explorer.exe · PID 1092",
+      "text": "explorer.exe · PID 1092Parent ของ Word ในตัวอย่าง ตรวจว่าการเปิดเอกสารเกิดจาก Session ผู้ใช้ที่คาดไว้"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "edr",
+      "title": "WINWORD.EXE · PID 4216",
+      "text": "WINWORD.EXE · PID 4216Parent PID 1092 · เปิดเอกสาร และเป็น Parent ของ PowerShell ตรวจแหล่งเอกสารและความสัมพันธ์ระหว่างเหตุการณ์"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "edr",
+      "title": "powershell.exe · PID 4804",
+      "text": "powershell.exe · PID 4804Parent PID 4216 · เริ่มโพรเซสหลังเปิดเอกสาร ความสัมพันธ์นี้ควรตรวจต่อ เทียบกับงานอัตโนมัติที่ได้รับอนุมัติ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "edr",
+      "title": "Outbound connection · กิจกรรมของ PID 4804",
+      "text": "Outbound connection · กิจกรรมของ PID 48042026-11-05T10:00:59Z host=ws-01 pid=4804 dst=203.0.113.44 dport=443 event=connectionหลักฐานจำลองแบบ normalized · การเชื่อมต่อเป็นกิจกรรมของโพรเซส ตรวจปลายทางและเวลาเทียบกับการสร้างโพรเซส"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "isolation",
+      "title": "Connected",
+      "text": "Connected\n\nWS-01ManagementPeer hostsInternal server\n\nเครื่องต้องสงสัยเชื่อมต่อเครือข่ายเดียวกับ Peer และ Server\n"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "isolation",
+      "title": "Isolated",
+      "text": "Isolated\n\nWS-01ManagementPeer hostsInternal server\n\nเครื่องต้องสงสัยถูกตัดจาก Peer และ Server แต่มีช่องทางจัดการที่อนุญาต\n"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "dlp",
+      "title": "คัดลอกข้อมูลลูกค้าไป USB",
+      "text": "คัดลอกข้อมูลลูกค้าไป USBEndpoint DLP · บังคับที่เครื่องผู้ใช้ เมื่อไฟล์เข้าข่ายข้อมูลลูกค้า ให้บล็อกการเขียนลง USB และบันทึกเหตุ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "dlp",
+      "title": "ส่งข้อมูลอ่อนไหวทางอีเมล",
+      "text": "ส่งข้อมูลอ่อนไหวทางอีเมลNetwork DLP · Email Gateway ที่มีสิทธิ์เห็นเนื้อหาพบ Spreadsheet ข้อมูลบัตรชำระเงินแนบไปยังอีเมลส่วนตัว จึงกักไว้ให้เจ้าหน้าที่ตรวจ หรือบล็อกตามนโยบาย"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "dlp",
+      "title": "เปิดแชร์ไฟล์ Cloud เป็น Public",
+      "text": "เปิดแชร์ไฟล์ Cloud เป็น PublicCloud DLP · บังคับที่บริการ SaaS หรือ Cloud Storage ยกเลิก Public Sharing และแจ้งเจ้าของไฟล์เพื่อกำหนดสิทธิ์ใหม่"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "snmp",
+      "title": "Polling",
+      "text": "Polling\n\nManagerDevice / AgentRequest → UDP 161Response\n\nManager ส่งคำขอไปที่ UDP 161 ของอุปกรณ์และอุปกรณ์ส่งคำตอบกลับ\nManager เริ่มตามรอบ เช่น ทุก 5 นาที เพื่ออ่านสถานะหรือค่าตัวนับ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "snmp",
+      "title": "SNMP Trap",
+      "text": "SNMP Trap\n\nManagerDevice / AgentTrap → UDP 162 ที่ Manager\n\nอุปกรณ์ส่ง Trap ไปยัง Manager ที่พอร์ต UDP 162\nอุปกรณ์ส่งโดยไม่ต้องรอคำขอ เช่น Link Down อุณหภูมิหรือการใช้ CPU สูง อุปกรณ์ขัดข้อง หรือเหตุยืนยันตัวตนล้มเหลวที่ตั้งให้แจ้ง ข้อความ UDP อาจสูญหายได้ จึงใช้ร่วมกับการตรวจสถานะตามรอบ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "confusion",
+      "title": "True Positive",
+      "text": "True Positiveแจ้งเตือนและพบภัยจริง · ตรวจว่ากิจกรรมไฟล์ผิดนโยบายเป็นมัลแวร์จริง จึงเริ่มรับมือและเก็บหลักฐาน"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "confusion",
+      "title": "False Positive",
+      "text": "False Positiveแจ้งเตือนแต่กิจกรรมปกติ · สคริปต์ทำรายงานที่อนุมัติไว้ถูกแจ้งเป็นมัลแวร์ งานตรวจเพิ่มและเกิด Alert Fatigue ได้เมื่อมีจำนวนมาก"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "confusion",
+      "title": "False Negative",
+      "text": "False Negativeไม่มีสัญญาณทั้งที่เป็นภัย · มัลแวร์ทำงานโดยไม่มี Alert ภัยอาจดำเนินต่อจนพบจากทางอื่น ความรุนแรงยังขึ้นกับผลกระทบ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "confusion",
+      "title": "True Negative",
+      "text": "True Negativeไม่มีสัญญาณและกิจกรรมปกติ · การเปิดแอปตามปกติไม่สร้าง Alert ทีมไม่ต้องตรวจรายการนี้"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "use-cases",
+      "title": "Multiple Failed Logins",
+      "text": "Multiple Failed Loginsความล้มเหลวซ้ำอาจเกิดจากการเดารหัสหรือ Password Spraying ดูบัญชี เวลา และแหล่ง 4625 แยกผู้ใช้พิมพ์ผิดกับบริการที่ใช้รหัสเดิม"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "use-cases",
+      "title": "Impossible Travel",
+      "text": "Impossible Travelกรุงเทพฯ กับลอนดอนห่างกัน 30 นาที ตรวจ Session, IP, บัญชีและเวลาเทียบระบบยืนยันตัวตน Corporate VPN อาจทำให้ตำแหน่งดูไกลกว่าจริง"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "use-cases",
+      "title": "Privilege Abuse",
+      "text": "Privilege Abuseบัญชีทั่วไปเริ่มงานผู้ดูแลโดยไม่ได้รับอนุญาต หรือเปลี่ยนสิทธิ์โดยไม่พบ Change Request ตรวจ Audit Log ว่าการกระทำเกิดจริง ใครอนุมัติ และมีงานฉุกเฉินที่บันทึกแยกไว้หรือไม่"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "use-cases",
+      "title": "Data Exfiltration",
+      "text": "Data Exfiltrationข้อมูลขาออกพุ่งนอกเวลางานไป IP ที่ไม่คุ้น ตรวจปริมาณ ทิศทาง เครื่องต้นทาง และชนิดข้อมูล เทียบการสำรองหรือซิงก์ที่อนุมัติ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "use-cases",
+      "title": "Suspicious PowerShell",
+      "text": "Suspicious PowerShellพบ Script แบบ Encoded หรือการดาวน์โหลดที่ผิดบริบท ตรวจ Parent Process, Session, Script logging และบันทึกงาน Remote Management อาจชอบด้วยนโยบาย"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "use-cases",
+      "title": "Malware Outbreak",
+      "text": "Malware Outbreakหลาย Host รายงาน Hash เดียวกัน เทียบเวลาและผล EDR ว่าไฟล์ถูกรันหรือถูกกักหรือไม่ โปรแกรมที่องค์กรแจกจ่ายอาจเป็นสาเหตุร่วม"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "ioc",
+      "title": "IP Address",
+      "text": "IP Address203.0.113.44ดู Network Flow, Firewall และ Proxy ว่า Host ใดติดต่อที่อยู่ของ C2 ที่รายงาน ตรวจช่วงเวลาและผู้ใช้ IP ร่วม"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "ioc",
+      "title": "Domain Name",
+      "text": "Domain Nameredirect.example.testดู DNS และ Proxy คำขอค้นชื่ออาจมาจากเครื่องมือสแกนหรือใช้งานร่วม ควรตรวจคำตอบ DNS และการเชื่อมต่อจริง"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "ioc",
+      "title": "URL",
+      "text": "URLhttps://redirect.example.test/noticeดูรายการ URL ใน Email Gateway หรือ Proxy ที่มองเห็น Path เพื่อระบุหน้าที่เกี่ยวข้องกับ Phishing หรือไฟล์ต้องสงสัย การอยู่ในอีเมลไม่ได้แปลว่าเปิด"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "ioc",
+      "title": "File Hash",
+      "text": "File Hash2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824SHA-256 ของ hello สำหรับการฝึก ใช้ EDR หรือคลังไฟล์ยืนยันว่า Bytes ตรงกับตัวอ้างอิง ไฟล์ถูกแก้จะเปลี่ยนค่า ระบบเดิมอาจพบ MD5 แต่ไม่เหมาะใช้ยืนยันความสมบูรณ์ในงานที่ต้องทนการชนกัน ส่วน Hash ที่ตรงบอกเพียงไฟล์ที่พบ ยังต้องตรวจว่ารันจริงหรือไม่"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "ioc",
+      "title": "Registry Modification",
+      "text": "Registry ModificationHKCU\\Software\\ExampleTraining\\DemoFlagตัวอย่างคีย์ที่ไม่มีผลต่อการเริ่มระบบ ใช้ Endpoint Audit ดูผู้แก้ เวลา และโปรแกรมที่แก้ การแก้ตำแหน่งที่เกี่ยวกับ Auto-start ในเหตุจริงอาจบ่งชี้ Persistence หรือมาจากการอัปเดตที่ได้รับอนุมัติ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "pyramid",
+      "title": "1 · Hash Values",
+      "text": "1 · Hash Valuesต่ำที่สุดในแบบจำลอง · ไฟล์เปลี่ยนเพียงบิตเดียว ค่า Hash ก็เปลี่ยน"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "pyramid",
+      "title": "2 · IP Addresses",
+      "text": "2 · IP Addressesต่ำ · ที่อยู่หรือ Proxy อาจเปลี่ยนได้และมีคนใช้ร่วม"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "pyramid",
+      "title": "3 · Domain Names",
+      "text": "3 · Domain Namesต่ำถึงปานกลาง · ผู้โจมตีต้องเปลี่ยนชื่อที่อ้างถึงหรือจดชื่อใหม่"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "pyramid",
+      "title": "4 · Network / Host Artifacts",
+      "text": "4 · Network / Host Artifactsปานกลาง · เปลี่ยนร่องรอย เช่น ลักษณะ Traffic หรือรูปแบบไฟล์บน Host"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "pyramid",
+      "title": "5 · Tools",
+      "text": "5 · Toolsสูง · ต้องเปลี่ยนหรือดัดแปลงเครื่องมือ เช่น เมื่อองค์กรตรวจพบร่องรอย Mimikatz หรือ Cobalt Strike"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "pyramid",
+      "title": "6 · Tactics, Techniques and Procedures",
+      "text": "6 · Tactics, Techniques and Proceduresสูงสุดในแบบจำลอง · หากตรวจพฤติกรรมได้แม้เปลี่ยนเครื่องมือ ผู้โจมตีต้องปรับวิธีทำงาน"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "attack",
+      "title": "Initial Access · Phishing",
+      "text": "Initial Access · PhishingTactic · Initial AccessTechnique · Phishing (T1566)Sub-technique · Spearphishing Link (T1566.002)Procedure จำลอง · หลักฐานอีเมลจำลองแสดงข้อความที่มีลิงก์ไปยังหน้าเลียนแบบการลงชื่อเข้าใช้ ตรวจอีเมลและประวัติเปิดลิงก์"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "attack",
+      "title": "Execution · PowerShell",
+      "text": "Execution · PowerShellTactic · ExecutionTechnique · Command and Scripting Interpreter (T1059)Sub-technique · PowerShell (T1059.001)Procedure จำลอง · บันทึกโพรเซสจำลองแสดงว่า Word เริ่ม PowerShell ตรวจ Script logging เพื่อยืนยันว่ามีงานอะไรถูกรันจริง"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "attack",
+      "title": "Lateral Movement · Pass the Hash",
+      "text": "Lateral Movement · Pass the HashTactic · Lateral MovementTechnique · Use Alternate Authentication Material (T1550)Sub-technique · Pass the Hash (T1550.002)Procedure จำลอง · การวิเคราะห์หลักฐานตัวอย่างพบการนำวัสดุยืนยันตัวตนแบบแฮชที่ถูกนำออกไปกลับมาใช้เพื่อเข้าถึงเครื่องอื่น ตรวจข้อสรุปกับหลักฐานยืนยันตัวตนและปลายทาง"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "priority",
+      "row": 0,
+      "column": 0,
+      "active": "true",
+      "impact": "0",
+      "urgency": "0",
+      "result": "P1 · Critical — Urgency High / Impact High. ตัวอย่าง เหตุที่กระทบเซิร์ฟเวอร์หลัก"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "priority",
+      "row": 0,
+      "column": 1,
+      "active": "true",
+      "impact": "1",
+      "urgency": "0",
+      "result": "P2 · Major — Urgency High / Impact Medium. ตัวอย่าง ระบบสาขาหยุดให้บริการ"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "priority",
+      "row": 0,
+      "column": 2,
+      "active": "true",
+      "impact": "2",
+      "urgency": "0",
+      "result": "P3 · Moderate — Urgency High / Impact Low. ตัวอย่าง เครื่องพนักงานหนึ่งเครื่องต้องตรวจทันที"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "priority",
+      "row": 1,
+      "column": 0,
+      "active": "true",
+      "impact": "0",
+      "urgency": "1",
+      "result": "P2 · Major — Urgency Medium / Impact High. ตัวอย่าง ช่องโหว่สำคัญบนระบบหลังบ้าน"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "priority",
+      "row": 1,
+      "column": 1,
+      "active": "true",
+      "impact": "1",
+      "urgency": "1",
+      "result": "P3 · Moderate — Urgency Medium / Impact Medium. ตัวอย่าง การตั้งค่าผิดที่มีผลต่อการทำงาน"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "priority",
+      "row": 1,
+      "column": 2,
+      "active": "true",
+      "impact": "2",
+      "urgency": "1",
+      "result": "P4 · Minor — Urgency Medium / Impact Low. ตัวอย่าง โปรแกรมแจ้งข้อผิดพลาดเล็กน้อย"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "priority",
+      "row": 2,
+      "column": 0,
+      "active": "true",
+      "impact": "0",
+      "urgency": "2",
+      "result": "P3 · Moderate — Urgency Low / Impact High. ตัวอย่าง เหตุในระบบทดสอบที่ยังรอได้"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "priority",
+      "row": 2,
+      "column": 1,
+      "active": "true",
+      "impact": "1",
+      "urgency": "2",
+      "result": "P4 · Minor — Urgency Low / Impact Medium. ตัวอย่าง Log ค้างส่งแต่ยังค้นจากต้นทางได้"
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "group": "priority",
+      "row": 2,
+      "column": 2,
+      "active": "true",
+      "impact": "2",
+      "urgency": "2",
+      "result": "P5 · Informational — Urgency Low / Impact Low. ตัวอย่าง บันทึกสถิติไว้ทบทวน"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "logs",
+      "title": " Authentication Logs",
+      "text": " Authentication Logsการเข้าใช้สำเร็จ/ล้มเหลว การล็อกบัญชี และกิจกรรมที่เกี่ยวกับสิทธิ์เมื่อมีการบันทึก2026-11-05T10:15:02Z host=dc-01 event=sign_in account=case-user outcome=failure reason=invalid_credentialsตรวจบัญชี ต้นทาง และรหัสผลก่อนเทียบ Log อื่น"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "logs",
+      "title": " Operating System Logs",
+      "text": " Operating System Logsการเริ่มและหยุดบริการ ข้อผิดพลาด Kernel และการเปลี่ยนไฟล์ระบบตามการตั้งค่า2026-11-05T10:15:03Z host=srv-01 event=service_stop service=example-service outcome=successเทียบเวลาหยุดบริการกับการอัปเดตและผลกระทบ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "logs",
+      "title": " Application Logs",
+      "text": " Application Logsความผิดพลาด ธุรกรรมล้มเหลว และสิทธิ์ในแอปพลิเคชัน2026-11-05T10:15:04Z host=app-01 event=transaction account=case-user request_id=demo-071 outcome=failureใช้ Request ID หาว่าธุรกรรมค้างที่ส่วนใด"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "logs",
+      "title": " Network and Firewall Logs",
+      "text": " Network and Firewall Logsทราฟฟิก Ingress/Egress รวม Source/Destination IP, Port, Protocol และ Allow/Deny2026-11-05T10:15:05Z host=fw-01 event=flow src=192.0.2.24 dst=198.51.100.17 dport=443 proto=tcp action=denyยืนยันว่ามีการพยายามเชื่อมต่อและผลตามที่จุดตรวจเห็น"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "logs",
+      "title": " Endpoint Security Logs",
+      "text": " Endpoint Security Logsผลตรวจมัลแวร์ สคริปต์ผิดปกติ และ Telemetry จาก EDR2026-11-05T10:15:06Z host=ws-01 event=process_start image=powershell.exe pid=4804 parent_pid=4216เชื่อม PID กับ Parent Process และกิจกรรมเครือข่าย"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "logs",
+      "title": " Cloud Audit Logs",
+      "text": " Cloud Audit Logsการเรียก Cloud API การแก้ IAM และการเปลี่ยน Infrastructure เช่นที่ AWS CloudTrail รองรับ2026-11-05T10:15:07Z event=policy_update actor=demo-role resource=demo-bucket outcome=successตรวจตัวตน Resource และการอนุมัติของการแก้ไข"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "ntp",
+      "title": "Unsynchronized clocks",
+      "text": "Unsynchronized clocksเวลาบันทึก (UTC)แหล่งเหตุการณ์คลาด10:00:01EndpointProcess-3 s\n10:00:04Domain ControllerAuthentication+2 s\n10:00:07FirewallConnection+7 sEndpoint ขึ้นก่อน Firewall เพราะนาฬิกาแต่ละเครื่องคลาดคนละทิศ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "ntp",
+      "title": "Synchronized clocks",
+      "text": "Synchronized clocksเวลาบันทึก (UTC)แหล่งเหตุการณ์คลาด10:00:00FirewallConnection0 s\n10:00:02Domain ControllerAuthentication0 s\n10:00:04EndpointProcess0 sFirewall → Domain Controller → Endpoint กลับมาตรงกับลำดับตัวอย่าง"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "correlation",
+      "title": "Isolated Events",
+      "text": "Isolated Eventsหลักฐานจำลองที่อ่านทีละรายการ ระดับกำกับเป็นค่าฝึก ตัวสแกนและ PowerShell อาจมาจากงานที่ได้รับอนุญาต"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "correlation",
+      "title": "Correlated Events",
+      "text": "Correlated Events\nPotential Account Compromise · หน้าต่างเวลา 10:00:00–10:01:00 UTC\nหลักฐานที่พิจารณาร่วมกันบริบทที่ใช้เชื่อมFirewall + Directory192.0.2.24 และ WS-01Directory + EDRcase-user และ WS-01\nตรวจยืนยันว่ากิจกรรม PowerShell อยู่ใน Session เดียวกันจริง ใช้หลักฐาน MFA เจ้าของ Session งานที่อนุมัติ และ Parent Process ประกอบก่อนยืนยันการบุกรุก เลือก Isolated Events เพื่อเล่นใหม่\n"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "edr",
+      "title": "explorer.exe · PID 1092",
+      "text": "explorer.exe · PID 1092Parent ของ Word ในตัวอย่าง ตรวจว่าการเปิดเอกสารเกิดจาก Session ผู้ใช้ที่คาดไว้"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "edr",
+      "title": "WINWORD.EXE · PID 4216",
+      "text": "WINWORD.EXE · PID 4216Parent PID 1092 · เปิดเอกสาร และเป็น Parent ของ PowerShell ตรวจแหล่งเอกสารและความสัมพันธ์ระหว่างเหตุการณ์"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "edr",
+      "title": "powershell.exe · PID 4804",
+      "text": "powershell.exe · PID 4804Parent PID 4216 · เริ่มโพรเซสหลังเปิดเอกสาร ความสัมพันธ์นี้ควรตรวจต่อ เทียบกับงานอัตโนมัติที่ได้รับอนุมัติ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "edr",
+      "title": "Outbound connection · กิจกรรมของ PID 4804",
+      "text": "Outbound connection · กิจกรรมของ PID 48042026-11-05T10:00:59Z host=ws-01 pid=4804 dst=203.0.113.44 dport=443 event=connectionหลักฐานจำลองแบบ normalized · การเชื่อมต่อเป็นกิจกรรมของโพรเซส ตรวจปลายทางและเวลาเทียบกับการสร้างโพรเซส"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "isolation",
+      "title": "Connected",
+      "text": "Connected\n\nWS-01ManagementPeer hostsInternal server\n\nเครื่องต้องสงสัยเชื่อมต่อเครือข่ายเดียวกับ Peer และ Server\n"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "isolation",
+      "title": "Isolated",
+      "text": "Isolated\n\nWS-01ManagementPeer hostsInternal server\n\nเครื่องต้องสงสัยถูกตัดจาก Peer และ Server แต่มีช่องทางจัดการที่อนุญาต\n"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "dlp",
+      "title": "คัดลอกข้อมูลลูกค้าไป USB",
+      "text": "คัดลอกข้อมูลลูกค้าไป USBEndpoint DLP · บังคับที่เครื่องผู้ใช้ เมื่อไฟล์เข้าข่ายข้อมูลลูกค้า ให้บล็อกการเขียนลง USB และบันทึกเหตุ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "dlp",
+      "title": "ส่งข้อมูลอ่อนไหวทางอีเมล",
+      "text": "ส่งข้อมูลอ่อนไหวทางอีเมลNetwork DLP · Email Gateway ที่มีสิทธิ์เห็นเนื้อหาพบ Spreadsheet ข้อมูลบัตรชำระเงินแนบไปยังอีเมลส่วนตัว จึงกักไว้ให้เจ้าหน้าที่ตรวจ หรือบล็อกตามนโยบาย"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "dlp",
+      "title": "เปิดแชร์ไฟล์ Cloud เป็น Public",
+      "text": "เปิดแชร์ไฟล์ Cloud เป็น PublicCloud DLP · บังคับที่บริการ SaaS หรือ Cloud Storage ยกเลิก Public Sharing และแจ้งเจ้าของไฟล์เพื่อกำหนดสิทธิ์ใหม่"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "snmp",
+      "title": "Polling",
+      "text": "Polling\n\nManagerDevice / AgentRequest → UDP 161Response\n\nManager ส่งคำขอไปที่ UDP 161 ของอุปกรณ์และอุปกรณ์ส่งคำตอบกลับ\nManager เริ่มตามรอบ เช่น ทุก 5 นาที เพื่ออ่านสถานะหรือค่าตัวนับ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "snmp",
+      "title": "SNMP Trap",
+      "text": "SNMP Trap\n\nManagerDevice / AgentTrap → UDP 162 ที่ Manager\n\nอุปกรณ์ส่ง Trap ไปยัง Manager ที่พอร์ต UDP 162\nอุปกรณ์ส่งโดยไม่ต้องรอคำขอ เช่น Link Down อุณหภูมิหรือการใช้ CPU สูง อุปกรณ์ขัดข้อง หรือเหตุยืนยันตัวตนล้มเหลวที่ตั้งให้แจ้ง ข้อความ UDP อาจสูญหายได้ จึงใช้ร่วมกับการตรวจสถานะตามรอบ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "confusion",
+      "title": "True Positive",
+      "text": "True Positiveแจ้งเตือนและพบภัยจริง · ตรวจว่ากิจกรรมไฟล์ผิดนโยบายเป็นมัลแวร์จริง จึงเริ่มรับมือและเก็บหลักฐาน"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "confusion",
+      "title": "False Positive",
+      "text": "False Positiveแจ้งเตือนแต่กิจกรรมปกติ · สคริปต์ทำรายงานที่อนุมัติไว้ถูกแจ้งเป็นมัลแวร์ งานตรวจเพิ่มและเกิด Alert Fatigue ได้เมื่อมีจำนวนมาก"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "confusion",
+      "title": "False Negative",
+      "text": "False Negativeไม่มีสัญญาณทั้งที่เป็นภัย · มัลแวร์ทำงานโดยไม่มี Alert ภัยอาจดำเนินต่อจนพบจากทางอื่น ความรุนแรงยังขึ้นกับผลกระทบ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "confusion",
+      "title": "True Negative",
+      "text": "True Negativeไม่มีสัญญาณและกิจกรรมปกติ · การเปิดแอปตามปกติไม่สร้าง Alert ทีมไม่ต้องตรวจรายการนี้"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "use-cases",
+      "title": "Multiple Failed Logins",
+      "text": "Multiple Failed Loginsความล้มเหลวซ้ำอาจเกิดจากการเดารหัสหรือ Password Spraying ดูบัญชี เวลา และแหล่ง 4625 แยกผู้ใช้พิมพ์ผิดกับบริการที่ใช้รหัสเดิม"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "use-cases",
+      "title": "Impossible Travel",
+      "text": "Impossible Travelกรุงเทพฯ กับลอนดอนห่างกัน 30 นาที ตรวจ Session, IP, บัญชีและเวลาเทียบระบบยืนยันตัวตน Corporate VPN อาจทำให้ตำแหน่งดูไกลกว่าจริง"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "use-cases",
+      "title": "Privilege Abuse",
+      "text": "Privilege Abuseบัญชีทั่วไปเริ่มงานผู้ดูแลโดยไม่ได้รับอนุญาต หรือเปลี่ยนสิทธิ์โดยไม่พบ Change Request ตรวจ Audit Log ว่าการกระทำเกิดจริง ใครอนุมัติ และมีงานฉุกเฉินที่บันทึกแยกไว้หรือไม่"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "use-cases",
+      "title": "Data Exfiltration",
+      "text": "Data Exfiltrationข้อมูลขาออกพุ่งนอกเวลางานไป IP ที่ไม่คุ้น ตรวจปริมาณ ทิศทาง เครื่องต้นทาง และชนิดข้อมูล เทียบการสำรองหรือซิงก์ที่อนุมัติ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "use-cases",
+      "title": "Suspicious PowerShell",
+      "text": "Suspicious PowerShellพบ Script แบบ Encoded หรือการดาวน์โหลดที่ผิดบริบท ตรวจ Parent Process, Session, Script logging และบันทึกงาน Remote Management อาจชอบด้วยนโยบาย"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "use-cases",
+      "title": "Malware Outbreak",
+      "text": "Malware Outbreakหลาย Host รายงาน Hash เดียวกัน เทียบเวลาและผล EDR ว่าไฟล์ถูกรันหรือถูกกักหรือไม่ โปรแกรมที่องค์กรแจกจ่ายอาจเป็นสาเหตุร่วม"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "ioc",
+      "title": "IP Address",
+      "text": "IP Address203.0.113.44ดู Network Flow, Firewall และ Proxy ว่า Host ใดติดต่อที่อยู่ของ C2 ที่รายงาน ตรวจช่วงเวลาและผู้ใช้ IP ร่วม"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "ioc",
+      "title": "Domain Name",
+      "text": "Domain Nameredirect.example.testดู DNS และ Proxy คำขอค้นชื่ออาจมาจากเครื่องมือสแกนหรือใช้งานร่วม ควรตรวจคำตอบ DNS และการเชื่อมต่อจริง"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "ioc",
+      "title": "URL",
+      "text": "URLhttps://redirect.example.test/noticeดูรายการ URL ใน Email Gateway หรือ Proxy ที่มองเห็น Path เพื่อระบุหน้าที่เกี่ยวข้องกับ Phishing หรือไฟล์ต้องสงสัย การอยู่ในอีเมลไม่ได้แปลว่าเปิด"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "ioc",
+      "title": "File Hash",
+      "text": "File Hash2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824SHA-256 ของ hello สำหรับการฝึก ใช้ EDR หรือคลังไฟล์ยืนยันว่า Bytes ตรงกับตัวอ้างอิง ไฟล์ถูกแก้จะเปลี่ยนค่า ระบบเดิมอาจพบ MD5 แต่ไม่เหมาะใช้ยืนยันความสมบูรณ์ในงานที่ต้องทนการชนกัน ส่วน Hash ที่ตรงบอกเพียงไฟล์ที่พบ ยังต้องตรวจว่ารันจริงหรือไม่"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "ioc",
+      "title": "Registry Modification",
+      "text": "Registry ModificationHKCU\\Software\\ExampleTraining\\DemoFlagตัวอย่างคีย์ที่ไม่มีผลต่อการเริ่มระบบ ใช้ Endpoint Audit ดูผู้แก้ เวลา และโปรแกรมที่แก้ การแก้ตำแหน่งที่เกี่ยวกับ Auto-start ในเหตุจริงอาจบ่งชี้ Persistence หรือมาจากการอัปเดตที่ได้รับอนุมัติ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "pyramid",
+      "title": "1 · Hash Values",
+      "text": "1 · Hash Valuesต่ำที่สุดในแบบจำลอง · ไฟล์เปลี่ยนเพียงบิตเดียว ค่า Hash ก็เปลี่ยน"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "pyramid",
+      "title": "2 · IP Addresses",
+      "text": "2 · IP Addressesต่ำ · ที่อยู่หรือ Proxy อาจเปลี่ยนได้และมีคนใช้ร่วม"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "pyramid",
+      "title": "3 · Domain Names",
+      "text": "3 · Domain Namesต่ำถึงปานกลาง · ผู้โจมตีต้องเปลี่ยนชื่อที่อ้างถึงหรือจดชื่อใหม่"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "pyramid",
+      "title": "4 · Network / Host Artifacts",
+      "text": "4 · Network / Host Artifactsปานกลาง · เปลี่ยนร่องรอย เช่น ลักษณะ Traffic หรือรูปแบบไฟล์บน Host"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "pyramid",
+      "title": "5 · Tools",
+      "text": "5 · Toolsสูง · ต้องเปลี่ยนหรือดัดแปลงเครื่องมือ เช่น เมื่อองค์กรตรวจพบร่องรอย Mimikatz หรือ Cobalt Strike"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "pyramid",
+      "title": "6 · Tactics, Techniques and Procedures",
+      "text": "6 · Tactics, Techniques and Proceduresสูงสุดในแบบจำลอง · หากตรวจพฤติกรรมได้แม้เปลี่ยนเครื่องมือ ผู้โจมตีต้องปรับวิธีทำงาน"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "attack",
+      "title": "Initial Access · Phishing",
+      "text": "Initial Access · PhishingTactic · Initial AccessTechnique · Phishing (T1566)Sub-technique · Spearphishing Link (T1566.002)Procedure จำลอง · หลักฐานอีเมลจำลองแสดงข้อความที่มีลิงก์ไปยังหน้าเลียนแบบการลงชื่อเข้าใช้ ตรวจอีเมลและประวัติเปิดลิงก์"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "attack",
+      "title": "Execution · PowerShell",
+      "text": "Execution · PowerShellTactic · ExecutionTechnique · Command and Scripting Interpreter (T1059)Sub-technique · PowerShell (T1059.001)Procedure จำลอง · บันทึกโพรเซสจำลองแสดงว่า Word เริ่ม PowerShell ตรวจ Script logging เพื่อยืนยันว่ามีงานอะไรถูกรันจริง"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "attack",
+      "title": "Lateral Movement · Pass the Hash",
+      "text": "Lateral Movement · Pass the HashTactic · Lateral MovementTechnique · Use Alternate Authentication Material (T1550)Sub-technique · Pass the Hash (T1550.002)Procedure จำลอง · การวิเคราะห์หลักฐานตัวอย่างพบการนำวัสดุยืนยันตัวตนแบบแฮชที่ถูกนำออกไปกลับมาใช้เพื่อเข้าถึงเครื่องอื่น ตรวจข้อสรุปกับหลักฐานยืนยันตัวตนและปลายทาง"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "priority",
+      "row": 0,
+      "column": 0,
+      "active": "true",
+      "impact": "0",
+      "urgency": "0",
+      "result": "P1 · Critical — Urgency High / Impact High. ตัวอย่าง เหตุที่กระทบเซิร์ฟเวอร์หลัก"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "priority",
+      "row": 0,
+      "column": 1,
+      "active": "true",
+      "impact": "1",
+      "urgency": "0",
+      "result": "P2 · Major — Urgency High / Impact Medium. ตัวอย่าง ระบบสาขาหยุดให้บริการ"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "priority",
+      "row": 0,
+      "column": 2,
+      "active": "true",
+      "impact": "2",
+      "urgency": "0",
+      "result": "P3 · Moderate — Urgency High / Impact Low. ตัวอย่าง เครื่องพนักงานหนึ่งเครื่องต้องตรวจทันที"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "priority",
+      "row": 1,
+      "column": 0,
+      "active": "true",
+      "impact": "0",
+      "urgency": "1",
+      "result": "P2 · Major — Urgency Medium / Impact High. ตัวอย่าง ช่องโหว่สำคัญบนระบบหลังบ้าน"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "priority",
+      "row": 1,
+      "column": 1,
+      "active": "true",
+      "impact": "1",
+      "urgency": "1",
+      "result": "P3 · Moderate — Urgency Medium / Impact Medium. ตัวอย่าง การตั้งค่าผิดที่มีผลต่อการทำงาน"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "priority",
+      "row": 1,
+      "column": 2,
+      "active": "true",
+      "impact": "2",
+      "urgency": "1",
+      "result": "P4 · Minor — Urgency Medium / Impact Low. ตัวอย่าง โปรแกรมแจ้งข้อผิดพลาดเล็กน้อย"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "priority",
+      "row": 2,
+      "column": 0,
+      "active": "true",
+      "impact": "0",
+      "urgency": "2",
+      "result": "P3 · Moderate — Urgency Low / Impact High. ตัวอย่าง เหตุในระบบทดสอบที่ยังรอได้"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "priority",
+      "row": 2,
+      "column": 1,
+      "active": "true",
+      "impact": "1",
+      "urgency": "2",
+      "result": "P4 · Minor — Urgency Low / Impact Medium. ตัวอย่าง Log ค้างส่งแต่ยังค้นจากต้นทางได้"
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "group": "priority",
+      "row": 2,
+      "column": 2,
+      "active": "true",
+      "impact": "2",
+      "urgency": "2",
+      "result": "P5 · Informational — Urgency Low / Impact Low. ตัวอย่าง บันทึกสถิติไว้ทบทวน"
+    }
+  ],
+  "narrowDiagrams": [
+    {
+      "theme": "light",
+      "diagram": "d52-host-connected-svg",
+      "width": 209,
+      "parentWidth": 209,
+      "font": 12.316071428571428,
+      "clipped": false
+    },
+    {
+      "theme": "light",
+      "diagram": "d52-host-isolated-svg",
+      "width": 209,
+      "parentWidth": 209,
+      "font": 12.316071428571428,
+      "clipped": false
+    },
+    {
+      "theme": "light",
+      "diagram": "d52-snmp-polling-svg",
+      "width": 209,
+      "parentWidth": 209,
+      "font": 12.316071428571428,
+      "clipped": false
+    },
+    {
+      "theme": "light",
+      "diagram": "d52-snmp-trap-svg",
+      "width": 209,
+      "parentWidth": 209,
+      "font": 12.316071428571428,
+      "clipped": false
+    },
+    {
+      "theme": "dark",
+      "diagram": "d52-host-connected-svg",
+      "width": 209,
+      "parentWidth": 209,
+      "font": 12.316071428571428,
+      "clipped": false
+    },
+    {
+      "theme": "dark",
+      "diagram": "d52-host-isolated-svg",
+      "width": 209,
+      "parentWidth": 209,
+      "font": 12.316071428571428,
+      "clipped": false
+    },
+    {
+      "theme": "dark",
+      "diagram": "d52-snmp-polling-svg",
+      "width": 209,
+      "parentWidth": 209,
+      "font": 12.316071428571428,
+      "clipped": false
+    },
+    {
+      "theme": "dark",
+      "diagram": "d52-snmp-trap-svg",
+      "width": 209,
+      "parentWidth": 209,
+      "font": 12.316071428571428,
+      "clipped": false
+    }
+  ],
+  "accessibility": [
+    {
+      "theme": "light",
+      "width": 1440,
+      "logFont": "\"Reading Edit JetBrains Mono\", \"Reading Edit Noto Sans Thai\", Consolas, monospace",
+      "escapedMarkdown": false,
+      "scrollableTables": []
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "logFont": "\"Reading Edit JetBrains Mono\", \"Reading Edit Noto Sans Thai\", Consolas, monospace",
+      "escapedMarkdown": false,
+      "scrollableTables": [
+        {
+          "role": "region",
+          "tabIndex": 0
+        },
+        {
+          "role": "region",
+          "tabIndex": 0
+        },
+        {
+          "role": "region",
+          "tabIndex": 0
+        }
+      ]
+    }
+  ],
+  "quizResults": [
+    {
+      "question": true,
+      "option": "choice-1",
+      "state": "incorrect",
+      "options": [
+        "การเฝ้าระวังอย่างเดียว",
+        "การบันทึกอย่างเดียว",
+        "การเชื่อมโยง",
+        "การรับมือเหตุการณ์"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-3",
+      "state": "correct",
+      "options": [
+        "การเก็บถาวร",
+        "การแยกฟิลด์",
+        "การเชื่อมเหตุการณ์",
+        "การจัดทำรายงาน"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-4",
+      "state": "correct",
+      "options": [
+        "การเฝ้าระวังแบบมี Agent",
+        "การแยกเครื่อง",
+        "การตรวจด้วยคน",
+        "การเฝ้าระวังแบบ Agentless"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-1",
+      "state": "correct",
+      "options": [
+        "Telemetry เพื่อสืบสวนของ EDR",
+        "การสแกนด้วยลายเซ็นอย่างเดียว",
+        "นโยบายแชร์บนคลาวด์",
+        "ค่าตัวนับอินเทอร์เฟซ"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-2",
+      "state": "correct",
+      "options": [
+        "ข้อจำกัด USB",
+        "Cloud DLP ที่เชื่อมกับคลังไฟล์",
+        "การเฝ้าดู Flow เครือข่าย",
+        "แอนติไวรัสที่เครื่องปลายทาง"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-3",
+      "state": "correct",
+      "options": [
+        "Polling กับ authPriv",
+        "Trap กับ noAuthNoPriv",
+        "Trap กับ authPriv",
+        "Trap กับ authNoPriv"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-4",
+      "state": "correct",
+      "options": [
+        "ผลลบลวง",
+        "ผลลบจริง",
+        "ผลบวกจริง",
+        "ผลบวกลวง"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-1",
+      "state": "correct",
+      "options": [
+        "P2",
+        "P1",
+        "P3",
+        "P4"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-2",
+      "state": "correct",
+      "options": [
+        "ผู้ก่อภัยที่มีรัฐสนับสนุน",
+        "บุคคลภายในที่จงใจทำอันตราย",
+        "บุคคลภายในที่ประมาท",
+        "นักเคลื่อนไหวทางไซเบอร์"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-3",
+      "state": "correct",
+      "options": [
+        "สรุปว่าทั้งสองเครื่องถูกบุกรุก",
+        "ละทิ้ง Indicator",
+        "ตรวจช่วงเวลา บริบทของบริการ และความเชื่อมั่น",
+        "ใช้ IP ระบุตัวตนไฟล์"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-4",
+      "state": "correct",
+      "options": [
+        "Hash Values",
+        "IP Addresses",
+        "Domain Names",
+        "Tactics, Techniques and Procedures"
+      ],
+      "feedbackHidden": true
+    },
+    {
+      "question": true,
+      "option": "choice-1",
+      "state": "correct",
+      "options": [
+        "Sub-technique",
+        "Tactic",
+        "Procedure ที่สังเกตจากเหตุหนึ่ง",
+        "การระบุผู้ก่อเหตุ"
+      ],
+      "feedbackHidden": true
+    }
+  ],
+  "performanceCases": [
+    {
+      "name": "direct",
+      "theme": "light",
+      "width": 1440,
+      "trial": 1,
+      "cls": 0.04935478947958567,
+      "entries": [
+        {
+          "start": 372.20000000298023,
+          "value": 0.00013480680450404496,
+          "recent": false,
+          "sources": [
+            "home-footer-description",
+            "home-footer-description-th"
+          ]
+        },
+        {
+          "start": 439.70000000298023,
+          "value": 0.004893219483869739,
+          "recent": false,
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "start": 711.2999999970198,
+          "value": 0.04383379501385042,
+          "recent": false,
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "start": 759.0999999940395,
+          "value": 0.000492968177361472,
+          "recent": false,
+          "sources": [
+            "#text",
+            "TD",
+            "TD",
+            "TH"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5.2 → 5.1 → 5.2",
+      "theme": "light",
+      "width": 1440,
+      "trial": 1,
+      "cls": 0,
+      "entries": []
+    },
+    {
+      "name": "direct",
+      "theme": "light",
+      "width": 1440,
+      "trial": 2,
+      "cls": 0.049309710017824866,
+      "entries": [
+        {
+          "start": 261.20000000298023,
+          "value": 0.00007292291234130394,
+          "recent": false,
+          "sources": [
+            "home-footer-description"
+          ]
+        },
+        {
+          "start": 281,
+          "value": 0.0000168044304019306,
+          "recent": false,
+          "sources": [
+            "home-footer-description-th"
+          ]
+        },
+        {
+          "start": 322.29999999701977,
+          "value": 0.004893219483869739,
+          "recent": false,
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "start": 519,
+          "value": 0.04383379501385042,
+          "recent": false,
+          "sources": [
+            "app"
+          ]
+        },
+        {
+          "start": 558.2000000029802,
+          "value": 0.000492968177361472,
+          "recent": false,
+          "sources": [
+            "#text",
+            "TD",
+            "TD",
+            "TH"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5.2 → 5.1 → 5.2",
+      "theme": "light",
+      "width": 1440,
+      "trial": 2,
+      "cls": 0,
+      "entries": []
+    },
+    {
+      "name": "direct",
+      "theme": "dark",
+      "width": 390,
+      "trial": 1,
+      "cls": 0.0022831415928148443,
+      "entries": [
+        {
+          "start": 153.40000000596046,
+          "value": 0.001816622910824606,
+          "recent": false,
+          "sources": [
+            "home-footer-description",
+            "#text",
+            "home-footer-description-th"
+          ]
+        },
+        {
+          "start": 166.20000000298023,
+          "value": 0.00009211119979234284,
+          "recent": false,
+          "sources": [
+            "home-footer-description-th"
+          ]
+        },
+        {
+          "start": 553.2000000029802,
+          "value": 0.00005745562759060475,
+          "recent": false,
+          "sources": [
+            "btn-toggle-sidebar"
+          ]
+        },
+        {
+          "start": 603.6000000089407,
+          "value": 0.0003169518546072909,
+          "recent": false,
+          "sources": [
+            "#text",
+            "TH"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5.2 → 5.1 → 5.2",
+      "theme": "dark",
+      "width": 390,
+      "trial": 1,
+      "cls": 0,
+      "entries": []
+    },
+    {
+      "name": "direct",
+      "theme": "dark",
+      "width": 390,
+      "trial": 2,
+      "cls": 0.0021772185608568994,
+      "entries": [
+        {
+          "start": 150.90000000596046,
+          "value": 0.0018028110786590037,
+          "recent": false,
+          "sources": [
+            "home-footer-description",
+            "#text",
+            "home-footer-description-th"
+          ]
+        },
+        {
+          "start": 524.7000000029802,
+          "value": 0.00005745562759060475,
+          "recent": false,
+          "sources": [
+            "btn-toggle-sidebar"
+          ]
+        },
+        {
+          "start": 566.9000000059605,
+          "value": 0.0003169518546072909,
+          "recent": false,
+          "sources": [
+            "#text",
+            "TH"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5.2 → 5.1 → 5.2",
+      "theme": "dark",
+      "width": 390,
+      "trial": 2,
+      "cls": 0,
+      "entries": []
+    }
+  ],
+  "navigation": "5.1 → 5.2 → 5.3, Previous, Back, Forward, reload, resume and sidebar"
+}

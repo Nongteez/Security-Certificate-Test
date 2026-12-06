@@ -8,6 +8,8 @@ import { loadAuthoringCases } from './fixtures/reading-authoring-lab.mjs';
 import { verifyReadingReview } from './fixtures/reading-review-browser.mjs';
 import { auditDomain1 } from './fixtures/domain-1-final-audit.mjs';
 import { verifyObjective52 } from './fixtures/objective-5-2-browser.mjs';
+import { verifyDomain5Comprehensive, verifyDomain5Learning } from './fixtures/domain-5-comprehensive-browser.mjs';
+import { verifyRemediation } from './fixtures/domain5-remediation.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -740,6 +742,18 @@ async function verifyObjectiveTeaching() {
 
 try {
   if (process.argv.includes('--objective-teaching')) await verifyObjectiveTeaching();
+  else if (process.argv.includes('--domain5-remediation')) {
+    await verifyRemediation({port:PORT,send,evalJs,waitFor,check,screenshotDir});
+    check(consoleErrors.length === 0, JSON.stringify(consoleErrors));
+  }
+  else if (process.argv.includes('--domain5-comprehensive')) {
+    await verifyDomain5Comprehensive({ port: PORT, send, evalJs, waitFor, check, screenshotDir, baseline: process.argv.includes('--teaching-baseline') });
+    check(consoleErrors.length === 0, JSON.stringify(consoleErrors));
+  }
+  else if (process.argv.includes('--domain5-learning')) {
+    await verifyDomain5Learning({ port: PORT, send, evalJs, waitFor, check, screenshotDir });
+    check(consoleErrors.length === 0, JSON.stringify(consoleErrors));
+  }
   else if (process.argv.includes('--objective-5-2-interactions')) {
     await verifyObjective52({ port: PORT, send, evalJs, waitFor, check, screenshotDir });
     check(consoleErrors.length === 0, JSON.stringify(consoleErrors));

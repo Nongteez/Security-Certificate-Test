@@ -171,7 +171,7 @@ function renderLegacySvg(state) {
   // Authorized path: Jump Host -> Firewall/ACL -> (optional IPS/WAF) -> LEGACY-01
   const inspectBoxStroke = vpatch ? 'var(--re-viz-amber)' : 'var(--line)';
   const inspectLabel1 = vpatch ? 'IPS / Applicable WAF' : 'No Virtual Patch';
-  const inspectLabel2 = vpatch ? 'Inspecting Traffic' : 'Direct Unfiltered';
+  const inspectLabel2 = vpatch ? 'Inspecting Traffic' : 'No IPS/WAF Filter';
 
   const legacyBorder = (seg && vpatch && access && telemetry) ? 'var(--re-viz-amber)' : 'var(--re-viz-red)';
   const svcText = access ? 'Only Required Port (Least Priv)' : 'All Legacy Ports Open';
@@ -229,7 +229,7 @@ function renderLegacySvg(state) {
       <!-- Clean orthogonal path Inspection / Authorized Jump -> Legacy (80px clear corridor) -->
       <path d="M 338 196 L 378 196 L 378 128 L 428 128" fill="none" stroke="${vpatch ? 'var(--re-viz-amber)' : 'var(--re-viz-green)'}" stroke-width="2.2"/>
       <polygon points="432,128 424,123 424,133" fill="${vpatch ? 'var(--re-viz-amber)' : 'var(--re-viz-green)'}"/>
-      <text x="378" y="114" text-anchor="middle" fill="${vpatch ? 'var(--re-viz-amber)' : 'var(--re-viz-green)'}" font-size="12" font-weight="700">${vpatch ? 'Inspected' : 'Allowed'}</text>
+      <text x="378" y="114" text-anchor="middle" fill="${vpatch ? 'var(--re-viz-amber)' : 'var(--re-viz-green)'}" font-size="12" font-weight="700">${seg ? 'Jump-path ACL' : 'Allowed'}</text>
 
       <!-- Separate Monitoring / Management Zone: SIEM / Log Collector -->
       <rect x="414" y="202" width="256" height="66" rx="9" fill="var(--panel-2)" stroke="${siemStroke}" stroke-width="${telemetry ? '2.2' : '1.4'}"/>

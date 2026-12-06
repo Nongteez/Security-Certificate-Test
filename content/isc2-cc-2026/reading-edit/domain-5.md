@@ -1,4 +1,4 @@
-<p class="reading-lead">สรุปและเรียบเรียงเนื้อหาฉบับสมบูรณ์สำหรับเตรียมสอบ ISC2 Certified in Cybersecurity (CC) ฉบับปรับปรุงปี 2026 ใน Domain 5: Security Operations — การปฏิบัติการรักษาความมั่นคงปลอดภัย (น้ำหนักข้อสอบ 17.3%) ครอบคลุมการรักษาความมั่นคงปลอดภัยของข้อมูลและการจัดการวงจรชีวิตข้อมูล (Data Handling, Data Classification, Labeling, Masking, NIST SP 800-88 Data Sanitization, Data States at Rest/in Transit/in Use, Cryptography แบบ Symmetric/Asymmetric, Hashing, Digital Signatures, TPM vs. HSM), การปฏิบัติการด้านความปลอดภัยและการเฝ้าระวัง (Logging 4 ขั้นตอน Aggregation/Alerting/Reporting/Archiving, SIEM & Telemetry Correlation, Antivirus & EDR, DLP, SNMP Traps, Triage & Prioritization, Threat Actors, CTI & IOCs, MITRE ATT&CK Framework), การตอบสนองต่อเหตุการณ์ความมั่นคงปลอดภัย (Incident Response Goals, IRP & CSIRT Roles, The 6-Phase Incident Response Lifecycle, Evidence Handling & Chain of Custody, Tabletop vs. Technical Exercises), การปกป้องทรัพย์สิน (Asset Lifecycle Management 6 ขั้นตอน, EOL/EOS Risks & Compensating Controls, Configuration Management, Security Baselines & Drift, 5-Step Patch Management, 7-Step Change Management & CAB), และการทดสอบความมั่นคงปลอดภัย (Blue/Red/Purple Teaming, Vulnerability Assessment vs. Penetration Testing, Application Security Testing SAST vs. DAST, Threat Modeling & STRIDE, Physical Penetration Testing, และ Social Engineering Awareness: Phishing, Tailgating, Impersonation)</p>
+<p class="reading-lead"><strong>Domain 5 · Security Operations and Incident Response</strong> (17.3% ตามโครงร่าง ISC2 CC ฉบับกันยายน 2026) เรียนตั้งแต่ปกป้องข้อมูลและอ่านสัญญาณจากระบบ ไปจนถึงการตอบสนองเหตุ การดูแลทรัพย์สิน และการเลือกวิธีทดสอบ แต่ละ Objective ใช้หลักฐานและกรณีตัดสินใจตามขอบเขตของเนื้อหา</p>
 
 <section class="reading-objective-section reading-structured-objective" id="obj-5-1">
 
@@ -17,7 +17,7 @@
 โดยทั่วไป วงจรชีวิตข้อมูลแบ่งออกเป็น 6 ช่วงหลัก แต่ในระบบงานจริง **เส้นทางของข้อมูลแต่ละชุดอาจแตกต่างกันและไม่จำเป็นต้องผ่านครบทุกช่วง** เช่น ข้อมูลแคชชั่วคราวอาจไปจาก *Use* สู่ *Destroy* โดยไม่ผ่าน *Archive* หรือข้อมูลที่เก็บถาวรอาจถูกเรียกกลับมาใช้งานซ้ำใน *Use* ได้
 
 <figure class="re-figure">
-<svg id="d5-data-lifecycle" viewBox="0 0 780 248" width="740" height="236" role="img" aria-label="6-stage Data Lifecycle showing Create, Store, Use, Share, Archive, and Destroy with key security controls and non-mandatory path note">
+<svg class="d5-desktop-diagram" id="d5-data-lifecycle" viewBox="0 0 780 248" width="740" height="236" role="img" aria-label="6-stage Data Lifecycle showing Create, Store, Use, Share, Archive, and Destroy with key security controls and non-mandatory path note">
   <rect x="8" y="8" width="764" height="232" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="26" y="34" font-size="14" font-weight="700" fill="var(--text)">Data Lifecycle — 6 ช่วงหลักและข้อพิจารณาด้านการปกป้องข้อมูล</text>
   <text x="26" y="53" font-size="11.5" fill="var(--text-dim)">เส้นทางจริงยืดหยุ่นตามประเภทข้อมูล: ไม่ใช่ทุกชุดข้อมูลต้องผ่านครบทั้ง 6 ช่วงตามลำดับตายตัว</text>
@@ -70,6 +70,7 @@
   <text x="36" y="196" font-size="11.2" fill="var(--text)">ล้างทำลายตาม NIST SP 800-88</text>
   <text x="36" y="211" font-size="10.8" fill="var(--text-dim)">Verify &amp; Validate ก่อนปล่อยสื่อ</text>
 </svg>
+<p class="d5-diagram-text">Create → Store → Use → Share → Archive → Destroy. จัดชั้นตั้งแต่สร้าง จำกัดสิทธิ์และเข้ารหัสตามสถานะ กำกับการแชร์และเวลาจัดเก็บ แล้วเลือกการล้างสื่อที่ยืนยันผลได้ ข้อมูลอาจย้อนกลับหรือข้ามบางกิจกรรมตามงาน</p>
 <figcaption>รูปที่ 5.1.1: วงจรชีวิตข้อมูล 6 ช่วงหลักพร้อมจุดควบคุมสำคัญในแต่ละช่วง (ข้อมูลบางประเภทอาจข้ามช่วง Share หรือ Archive ได้ตามบริบท)</figcaption>
 </figure>
 
@@ -104,7 +105,7 @@
 **Data Classification** คือการจัดหมวดหมู่ข้อมูลตามระดับความอ่อนไหว (Sensitivity) ผลกระทบหากเกิดการรั่วไหลหรือเสียหาย และภาระผูกพันที่เกี่ยวข้อง เพื่อกำหนดมาตรการควบคุมให้เหมาะสม **โปรดจำไว้ว่าโครงสร้าง 4 ระดับด้านล่างเป็นเพียงตัวอย่างระบบการจัดชั้นขององค์กรหนึ่ง (Illustrative Organizational Scheme) ไม่ใช่ระบบบังคับสากลที่ใช้ชื่อเหมือนกันทุกแห่ง** และต้องแยก **ป้ายระดับชั้นขององค์กร (Classification Label)** ออกจาก **พันธกรณีตามกฎหมายหรือมาตรฐาน (Legal/Regulatory Obligations)** เพราะข้อมูลที่ถูกกำกับดูแลอาจไม่ได้อยู่ภายใต้ชื่อระดับชั้นเดียวกันในทุกองค์กร
 
 <figure class="re-figure">
-<svg id="d5-classification-tiers" viewBox="0 0 740 288" width="740" height="288" role="img" aria-label="Illustrative 4-tier organizational data classification hierarchy from Public to Regulated/Highly Sensitive">
+<svg class="d5-desktop-diagram" id="d5-classification-tiers" viewBox="0 0 740 288" width="740" height="288" role="img" aria-label="Illustrative 4-tier organizational data classification hierarchy from Public to Regulated/Highly Sensitive">
   <rect x="8" y="8" width="724" height="272" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="26" y="34" font-size="14" font-weight="700" fill="var(--text)">ตัวอย่างลำดับชั้นการจัดข้อมูล 4 ระดับ (Illustrative Scheme — ไม่ใช่ชื่อบังคับสากล)</text>
 
@@ -132,6 +133,7 @@
   <text x="44" y="244" font-size="13.5" font-weight="700" fill="var(--re-viz-green)">1. Public — ข้อมูลเปิดเผยต่อสาธารณะ (ไม่ต้องซ่อนความลับ แต่ยังต้องปกป้อง Integrity &amp; Availability)</text>
   <text x="44" y="262" font-size="12" fill="var(--text)">ตัวอย่าง: เว็บไซต์บริษัท, ข่าวประชาสัมพันธ์, แคตตาล็อกสินค้า, รายงานประจำปี (ยังต้องป้องกันการแก้หน้าเว็บและส่งผ่าน HTTPS)</text>
 </svg>
+<p class="d5-diagram-text">Public, Internal, Confidential และ Regulated / Highly Sensitive เป็นตัวอย่างสี่ระดับ กำหนดมาตรการตามความเสียหายที่อาจเกิดและข้อกำหนดขององค์กร</p>
 <figcaption>รูปที่ 5.1.2: ตัวอย่างโครงสร้างการจัดชั้นข้อมูล 4 ระดับ แสดงการไล่ระดับความอ่อนไหวควบคู่ความต้องการควบคุมที่เปลี่ยนไปในแต่ละระดับ</figcaption>
 </figure>
 
@@ -199,7 +201,7 @@
 เมื่อไฟล์ถูกติดแท็กเมทาดาตาแล้ว ระบบ **DLP (Data Loss Prevention)** ที่รองรับสามารถอ่านฉลากควบคู่กับการตรวจเนื้อหา เพื่อประเมินก่อนปล่อยไฟล์ออกนอกองค์กร:
 
 <figure class="re-figure">
-<svg id="d5-label-dlp-flow" viewBox="0 0 740 212" width="740" height="212" role="img" aria-label="Illustrative DLP policy evaluation flow reading a digital sensitivity label before external transfer">
+<svg class="d5-desktop-diagram" id="d5-label-dlp-flow" viewBox="0 0 740 212" width="740" height="212" role="img" aria-label="Illustrative DLP policy evaluation flow reading a digital sensitivity label before external transfer">
   <rect x="8" y="8" width="724" height="196" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="24" y="32" font-size="13.5" font-weight="700" fill="var(--text)">ตัวอย่างการประเมินนโยบาย DLP จากฉลากดิจิทัลก่อนส่งออกนอกองค์กร (Illustrative Policy Decision)</text>
 
@@ -234,6 +236,7 @@
   <text x="24" y="170" font-size="11.2" fill="var(--text-dim)">ข้อจำกัดสำคัญ: เมทาดาตาอาจหลุดหายเมื่อแปลงไฟล์ ถ่ายภาพหน้าจอ หรือส่งผ่านระบบที่ไม่รองรับ</text>
   <text x="24" y="187" font-size="11.2" fill="var(--text-dim)">และการบล็อกอัตโนมัติของ DLP เกิดขึ้นได้เฉพาะเมื่อมีการตั้งค่านโยบายและกลไกบังคับใช้ที่รองรับจริง</text>
 </svg>
+<p class="d5-diagram-text">ระบบอ่าน Label ก่อนแชร์ หากข้อมูลหรือช่องทางขัดนโยบายให้บล็อกหรือส่งตรวจ ถ้านโยบายอนุญาตให้ส่งได้ ให้บันทึกผลตามที่กำหนด การบังคับใช้ขึ้นกับการเชื่อมต่อระบบ</p>
 <figcaption>รูปที่ 5.1.3: การแยกบทบาทระหว่างตัวฉลากเมทาดาตากับกลไกบังคับใช้นโยบาย DLP ในช่องทางส่งออก</figcaption>
 </figure>
 
@@ -280,10 +283,21 @@
 
 #### Cryptographic Erase (CE / Crypto-shredding) — เทคนิคของ Purge ไม่ใช่วิธีหลักลำดับที่ 4
 
-**Cryptographic Erase (CE)** คือการทำให้ข้อมูลที่ถูกเข้ารหัสอยู่แล้วไม่สามารถอ่านได้ด้วยการล้างกุญแจเข้ารหัสเป้าหมาย (Target Encryption Key) แทนที่จะเขียนทับข้อมูลทุกบล็อก **CE จัดเป็นเทคนิคหนึ่งภายใต้ Purge เมื่อครบเงื่อนไขทั้งหมด ไม่ใช่วิธีหลักลำดับที่ 4** โดยความมีประสิทธิผลของ CE ขึ้นอยู่กับเงื่อนไขครบทุกข้อ ได้แก่: (1) ข้อมูลต้องถูกเข้ารหัสอย่างเหมาะสมตั้งแต่**ก่อนจัดเก็บ**, (2) สามารถล้าง**กุญแจเป้าหมายทุกสำเนา**ได้อย่างน่าเชื่อถือ, (3) พิจารณา **Escrowed Keys**, (4) **Backups**, และ (5) **สำเนา Plaintext** แยกต่างหาก รวมถึง (6) ตรวจสอบความเหมาะสมของชนิดสื่อและนโยบายองค์กร (ทั้งนี้ CE ไม่ถือเป็นคำรับรองแบบไร้เงื่อนไขต่อความสามารถในการกู้คืนในอนาคตทุกชนิด)
+**Cryptographic Erase (CE)** ทำให้ข้อมูลที่เข้ารหัสไว้ใช้การไม่ได้ด้วยการล้าง Target Encryption Key แทนการเขียนทับทุกบล็อก CE ใช้เป็นเทคนิคของ Purge เมื่อประเมินเงื่อนไขครบ
+
+ก่อนยอมรับผล ให้ตรวจหกเรื่องนี้
+
+- ข้อมูลเข้ารหัสอย่างเหมาะสมก่อนจัดเก็บ
+- ล้างกุญแจเป้าหมายได้ครบทุกสำเนาอย่างน่าเชื่อถือ
+- ตรวจ Escrowed Keys ที่บุคคลหรือบริการอื่นเก็บไว้
+- ประเมิน Backups แยกตามขอบเขตที่ต้องล้าง
+- จัดการสำเนา Plaintext ที่อาจอยู่นอกการเข้ารหัส
+- เลือกวิธีที่เหมาะกับสื่อและนโยบายองค์กร
+
+ผล CE ต้องผ่านการตรวจและยอมรับตามความเสี่ยง จึงไม่ใช่คำรับรองการกู้ไม่ได้แบบไร้เงื่อนไข
 
 <figure class="re-figure">
-<svg id="d5-crypto-erase-flow" viewBox="0 0 740 218" width="740" height="218" role="img" aria-label="Cryptographic Erase conceptual diagram showing encrypted stored data, target encryption key sanitization across all copies, and remaining ciphertext">
+<svg class="d5-desktop-diagram" id="d5-crypto-erase-flow" viewBox="0 0 740 218" width="740" height="218" role="img" aria-label="Cryptographic Erase conceptual diagram showing encrypted stored data, target encryption key sanitization across all copies, and remaining ciphertext">
   <rect x="8" y="8" width="724" height="202" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="24" y="32" font-size="13.5" font-weight="700" fill="var(--text)">Cryptographic Erase (CE) — เทคนิคภายใต้ Purge ที่อาศัยการล้างกุญแจเป้าหมาย</text>
 
@@ -315,6 +329,7 @@
   <text x="24" y="175" font-size="11.2" font-weight="600" fill="var(--re-viz-amber)">และตรวจความเหมาะสมของสื่อและนโยบายก่อนยอมรับผล (ไม่ใช่วิธีหลักลำดับที่ 4)</text>
   <text x="24" y="194" font-size="11" fill="var(--text-dim)">หมายเหตุ: CE ไม่ใช่คำรับรองไร้เงื่อนไขต่อความสามารถในการถอดรหัสในอนาคตทุกชนิด หากเงื่อนไขไม่ครบต้องใช้วิธีอื่นแทน</text>
 </svg>
+<p class="d5-diagram-text">Cryptographic Erase ทำให้ทุกสำเนาของกุญแจที่เกี่ยวข้องใช้ถอดไม่ได้ ส่วน Ciphertext ยังอยู่บนสื่อ ต้องตรวจคุณสมบัติการเข้ารหัสและทุกสำเนาก่อนยอมรับผล</p>
 <figcaption>รูปที่ 5.1.4: กลไกและเงื่อนไขความสมบูรณ์ของ Cryptographic Erase (CE) ในฐานะเทคนิคหนึ่งของ Purge</figcaption>
 </figure>
 
@@ -330,7 +345,7 @@
 ก่อนปล่อยสื่อออกนอกการควบคุมขององค์กร ต้องผ่านทั้งสองขั้นตอนของ Assurance เสมอ: **Verification** คือการตรวจสอบว่ากระบวนการล้างทำลายทำงานครบถ้วนและมีข้อผิดพลาดรายงานหรือไม่ ส่วน **Validation** คือการตัดสินใจว่าผลลัพธ์ที่ได้เพียงพอต่อเป้าหมายการปกป้องตามชนิดสื่อ ความอ่อนไหวของข้อมูล และระดับความเสี่ยงตามนโยบายหรือไม่ — **หากผลไม่ผ่านเกณฑ์ Validation ห้ามปล่อยสื่อเด็ดขาด และต้องดำเนินการเพิ่มเติม** (เช่น ใช้เทคนิคที่รองรับหรือทำลายทางกายภาพ)
 
 <figure class="re-figure">
-<svg id="d5-sanitization-assurance" viewBox="0 0 740 184" width="740" height="184" role="img" aria-label="Sanitization assurance decision flow distinguishing Verification from Validation and requiring further action if inadequate">
+<svg class="d5-desktop-diagram" id="d5-sanitization-assurance" viewBox="0 0 740 184" width="740" height="184" role="img" aria-label="Sanitization assurance decision flow distinguishing Verification from Validation and requiring further action if inadequate">
   <rect x="8" y="8" width="724" height="168" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="24" y="32" font-size="13.5" font-weight="700" fill="var(--text)">ขั้นตอน Assurance ก่อนปล่อยสื่อ: แยก Verification ออกจาก Validation</text>
 
@@ -364,6 +379,7 @@
 
   <text x="24" y="160" font-size="11.5" fill="var(--text-dim)">หลักสำคัญ: คำสั่งที่จบโดยไม่ขึ้น Error (Verified) ยังอาจไม่ผ่าน Validation หากวิธีนั้นไม่เหมาะกับชนิดสื่อหรือระดับความลับของข้อมูล</text>
 </svg>
+<p class="d5-diagram-text">Verification ตรวจว่างานเสร็จและรายงานผลอย่างไร ส่วน Validation พิจารณาว่าผลเพียงพอต่อสื่อ ข้อมูล และความเสี่ยง ถ้ายังไม่พอให้ดำเนินการเพิ่มเติมและตรวจใหม่ก่อนปล่อยสื่อ</p>
 <figcaption>รูปที่ 5.1.5: เส้นทางการตัดสินใจด้าน Assurance — หากผลลัพธ์ไม่ผ่านเกณฑ์ Validation ห้ามปล่อยสื่อออกนอกการควบคุมโดยเด็ดขาด</figcaption>
 </figure>
 
@@ -418,7 +434,7 @@
 ข้อมูลเดียวกันในระบบคอมพิวเตอร์ไม่ได้อยู่นิ่งตลอดเวลา แต่มักดำรงอยู่ใน **3 สถานะ (Data States)** ที่แตกต่างกัน และ**เครื่องหรือระบบเดียวอาจมีข้อมูลอยู่ในหลายสถานะพร้อมกันได้** เช่น ไฟล์ฐานข้อมูลถูกเก็บแบบเข้ารหัสอยู่บน SSD (*Data at Rest*) ขณะเดียวกันบางระเบียนถูกถอดรหัสโหลดขึ้น RAM เพื่อประมวลผล (*Data in Use*) และส่งผลลัพธ์ผ่าน HTTPS ไปยังเว็บเบราว์เซอร์ของผู้ใช้ (*Data in Transit*)
 
 <figure class="re-figure">
-<svg id="d5-data-states-arch" viewBox="0 0 740 242" width="740" height="242" role="img" aria-label="Technical architecture showing the 3 data states: Data at Rest in storage, Data in Transit over network, and Data in Use in CPU and RAM">
+<svg class="d5-desktop-diagram" id="d5-data-states-arch" viewBox="0 0 740 242" width="740" height="242" role="img" aria-label="Technical architecture showing the 3 data states: Data at Rest in storage, Data in Transit over network, and Data in Use in CPU and RAM">
   <rect x="8" y="8" width="724" height="226" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="24" y="34" font-size="14" font-weight="700" fill="var(--text)">สถาปัตยกรรม 3 สถานะของข้อมูล (Data States) และขอบเขตการปกป้อง</text>
   <text x="24" y="52" font-size="12" fill="var(--text-dim)">การปกป้องหนึ่งสถานะไม่ได้คุ้มครองอีกสถานะโดยอัตโนมัติ — ระบบเดียวอาจมีข้อมูลทั้ง 3 สถานะพร้อมกัน</text>
@@ -472,6 +488,7 @@
   <text x="516" y="189" font-size="11" fill="var(--text)">Homomorphic Enc., Privacy Filters</text>
   <text x="516" y="206" font-size="10.5" fill="var(--text-dim)">แต่ละเทคโนโลยีแก้ภัยเฉพาะด้านต่างกัน</text>
 </svg>
+<p class="d5-diagram-text">At Rest อยู่ในที่จัดเก็บ, In Transit กำลังส่งผ่านเครือข่าย และ In Use อยู่ในหน่วยความจำหรือกำลังประมวลผล ข้อมูลชุดเดียวกันอาจอยู่หลายสถานะพร้อมกัน</p>
 <figcaption>รูปที่ 5.1.6: เปรียบเทียบตำแหน่ง ภัยคุกคาม และมาตรการปกป้องของข้อมูลทั้ง 3 สถานะ (Data at Rest · Data in Transit · Data in Use)</figcaption>
 </figure>
 
@@ -511,10 +528,12 @@
 
 <h3 id="topic-5-1-cryptography-symmetric-asymmetric">5.1.6 Cryptography Foundations: Symmetric vs. Asymmetric: รากฐานการเข้ารหัสลับ</h3>
 
-ควรแยกศัพท์สองคำนี้ให้ชัดตั้งแต่ต้น: **Cryptography (วิทยาการเข้ารหัสลับ)** คือศาสตร์ภาพรวมที่ครอบคลุมทั้งการเข้ารหัส (Encryption), ฟังก์ชันแฮช (Hashing), ลายมือชื่อดิจิทัล (Digital Signatures) และการจัดการกุญแจ ส่วน **Encryption (การเข้ารหัสข้อมูล)** เป็นเพียงสาขาย่อยหนึ่งที่มุ่งรักษา**ความลับ (Confidentiality)** โดยแปลง **Plaintext (ข้อมูลต้นฉบับที่อ่านได้)** ผ่าน **Algorithm (ขั้นตอนวิธี)** และ **Key (กุญแจ)** ให้เป็น **Ciphertext (ข้อมูลเข้ารหัส)** ซึ่งถอดรหัสกลับได้ด้วยกุญแจที่เหมาะสม
+**Cryptography (วิทยาการเข้ารหัสลับ)** ครอบคลุม Encryption, Hashing, Digital Signatures และการจัดการกุญแจ แต่ละอย่างตอบเป้าหมายการป้องกันต่างกัน
+
+**Encryption** คุ้มครองความลับ โดยเปลี่ยน Plaintext ด้วย Algorithm และ Key ให้เป็น Ciphertext ผู้ที่มีกุญแจที่เหมาะสมจึงถอดกลับได้ ภาพด้านล่างแยกทิศทางเข้ารหัสและถอดรหัส
 
 <figure class="re-figure">
-<svg id="d5-encryption-primitives" viewBox="0 0 740 126" width="740" height="126" role="img" aria-label="Basic encryption and decryption flow from Plaintext through Algorithm and Key to Ciphertext and back to Plaintext">
+<svg class="d5-desktop-diagram" id="d5-encryption-primitives" viewBox="0 0 740 126" width="740" height="126" role="img" aria-label="Basic encryption and decryption flow from Plaintext through Algorithm and Key to Ciphertext and back to Plaintext">
   <rect x="8" y="8" width="724" height="110" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <rect x="24" y="34" width="112" height="58" rx="8" fill="var(--panel)" stroke="var(--line)" stroke-width="1.4"/>
   <text x="80" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Plaintext</text>
@@ -550,6 +569,7 @@
   <text x="682" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Plaintext</text>
   <text x="682" y="77" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">ต้นฉบับ</text>
 </svg>
+<p class="d5-diagram-text">Encryption ใช้อัลกอริทึมและกุญแจแปลง Plaintext เป็น Ciphertext ส่วน Decryption ใช้กุญแจที่ตรงกับแบบแผนเพื่อคืน Plaintext</p>
 <figcaption>รูปที่ 5.1.7: องค์ประกอบพื้นฐานของการเข้ารหัสและถอดรหัส (Plaintext · Algorithm · Key · Ciphertext)</figcaption>
 </figure>
 
@@ -598,7 +618,7 @@
 "อลิซ" ผู้จัดการฝ่ายบัญชีต้องการส่งไฟล์สเปรดชีตเงินเดือนขนาด **500 MB** ให้ "บ็อบ" ฝ่ายบุคคลผ่านอินเทอร์เน็ต หากใช้ Symmetric อย่างเดียวจะติดปัญหาว่าจะส่งกุญแจลับให้บ็อบอย่างไรโดยไม่ถูกดักฟัง แต่หากใช้ Asymmetric เข้ารหัสไฟล์ 500 MB โดยตรงจะช้าเกินไป แนวทาง **Hybrid Encryption** จึงผสานจุดเด่นของทั้งสองโลกเข้าด้วยกันเป็น 6 ขั้นตอน:
 
 <figure class="re-figure">
-<svg id="d5-hybrid-encryption-flow" viewBox="0 0 740 240" width="740" height="240" role="img" aria-label="6-step Hybrid Encryption flow for Alice and Bob 500 MB payroll spreadsheet distinguishing symmetric payload encryption from asymmetric session key establishment">
+<svg class="d5-desktop-diagram" id="d5-hybrid-encryption-flow" viewBox="0 0 740 240" width="740" height="240" role="img" aria-label="6-step Hybrid Encryption flow for Alice and Bob 500 MB payroll spreadsheet distinguishing symmetric payload encryption from asymmetric session key establishment">
   <rect x="8" y="8" width="724" height="224" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="24" y="34" font-size="14" font-weight="700" fill="var(--text)">Hybrid Encryption — อลิซส่งไฟล์เงินเดือน 500 MB ให้บ็อบอย่างปลอดภัย (6 ขั้นตอน)</text>
 
@@ -650,6 +670,7 @@
   <text x="36" y="179" font-size="11.5" fill="var(--text)">บ็อบใช้ Session Key ถอดรหัส AES</text>
   <text x="36" y="195" font-size="11" fill="var(--text-dim)">ได้ไฟล์เงินเดือนต้นฉบับอย่างปลอดภัย</text>
 </svg>
+<p class="d5-diagram-text">Alice ใช้กุญแจเซสชันสมมาตรคุ้มครองไฟล์เงินเดือน 500 MB ส่วน Alice และ Bob ใช้วิธีอสมมาตรสำหรับตั้งกุญแจเซสชันและยืนยันคู่สื่อสาร Bob ใช้กุญแจเซสชันตรวจและถอดข้อมูล</p>
 <figcaption>รูปที่ 5.1.8: สถาปัตยกรรม Hybrid Encryption แยกหน้าที่ระหว่าง Asymmetric (จัดตั้ง Session Key) กับ Symmetric (เข้ารหัสไฟล์ 500 MB)</figcaption>
 </figure>
 
@@ -668,10 +689,14 @@
 1. **Determinism (ความแน่นอนของผลลัพธ์):** ข้อมูลนำเข้าชุดเดิมต้องได้ค่าแฮชเดิมทุกครั้ง ไม่มีความสุ่ม
 2. **Preimage Resistance (ความต้านทานการย้อนหาต้นฉบับ):** เมื่อมีเพียงค่าแฮช เป็นไปไม่ได้ในทางคำนวณ (Computationally Infeasible) ที่จะย้อนกลับไปหาข้อมูลต้นฉบับ
 3. **Second-Preimage Resistance (ความต้านทานการหาข้อความอื่นให้ตรงแฮชเดิม):** เมื่อกำหนดข้อความ A มาให้ เป็นไปไม่ได้ในทางคำนวณที่จะหาข้อความ B ที่ต่างกันแต่ได้แฮชเท่ากับ A
-4. **Collision Resistance (ความต้านทานการชนกัน):** เป็นไปไม่ได้ในทางคำนวณที่จะหาข้อความคู่ใด ๆ ที่ต่างกันแต่ให้ค่าแฮชเหมือนกัน — **ข้อควรจำเชิงคณิตศาสตร์:** การชนกัน (Collision) *ไม่ได้เป็นไปไม่ได้ทางคณิตศาสตร์* เพราะจำนวนรูปแบบข้อมูลนำเข้ามีไม่จำกัดขณะที่ผลลัพธ์มีความยาวจำกัด ความปลอดภัยของฟังก์ชันแฮชจึงอยู่ที่**ความเป็นไปไม่ได้ในทางคำนวณ** (ส่วน **MD5** 128 บิต และ **SHA-1** 160 บิต ถูกพิสูจน์ว่าเกิด Collision ได้ในทางปฏิบัติแล้ว จึงไม่เหมาะกับงานความมั่นคงปลอดภัยยุคใหม่ ควรใช้ **SHA-256** หรือ **SHA-3**)
+4. **Collision Resistance** คือความยากในทางคำนวณที่จะหาข้อมูลต่างกันสองชุดให้ได้ Digest เดียวกัน
 5. **Avalanche Effect (ปรากฏการณ์หิมะถล่ม):** การเปลี่ยนข้อมูลนำเข้าเพียงเล็กน้อย เช่น เติมจุดเดียว เปลี่ยนค่าแฮชผลลัพธ์อย่างรุนแรงจนดูไม่มีความสัมพันธ์กับค่าเดิม โดยการที่บิตผลลัพธ์เปลี่ยนประมาณครึ่งหนึ่ง (~50%) เป็น**ค่าคาดหวังเฉลี่ยในภาพรวม (Average Expectation) ไม่ใช่คำรับประกันต่อข้อมูลทุกคู่** (ตัวอย่างคู่ `ISC2 CC 2026` กับ `ISC2 CC 2026.` เปลี่ยนจริง 123 จาก 256 บิต หรือ 48.05%)
 
 <div class="re-interactive" data-re-interactive="sha256-avalanche-sim"></div>
+
+การชนกันยังเป็นไปได้ทางคณิตศาสตร์ เพราะข้อมูลนำเข้ามีรูปแบบไม่จำกัดแต่ Digest ยาวจำกัด ความปลอดภัยจึงขึ้นกับความยากในการค้นหา Collision
+
+**MD5 (128 บิต)** และ **SHA-1 (160 บิต)** มี Collision ที่ทำได้จริงแล้ว เลือก SHA-256 หรือ SHA-3 สำหรับงานความมั่นคงปลอดภัยตามข้อกำหนดของระบบ
 
 #### Hashing vs. Encryption — เปรียบเทียบตามวัตถุประสงค์
 
@@ -684,13 +709,15 @@
 
 #### การแฮชรหัสผ่านและบทบาทของ Salt (Password Hashing)
 
-ฟังก์ชันแฮชทั่วไปอย่าง **SHA-256 ถูกออกแบบให้ทำงานเร็วมาก** เพื่อตรวจไฟล์ขนาดใหญ่ แต่ความเร็วนี้กลับกลายเป็นจุดอ่อนเมื่อนำมาเก็บรหัสผ่าน เพราะผู้โจมตีสามารถใช้ GPU เดารหัสผ่านได้มหาศาลต่อวินาที ระบบจัดเก็บรหัสผ่านจึงต้องใช้ **Password Hashing Algorithms เฉพาะทาง** ที่ปรับความหน่วงได้ (**Work Factor**) ร่วมกับ **Salt (ค่าสุ่มเฉพาะตัวต่อผู้ใช้แต่ละคน)** เพื่อต้าน Rainbow Tables และทำให้รหัสผ่านเหมือนกันได้ค่าเก็บในฐานข้อมูลต่างกัน:
+**SHA-256 ทำงานเร็ว** จึงเหมาะกับการตรวจไฟล์ แต่ถ้าใช้เก็บรหัสผ่านโดยตรง ผู้โจมตีอาจลองเดาด้วย GPU ได้จำนวนมาก
+
+**Password Hashing** ใช้ฟังก์ชันเฉพาะทางที่ปรับ Work Factor เพื่อเพิ่มต้นทุนการลองแต่ละครั้ง ส่วน **Salt** สุ่มเฉพาะผู้ใช้ ช่วยต้าน Rainbow Tables และทำให้รหัสผ่านเดียวกันมีผลที่จัดเก็บต่างกัน กลไกทั้งสองทำหน้าที่ร่วมกัน
 
 - **Memory-Hard Algorithms:** `Argon2id` (มาตรฐานแนะนำหลักในปัจจุบัน) และ `scrypt` ออกแบบให้ใช้ทั้งเวลาและหน่วยความจำสูงเพื่อลดความได้เปรียบของ GPU/ASIC
 - **CPU / Work-Factor Algorithms:** `bcrypt` (เน้นการคำนวณแบบปรับรอบได้ ใช้หน่วยความจำจำกัด) และ `PBKDF2` (ใช้การวนรอบแฮชจำนวนมาก — **ไม่ได้เป็น Memory-Hard** จึงไม่ควรเหมารวมว่าอัลกอริทึมแฮชรหัสผ่านทุกตัวเป็น Memory-Hard)
 
 <figure class="re-figure">
-<svg id="d5-password-salting" viewBox="0 0 740 166" width="740" height="166" role="img" aria-label="Conceptual password salting diagram showing two users with identical synthetic passwords and distinct salts producing completely different stored hashes">
+<svg class="d5-desktop-diagram" id="d5-password-salting" viewBox="0 0 740 166" width="740" height="166" role="img" aria-label="Conceptual password salting diagram showing two users with identical synthetic passwords and distinct salts producing completely different stored hashes">
   <rect x="8" y="8" width="724" height="150" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="24" y="32" font-size="13.5" font-weight="700" fill="var(--text)">บทบาทของ Salt: รหัสผ่านสมมุติเหมือนกัน + Salt เฉพาะตัวคนละค่า → ผลลัพธ์ในฐานข้อมูลต่างกันสิ้นเชิง</text>
 
@@ -742,6 +769,7 @@
   <text x="518" y="119" font-size="11" font-weight="700" fill="var(--re-viz-green)">Stored Hash B (Illustrative)</text>
   <text x="518" y="135" font-size="11" font-family="var(--re-mono-font)" fill="var(--text)">&#36;argon2id&#36;...&#36;3e08b915a6...</text>
 </svg>
+<p class="d5-diagram-text">ผู้ใช้สองรายใช้รหัสผ่านตัวอย่างเดียวกัน แต่มี Salt ต่างกัน จึงได้ Digest ที่จัดเก็บต่างกัน เก็บ Salt คู่กับผลและใช้ Password Hashing ที่เหมาะสม</p>
 <figcaption>รูปที่ 5.1.9: แนวคิดการเติมค่าสุ่ม Salt เฉพาะผู้ใช้ร่วมกับฟังก์ชันแฮชรหัสผ่านเฉพาะทาง (ข้อมูลสมมุติทั้งหมด ไม่ใช่ข้อมูลจริง)</figcaption>
 </figure>
 
@@ -755,7 +783,7 @@
 ในการตรวจสอบลายมือชื่อ (Verify) ระบบจะรันขั้นตอนวิธีตรวจสอบตามอัลกอริทึมที่ใช้ (เช่น RSA-PSS, ECDSA หรือ EdDSA) ด้วยเอกสาร ลายมือชื่อ และ Public Key ที่เชื่อถือได้ — **การตรวจลายมือชื่อไม่ใช่การนำ Public Key มาถอดรหัสค่าแฮชเป็นสูตรทั่วไปเสมอไป** นอกจากนี้ การลงนามเพียงอย่างเดียว**ไม่ให้ความลับ (Confidentiality)** และ**ลายมือชื่อที่ถูกต้องไม่ได้พิสูจน์ว่าซอฟต์แวร์นั้นปราศจากมัลแวร์หรือช่องโหว่**
 
 <figure class="re-figure">
-<svg id="d5-digital-signature-flow" viewBox="0 0 740 232" width="740" height="232" role="img" aria-label="Separate Sign and Verify flows for Digital Signatures showing Sign with Private Key and Verify with Trusted Public Key">
+<svg class="d5-desktop-diagram" id="d5-digital-signature-flow" viewBox="0 0 740 232" width="740" height="232" role="img" aria-label="Separate Sign and Verify flows for Digital Signatures showing Sign with Private Key and Verify with Trusted Public Key">
   <rect x="8" y="8" width="724" height="216" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="24" y="33" font-size="13.5" font-weight="700" fill="var(--text)">กระบวนการ Digital Signature: แยกฝั่งลงนาม (Sign) ออกจากฝั่งตรวจสอบ (Verify)</text>
 
@@ -799,6 +827,7 @@
   <text x="608" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="var(--re-viz-green)">Valid / Invalid</text>
   <text x="608" y="185" text-anchor="middle" font-size="10.5" fill="var(--text-dim)">ผ่าน = หลักฐานการลงนาม (ไม่ใช่ไร้ช่องโหว่)</text>
 </svg>
+<p class="d5-diagram-text">Sign ใช้ Private Key กับข้อความ Verify ใช้ Public Key ที่เชื่อถือได้เพื่อตรวจข้อความและลายมือชื่อ การตรวจผ่านสนับสนุนความสมบูรณ์และแหล่งที่มา</p>
 <figcaption>รูปที่ 5.1.10: ขั้นตอนการสร้างลายมือชื่อ (Sign) และการตรวจสอบ (Verify) — ลายมือชื่อดิจิทัลไม่ได้เข้ารหัสเพื่อซ่อนเนื้อหา และลายมือชื่อที่ถูกต้องไม่ได้รับรองว่าซอฟต์แวร์ปลอดภัยจากมัลแวร์</figcaption>
 </figure>
 
@@ -860,7 +889,7 @@
 การเก็บกุญแจเข้ารหัสลับไว้ในไฟล์ซอฟต์แวร์หรือระบบปฏิบัติการทั่วไปเสี่ยงต่อการถูกมัลแวร์อ่านและขโมย องค์กรจึงใช้**เขตป้องกันที่มีฮาร์ดแวร์รองรับ (Hardware-Backed Protection Boundaries)** เพื่อปกป้องกุญแจสำคัญ — แต่พึงระลึกเสมอว่าฮาร์ดแวร์ไม่ได้ทดแทนการควบคุมสิทธิ์และการตั้งค่าที่ถูกต้อง และไม่ใช่คำรับประกันความปลอดภัยสมบูรณ์ 100%
 
 <figure class="re-figure">
-<svg id="d5-tpm-vs-hsm-arch" viewBox="0 0 740 282" width="740" height="282" role="img" aria-label="Architecture comparison between TPM platform trust boundary and HSM cryptographic service boundary">
+<svg class="d5-desktop-diagram" id="d5-tpm-vs-hsm-arch" viewBox="0 0 740 282" width="740" height="282" role="img" aria-label="Architecture comparison between TPM platform trust boundary and HSM cryptographic service boundary">
   <rect x="8" y="8" width="724" height="266" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"/>
   <text x="24" y="34" font-size="14" font-weight="700" fill="var(--text)">เปรียบเทียบสถาปัตยกรรม: TPM (ความเชื่อถือของแพลตฟอร์ม) vs. HSM (งานกุญแจของแอป/บริการ)</text>
 
@@ -909,6 +938,7 @@
   <text x="408" y="224" font-size="10.5" fill="var(--text-dim)">ดำเนินการลงนาม/เข้ารหัสภายในโมดูลแล้วส่งเฉพาะผลลัพธ์กลับ</text>
   <text x="408" y="240" font-size="10.5" fill="var(--text-dim)">(การ Backup/Wrapped Export ขึ้นกับรุ่นและนโยบายองค์กร)</text>
 </svg>
+<p class="d5-diagram-text">TPM อยู่ในขอบเขตความเชื่อถือของแพลตฟอร์ม เช่น Measured Boot และกุญแจของอุปกรณ์ ส่วน HSM สนับสนุนการคุ้มครองกุญแจและปฏิบัติการเข้ารหัสของแอปหรือบริการ</p>
 <figcaption>รูปที่ 5.1.11: แยกบทบาทเชิงสถาปัตยกรรมระหว่าง TPM (ความเชื่อถือของอุปกรณ์/แพลตฟอร์ม) และ HSM (การบริหารกุญแจและปฏิบัติการคริปโตของบริการ)</figcaption>
 </figure>
 
@@ -987,8 +1017,7 @@
 
 <figure class="reading-figure" data-teaching-focus="d52-firewall-log">
 <figcaption>หลักฐานจำลอง · Firewall log แบบ normalized</figcaption>
-<pre class="re-raw-log"><code>2026-11-05T10:15:00Z host=fw-01 event=connection src=192.0.2.24 dst=198.51.100.17 dport=443 proto=tcp action=deny
-2026-11-05T10:15:01Z host=fw-01 event=connection src=192.0.2.24 dst=198.51.100.17 dport=22 proto=tcp action=deny</code></pre>
+<pre class="re-raw-log"><code>2026-11-05T10:15:00Z host=fw-01 event=connection src=192.0.2.24 dst=198.51.100.17 dport=443 proto=tcp action=deny&#10;2026-11-05T10:15:01Z host=fw-01 event=connection src=192.0.2.24 dst=198.51.100.17 dport=22 proto=tcp action=deny</code></pre>
 </figure>
 
 การบันทึกเก็บหลักฐาน ส่วนการเฝ้าระวังต้องมีคนหรือกฎประเมินสัญญาณ จำนวนครั้งเพียงอย่างเดียวบอกได้ว่าควรตรวจต่อ ดูพอร์ตปลายทางและงานสแกนที่ได้รับอนุญาตประกอบด้วย
@@ -1032,7 +1061,11 @@
 <tr><th scope="row"><code>10:00:04</code></th><td>Endpoint</td><td>Process</td><td>0 s</td></tr></tbody></table><p>Firewall → Domain Controller → Endpoint กลับมาตรงกับลำดับตัวอย่าง</p></details>
 </div>
 
-**Clock drift** คือการที่นาฬิกาคลาดกันเมื่อเวลาผ่านไป ใช้แหล่งเวลาที่เชื่อถือได้ เช่น **Network Time Protocol (NTP)** และใช้การยืนยันตัวตนของแหล่งเวลา เช่น **Network Time Security (NTS)** เมื่อรองรับ การจำกัดการเข้าถึงบริการเวลาช่วยลดความเสี่ยงจากการนำบริการไปสะท้อนทราฟฟิก ส่วนการยืนยันตัวตนช่วยป้องกันการปลอมแหล่งเวลา การแปลง Timezone เป็น UTC ช่วยเทียบรูปแบบเวลา ส่วนการซิงก์นาฬิกาช่วยลดความคลาดที่ต้นทาง เก็บ Log ดั้งเดิมไว้เพื่อให้ตรวจสอบความคลาดของบันทึกเก่าได้ [IETF RFC 8915 – Network Time Security](https://datatracker.ietf.org/doc/html/rfc8915)
+- **เทียบเวลา** · Clock drift ทำให้นาฬิกาแต่ละเครื่องคลาดกัน ใช้ Network Time Protocol (NTP) กับแหล่งที่เชื่อถือได้ ส่วนการแปลง Timezone เป็น UTC ช่วยเทียบรูปแบบเวลา
+- **เชื่อถือแหล่งเวลา** · ใช้การยืนยันแหล่ง เช่น Network Time Security (NTS) เมื่อรองรับ และจำกัดการเข้าถึงเพื่อลดการนำบริการไปสะท้อนทราฟฟิก
+- **ตรวจบันทึกเก่า** · การซิงก์ช่วยเวลาที่บันทึกต่อจากนั้น เก็บ Log ดั้งเดิมและข้อมูลความคลาดไว้เพื่อวิเคราะห์ย้อนหลัง
+
+[IETF RFC 8915 – Network Time Security](https://datatracker.ietf.org/doc/html/rfc8915)
 
 #### จากบันทึกหลายเครื่องสู่หลักฐานสำหรับทีม
 
@@ -1106,6 +1139,8 @@ Splunk Enterprise Security, ArcSight และ QRadar เป็นตัวอ�
 <h3 id="topic-5-2-edr-antivirus">5.2.3 Endpoint Detection &amp; Response (EDR) and Antivirus</h3>
 
 Antivirus เน้นตรวจและป้องกันมัลแวร์บนอุปกรณ์ **Next-Generation Antivirus (NGAV)** เพิ่มการวิเคราะห์พฤติกรรมหรือแบบจำลอง ส่วน **EDR** ช่วยเห็นเหตุการณ์ก่อนและหลังสัญญาณเตือนเพื่อสืบสวนและตอบสนอง ผลิตภัณฑ์จริงอาจรวมความสามารถเหล่านี้เข้าด้วยกัน
+
+<p class="d5-table-hint">เลื่อนตารางในแนวนอนเพื่อดูคอลัมน์ที่เหลือ หรือกด Tab เพื่อเลือกกรอบตาราง</p>
 
 | สิ่งที่ต้องการ | Traditional Antivirus | NGAV | EDR |
 | --- | --- | --- | --- |
@@ -1267,6 +1302,8 @@ Event และ Alert ส่วนหนึ่งเป็นกิจกรร�
 
 ใช้แรงจูงใจ สิทธิ์เข้าถึง และรูปแบบเป้าหมายช่วยตั้งสมมติฐานของ **Threat Actor** ผลกระทบเพียงอย่างเดียวบอกประเภทผู้โจมตีไม่ได้
 
+<p class="d5-table-hint">เลื่อนตารางในแนวนอนเพื่อดูคอลัมน์ที่เหลือ หรือกด Tab เพื่อเลือกกรอบตาราง</p>
+
 | กลุ่ม | แรงจูงใจและทรัพยากร | เป้าหมายและตัวอย่างกิจกรรม |
 | --- | --- | --- |
 | **Nation-State** | ผลประโยชน์ภูมิรัฐศาสตร์ จารกรรม หรือวินาศกรรม บางกลุ่มมีทุน เครื่องมือ และผู้เชี่ยวชาญสำหรับงานระยะยาว | รัฐบาล กองทัพ และโครงสร้างพื้นฐานสำคัญ |
@@ -1320,9 +1357,9 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 
 <figure class="reading-figure" data-teaching-focus="d52-pyramid">
 <svg id="d52-pyramid-svg" viewBox="0 0 280 163" width="540" height="314" role="img" aria-label="Pyramid of Pain แบ่งหกชั้นจากฐาน Hash Values ขึ้นไปถึงพฤติกรรม TTPs">
-<polygon points="140,8 140,8 161,33 119,33" fill="var(--accent, #2563eb)" fill-opacity="0.57" stroke="var(--accent, #2563eb)" /><text x="140" y="28" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">6</text><polygon points="119,33 161,33 182,58 98,58" fill="var(--accent, #2563eb)" fill-opacity="0.48" stroke="var(--accent, #2563eb)" /><text x="140" y="53" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">5</text><polygon points="98,58 182,58 203,83 77,83" fill="var(--accent, #2563eb)" fill-opacity="0.39" stroke="var(--accent, #2563eb)" /><text x="140" y="78" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">4</text><polygon points="77,83 203,83 224,108 56,108" fill="var(--accent, #2563eb)" fill-opacity="0.3" stroke="var(--accent, #2563eb)" /><text x="140" y="103" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">3</text><polygon points="56,108 224,108 245,133 35,133" fill="var(--accent, #2563eb)" fill-opacity="0.21" stroke="var(--accent, #2563eb)" /><text x="140" y="128" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">2</text><polygon points="35,133 245,133 266,158 14,158" fill="var(--accent, #2563eb)" fill-opacity="0.12" stroke="var(--accent, #2563eb)" /><text x="140" y="153" text-anchor="middle" fill="currentColor" font-size="14" font-weight="600">1</text>
+<polygon points="140,8 140,8 161,33 119,33" fill="var(--accent, #2563eb)" fill-opacity="0.57" stroke="var(--accent, #2563eb)" /><text x="230" y="28" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">TTPs</text><polygon points="119,33 161,33 182,58 98,58" fill="var(--accent, #2563eb)" fill-opacity="0.48" stroke="var(--accent, #2563eb)" /><text x="230" y="53" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">Tools</text><polygon points="98,58 182,58 203,83 77,83" fill="var(--accent, #2563eb)" fill-opacity="0.39" stroke="var(--accent, #2563eb)" /><text x="230" y="78" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">Artifacts</text><polygon points="77,83 203,83 224,108 56,108" fill="var(--accent, #2563eb)" fill-opacity="0.3" stroke="var(--accent, #2563eb)" /><text x="140" y="103" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">Domains</text><polygon points="56,108 224,108 245,133 35,133" fill="var(--accent, #2563eb)" fill-opacity="0.21" stroke="var(--accent, #2563eb)" /><text x="140" y="128" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">IP addresses</text><polygon points="35,133 245,133 266,158 14,158" fill="var(--accent, #2563eb)" fill-opacity="0.12" stroke="var(--accent, #2563eb)" /><text x="140" y="153" text-anchor="middle" fill="currentColor" font-size="13" font-weight="600">Hash values</text>
 </svg>
-<figcaption>6 อยู่ยอดพีระมิด · 1 อยู่ฐาน เลือกแต่ละระดับด้านล่างเพื่ออ่านความหมาย</figcaption>
+<figcaption>ฐานเป็น Hash values ยอดเป็น TTPs ระดับสูงขึ้นแสดงต้นทุนปรับตัวที่อาจเพิ่มขึ้นแก่ผู้โจมตี เลือกระดับเพื่ออ่านตัวอย่าง</figcaption>
 </figure>
 
 <div data-teaching-focus="d52-pyramid" data-soc-explorer="pyramid">
@@ -1450,12 +1487,12 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 
 **Incident Response (IR — การตอบสนองต่อเหตุการณ์ความมั่นคงปลอดภัย)** คือความสามารถและกระบวนการที่มีโครงสร้างขององค์กรในการระบุ สืบสวน จัดการ บรรเทาผลกระทบ กู้คืนระบบ และเรียนรู้จากเหตุการณ์ด้านความมั่นคงปลอดภัยไซเบอร์ เช่น การรั่วไหลของข้อมูล (**Data Breach**), การโจมตีด้วยมัลแวร์ (**Malware Attack**), แรนซัมแวร์ (**Ransomware**), การเข้าถึงโดยไม่ได้รับอนุญาต (**Unauthorized Access**) และการยึดครองบัญชี (**Account Compromise**)
 
-จากพื้นฐานการเฝ้าระวังใน Objective 5.2 การตอบสนองต่อเหตุการณ์เชื่อมโยงต่อเนื่องจาก **Security Events** (เหตุการณ์ที่บันทึกได้) ที่ถูกคัดกรองเป็น **Alerts** (สัญญาณแจ้งเตือน) และผ่านกระบวนการ **Detection**, **Triage** และ **Investigation** จนยืนยันหรือยกระดับ (**Escalation**) เป็น **Security Incident** ที่ต้องเข้าสู่การจัดการอย่างเป็นทางการ
+จาก Objective 5.2 ทีมใช้ **Detection, Triage และ Investigation** ประเมินหลักฐานว่าเข้าหลักเกณฑ์เริ่ม IR หรือควรยกระดับ (**Escalation**) หรือไม่ **Event** เป็นสิ่งที่สังเกตได้ ส่วน **Alert** เป็นสัญญาณให้ตรวจต่อ เหตุที่ต้องรับมืออาจเริ่มจากรายงานของคนหรือหน่วยงานภายนอกโดยไม่มี Alert
 
 ในมุมมองทางธุรกิจ การมีกระบวนการ IR ที่พร้อมใช้งานช่วยองค์กรใน 5 มิติหลัก ได้แก่ ลดการหยุดชะงักทางธุรกิจ (**Reduce Business Disruptions**), ลดความเสียหายทางการเงิน (**Mitigate Financial Losses**), ปกป้องข้อมูลและโครงสร้างพื้นฐานไอที (**Protect Data &amp; IT Infrastructure**), เพิ่มความยืดหยุ่นในการรับมือและฟื้นตัว (**Enhance Cyber Resilience**) และสนับสนุนการปฏิบัติตามข้อกำหนดที่เกี่ยวข้อง (**Support Compliance**)
 
 <figure class="reading-figure" data-teaching-focus="d53-ir-goals">
-<svg id="d53-ir-goals-svg" viewBox="0 0 680 314" width="680" height="314" role="img" aria-label="Incident Response at the center connected radially to four complementary goals: Contain and Minimize Blast Radius, Restore Normal Operations, Preserve Forensic Evidence, and Prevent Recurrence. These are complementary objectives, not four sequential phases.">
+<svg class="d5-desktop-diagram" id="d53-ir-goals-svg" viewBox="0 0 680 314" width="680" height="314" role="img" aria-label="Incident Response at the center connected radially to four complementary goals: Contain and Minimize Blast Radius, Restore Normal Operations, Preserve Forensic Evidence, and Prevent Recurrence. These are complementary objectives, not four sequential phases.">
 <line x1="252" y1="126" x2="188" y2="96" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2" stroke-dasharray="5 4"/>
 <line x1="428" y1="126" x2="492" y2="96" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2" stroke-dasharray="5 4"/>
 <line x1="252" y1="188" x2="188" y2="218" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2" stroke-dasharray="5 4"/>
@@ -1481,6 +1518,7 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 <text x="553" y="264" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.2">ลดโอกาสเกิดเหตุซ้ำด้วยบทเรียน</text>
 <text x="553" y="284" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">อุดจุดอ่อน · ปรับปรุงแผนและ Control</text>
 </svg>
+<p class="d5-diagram-text">Incident Response มีสี่เป้าหมายที่ช่วยกัน ได้แก่ จำกัดขอบเขตเหตุ กู้บริการ เก็บหลักฐาน และลดโอกาสเกิดซ้ำ ทีมอาจดำเนินหลายเป้าหมายพร้อมกัน</p>
 <figcaption>เป้าหมายหลักทั้ง 4 ข้อของ Incident Response ทำงานส่งเสริมกันตลอดเหตุการณ์ ไม่ใช่ขั้นตอนที่ต้องเรียงลำดับ 1–4 แบบเส้นตรง</figcaption>
 </figure>
 
@@ -1495,7 +1533,11 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 
 <h3 id="topic-5-3-irp-roles-csirt">5.3.2 Incident Response Plan (IRP) &amp; Roles: แผนและบทบาทหน้าที่ของทีม CSIRT</h3>
 
-**Incident Response Plan (IRP)** คือเอกสารกรอบแนวทางปฏิบัติระดับองค์กรที่ได้รับความเห็นชอบจากผู้บริหาร ซึ่งกำหนดโครงสร้างการตอบสนองเมื่อเกิดเหตุการณ์สำคัญ ครอบคลุมตั้งแต่ **การอนุมัติจากผู้บริหาร (Management Approval)**, **ความรับผิดชอบของแต่ละบทบาท**, **ขั้นตอนการยกระดับเหตุการณ์ (Escalation Procedures)**, **ขอบเขตอำนาจในการตัดสินใจ (Decision-Making Authority)**, **แนวทางการสื่อสารภายในและภายนอก**, **การประสานงานระหว่างทีม**, **รายชื่อและผังติดต่อฉุกเฉิน (Emergency Contact Information / Call Tree)** และ **แนวทางการจัดการเหตุการณ์**
+**Incident Response Plan (IRP)** คือกรอบที่ผู้บริหารอนุมัติให้ใช้ตอบสนองเหตุสำคัญ แยกสิ่งที่ต้องเตรียมไว้เป็นสามส่วน
+
+- **อำนาจและบทบาท** ระบุผู้รับผิดชอบ อำนาจตัดสินใจที่ได้รับ และจุดที่ต้องยกระดับ
+- **การติดต่อประสานงาน** กำหนดการสื่อสารภายในและภายนอก ผู้ประสานงาน และ Emergency Call Tree
+- **แนวทางปฏิบัติ** ระบุขั้นตอนจัดการเหตุและการประสานงานของแต่ละทีม
 
 ในทางปฏิบัติ องค์กรมักแยก **IRP ภาพรวม** (กรอบนโยบาย บทบาท อำนาจตัดสินใจ และการประสานงาน) ออกจาก **Incident Playbooks** (คู่มือขั้นตอนเฉพาะประเภทเหตุการณ์ เช่น Ransomware Playbook หรือ Phishing Playbook) ทั้งนี้ **การมีแผนบนกระดาษเพียงอย่างเดียวไม่ได้รับประกันว่าการรับมือจะสำเร็จ** — ทีมต้องมีเครื่องมือที่ใช้งานได้จริง อำนาจตัดสินใจที่ชัดเจน และการฝึกซ้อมอย่างต่อเนื่อง
 
@@ -1526,6 +1568,8 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 
 บทเรียนนี้ใช้ **6 กิจกรรมเป็นแบบจำลองเพื่อการเรียน (Course Teaching Model)** เพื่อช่วยให้ผู้เรียนแยกวัตถุประสงค์ของแต่ละการตัดสินใจได้ชัดเจน ในเหตุการณ์จริง กิจกรรมเหล่านี้ **อาจดำเนินควบคู่กัน (Overlap) ทำซ้ำ (Repeat) หรือย้อนกลับมาทำใหม่ (Revisit)** เมื่อพบหลักฐานเพิ่มเติม **ไม่ใช่ลำดับบังคับสากลที่ NIST, ISO และ ISC2 กำหนดตรงกันทุกขั้นตอน**
 
+<p class="d5-table-hint">เลื่อนผังในแนวนอนเพื่อดูป้ายครบ หรือกด Tab เพื่อเลือกกรอบผัง ผลของตัวเลือกอ่านได้ในข้อความด้านล่าง</p>
+
 <div class="re-interactive" data-re-interactive="ir-lifecycle-explorer"></div>
 
 #### 1. Preparation (การเตรียมความพร้อม)
@@ -1552,6 +1596,8 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 การกักกันแบ่งออกเป็น 2 ระดับตามจังหวะเวลาและวัตถุประสงค์:
 - **Short-term Containment (การกักกันระยะสั้น):** การลงมือทันทีเพื่อจำกัดความเสียหายที่กำลังเกิดขึ้น เช่น สั่ง **EDR Host Isolation**, แยกเครือข่าย (**Network Isolation / Segmentation**), ตัดการเชื่อมต่อเครือข่ายเมื่อเหมาะสม, บล็อกปลายทางอันตรายบนไฟร์วอลล์ หรือระงับบัญชีที่ถูกยึดครอง
 - **Long-term Containment (การควบคุมระยะยาว):** การจัดสภาพแวดล้อมชั่วคราวที่ควบคุมความเสี่ยงและจำกัดสิทธิ์อย่างเข้มงวด เพื่อให้บริการทางธุรกิจที่จำเป็นเดินหน้าต่อไปได้ในระหว่างเตรียมการกำจัดต้นตอและกู้คืนถาวร **โดยห้ามนำเครื่องที่ติดเชื้อหรือยังไม่ปลอดภัยกลับมาต่อเข้าเครือข่าย Production โดยตรง**
+
+<p class="d5-table-hint">เลื่อนผังในแนวนอนเพื่อดูป้ายครบ หรือกด Tab เพื่อเลือกกรอบผัง ผลของตัวเลือกอ่านได้ในข้อความด้านล่าง</p>
 
 <div class="re-interactive" data-re-interactive="ir-containment-compare"></div>
 
@@ -1584,7 +1630,7 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 ควรแยกให้ชัดเจนระหว่าง **แบบจำลองเพื่อการเรียน 6 กิจกรรม** (Course Teaching Model), **แบบจำลองรุ่นก่อนหน้า** (เช่น NIST SP 800-61 Rev. 2 แบบ 4 ขั้นตอน) และ **แนวทาง NIST ปัจจุบันคือ NIST SP 800-61 Rev. 3** (เผยแพร่ฉบับสมบูรณ์ เมษายน 2025) ซึ่งวางการตอบสนองต่อเหตุการณ์ไว้ภายใต้กรอบการบริหารความเสี่ยงของ **NIST Cybersecurity Framework (CSF) 2.0**
 
 <figure class="reading-figure" data-teaching-focus="d53-nist-csf2">
-<svg id="d53-nist-csf2-svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="Comparison showing how the course 6-activity teaching model relates to NIST SP 800-61 Rev. 3 within NIST CSF 2.0, where Govern, Identify, and Protect continuously support Detect, Respond, and Recover alongside continuous improvement without acting as a mandatory 6-step pipeline.">
+<svg class="d5-desktop-diagram" id="d53-nist-csf2-svg" viewBox="0 0 680 320" width="680" height="320" role="img" aria-label="Comparison showing how the course 6-activity teaching model relates to NIST SP 800-61 Rev. 3 within NIST CSF 2.0, where Govern, Identify, and Protect continuously support Detect, Respond, and Recover alongside continuous improvement without acting as a mandatory 6-step pipeline.">
 <rect x="14" y="12" width="652" height="72" rx="10" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.6"/>
 <text x="340" y="37" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="13" font-weight="700">Course 6-Activity Teaching Model (แบบจำลองเพื่อการเรียน)</text>
 <text x="340" y="62" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">Preparation · Detection &amp; Analysis · Containment · Eradication · Recovery · Review</text>
@@ -1608,6 +1654,7 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 <rect x="28" y="260" width="624" height="34" rx="7" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.4" stroke-dasharray="5 3"/>
 <text x="340" y="282" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="12" font-weight="700">Continuous Improvement: บทเรียนจากเหตุการณ์ยกระดับทุกฟังก์ชันของ CSF 2.0</text>
 </svg>
+<p class="d5-diagram-text">Govern, Identify และ Protect เกื้อหนุน Detect, Respond และ Recover ตลอดวงจร บทเรียนใช้หกกิจกรรมอธิบายงานของทีมโดยมีการทบทวนย้อนกลับ</p>
 <figcaption>NIST SP 800-61 Rev. 3 เชื่อมงาน Incident Response เข้ากับทั้ง 6 ฟังก์ชันของ CSF 2.0 โดย Detect, Respond และ Recover เป็นแกนจัดการเหตุการณ์ ทำงานร่วมกับ Govern, Identify และ Protect อย่างต่อเนื่อง ไม่ใช่การบังคับลำดับ 6 ขั้นตอน</figcaption>
 </figure>
 
@@ -1690,7 +1737,11 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 
 #### A. ความพร้อมด้านนิติวิทยาศาสตร์ดิจิทัล (Forensic Readiness)
 
-**Forensic Readiness** คือความสามารถขององค์กรในการเก็บรักษาและใช้ประโยชน์จากหลักฐานดิจิทัลได้อย่างทันท่วงทีและน่าเชื่อถือเมื่อเกิดเหตุ องค์ประกอบสำคัญประกอบด้วย **บุคลากรที่ผ่านการฝึกอบรม**, **ขั้นตอนการเก็บหลักฐานที่เป็นมาตรฐาน**, **เครื่องมือที่เหมาะสมและตรวจสอบแล้ว**, **ชุดอุปกรณ์ฉุกเฉิน (Forensic Jump Bags)**, **คลังจัดเก็บหลักฐานที่ปลอดภัย**, **การจัดทำเอกสารอย่างต่อเนื่อง**, **การซิงโครไนซ์เวลา (Time Synchronization / NTP)**, **กรอบการอนุมัติที่ชัดเจน** และ **การควบคุมความสมบูรณ์ของหลักฐาน**
+**Forensic Readiness** คือความพร้อมที่จะเก็บ ใช้ และรักษาหลักฐานดิจิทัลให้ตรวจสอบได้เมื่อเกิดเหตุ
+
+- **คนและขั้นตอน** ฝึกผู้เก็บหลักฐาน กำหนดผู้อนุมัติ และใช้ขั้นตอนมาตรฐาน
+- **เครื่องมือและคลังหลักฐาน** ตรวจความเหมาะสมของเครื่องมือ เตรียม Forensic Jump Bags และจัดเก็บอย่างปลอดภัย
+- **บันทึกและเวลา** จดการดำเนินงานอย่างต่อเนื่อง ซิงก์เวลา และตรวจความสมบูรณ์ของหลักฐาน
 
 หลักฐานดิจิทัลที่ได้รับการเก็บรักษาอย่างถูกต้องไม่ได้มีประโยชน์เฉพาะการดำเนินคดีในชั้นศาลเท่านั้น แต่ยังสนับสนุน **การสืบสวนภายใน (Internal Investigation)**, **การตัดสินใจเชิงปฏิบัติการของทีม IR**, **ข้อกำหนดของหน่วยงานกำกับดูแล** และ **กระบวนการทางกฎหมายหรือวินัย** เมื่อจำเป็น
 
@@ -1699,7 +1750,7 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 สำหรับการเก็บหลักฐานจากสื่อบันทึกข้อมูลแบบออฟไลน์ (Offline Storage Acquisition) เป้าหมายคือการหลีกเลี่ยงการแก้ไขข้อมูลต้นฉบับและสร้างสำเนาที่ตรวจสอบความถูกต้องได้เพื่อใช้ในการตรวจพิสูจน์:
 
 <figure class="reading-figure" data-teaching-focus="d53-offline-acquisition">
-<svg id="d53-offline-acquisition-svg" viewBox="0 0 680 226" width="680" height="226" role="img" aria-label="Illustrative offline storage acquisition workflow: Original Storage Device connects through a Write-Blocker to Bit-stream Acquisition, producing a Forensic Image and Preserved Reference Copy, verified by equivalent-data SHA-256 Hash Verification, before forensic examiners analyze only the Working Copy.">
+<svg class="d5-desktop-diagram" id="d53-offline-acquisition-svg" viewBox="0 0 680 226" width="680" height="226" role="img" aria-label="Illustrative offline storage acquisition workflow: Original Storage Device connects through a Write-Blocker to Bit-stream Acquisition, producing a Forensic Image and Preserved Reference Copy, verified by equivalent-data SHA-256 Hash Verification, before forensic examiners analyze only the Working Copy.">
 <rect x="10" y="10" width="660" height="30" rx="6" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.3"/>
 <text x="340" y="30" text-anchor="middle" fill="var(--re-viz-amber, #d97706)" font-size="12" font-weight="700">ILLUSTRATIVE OFFLINE STORAGE ACQUISITION WORKFLOW</text>
 <rect x="10" y="54" width="118" height="78" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.8"/>
@@ -1734,6 +1785,7 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 <text x="340" y="175" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">Original Media (ซีลรักษา) · Preserved Reference Copy (สำเนาอ้างอิง) · Working Copy (วิเคราะห์เท่านั้น)</text>
 <text x="340" y="198" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">เทียบค่าแฮชบนข้อมูลที่สมมูลกัน (ไม่ใช่เทียบไฟล์ Container บีบอัดกับสื่อ Raw โดยตรง)</text>
 </svg>
+<p class="d5-diagram-text">สื่อเดิมผ่าน Write-Blocker เพื่อสร้าง Forensic Image เก็บสำเนาอ้างอิง ตรวจ SHA-256 ของข้อมูลขอบเขตเดียวกัน จากนั้นวิเคราะห์ Working Copy แทนต้นฉบับ</p>
 <figcaption>ขั้นตอนจำลองการทำสำเนาสื่อบันทึกแบบออฟไลน์ (Offline Bit-stream Acquisition) โดยใช้ Write-Blocker และวิเคราะห์เฉพาะบน Working Copy</figcaption>
 </figure>
 
@@ -1750,7 +1802,13 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 
 #### D. โซ่การเก็บรักษาพยานหลักฐาน (Chain of Custody)
 
-**Chain of Custody** คือเอกสารบันทึกประวัติการครอบครองและการส่งมอบพยานหลักฐานอย่างต่อเนื่อง ตั้งแต่ขณะเก็บกู้จนถึงการเก็บรักษา การวิเคราะห์ และการนำเสนอ (หากมีกระบวนการทางกฎหมาย) โดยระบุรายละเอียดสำคัญ เช่น **รหัสหลักฐาน**, **วันเวลา**, **ผู้เก็บและผู้ส่งมอบ**, **ผู้รับมอบ**, **สถานที่**, **วัตถุประสงค์**, **สภาพของหลักฐาน/หมายเลขซีล** และ **หลักฐานการรับรองหรือลงนาม**
+**Chain of Custody** เป็นประวัติผู้ครอบครองและการส่งมอบหลักฐาน ตั้งแต่เก็บ รักษา วิเคราะห์ ไปจนถึงนำเสนอเมื่อมีการดำเนินงานทางกฎหมาย
+
+| สิ่งที่บันทึก | ใช้ตรวจอะไร |
+| --- | --- |
+| รหัสหลักฐาน วันเวลา และสถานที่ | เหตุการณ์นี้อ้างหลักฐานชุดใดและเกิดเมื่อไร |
+| ผู้เก็บ ผู้ส่ง ผู้รับ และการรับรองหรือลงนาม | ใครรับผิดชอบระหว่างแต่ละช่วง |
+| วัตถุประสงค์ สภาพหลักฐาน และหมายเลขซีล | ส่งต่อเพื่ออะไรและสภาพเปลี่ยนหรือไม่ |
 
 หากตรวจพบช่องว่างในเอกสาร (Missing Custody Record) ทีมต้องสืบสวนข้อเท็จจริงและ **บันทึกช่องว่างที่เกิดขึ้นอย่างโปร่งใส ห้ามเติมชื่อ เวลา หรือปลอมแปลงบันทึกย้อนหลังเด็ดขาด** ทั้งนี้ **ความไม่สมบูรณ์ของโซ่การเก็บรักษาหลักฐานอาจส่งผลต่อความน่าเชื่อถือ น้ำหนักพยานหลักฐาน หรือการรับฟังพยานหลักฐาน ขึ้นอยู่กับข้อเท็จจริงและข้อกำหนดทางกฎหมายที่เกี่ยวข้อง** (ไม่ได้แปลว่าศาลในทุกเขตอำนาจจะต้องปฏิเสธพยานหลักฐานนั้นโดยอัตโนมัติเสมอไป)
 
@@ -1796,7 +1854,7 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 
 <div class="re-ir-dual-svg">
 <figure class="re-ir-figure-card" data-teaching-focus="d53-ttx-visual">
-<svg id="d53-ttx-svg" viewBox="0 0 340 202" width="340" height="202" role="img" aria-label="Tabletop Exercise discussion illustration showing Facilitator guiding Executives, IT and Security, Legal Counsel, and Public Relations around a scenario table without attacking production systems.">
+<svg class="d5-desktop-diagram" id="d53-ttx-svg" viewBox="0 0 340 202" width="340" height="202" role="img" aria-label="Tabletop Exercise discussion illustration showing Facilitator guiding Executives, IT and Security, Legal Counsel, and Public Relations around a scenario table without attacking production systems.">
 <rect x="88" y="68" width="164" height="62" rx="28" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
 <text x="170" y="95" text-anchor="middle" fill="var(--re-viz-blue, #2563eb)" font-size="13" font-weight="700">Tabletop Scenario</text>
 <text x="170" y="114" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Discussion-Based</text>
@@ -1812,11 +1870,12 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 <text x="248" y="174" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">PR / Comms</text>
 <line x1="170" y1="46" x2="170" y2="68" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.5"/>
 </svg>
+<p class="d5-diagram-text">Facilitator ให้ผู้บริหาร IT/Security ฝ่ายกฎหมาย และสื่อสารองค์กรเดินผ่านเหตุจำลองและอธิบายการตัดสินใจ</p>
 <figcaption><strong>Tabletop Exercise (TTX):</strong> อภิปรายสถานการณ์สมมติร่วมกันหลายสายงาน ความเสี่ยงต่อระบบงานจริงต่ำมากเพราะไม่ต้องรันการโจมตีบนระบบ Production</figcaption>
 </figure>
 
 <figure class="re-ir-figure-card" data-teaching-focus="d53-tech-sim-visual">
-<svg id="d53-tech-sim-svg" viewBox="0 0 340 202" width="340" height="202" role="img" aria-label="Controlled technical simulation lab diagram showing isolated Cyber Range and Purple Team test network governed by Authorization, Rules of Engagement, and Safety Controls verifying SIEM, EDR, and isolation scripts.">
+<svg class="d5-desktop-diagram" id="d53-tech-sim-svg" viewBox="0 0 340 202" width="340" height="202" role="img" aria-label="Controlled technical simulation lab diagram showing isolated Cyber Range and Purple Team test network governed by Authorization, Rules of Engagement, and Safety Controls verifying SIEM, EDR, and isolation scripts.">
 <rect x="10" y="10" width="320" height="182" rx="10" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-green, #16a34a)" stroke-width="1.6" stroke-dasharray="5 3"/>
 <text x="170" y="33" text-anchor="middle" fill="var(--re-viz-green, #16a34a)" font-size="12" font-weight="700">CONTROLLED LAB / CYBER RANGE</text>
 <rect x="22" y="48" width="132" height="50" rx="7" fill="var(--panel, #ffffff)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.5"/>
@@ -1831,6 +1890,7 @@ David J. Bianco ใช้ภาพพีระมิดอธิบาย **ต�
 <text x="170" y="139" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.2" font-weight="700">Safety Controls &amp; Rules of Engagement</text>
 <text x="170" y="161" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Scope · Written Approval · Monitoring</text>
 </svg>
+<p class="d5-diagram-text">Technical Simulation ใช้ Cyber Range หรือ Test Network ตามสิทธิ์และกติกาที่กำหนด เพื่อทดสอบการเฝ้าระวังและการจำกัดเหตุเมื่อระบบตอบสนองจริง</p>
 <figcaption><strong>Technical Testing / Simulation:</strong> ทดสอบเครื่องมือและทักษะภาคปฏิบัติในขอบเขตที่ควบคุมและได้รับอนุมัติ ไม่จำเป็นต้องโจมตีระบบ Production จริง</figcaption>
 </figure>
 </div>
@@ -1930,6 +1990,8 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 
 แบบจำลอง 6 ระยะด้านล่างเป็น **แบบจำลองเพื่อการเรียน (Course Teaching Model)** ไม่ใช่มาตรฐานสากลเพียงรูปแบบเดียว จุดสำคัญเชิงปฏิบัติคือระยะ **Maintain** และ **Monitor** **ดำเนินควบคู่และต่อเนื่องตลอดอายุการใช้งานของทรัพย์สิน** ไม่ใช่ต้องรอให้ Maintain จบก่อนแล้วจึงค่อยเริ่ม Monitor:
 
+<p class="d5-table-hint">เลื่อนผังในแนวนอนเพื่อดูป้ายครบ หรือกด Tab เพื่อเลือกกรอบผัง ผลของตัวเลือกอ่านได้ในข้อความด้านล่าง</p>
+
 <div class="re-interactive" data-re-interactive="ap-alm-explorer"></div>
 
 **สรุปสาระสำคัญทั้ง 6 ระยะ (อ่านครบถ้วนแม้ไม่กดโต้ตอบ):**
@@ -1968,6 +2030,8 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 
 #### B. จำลองการปกป้องระบบที่หมดการสนับสนุนด้วยมาตรการชดเชย (Legacy System Protection)
 
+<p class="d5-table-hint">เลื่อนผังในแนวนอนเพื่อดูป้ายครบ หรือกด Tab เพื่อเลือกกรอบผัง ผลของตัวเลือกอ่านได้ในข้อความด้านล่าง</p>
+
 <div class="re-interactive" data-re-interactive="ap-legacy-protection"></div>
 
 **หลักการทำงานและขอบเขตของมาตรการควบคุมชดเชยทั้ง 4 ด้าน (อ่านครบถ้วนแม้ไม่กดโต้ตอบ):**
@@ -2001,7 +2065,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 
 <figure class="reading-figure" data-teaching-focus="d54-security-baseline">
 <div class="re-ap-fig-scroll" tabindex="0" role="region" aria-label="Scrollable Security Baseline governance diagram">
-<svg id="d54-baseline-svg" viewBox="0 0 680 218" width="680" height="218" role="img" aria-label="Security Baseline governance flow showing external hardening guidance such as CIS Benchmarks, DISA STIGs, NIST SP 800-128, and vendor recommendations tailored into role-specific organizational approved baselines, applied to applicable system groups, and verified through configuration auditing.">
+<svg class="d5-desktop-diagram" id="d54-baseline-svg" viewBox="0 0 680 218" width="680" height="218" role="img" aria-label="Security Baseline governance flow showing external hardening guidance such as CIS Benchmarks, DISA STIGs, NIST SP 800-128, and vendor recommendations tailored into role-specific organizational approved baselines, applied to applicable system groups, and verified through configuration auditing.">
 <rect x="10" y="20" width="160" height="92" rx="9" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-amber, #d97706)" stroke-width="1.8"/>
 <text x="90" y="45" text-anchor="middle" fill="var(--re-viz-amber, #d97706)" font-size="12.5" font-weight="700">External Guidance</text>
 <text x="90" y="66" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12">CIS Benchmarks</text>
@@ -2030,6 +2094,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 <text x="340" y="157" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">External Benchmarks ≠ Approved Org Baseline: ต้องปรับและทดสอบให้เหมาะกับ OS บทบาท และความเสี่ยงธุรกิจ</text>
 <text x="340" y="181" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">ตัวอย่าง: ปิดพอร์ตไม่จำเป็น · ปิด Guest (Win) · Auth (NIST 800-63B) · Audit Logs</text>
 </svg>
+<p class="d5-diagram-text">นำ CIS, DISA STIG, NIST หรือคำแนะนำผู้ผลิตมาปรับเป็น Baseline ที่องค์กรอนุมัติ แล้วใช้กับกลุ่มระบบที่เกี่ยวข้องและตรวจ Actual State</p>
 </div>
 <figcaption>องค์กรนำแนวทางภายนอก (CIS Benchmarks, DISA STIGs, NIST SP 800-128, Vendor Settings) มาปรับและอนุมัติเป็น Security Baseline เฉพาะตามระบบปฏิบัติการและบทบาทของทรัพย์สิน</figcaption>
 </figure>
@@ -2089,7 +2154,12 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 
 **Patch Management (การจัดการแพตช์)** คือกระบวนการระบุ ประเมินความเสี่ยง ทดสอบ ติดตั้ง และตรวจสอบยืนยันชุดอัปเดตซอฟต์แวร์เพื่อแก้ไขช่องโหว่และข้อบกพร่องอย่างเป็นระบบ (แนวทาง **NIST SP 800-40 Rev. 4** วางกรอบงานนี้เป็นการบำรุงรักษาเชิงป้องกันระดับองค์กรครอบคลุมเครื่องปลายทาง เซิร์ฟเวอร์ OT มือถือ และคลาวด์)
 
-ควรแยกความสัมพันธ์ของ 4 งานที่ทำงานประสานกัน: **Vulnerability Management** (ค้นหา ประเมิน และติดตามช่องโหว่) → **Patch Management** (เตรียม ทดสอบ ติดตั้ง และยืนยันอัปเดตซอฟต์แวร์) → **Change Management** (ควบคุมการประเมิน อนุมัติ และลงมือเปลี่ยนระบบอย่างปลอดภัย) → **Configuration Management** (รักษาและตรวจยืนยันสถานะ Desired State หลังการเปลี่ยนแปลง)
+งานทั้งสี่มีความรับผิดชอบต่างกันและทำควบคู่กันได้
+
+- **Vulnerability Management** ค้นหา ประเมิน และติดตามจุดอ่อน
+- **Patch Management** เตรียม ทดสอบ ติดตั้ง และยืนยันผลของอัปเดต
+- **Change Management** ประเมิน อนุมัติ และกำกับการเปลี่ยนในช่วงที่ปลอดภัย
+- **Configuration Management** ดูแล Baseline และตรวจว่า Actual State ยังตรงกับสถานะที่อนุมัติ
 
 #### A. กระบวนการจัดการแพตช์ 5 ขั้นตอน (Course Teaching Model)
 
@@ -2106,7 +2176,11 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 
 #### B. การจัดลำดับความสำคัญแพตช์บนฐานความเสี่ยง (CVSS-Only vs. Contextual Risk-Based)
 
-ตามแนวทาง **FIRST CVSS** คะแนน **CVSS Base Score** วัด **ความรุนแรงเชิงเทคนิคพื้นฐาน (Intrinsic Technical Severity)** ไม่ใช่ความเสี่ยงทางธุรกิจทั้งหมดขององค์กร การจัดลำดับแพตช์ที่แม่นยำจึงต้องผสานบริบทความเสี่ยงและหลักฐานการโจมตีจริง (เช่น **CISA Known Exploited Vulnerabilities — KEV**) ควบคู่กับ Exposure, Asset Criticality, Business Impact, มาตรการควบคุมที่มีอยู่, ความพร้อมของแพตช์ และข้อจำกัดด้านปฏิบัติการ ทั้งนี้ **การยังไม่มีหลักฐานยืนยันการโจมตีไม่ได้พิสูจน์ว่าช่องโหว่นั้นจะไม่ถูกโจมตี**
+ตามแนวทาง **FIRST CVSS** คะแนน **CVSS Base Score** วัด **ความรุนแรงเชิงเทคนิคพื้นฐาน (Intrinsic Technical Severity)** ไม่ใช่ความเสี่ยงทางธุรกิจทั้งหมดขององค์กร
+
+การจัดลำดับแพตช์ที่แม่นยำจึงต้องผสานบริบทความเสี่ยงและหลักฐานการโจมตีจริง (เช่น **CISA Known Exploited Vulnerabilities — KEV**) ควบคู่กับ Exposure, Asset Criticality, Business Impact, มาตรการควบคุมที่มีอยู่, ความพร้อมของแพตช์ และข้อจำกัดด้านปฏิบัติการ
+
+**การยังไม่มีหลักฐานยืนยันการโจมตีไม่ได้พิสูจน์ว่าช่องโหว่นั้นจะไม่ถูกโจมตี**
 
 <div class="re-interactive" data-re-interactive="ap-patch-priority"></div>
 
@@ -2130,7 +2204,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 
 <figure class="reading-figure" data-teaching-focus="d54-change-workflow">
 <div class="re-ap-fig-scroll" tabindex="0" role="region" aria-label="Scrollable 7-step Change Management workflow diagram">
-<svg id="d54-change-workflow-svg" viewBox="0 0 680 322" width="680" height="322" role="img" aria-label="Seven-step normal change management workflow showing Request for Change, Impact and Risk Assessment, Review and Approval by CAB or Change Authority, Schedule and Plan, Test and Validate, Implement and Deploy, and Post-Implementation Review, with distinct exception paths for revision required, rejected termination, failed testing returning for reassessment, and failed implementation triggering rollback and verification.">
+<svg class="d5-desktop-diagram" id="d54-change-workflow-svg" viewBox="0 0 680 322" width="680" height="322" role="img" aria-label="Seven-step normal change management workflow showing Request for Change, Impact and Risk Assessment, Review by CAB and approval by the designated Change Authority, Schedule and Plan, Test and Validate, Implement and Deploy, and Post-Implementation Review, with distinct exception paths for revision required, rejected termination, failed testing returning for reassessment, and failed implementation triggering rollback and verification.">
 <!-- Row 1: Steps 1 -> 2 -> 3 -> 4 -->
 <rect x="10" y="18" width="144" height="58" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
 <text x="82" y="42" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12.5" font-weight="700">1. Request (RFC)</text>
@@ -2144,7 +2218,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 <polygon points="356,47 348,42 348,52" fill="var(--re-viz-blue, #2563eb)"/>
 <rect x="356" y="18" width="150" height="58" rx="8" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.8"/>
 <text x="431" y="42" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="700">3. Review / Approve</text>
-<text x="431" y="61" text-anchor="middle" fill="#e2e8f0" font-size="12">CAB / Authority</text>
+<text x="431" y="61" text-anchor="middle" fill="#e2e8f0" font-size="12">Change Authority</text>
 <line x1="506" y1="47" x2="530" y2="47" stroke="var(--re-viz-blue, #2563eb)" stroke-width="2"/>
 <polygon points="534,47 526,42 526,52" fill="var(--re-viz-blue, #2563eb)"/>
 <rect x="534" y="18" width="136" height="58" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
@@ -2198,6 +2272,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 <path d="M 108 264 L 108 238" fill="none" stroke="var(--re-viz-red, #dc2626)" stroke-width="1.8" stroke-dasharray="4 3"/>
 <polygon points="108,234 103,242 113,242" fill="var(--re-viz-red, #dc2626)"/>
 </svg>
+<p class="d5-diagram-text">RFC → ประเมินผลกระทบ → ขออนุมัติ → วางแผน → ทดสอบ → นำไปใช้ → ทบทวนผล ปรับคำขอหรือยุติถ้าไม่ผ่าน และใช้ Rollback เมื่อการนำไปใช้ล้มเหลว</p>
 </div>
 <figcaption>แบบจำลอง Normal Change 7 ขั้นตอนพร้อมเส้นทางข้อยกเว้น: แยก Revision Required ออกจาก Rejected (ยุติคำขอ), Test Fails ส่งกลับประเมินใหม่ และ Impl Fails ต้องทำ Rollback และตรวจยืนยันก่อนบันทึก PIR</figcaption>
 </figure>
@@ -2205,7 +2280,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 **รายละเอียด 7 ขั้นตอน (และข้อควรระวังเรื่องลำดับในโลกจริง):**
 1. **Request for Change (RFC):** ยื่นคำขอระบุรายละเอียด เหตุผลทางธุรกิจ ผลกระทบที่คาดไว้ ขั้นตอนดำเนินการ และ **Rollback Plan**
 2. **Impact &amp; Risk Assessment:** ประเมินความเสี่ยงด้านความปลอดภัย ผลกระทบต่อธุรกิจและความพร้อมใช้งาน (**Availability**), Dependencies และผลข้างเคียงที่อาจเกิด
-3. **Review &amp; Approval (CAB / Change Authority):** พิจารณาอนุมัติ ปฏิเสธ (**Rejected — ยุติคำขอ**) หรือส่งกลับแก้ไข (**Revision Required**)
+3. **Review &amp; Approval:** CAB ให้คำแนะนำ จากนั้น Change Authority ตามนโยบายพิจารณาอนุมัติ ปฏิเสธ (**Rejected — ยุติคำขอ**) หรือส่งกลับแก้ไข (**Revision Required**)
 4. **Schedule &amp; Plan:** กำหนด **Maintenance Window**, แจ้งเตือนผู้มีส่วนได้ส่วนเสีย และเตรียมความพร้อมสำหรับการกู้คืน
 5. **Test &amp; Validate:** ทดสอบใน Staging ด้านการทำงาน ความเข้ากันได้ และความปลอดภัย (หากไม่ผ่านอาจต้องปรับคำขอและประเมิน/อนุมัติซ้ำ)
 6. **Implement &amp; Deploy:** ลงมือตามขั้นตอนที่อนุมัติพร้อมเฝ้าระวัง หากล้มเหลวต้องหยุดและทำ Rollback/Recovery แล้วตรวจยืนยันผลก่อนบันทึก
@@ -2221,7 +2296,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 
 <figure class="reading-figure" data-teaching-focus="d54-cab-roles">
 <div class="re-ap-fig-scroll" tabindex="0" role="region" aria-label="Scrollable Change Advisory Board roles diagram">
-<svg id="d54-cab-svg" viewBox="0 0 680 184" width="680" height="184" role="img" aria-label="Illustrative multidisciplinary Change Advisory Board showing IT Operations reviewing availability, Security reviewing security risk, Business Owner reviewing business impact, and Service Owner reviewing service continuity, advising or participating in approval per organizational governance.">
+<svg class="d5-desktop-diagram" id="d54-cab-svg" viewBox="0 0 680 184" width="680" height="184" role="img" aria-label="Illustrative multidisciplinary Change Advisory Board showing IT Operations reviewing availability, Security reviewing security risk, Business Owner reviewing business impact, and Service Owner reviewing service continuity, advising or participating in approval per organizational governance.">
 <rect x="220" y="10" width="240" height="44" rx="9" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.6"/>
 <text x="340" y="37" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">CAB (Illustrative Roles)</text>
 <line x1="260" y1="54" x2="90" y2="82" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.6"/>
@@ -2242,6 +2317,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 <text x="592" y="128" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">Service Continuity</text>
 <text x="340" y="170" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">องค์ประกอบ CAB แตกต่างตามองค์กร และอาจทำหน้าที่ให้คำปรึกษา แนะนำ หรือร่วมอนุมัติตามนโยบาย</text>
 </svg>
+<p class="d5-diagram-text">IT Operations, Security, Business Owner และ Service Owner ช่วยประเมินความพร้อม ความเสี่ยง ผลธุรกิจ และความต่อเนื่อง Change Authority อนุมัติตามนโยบาย</p>
 </div>
 <figcaption>ตัวอย่างคณะกรรมการ CAB แบบสหสาขาวิชาชีพ — บทบาทและอำนาจอนุมัติขั้นสุดท้ายขึ้นอยู่กับโครงสร้างธรรมาภิบาลและประเภทการเปลี่ยนแปลงของแต่ละองค์กร</figcaption>
 </figure>
@@ -2263,7 +2339,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 
 <figure class="reading-figure" data-teaching-focus="d54-baseline-update">
 <div class="re-ap-fig-scroll" tabindex="0" role="region" aria-label="Scrollable authorized baseline update workflow diagram">
-<svg id="d54-baseline-update-svg" viewBox="0 0 680 182" width="680" height="182" role="img" aria-label="Authorized baseline update flow showing Approved Baseline v1 leading to Proposed Change, Risk Assessment and Authorization, Testing and Controlled Implementation, Verification, and Approved Baseline v2 where applicable, noting that temporary exceptions remain separate from permanent baseline updates.">
+<svg class="d5-desktop-diagram" id="d54-baseline-update-svg" viewBox="0 0 680 182" width="680" height="182" role="img" aria-label="Authorized baseline update flow showing Approved Baseline v1 leading to Proposed Change, Risk Assessment and Authorization, Testing and Controlled Implementation, Verification, and Approved Baseline v2 where applicable, noting that temporary exceptions remain separate from permanent baseline updates.">
 <rect x="8" y="24" width="114" height="66" rx="8" fill="var(--panel-2, #f8fafc)" stroke="var(--re-viz-blue, #2563eb)" stroke-width="1.8"/>
 <text x="65" y="51" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="700">Baseline v1</text>
 <text x="65" y="71" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">(Approved)</text>
@@ -2291,6 +2367,7 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 <text x="340" y="132" text-anchor="middle" fill="var(--text, #0f172a)" font-size="12" font-weight="600">ไม่ใช่ทุกการเปลี่ยนแปลงที่ได้รับอนุมัติจะต้องแก้ Security Baseline ถาวรเสมอไป</text>
 <text x="340" y="153" text-anchor="middle" fill="var(--text-dim, #475569)" font-size="12">อัปเดตเป็น Baseline v2 เฉพาะเมื่อเปลี่ยนสถานะมาตรฐานที่ต้องการ (ข้อยกเว้นชั่วคราวบันทึกแยกเป็น Exception)</text>
 </svg>
+<p class="d5-diagram-text">Baseline v1 → RFC และประเมินความเสี่ยง → อนุมัติและทดสอบ → นำไปใช้และยืนยันผล อัปเดต Baseline v2 เมื่อต้องการเปลี่ยนถาวร ข้อยกเว้นชั่วคราวแยกบันทึกต่างหาก</p>
 </div>
 <figcaption>การทำงานร่วมกันระหว่าง Change Management และ Configuration Management: เปลี่ยนจาก Baseline v1 สู่ v2 เฉพาะเมื่อการเปลี่ยนแปลงที่ได้รับอนุมัติปรับสถานะมาตรฐานที่ต้องการ</figcaption>
 </figure>
@@ -2338,510 +2415,184 @@ TTX มีค่าใช้จ่ายค่อนข้างต่ำแล�
 
 ## Objective 5.5: Understand Security Testing
 
-<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>การทดสอบความมั่นคงปลอดภัย (Security Testing) คือการประเมินประสิทธิภาพของมาตรการป้องกัน ค้นหาจุดอ่อน และจำลองการโจมตีเพื่อเสริมความแข็งแกร่งของระบบก่อนที่ศัตรูตัวจริงจะค้นพบ:</p>
+การทดสอบความปลอดภัยตอบคำถามที่ต่างกัน ตั้งแต่ **มีจุดอ่อนอะไร** ไปจนถึง **มาตรการทำงานตามที่ออกแบบไว้หรือไม่** ขอบเขตและหลักฐานที่ต้องการช่วยให้เลือกการประเมินที่เหมาะกับระบบ แอป เครือข่าย หรือสถานที่ได้
 
-<section class="reading-structure-pilot">
+<h3 id="topic-5-5-security-teaming">5.5.1 Security Assessment Strategies &amp; Teaming</h3>
 
-<h3 id="topic-5-5-security-teaming">5.5.1 Security Assessment Strategies &amp; Teaming: การทดสอบทีมสี Blue, Red &amp; Purple</h3>
+**Security Readiness Testing** ประเมินทั้งมาตรการและความพร้อมของทีม เช่น ระบบส่งสัญญาณเตือนหรือไม่ และคนรับเหตุรู้ว่าต้องตรวจหลักฐานอะไรต่อ
 
-ในการฝึกซ้อมและประเมินความพร้อมด้านความปลอดภัย องค์กรนิยมจัดทีมผู้เชี่ยวชาญออกเป็น 3 สี:
+<section class="d5-team-section d5-team-blue"><div class="d5-team-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l7 3v5c0 4-3 8-7 10-4-2-7-6-7-10V6zM9 12l2 2 4-4"/></svg></div><div><h4>Blue Team</h4><p class="d5-team-subtitle">Defensive Security</p><p>ปกป้องระบบและทำให้ทีมมองเห็นเหตุที่ต้องรับมือ ตั้งแต่มาตรการป้องกันไปจนถึงการฟื้นบริการ</p><strong>Key Responsibilities</strong><ul><li>Prevention และ Hardening · ลดจุดอ่อน ปรับ Firewall และสิทธิ์ตามความเสี่ยง</li><li>Monitoring และ Detection · ใช้ SIEM/EDR เฝ้าดูและตรวจสอบสัญญาณ</li><li>Threat Hunting และ Investigation · ตั้งคำถามเชิงรุกและค้นหลักฐานข้ามระบบ</li><li>Incident Response และ Defensive Improvement · จำกัดเหตุ ฟื้นบริการ และปรับการป้องกัน</li></ul><p>ตัวอย่าง · พบ PowerShell ที่น่าสงสัยใน SIEM จึงตรวจ Parent Process และสิทธิ์ของ Session ก่อนตัดสินใจจำกัดเครื่องตามแผน</p></div></section>
+<section class="d5-team-section d5-team-red"><div class="d5-team-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></div><div><h4>Red Team</h4><p class="d5-team-subtitle">Offensive Security</p><p>จำลองผู้โจมตีภายใต้ขอบเขตที่อนุมัติ เพื่อประเมินว่าระบบและทีมป้องกันตรวจพบและรับมือได้เพียงใด</p><strong>Key Responsibilities</strong><ul><li>Authorized Adversary Emulation · ใช้พฤติกรรมอ้างอิง เช่น MITRE ATT&amp;CK ตามกติกา</li><li>Security Assessment · ค้นจุดอ่อนที่ส่งผลต่อข้อมูลหรือสิทธิ์ผู้ดูแลตามเป้าหมาย</li><li>Defensive Validation · ประเมินการป้องกัน การตรวจจับ การสืบสวน และเวลาตอบสนอง</li><li>Evidence Sharing · ส่งมอบหลักฐานและขอบเขตข้อค้นพบให้เจ้าของระบบ</li></ul><p>ตัวอย่าง · การซ้อมที่อนุมัติประเมินการเคลื่อนไหวข้ามระบบหรือ Phishing จำลอง แล้วเทียบกับสิ่งที่ Blue Team มองเห็น</p></div></section>
+<section class="d5-team-section d5-team-purple"><div class="d5-team-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M3 20v-2a5 5 0 015-5h1a5 5 0 015 5v2m0-7h2a5 5 0 015 5v2"/></svg></div><div><h4>Purple Team</h4><p class="d5-team-subtitle">Collaborative Security</p><p>เชื่อมความรู้ฝ่ายรุกและฝ่ายรับเพื่ออธิบายช่องว่างและตรวจว่าการแก้ช่วยได้จริง Purple Teaming อาจเป็นวิธีทำงานร่วมกันโดยไม่ต้องตั้งทีมถาวรแยกใหม่</p><strong>Key Responsibilities</strong><ul><li>Collaboration และ Knowledge Sharing · แชร์ขอบเขต เวลา และหลักฐานของเหตุจำลอง</li><li>Detection Gap Identification · แยกการขาด Telemetry ออกจาก Logic ที่ยังไม่ครอบคลุม</li><li>Defensive Improvement · ปรับการเก็บข้อมูล มาตรการ และกฎตามข้อค้นพบ</li><li>Retesting และ Validation · ทำเหตุเดิมซ้ำแล้วเทียบทั้งภัยจำลองและกิจกรรมปกติ</li></ul><p>ตัวอย่าง · ฝ่ายรุกยืนยันว่าเกิดเหตุ แต่ส่วนกลางไม่มี Audit Process Creation ทั้งสองทีมแก้การส่งข้อมูลก่อนปรับ Logic และ Retest</p></div></section>
 
-<section class="reading-definition-unit">
-<h4>1. Blue Team (ทีมสีน้ำเงิน — ฝ่ายตั้งรับ):</h4>
+<figure class="reading-figure d5-refine-figure"><svg id="d5-team-relationship" viewBox="0 0 280 235" width="480" height="403" role="img" aria-label="Red Team and Blue Team share evidence through Purple Teaming, improve defenses and retest in a feedback loop"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="8" width="112" height="38" rx="6"/><rect x="158" y="8" width="112" height="38" rx="6"/><rect x="48" y="100" width="184" height="42" rx="6"/><path d="M65 46v28h75v26m75-54v28h-75m-4 20 4 6 4-6M140 142v32H5V60h30V46m-4 6 4-6 4 6M140 174h135V60h-30V46m-4 6 4-6 4 6"/></g><g text-anchor="middle" font-size="14" font-weight="600"><text x="66" y="32" fill="var(--re-viz-red)">Red Team</text><text x="214" y="32" fill="var(--re-viz-blue)">Blue Team</text><text x="140" y="126" fill="var(--d5-purple,#7c3aed)">Purple Teaming</text><text x="140" y="204" fill="currentColor">Share → Improve → Retest</text><text x="140" y="225" fill="currentColor">Evidence and feedback</text></g></svg><figcaption>Red จำลองตามสิทธิ์ Blue ป้องกันและตอบสนอง ทั้งสองแลกหลักฐานเพื่อปรับและทดสอบซ้ำ</figcaption></figure>
 
-ทีมวิศวกรความปลอดภัยที่มีหน้าที่ในการ **ปกป้องและเฝ้าระวังระบบขององค์กร**:
-- เฝ้าระวังเหตุการณ์ผ่าน SIEM และ EDR
-- ตรวจจับภัยคุกคาม คัดกรองเหตุการณ์ และเริ่มกระบวนการตอบสนองต่อเหตุการณ์ (Incident Response)
-- เสริมความแข็งแกร่งของระบบ (Hardening) และออกล่าภัยคุกคามเชิงรุก (Threat Hunting)
+#### เมื่อไม่พบ Alert ควรตรวจอะไร
 
-</section>
+1. **Simulate** · ใช้เหตุการณ์จำลองที่อนุมัติและระบุเวลา/โฮสต์
+2. **Observe** · Blue Team เทียบสิ่งที่มองเห็นใน SIEM และ EDR กับหลักฐานที่คาดไว้
+3. **Identify Gaps** · แยกว่าอุปกรณ์ไม่ได้บันทึก ตัวรวบรวมไม่ได้รับ หรือกฎไม่ตรงเงื่อนไข
+4. **Improve** · ปรับการเก็บข้อมูล กฎ Correlation หรือ Signature ตามหลักฐาน
+5. **Retest & Validate** · ตรวจเหตุทดสอบเดิมและกิจกรรมปกติเปรียบเทียบ หากผลยังไม่ถึงเกณฑ์ให้กลับไปวิเคราะห์ช่องว่าง
 
-<section class="reading-definition-unit">
-<h4>2. Red Team (ทีมสีแดง — ฝ่ายรุก):</h4>
+<details class="re-self-check">
+<summary>Eco-01 · ไม่มีข้อมูลการสร้างโพรเซสใน SIEM</summary>
+<p>หลักฐานจำลองพบว่า Endpoint ไม่ได้บันทึกกิจกรรมที่ต้องใช้กับกฎ การปรับกฎอย่างเดียวจึงยังไม่ช่วย เริ่มจากตรวจการตั้งค่าเก็บและส่ง Telemetry แล้วทดสอบซ้ำให้เห็นทั้งบันทึก ผลแจ้งเตือน และเวลาแจ้งเตือนที่คาดไว้</p>
+</details>
 
-ทีมผู้เชี่ยวชาญที่ทำหน้าที่ **จำลองบทบาทเป็นผู้โจมตีในโลกจริง (Adversary Emulation)**:
-- ใช้วิธีการ เครื่องมือ และยุทธวิธีเสมือนแฮกเกอร์จริงในการเจาะระบบ
-- พยายามข้ามผ่านการป้องกัน เข้าถึงข้อมูลสำคัญ หรือยึดครองสิทธิ์ผู้ดูแลระบบสูงสุด (Domain Admin)
-- มีเป้าหมายเพื่อทดสอบว่า ทีม Blue Team และระบบเฝ้าระวังขององค์กรสามารถตรวจจับและขัดขวางการโจมตีได้หรือไม่
+<h3 id="topic-5-5-vulnerability-assessment-pentest">5.5.2 Vulnerability Assessment vs. Penetration Testing</h3>
 
-</section>
+ประเมินจาก **คำถามที่ต้องตอบและหลักฐานที่ต้องส่งมอบ** การสแกนช่องโหว่เป็นแหล่งข้อมูลหนึ่งของ Vulnerability Assessment (VA) ซึ่งรวมการตรวจยืนยัน จัดลำดับ และติดตามแก้ไข
 
-<section class="reading-definition-unit">
-<h4>3. Purple Team (ทีมสีม่วง — ฝ่ายผสานความร่วมมือ):</h4>
-
-แนวคิดการผสานความร่วมมือแบบบูรณาการระหว่าง **Red Team และ Blue Team**:
-- ในอดีต Red และ Blue มักทำงานแยกกัน ทำให้ Blue Team ไม่ทราบว่าตนพลาดการตรวจจับจุดใด
-- Purple Teaming ให้ทั้งสองทีมทำงานเคียงข้างกันในเวลาจริง (Real-Time Collaboration): เมื่อ Red Team ทดสอบใช้เทคนิคการโจมตีใหม่ Blue Team จะสังเกตการณ์บนหน้าจอ SIEM ทันทีว่าระบบตรวจจับได้หรือไม่ หากตรวจไม่พบ ทั้งสองทีมจะช่วยกันปรับแต่งกฎการตรวจจับ (Detection Rules) ให้สามารถดักจับการโจมตีนั้นได้สำเร็จทันที
-
-**วงจรการทำงานร่วมกัน 5 ขั้นตอนของ Purple Team (5-Step Collaborative Loop):**
-1. **Simulate Attack (จำลองการโจมตี):** Red Team รันเทคนิคการโจมตีเฉพาะเจาะจงตามกรอบ MITRE ATT&amp;CK (เช่น OS Credential Dumping)
-2. **Observe Detection (สังเกตการณ์การตรวจจับ):** Blue Team ตรวจดูหน้าจอ SIEM และ EDR ว่าได้รับโทรมาตรและมีการแจ้งเตือนหรือไม่
-3. **Identify Gaps (ชี้จุดบกพร่อง):** หากตรวจไม่พบ ทั้งสองทีมร่วมกันวิเคราะห์ว่าขาด Log ใด หรือเงื่อนไขของกฎการตรวจจับยังไม่ครอบคลุม
-4. **Improve Controls (ปรับปรุงมาตรการ):** Blue Team ปรับจูน Correlation Rule หรือสร้าง Signature ใหม่เพื่ออุดช่องว่างการตรวจจับทันที
-5. **Retest &amp; Validate (ทดสอบซ้ำ):** Red Team จำลองการโจมตีเดิมซ้ำอีกครั้ง เพื่อยืนยันว่าระบบแจ้งเตือนได้อย่างถูกต้องและแม่นยำ
-
-</section>
-
-| ทีมความปลอดภัย | บทบาทหน้าที่ | กิจกรรมหลัก | เป้าหมายสูงสุด |
-| :--- | :--- | :--- | :--- |
-| **Blue Team** | ฝ่ายตั้งรับ (Defenders) | เฝ้าระวัง SIEM, ปรับแต่งไฟร์วอลล์, ทำ IR, กักกันมัลแวร์ | ปกป้องระบบและขัดขวางการโจมตี |
-| **Red Team** | ฝ่ายรุก (Attackers) | จำลองการเจาะระบบ, เจาะผ่านช่องโหว่, ทำ Phishing | ค้นหาจุดอ่อนและทดสอบประสิทธิภาพของฝ่ายรับ |
-| **Purple Team** | ผสานความร่วมมือ (Collaboration) | ซ้อมร่วมกันแบบเรียลไทม์, แลกเปลี่ยนข้อมูลเชิงลึก | ยกระดับขีดความสามารถการตรวจจับอย่างรวดเร็ว |
-
-
-<div class="reading-semantic-diagram" data-diagram="purpleTeamLoop"></div>
-
-</section>
-
-<section class="reading-structure-pilot">
-
-<h3 id="topic-5-5-vulnerability-assessment-pentest">5.5.2 Vulnerability Assessment vs. Penetration Testing: การสแกนช่องโหว่กับการเจาะระบบ</h3>
-
-สองกระบวนการนี้มีเป้าหมายและขั้นตอนการทำงานที่แตกต่างกันอย่างชัดเจน:
-
-<section class="reading-definition-unit">
-<h4>Vulnerability Assessment (VA - การประเมินและสแกนหาช่องโหว่):</h4>
-
-กระบวนการที่ใช้ **เครื่องมือสแกนอัตโนมัติ (Automated Vulnerability Scanners เช่น Nessus, Qualys, OpenVAS)** เพื่อค้นหาจุดอ่อน ซอฟต์แวร์ที่ยังไม่ได้อัปเดตแพตช์ หรือการตั้งค่าที่ผิดพลาดในระบบ:
-- **เน้นความกว้าง (Breadth):** ตรวจสอบอุปกรณ์จำนวนมากในเวลาอันสั้น
-- **ไม่มีการเจาะระบบจริง (No Exploitation):** เครื่องมือเพียงรายงานว่า "มีโอกาสมีช่องโหว่" แต่ไม่ได้พยายามส่งเพย์โหลดเข้าไปเจาะ จึงมีความเสี่ยงต่อระบบต่ำ
-- **ผลลัพธ์:** รายการช่องโหว่ที่จัดลำดับตามความรุนแรง (CVSS Score)
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>Penetration Testing (Pentest - การทดสอบเจาะระบบ):</h4>
-
-การจำลองการโจมตีเสมือนจริงโดยมนุษย์ (Ethical Hacker) ที่ได้รับ **การอนุญาตอย่างเป็นลายลักษณ์อักษร (Rules of Engagement - RoE)**:
-- **เน้นความลึก (Depth):** ผู้ทดสอบจะพยายาม **ส่งโค้ดเจาะช่องโหว่จริง (Active Exploitation)** เพื่อพิสูจน์ว่าช่องโหว่นั้นสามารถสร้างความเสียหายต่อธุรกิจได้จริงหรือไม่
-- **การเชื่อมโยงหลายช่องโหว่ (Chaining):** แฮกเกอร์มักนำจุดอ่อนความรุนแรงต่ำหลาย ๆ จุดมาร้อยเรียงต่อกันจนสามารถยึดระบบได้ทั้งหมด
-- **ผลลัพธ์:** รายงานพิสูจน์หลักฐาน (Proof of Concept) และคำแนะนำในการปรับปรุงแก้ไข
-
-</section>
-
-| มิติการเปรียบเทียบ | Vulnerability Assessment (VA) | Penetration Testing (Pentest) |
-| :--- | :--- | :--- |
-| **วิธีการทำงาน** | สแกนอัตโนมัติด้วยซอฟต์แวร์ (Automated Tool) | ดำเนินการโดยผู้เชี่ยวชาญมนุษย์ (Human Expert) |
-| **การเจาะระบบ (Exploit)** | **ไม่มีการเจาะจริง (Identify only)** | **มีการเจาะและขโมยสิทธิ์จริง (Active Exploit)** |
-| **ขอบเขตการตรวจสอบ** | กว้างขวาง (Breadth) ครอบคลุมอุปกรณ์จำนวนมาก | เจาะจงและเจาะลึก (Depth) ตามเป้าหมายที่กำหนด |
-| **ความเสี่ยงต่อระบบงาน** | ต่ำมาก (ทำงานได้ในเวลาปกติ) | ปานกลางถึงสูง (อาจทำให้บริการหยุดชะงัก) |
-| **เอกสารบังคับก่อนเริ่ม** | ข้อตกลงทั่วไป | **เอกสารอนุญาตและกฎเกณฑ์ (Rules of Engagement)** |
-
-
-</section>
-
-<section class="reading-structure-pilot">
-
-<h3 id="topic-5-5-appsec-sast-dast">5.5.3 Application Security Testing: SAST vs. DAST: การทดสอบความปลอดภัยแอปพลิเคชัน</h3>
-
-ในการพัฒนาซอฟต์แวร์ตามแนวคิด DevSecOps การตรวจหาช่องโหว่ในแต่ละขั้นตอนของวงจรการพัฒนาซอฟต์แวร์ (SDLC) ต้องการเครื่องมือที่ต่างกัน:
-
-<div class="reading-semantic-diagram" data-diagram="securityTestingMatrix"></div>
-
-<section class="reading-definition-unit">
-<h4>SAST (Static Application Security Testing):</h4>
-
-การทดสอบแบบ **กล่องขาว (White-box Testing)** ที่วิเคราะห์ซอร์สโค้ด (Source Code), ไบต์โค้ด, หรือไบนารีโดยตรง:
-- ดำเนินการในขณะที่ **โปรแกรมยังไม่รันทำงาน (Code at Rest)** ในระยะเริ่มต้นของการพัฒนา (Coding Phase)
-- สอดคล้องกับแนวคิด **"Shift-Left"** คือตรวจหาช่องโหว่ให้เร็วที่สุด ยิ่งพบเร็วเท่าไหร่ ค่าใช้จ่ายในการแก้ไขยิ่งต่ำลงเท่านั้น
-- จุดแข็ง: ตรวจพบข้อผิดพลาดในไวยากรณ์โค้ด (Insecure Coding Practices), กุญแจรหัสผ่านที่ฝังแข็งอยู่ในโค้ด (Hardcoded Secrets), และช่องโหว่ SQL Injection ได้ถึงบรรทัดของโค้ด
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>DAST (Dynamic Application Security Testing):</h4>
-
-การทดสอบแบบ **กล่องดำ (Black-box Testing)** ที่ทดสอบแอปพลิเคชันจากมุมมองภายนอกผ่านเครือข่าย:
-- ดำเนินการในขณะที่ **แอปพลิเคชันกำลังรันทำงานจริง (Running Application)** ในสภาพแวดล้อมทดสอบ (Staging / QA)
-- ผู้ทดสอบไม่เห็นซอร์สโค้ดภายใน แต่จะส่งคำขอ (HTTP Requests) ที่แฝงเพย์โหลดอันตรายเข้าไป แล้วสังเกตการตอบสนอง (HTTP Responses)
-- จุดแข็ง: ตรวจจับปัญหาที่เกิดขึ้นเฉพาะตอนโปรแกรมทำงาน เช่น ปัญหาเซสชันการยืนยันตัวตน (Authentication Flaws), การตั้งค่าเซิร์ฟเวอร์ผิดพลาด (Server Misconfigurations), และปัญหาความปลอดภัยของ API
-
-</section>
-
-| คุณลักษณะ (Attribute) | SAST (Static Testing) | DAST (Dynamic Testing) |
-| :--- | :--- | :--- |
-| **มุมมองการทดสอบ** | White-box (มองเห็นซอร์สโค้ด) | Black-box (มองไม่เห็นซอร์สโค้ด) |
-| **สภาวะของโปรแกรม** | **ไม่ต้องรันโปรแกรม (At Rest)** | **ต้องรันโปรแกรมทำงานจริง (In Runtime)** |
-| **ช่วงเวลาใน SDLC** | ระยะเขียนโค้ดเริ่มต้น (Coding / Shift-Left) | ระยะทดสอบและติดตั้ง (Testing / Staging) |
-| **สิ่งที่ตรวจจับได้ดี** | ไวยากรณ์ผิดพลาด, Hardcoded Passwords, SQLi | ปัญหาเซสชัน, Authentication, Server Config |
-| **ความแม่นยำของตำแหน่ง** | ชี้เป้าได้ถึงหมายเลขบรรทัดของโค้ด | แจ้งเฉพาะ URL หรือพารามิเตอร์ที่พบปัญหา |
-
-
-</section>
-
-<section class="reading-structure-pilot">
-
-<h3 id="topic-5-5-threat-modeling-design">5.5.4 Threat Modeling in Secure System Design &amp; STRIDE: การสร้างแบบจำลองภัยคุกคาม</h3>
-
-**Threat Modeling (การสร้างแบบจำลองภัยคุกคาม)** คือกระบวนการคิดเชิงวิเคราะห์โครงสร้างที่ดำเนินการใน **ระยะออกแบบสถาปัตยกรรม (Design Phase)** ก่อนที่จะเริ่มเขียนโค้ดบรรทัดแรก:
-- มุ่งเน้นการวิเคราะห์เส้นทางการไหลของข้อมูล (Data Flow Diagrams - DFDs) และขอบเขตความเชื่อถือ (Trust Boundaries)
-- การแก้ไขข้อบกพร่องเชิงสถาปัตยกรรมในระยะนี้มีต้นทุนต่ำที่สุด เมื่อเทียบกับการต้องมารื้อแก้ระบบหลังจากติดตั้งใช้งานแล้ว
-
-<h4 class="reading-concept-group-title">กรอบการวิเคราะห์ภัยคุกคาม STRIDE:</h4>
-
-แบบจำลองคลาสสิกที่พัฒนาโดย Microsoft เพื่อช่วยระบุภัยคุกคาม 6 หมวดหมู่:
-
-- **S — Spoofing (การปลอมแปลงตัวตน):** การแอบอ้างเป็นบุคคลหรือระบบอื่น &rarr; ทำลาย *Authenticity* &rarr; ป้องกันด้วย: การยืนยันตัวตนที่เข้มงวด (MFA)
-- **T — Tampering (การดัดแปลงแก้ไขข้อมูล):** การแอบเปลี่ยนข้อมูลขณะส่งหรือจัดเก็บ &rarr; ทำลาย *Integrity* &rarr; ป้องกันด้วย: Digital Signatures, Hashes
-- **R — Repudiation (การปฏิเสธความรับผิดชอบ):** ผู้กระทำผิดอ้างว่าตนไม่ได้ทำ &rarr; ทำลาย *Non-repudiation* &rarr; ป้องกันด้วย: Audit Logs, Digital Signatures
-- **I — Information Disclosure (การเปิดเผยข้อมูลความลับ):** ข้อมูลลับรั่วไหลสู่ผู้ไม่มีสิทธิ์ &rarr; ทำลาย *Confidentiality* &rarr; ป้องกันด้วย: Encryption, Access Control
-- **D — Denial of Service (การปฏิเสธการให้บริการ):** การทำให้ระบบล่มหรือไม่สามารถใช้งานได้ &rarr; ทำลาย *Availability* &rarr; ป้องกันด้วย: Redundancy, Rate Limiting
-- **E — Elevation of Privilege (การยกระดับสิทธิ์โดยมิชอบ):** ผู้ใช้ทั่วไปยกระดับเป็นผู้ดูแลระบบ &rarr; ทำลาย *Authorization* &rarr; ป้องกันด้วย: Least Privilege, RBAC
-
-</section>
-
-<section class="reading-structure-pilot">
-
-<h3 id="topic-5-5-physical-penetration-testing">5.5.5 Physical Penetration Testing &amp; Facility Controls: การทดสอบความปลอดภัยทางกายภาพ</h3>
-
-ความมั่นคงปลอดภัยไซเบอร์จะไร้ความหมายหากผู้ไม่หวังดีสามารถเดินเข้าไปหยิบฮาร์ดดิสก์ในห้องเซิร์ฟเวอร์ได้โดยตรง **Physical Penetration Testing** คือการทดสอบที่ได้รับอนุญาตเพื่อประเมินความแข็งแกร่งของมาตรการควบคุมทางกายภาพ:
-
-- **การทดสอบรั้ว ประตู และกุญแจ:** ทดสอบความแข็งแรงของรั้วรอบอาคาร, การสะเดาะกลอนประตูห้องเซิร์ฟเวอร์, หรือการลอดผ่านช่องเพดาน
-- **การทดสอบระบบตรวจจับทางกายภาพ:** ตรวจสอบมุมอับของกล้องวงจรปิด (CCTV), ความไวของเซนเซอร์ตรวจจับความเคลื่อนไหว (Motion Sensors), และความพร้อมของเจ้าหน้าที่รักษาความปลอดภัย
-- **การตรวจสอบนโยบายโต๊ะและหน้าจอสะอาด (Clean Desk / Clear Screen):** ตรวจสอบว่าพนักงานแอบจดรหัสผ่านแปะไว้ใต้คีย์บอร์ด หรือทิ้งเอกสารลับไว้บนโต๊ะหลังเลิกงานหรือไม่
-
-</section>
-
-<section class="reading-structure-pilot">
-
-<h3 id="topic-5-5-social-engineering-testing">5.5.6 Social Engineering Testing &amp; Awareness: การทดสอบวิศวกรรมสังคม</h3>
-
-**Social Engineering (วิศวกรรมสังคม)** คือศิลปะในการหลอกลวงหรือโน้มน้าวใจมนุษย์ให้เปิดเผยข้อมูลความลับ ยอมละเมิดขั้นตอนความปลอดภัย หรือติดตั้งมัลแวร์ โดยโจมตีที่จุดอ่อนของมนุษย์ (ความกลัว ความโลภ ความเห็นอกเห็นใจ หรือความเกรงใจ):
-
-<section class="reading-definition-unit">
-<h4>1. Phishing (การหลอกลวงผ่านอีเมล):</h4>
-
-- **Phishing (ทั่วไป):** การหว่านส่งอีเมลหลอกลวงจำนวนมากไปยังผู้รับแบบไม่เจาะจง อ้างว่าบัญชีถูกระงับเพื่อให้เหยื่อคลิกลิงก์ปลอม
-- **Spear Phishing:** การเจาะจงเป้าหมายไปยังบุคคลหรือองค์กรใดองค์กรหนึ่งโดยเฉพาะ มีการหาข้อมูลเหยื่อมาล่วงหน้าเพื่อสร้างความน่าเชื่อถือ
-- **Whaling:** การพุ่งเป้าโจมตีผู้บริหารระดับสูง (CEO, CFO) เพื่อสั่งโอนเงินหรือขโมยความลับระดับชาติ
-- **Smishing &amp; Vishing:** การหลอกลวงผ่านข้อความ SMS (Smishing) หรือการโทรศัพท์พูดคุยด้วยเสียง (Vishing)
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>2. Tailgating / Piggybacking (การเดินตามหลังเข้าประตู):</h4>
-
-การที่บุคคลที่ไม่ได้รับอนุญาตแอบเดินตามหลังพนักงานที่แตะคีย์การ์ดผ่านประตูความปลอดภัยเข้ามาในพื้นที่หวงห้ามโดยอาศัยความเกรงใจหรือความมีน้ำใจของพนักงาน
-- **มาตรการป้องกัน:** การติดตั้งประตูกลสองชั้น (Mantraps / Security Portals), ประตูกลหมุนแบบเดินได้ทีละคน (Turnstiles), และการอบรมพนักงานให้กล้าปฏิเสธไม่ให้คนอื่นเดินตาม
-
-</section>
-
-<section class="reading-definition-unit">
-<h4>3. Impersonation &amp; Pretexting (การสวมรอยเป็นบุคคลอื่น):</h4>
-
-การสร้างตัวตนสมมุติและเรื่องราวหลอกลวง (Pretext) เพื่อให้เหยื่อหลงเชื่อ เช่น แต่งตัวเป็นช่างเทคนิคไอที ช่างซ่อมแอร์ พนักงานส่งเอกสาร หรือผู้ตรวจสอบบัญชี เพื่อขอเดินเข้าไปในห้องเซิร์ฟเวอร์หรือขอดูข้อมูลสำคัญ
-- **มาตรการป้องกัน:** การบังคับใช้ขั้นตอนการยืนยันตัวตนอย่างเคร่งครัด (Verification Procedures) ห้ามอนุญาตให้บุคคลภายนอกเข้าพื้นที่โดยไม่มีเจ้าหน้าที่ประกบ (Escort) ตลอดเวลา
-
-</section>
-
-</section>
+<p class="d5-table-hint">เลื่อนตารางในแนวนอนเพื่อเทียบสองวิธี หรือกด Tab เพื่อเลือกกรอบตาราง</p>
+
+| คำถาม | Vulnerability Assessment (VA) | Penetration Testing |
+| --- | --- | --- |
+| ต้องการรู้อะไร | มีจุดอ่อนที่ควรแก้ตรงไหนบ้าง | มาตรการทำงานจริงแค่ไหน และจุดอ่อนสร้างผลกระทบแบบใดได้ภายในขอบเขต |
+| วิธีและขอบเขต | ตรวจในวงกว้างด้วยเครื่องมือและการทบทวน เช่น ซอฟต์แวร์เก่า แพตช์ที่ขาด การตั้งค่าอ่อนและบริการที่เปิด | ผู้ทดสอบใช้เครื่องมือและวิจารณญาณเพื่อยืนยันสมมติฐานที่เจาะจงภายใต้การอนุญาต |
+| หลักฐาน | รายการข้อค้นพบ สิ่งที่ตรวจยืนยันแล้ว ลำดับแก้ไข และข้อจำกัดของการตรวจ | หลักฐานผลกระทบที่จำกัดตามเป้าหมาย รวมทั้งความเสี่ยงที่เกิดจากจุดอ่อนหลายอย่างสัมพันธ์กัน และข้อเสนอแก้ไข |
+
+เครื่องมืออย่าง Nessus, Qualys และ OpenVAS ช่วยค้นสัญญาณเบื้องต้น ผลอาจเตือนผิดหรือพลาดจุดอ่อนใหม่และข้อผิดพลาดเชิงตรรกะ **CVSS** ประเมินความรุนแรงทางเทคนิค ใช้ควบคู่กับการเปิดรับภัยและความสำคัญต่อธุรกิจ กิจกรรมทั้งสองมีผลต่อระบบได้ จึงกำหนดสิทธิ์ วิธีทดสอบ เวลา ข้อมูลที่แตะได้ และเงื่อนไขหยุดให้เหมาะสม โดย Pentest ต้องมีขอบเขตและ **Rules of Engagement (RoE)** ชัดเจน
+
+<h3 id="topic-5-5-appsec-sast-dast">5.5.3 Application Security Testing · SAST vs. DAST</h3>
+
+ใน **Software Development Life Cycle (SDLC)** ผู้พัฒนาอ่านโค้ดและตรวจพฤติกรรมจากหลักฐานคนละชั้น ทีม DevSecOps จึงใช้วิธีเหล่านี้ประกอบกัน และทดสอบซ้ำเมื่อมีการแก้ไข
+
+<div class="d5-evidence-pair">
+<section><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg> SAST · โค้ดที่ยังไม่ต้องรัน</h4><p><strong>Static Application Security Testing.</strong> วิเคราะห์ Source, Bytecode หรือ Binary ตามเครื่องมือ มักทำได้ตั้งแต่เขียนโค้ดหรือ Build (Shift-left) และอาจชี้ไฟล์กับบรรทัด พบรูปแบบเช่น Hardcoded Secrets, Unsafe Functions, การตรวจ Input ที่อ่อน หรือเส้นทางข้อมูลที่เสี่ยง Injection</p><p>รายงานอาจมี False Positive และมองไม่เห็นทุกพฤติกรรมตอนรัน</p></section>
+<section><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5h18v14H3zM3 9h18m-11 2 5 3-5 3z"/></svg> DAST · แอปที่กำลังทำงาน</h4><p><strong>Dynamic Application Security Testing.</strong> ตรวจจากอินเทอร์เฟซของแอปที่รันอยู่ เช่น HTTP/API ใน Staging หรือ QA ใช้หลักฐานคำขอและคำตอบเพื่อประเมิน Session, Authentication, Input Validation และการตั้งค่าบริการ</p><p>อาจรายงาน Endpoint หรือพารามิเตอร์ที่เกี่ยวข้อง ผลขึ้นกับเส้นทางและสิทธิ์ที่เข้าถึงได้</p></section>
+</div>
+
+**กรณีแอปธนาคารจำลอง** หลักฐาน SAST ระบุว่ามีค่าที่คล้าย API Key อยู่ในซอร์สโค้ด ส่วน DAST ใน Staging พบว่าแอปยังไม่ยกเลิก Session หลัง Logout การตรวจทั้งสองจึงสนับสนุนการแก้ที่ต่างกัน White-box และ Black-box เป็นคำอธิบายมุมมองที่พบบ่อย ตัวแบ่งหลักคือ **ตรวจชิ้นงานที่ยังไม่ต้องรัน หรือสังเกตพฤติกรรมของแอปที่รันอยู่**
+
+<h3 id="topic-5-5-threat-modeling-design">5.5.4 Threat Modeling in Secure System Design &amp; STRIDE</h3>
+
+**Threat Modeling** ใช้ในช่วงออกแบบและทบทวนเมื่อ Architecture เปลี่ยน เริ่มจากทรัพย์สิน ผู้ใช้งานหรือผู้คุกคาม และเส้นทางข้อมูล วาด **Data Flow Diagram (DFD)** แสดงว่าใครส่งอะไรมาจากขอบเขตหนึ่งสู่อีกขอบเขตหนึ่ง แล้วกำหนดความเสี่ยง ข้อกำหนด มาตรการ และหลักฐานที่จะใช้ตรวจ ภาพนี้ใช้แอปธนาคารจำลองเป็นตัวอย่าง
+
+<figure class="reading-figure d5-refine-figure">
+<svg id="d5-stride-boundary" viewBox="0 0 280 152" width="500" height="271" role="img" aria-label="ผู้ใช้ส่งคำขอผ่านขอบเขตความเชื่อถือเข้า Banking API แล้ว API เข้าถึงข้อมูลบัญชี">
+<g fill="none" stroke="var(--re-viz-blue)" stroke-width="1.5"><rect x="72" y="4" width="136" height="32" rx="6"/><rect x="72" y="62" width="136" height="30" rx="6"/><rect x="72" y="116" width="136" height="30" rx="6"/><path d="M140 36v26m-4-6 4 6 4-6m-4 36v24m-4-6 4 6 4-6"/><path d="M15 47h250" stroke-dasharray="4 3"/></g>
+<g fill="currentColor" text-anchor="middle" font-size="14" font-weight="600"><text x="140" y="25">Client</text><text x="140" y="82">Banking API</text><text x="140" y="136">Account data</text></g>
+</svg>
+<figcaption>เส้นประคือ Trust Boundary ระหว่าง Client กับบริการ จุดนี้ช่วยตั้งคำถามเรื่องตัวตน ความสมบูรณ์ของคำขอ และข้อกำหนดการเข้าถึง</figcaption>
+</figure>
+
+<p class="d5-table-hint">เลื่อนตารางเพื่อดูตัวอย่างมาตรการครบทุกแถว หรือกด Tab เพื่อเลือกกรอบตาราง</p>
+
+| STRIDE | ความเสี่ยงที่ต้องถาม | ตัวอย่างมาตรการ |
+| --- | --- | --- |
+| Spoofing | บัญชีหรือบริการถูกแอบอ้างไหม (Authenticity) | Authentication และ MFA ที่เหมาะสม |
+| Tampering | คำขอหรือข้อมูลถูกเปลี่ยนไหม (Integrity) | MAC, Digital Signature หรือ Hash เทียบกับค่าอ้างอิงที่เชื่อถือได้ |
+| Repudiation | ยืนยันผู้กระทำและการเปลี่ยนข้อมูลได้ไหม | Audit Trail ที่ป้องกันการแก้ไขและลายมือชื่อช่วยสนับสนุนหลักฐาน Non-repudiation |
+| Information Disclosure | คนไม่มีสิทธิ์เห็นข้อมูลไหม (Confidentiality) | Access Control, Encryption |
+| Denial of Service | บริการทนต่อการใช้ทรัพยากรผิดปกติไหม (Availability) | Rate Limiting, Redundancy |
+| Elevation of Privilege | ผู้ใช้ทำเกินสิทธิ์ที่ได้รับไหม (Authorization) | Least Privilege, RBAC |
+
+กรณีธนาคารให้พิจารณา Account Takeover, Credential Theft และความเสี่ยง Injection จาก Input ที่ไม่เชื่อถือได้ระหว่างออกแบบ จากนั้นใช้ SAST หรือ DAST ตรวจส่วนติดตั้งจริงตามคำถามที่ตั้งไว้ การแก้ระดับออกแบบตั้งแต่ต้นมักลดงานรื้อแก้ภายหลัง
+
+<h3 id="topic-5-5-physical-penetration-testing">5.5.5 Physical Penetration Testing &amp; Facility Controls</h3>
+
+ประเมินว่ามาตรการจำกัดการเข้าถึง **พื้นที่ อุปกรณ์ และข้อมูลในสถานที่** ทำงานตามนโยบายหรือไม่ เริ่มจากขอบเขตพื้นที่ ผู้ประสานงาน เงื่อนไขหยุด และหลักฐานที่ได้รับอนุญาตให้เก็บ
+
+| จุดควบคุม | หลักฐานที่ผู้ประเมินตรวจ |
+| --- | --- |
+| ขอบอาคารและประตู | นโยบายรั้ว ประตู ล็อก บัตรและชีวมิติครอบคลุมพื้นที่จำกัด เช่น ห้องเซิร์ฟเวอร์ |
+| การตรวจจับและตอบสนอง | กล้องและเซนเซอร์ครอบคลุมพื้นที่ตามแผน มีบันทึกและผู้รับเหตุที่ตรวจสอบได้ |
+| Clean Desk / Clear Screen | เอกสารลับ รหัสที่จดไว้ หน้าจอหรืออุปกรณ์ที่ไม่มีผู้ดูแลถูกป้องกันตามนโยบาย |
+| ผู้มาเยือน | มี Visitor Badge, Escort และการยืนยันตัวตนตามระดับพื้นที่ |
+
+<h3 id="topic-5-5-social-engineering-testing">5.5.6 Social Engineering Testing &amp; Awareness</h3>
+
+**Social Engineering** อาศัยแรงกดดัน ความเกรงใจ ความกลัว หรือความอยากได้เพื่อให้คนเปิดเผยข้อมูล อนุญาตการเข้าถึง หรือทำสิ่งที่ขัดนโยบาย ในงาน Awareness ให้ฝึกการตรวจสอบและรายงานด้วยสื่อจำลองที่ไม่เก็บข้อมูลรับรองจริง
+
+<p class="d5-table-hint">เลื่อนตารางเพื่อดูวิธีตอบสนองของแต่ละกรณี หรือกด Tab เพื่อเลือกกรอบตาราง</p>
+
+| สิ่งที่สังเกต | เรียกว่าอะไร | การตอบสนองที่ฝึกได้ |
+| --- | --- | --- |
+| ข้อความส่งถึงหลายคนให้กดลิงก์หรือเปิดไฟล์ | Phishing; SMS เรียก Smishing ส่วนเสียงเรียก Vishing | ตรวจจากช่องทางที่องค์กรกำหนดและรายงานข้อความ |
+| ข้อความเจาะจงบุคคล โดยเฉพาะผู้บริหาร | Spear Phishing; กรณีผู้บริหารเรียก Whaling | ยืนยันคำขอจากช่องทางอิสระ โดยเฉพาะคำสั่งโอนเงิน |
+| บุคคลตามผู้มีสิทธิ์เข้าประตู | Tailgating; บางหลักสูตรใช้ Piggybacking แยกกรณีผู้มีสิทธิ์รู้เห็น บางแห่งใช้แทนกัน | ตรวจสิทธิ์ ใช้ Security Portal หรือ Turnstile และทำตามขั้นตอนผู้มาเยือน |
+| บุคคลอ้างว่าเป็นเจ้าหน้าที่ IT หรือผู้ส่งของ | Impersonation แอบอ้างตัวตน; Pretexting สร้างเรื่องราวมารองรับ | ยืนยันตัวตนและใบงานผ่านผู้ประสานงาน และใช้ Escort ตามนโยบาย |
+
+เหตุเดียวอาจมีทั้งการแอบอ้างและการเดินตามเข้าพื้นที่ ให้เลือกคำตามพฤติกรรมที่คำถามชี้และดูผลการรายงานหลังการฝึกควบคู่กับจำนวนคนที่สังเกตเห็น
+
+#### ทบทวนการเลือกหลักฐานและวิธีทดสอบ
+
+<div data-reading-quiz="d55-security-testing-check" data-review-title="Security Testing Knowledge Check">
+<div data-review-question="d55-teams" data-review-correct="choice-2">
+<p lang="en" data-review-stem>A simulated test produces endpoint evidence but no central alert. The testing and detection teams share notes, adjust collection, and run the same check again. <strong>Which approach best describes their work?</strong></p>
+<p lang="th" data-review-stem-th hidden>การซ้อมมีหลักฐานที่เครื่องปลายทาง แต่ไม่มี Alert ที่ส่วนกลาง ทีมทดสอบและทีมตรวจจับเทียบข้อมูล ปรับการเก็บ และทดสอบซ้ำ <strong>แนวทางใดอธิบายการทำงานนี้ได้ดีที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="การเฝ้าระวังของ Blue Team">Blue Team monitoring</li><li data-review-option="choice-2" data-review-option-th="การซ้อมร่วมแบบ Purple Team">Purple Teaming</li><li data-review-option="choice-3" data-review-option-th="การประเมินโดย Red Team แยกกัน">Independent Red Team assessment</li><li data-review-option="choice-4" data-review-option-th="การอภิปรายแบบ Tabletop">Tabletop discussion</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Purple Teaming</strong></p><p lang="th" data-review-explanation>ทั้งสองทีมใช้หลักฐานแก้ช่องว่างร่วมกันและทดสอบซ้ำ</p></details>
+</div>
+<div data-review-question="d55-assessment" data-review-correct="choice-1">
+<p lang="en" data-review-stem>An organization wants to validate the business impact of a specific weakness under a formally approved scope. <strong>Which assessment best fits the goal?</strong></p>
+<p lang="th" data-review-stem-th hidden>องค์กรต้องการยืนยันผลกระทบทางธุรกิจของจุดอ่อนหนึ่งภายใต้ขอบเขตที่อนุมัติอย่างเป็นทางการ <strong>การประเมินใดตรงกับเป้าหมายที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="การทดสอบเจาะระบบ">Penetration testing</li><li data-review-option="choice-2" data-review-option-th="การเทียบบัญชีทรัพย์สิน">Inventory reconciliation</li><li data-review-option="choice-3" data-review-option-th="การสแกนช่องโหว่ในวงกว้าง">Broad vulnerability scanning</li><li data-review-option="choice-4" data-review-option-th="การทบทวนนโยบาย">Policy walkthrough</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Penetration testing</strong></p><p lang="th" data-review-explanation>เป้าหมายคือยืนยันผลกระทบในขอบเขตควบคุม ส่วนการสแกนเชิงกว้างให้รายการสัญญาณที่ควรตรวจ</p></details>
+</div>
+<div data-review-question="d55-app" data-review-correct="choice-3">
+<p lang="en" data-review-stem>A tester needs to see whether a session remains usable after a user signs out of a running staging application. <strong>Which method most directly provides the required evidence?</strong></p>
+<p lang="th" data-review-stem-th hidden>ผู้ทดสอบต้องตรวจว่า Session ยังใช้ได้หลังผู้ใช้ออกจากระบบในแอป Staging ที่กำลังทำงานหรือไม่ <strong>วิธีใดให้หลักฐานที่ต้องการโดยตรงที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="SAST">SAST</li><li data-review-option="choice-2" data-review-option-th="บัญชีทรัพย์สิน">Asset inventory</li><li data-review-option="choice-3" data-review-option-th="DAST">DAST</li><li data-review-option="choice-4" data-review-option-th="การสร้างแบบจำลองภัยคุกคาม">Threat modeling</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>DAST</strong></p><p lang="th" data-review-explanation>DAST สังเกตพฤติกรรมของแอปที่รันอยู่ SAST วิเคราะห์ชิ้นงานโดยไม่ต้องรัน</p></details>
+</div>
+<div data-review-question="d55-trust" data-review-correct="choice-4">
+<p lang="en" data-review-stem>A design team is identifying where payment requests cross from a client into a trusted service. <strong>Which method best supports this work?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมออกแบบกำลังระบุว่าคำขอชำระเงินข้ามจาก Client ไปยังบริการในขอบเขตที่เชื่อถือได้ตรงไหน <strong>วิธีใดช่วยงานนี้ได้เหมาะที่สุด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="การตรวจลายมือชื่อดิจิทัล">Digital signature verification</li><li data-review-option="choice-2" data-review-option-th="การประเมินแพตช์">Patch assessment</li><li data-review-option="choice-3" data-review-option-th="การฝึกปฏิบัติทางเทคนิค">Technical exercise</li><li data-review-option="choice-4" data-review-option-th="การสร้างแบบจำลองภัยคุกคามด้วยแผนภาพการไหลของข้อมูล">Threat modeling with a data flow diagram</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Threat modeling with a data flow diagram</strong></p><p lang="th" data-review-explanation>เส้นทางข้อมูลและขอบเขตความเชื่อถือทำให้ทีมตั้งคำถามภัยคุกคามก่อนลงมือพัฒนาได้</p></details>
+</div>
+<div data-review-question="d55-physical" data-review-correct="choice-2">
+<p lang="en" data-review-stem>An authorized exercise records that a person without access followed a badge holder through a controlled doorway. <strong>Which behavior was observed?</strong></p>
+<p lang="th" data-review-stem-th hidden>การฝึกที่ได้รับอนุญาตบันทึกว่าบุคคลไม่มีสิทธิ์เดินตามผู้ถือบัตรผ่านประตูควบคุม <strong>พบพฤติกรรมใด</strong></p>
+<ol><li data-review-option="choice-1" data-review-option-th="การสร้างเรื่องราว">Pretexting</li><li data-review-option="choice-2" data-review-option-th="การเดินตามเข้าพื้นที่">Tailgating</li><li data-review-option="choice-3" data-review-option-th="การหลอกลวงทางเสียง">Vishing</li><li data-review-option="choice-4" data-review-option-th="การสแกนช่องโหว่ทางเทคนิค">Technical vulnerability scanning</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Tailgating</strong></p><p lang="th" data-review-explanation>พฤติกรรมที่ถามคือการเดินตามผ่านประตู แม้เหตุเดียวกันอาจมีการแอบอ้างร่วมด้วย</p></details>
+</div>
+</div>
 
 </section>
 
 <section class="reading-objective-section reading-structured-objective" id="domain-5-review">
 
-## Domain 5 Summary, Distinctions &amp; Scenarios: สรุปและแบบฝึกหัดทบทวน
+## Domain 5 Summary & Review
 
-<p class="reading-intro-label"><svg class="reading-label-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>รวบรวมประเด็นเปรียบเทียบที่ข้อสอบมักนำมาทดสอบความแม่นยำ กับดักข้อสอบที่พบบ่อย และสถานการณ์จำลอง 12 ข้อสำหรับประเมินความพร้อม:</p>
+<h3 id="topic-5-review-scenarios">เชื่อมความเข้าใจและฝึกตัดสินใจ</h3>
 
-<section class="reading-structure-pilot">
+ใช้คู่เปรียบเทียบแยกคำใกล้เคียง แล้วฝึกตอบคำถามและทดสอบการตัดสินใจในกรณี A–E ข้อมูลเชิงเทคนิคทั้งหมดในกรณีโต้ตอบเป็นตัวอย่างจำลอง
 
-<h3 id="topic-5-review-scenarios">5.6.1 Core Concept Distinctions &amp; Exam Traps</h3>
+<h4 id="d5-review-distinctions">Core Concept Distinctions</h4>
+<div data-d5-review="comparisons"></div>
 
-<h4 class="reading-concept-group-title">12 ประเด็นเปรียบเทียบสำคัญใน Domain 5 (Concept Distinctions):</h4>
+<h4 id="d5-review-traps">Exam Trap Explorer</h4>
+<div data-d5-review="traps"></div>
 
-- **1. Symmetric vs. Asymmetric Encryption:** Symmetric ใช้กุญแจเดียว รวดเร็ว เหมาะกับข้อมูลขนาดใหญ่ (AES); Asymmetric ใช้ 2 กุญแจ ช้ากว่า แต่แก้ปัญหาการส่งกุญแจและทำลายมือชื่อดิจิทัลได้ (RSA, ECC)
-- **2. Hashing vs. Encryption:** Hashing เป็นกระบวนการทางเดียว ตรวจสอบความถูกต้องสมบูรณ์ (Integrity) ถอดรหัสกลับไม่ได้; Encryption เป็นสองทาง คุ้มครองความลับ (Confidentiality) ถอดรหัสกลับได้
-- **3. TPM vs. HSM:** TPM สนับสนุนความเชื่อถือของแพลตฟอร์ม (Measured Boot / BitLocker) มีได้ทั้ง Discrete, Integrated และ Firmware; HSM ปกป้องและใช้งานกุญแจของแอป/บริการ รูปแบบ การรับรอง และการป้องกันขึ้นกับโมดูล / TPM: platform trust; HSM: application/service key operations, with module-specific capabilities and validation.
-- **4. Data at Rest vs. Data in Transit vs. Data in Use:** At Rest ปกป้องด้วย Full Disk Encryption; In Transit ปกป้องด้วย TLS/IPsec; In Use ปกป้องด้วย Secure Enclaves และ Memory Isolation
-- **5. Clear vs. Purge vs. Destroy:** Clear มุ่งต้านการกู้แบบง่าย; Purge มุ่งให้การกู้ระดับแล็บไม่อาจทำได้ในทางปฏิบัติ; Destroy เพิ่มการทำให้สื่อใช้จัดเก็บต่อไม่ได้ ทุกวิธีต้องเหมาะกับสื่อและตรวจผล / Clear targets simple recovery; Purge targets infeasible advanced recovery; Destroy also makes the media unusable. Match the method to the media and assess the outcome.
-- **6. Event vs. Alert vs. Incident:** Event คือเรื่องปกติทั่วไป; Alert คือการแจ้งเตือนเมื่อเกินเกณฑ์; Incident คือเหตุการณ์ที่มีผลกระทบเชิงลบต่อสามเหลี่ยม CIA
-- **7. False Positive vs. False Negative:** False Positive คือแจ้งเตือนผิดทั้งที่ไม่มีภัย ทำให้เกิด Alert Fatigue; False Negative คือมีภัยจริงแต่ตรวจไม่พบ ซึ่งอาจทำให้ภัยดำเนินต่อ แต่ต้องประเมินผลกระทบเทียบกับการเตือนผิดตามบริบท
-- **8. Tabletop Exercise (TTX) vs. Technical Testing:** TTX ซ้อมแบบอภิปรายในห้องประชุม ไม่มีผลต่อระบบจริง; Technical Testing คือการลงมือปฏิบัติทดสอบระบบจริง
-- **9. Containment vs. Eradication:** Containment คือการกักกันโรคเพื่อจำกัดวงความเสียหาย (ดึงสาย LAN); Eradication คือการกำจัดมัลแวร์และอุดช่องโหว่ให้สะอาด
-- **10. EOL vs. EOS:** EOL หยุดขายแต่ยังออกแพตช์; EOS หยุดสนับสนุนและหยุดออกแพตช์โดยสิ้นเชิง ต้องใช้ Compensating Controls
-- **11. Patch Management vs. Change Management:** Patch Management คือกระบวนการอัปเดตระบบ 5 ขั้นตอน; Change Management คือกระบวนการอนุมัติการเปลี่ยนแปลง 7 ขั้นตอนผ่าน CAB
-- **12. SAST vs. DAST:** SAST คือการสแกนซอร์สโค้ดในระยะเริ่มต้น (Shift-Left) โดยโปรแกรมไม่ต้องทำงาน; DAST คือการทดสอบแอปพลิเคชันจากภายนอกขณะกำลังทำงานจริง
+<h4 id="d5-review-knowledge">Knowledge Review</h4>
+<div data-d5-review="quiz"></div>
 
-<h4 class="reading-concept-group-title">กับดักข้อสอบที่พบบ่อยใน Domain 5 (Exam Traps):</h4>
+<h4 id="d5-review-integrated">Integrated Security Scenarios</h4>
+<div data-d5-review="integrated"></div>
 
-- บนคลาวด์หรือไดรฟ์เสมือน CE / Crypto-shredding อาจเหมาะเมื่อครบเงื่อนไขการเข้ารหัสและการล้างกุญแจรวมสำเนา ไม่ใช่คำตอบอัตโนมัติเพียงเพราะเข้าไม่ถึงฮาร์ดแวร์ / For cloud or virtual storage, consider CE only when encryption and key-sanitization conditions are met; lack of physical access alone does not make it sufficient.
-- ถ้าข้อสอบถามถึงวิธีการกำจัดข้อมูลบนฮาร์ดดิสก์จานแม่เหล็กด้วยสนามแม่เหล็กเข้มข้น คำตอบคือ Degaussing แต่ห้ามตอบข้อนี้หากสื่อบันทึกเป็น SSD
-- False Negative คือภัยจริงที่ตรวจไม่พบ ส่วน False Positive อาจสร้างภาระหรือหยุดบริการผิดพลาดได้ ต้องประเมินผลกระทบของทั้งสองตามบริบท (Assess both error types by context)
-- ถ้าข้อสอบถามถึงขั้นตอนแรกสุดที่ต้องทำเมื่อเครื่องปลายทางติด Ransomware คำตอบคือ Containment (การกักกันโฮสต์หรือตัดการเชื่อมต่อเครือข่ายทันที)
-- ถ้าข้อสอบถามถึงคณะกรรมการที่มีหน้าที่อนุมัติคำขอการเปลี่ยนแปลงระบบ คำตอบคือ Change Advisory Board (CAB)
-- ถ้าข้อสอบถามถึงเครื่องมือตรวจหาช่องโหว่ซอร์สโค้ดตั้งแต่ระยะเริ่มพัฒนา (Shift-Left) คำตอบคือ SAST (Static Application Security Testing)
-- ถ้าข้อสอบถามถึงการเดินตามหลังพนักงานผ่านประตูความปลอดภัย คำตอบคือ Tailgating หรือ Piggybacking
-- ลายมือชื่อดิจิทัลใช้ Private Key ลงนาม และใช้ Public Key ที่สัมพันธ์กันและเชื่อถือได้ตรวจเอกสารกับลายมือชื่อ ไม่ใช่สูตรทั่วไปว่าเข้ารหัสแฮชแล้วถอดรหัสด้วย Public Key / Sign with the private key; verify the document and signature with the corresponding trusted public key. Signing alone provides no confidentiality.
+<h4 id="d5-review-processes">Key Process Sequences</h4>
+<div data-d5-review="processes"></div>
 
-#### สถานการณ์จำลองและแนวคิดการวิเคราะห์ (Review Scenarios)
+<h4 id="d5-review-cheatsheet">Pre-Exam Cheat Sheet & Key Takeaways</h4>
+<div data-d5-review="cues"></div>
 
-:::scenario
-id: 1
-badge: Scenario 01
-topic: Data Sanitization & NIST SP 800-88
-situation: โรงพยาบาลจะบริจาค SSD ที่เคยเก็บข้อมูลผู้ป่วย ต้องการให้การกู้ข้อมูลระดับแล็บไม่อาจทำได้ในทางปฏิบัติและให้ไดรฟ์ยังใช้ต่อได้ โดยต้องตรวจวิธีที่รุ่นนั้นรองรับและยอมรับผลตามนโยบายก่อนส่งต่อ / A hospital plans to donate a patient-data SSD. It needs infeasible advanced recovery while retaining usability, subject to a supported technique and an accepted sanitization outcome.
-question: ตาม NIST SP 800-88 Rev. 2 วิธีใดตรงกับเป้าหมายของกรณีนี้? / Which sanitization method matches this case's goal?
-answer: Purge (ใช้เทคนิคที่เหมาะกับ SSD และตรวจผลแล้ว / SSD-appropriate technique with verified and validated results)
-reasoning: Purge ตรงกับเป้าหมายการกู้ระดับแล็บและการใช้สื่อต่อ ต้องเลือกเทคนิคที่ SSD รองรับ โดย CE ใช้ได้เมื่อครบเงื่อนไขการเข้ารหัสและกุญแจ การ Degauss ไม่ใช้กับ SSD และชื่อ Secure Erase อย่างเดียวไม่พิสูจน์ผล ต้อง Verification และ Validation ก่อนยอมรับ / Purge matches the advanced-recovery goal while aiming to retain usability. Select a supported SSD technique; CE requires appropriate encryption and key conditions. Degaussing is unsuitable for SSDs, and a Secure Erase label alone is not proof. Verify completion and validate effectiveness.
-:::
+<h5>สิบประเด็นสำหรับทบทวนก่อนสอบ</h5>
 
-:::scenario
-id: 2
-badge: Scenario 02
-topic: Data States & Cryptographic Controls
-situation: ธนาคารพาณิชย์กำหนดนโยบายความมั่นคงปลอดภัยว่า หากเครื่องคอมพิวเตอร์แล็ปท็อปของพนักงานสูญหายหรือถูกขโมย ผู้ที่ได้เครื่องไปจะต้องไม่สามารถอ่านไฟล์เอกสารสัญญาหรือข้อมูลบัญชีลูกค้าที่บันทึกอยู่บนฮาร์ดดิสก์ได้เลย แม้จะถอดฮาร์ดดิสก์ไปต่อกับคอมพิวเตอร์เครื่องอื่นก็ตาม
-question: มาตรการควบคุมความมั่นคงปลอดภัยข้อมูลในสถานะใด (Data State) และเทคโนโลยีใดที่ตอบโจทย์ความต้องการนี้โดยตรง?
-answer: Data at Rest Protection — Full Disk Encryption (FDE / BitLocker)
-reasoning: ข้อมูลที่ถูกบันทึกลงบนไดรฟ์จัดอยู่ในสถานะ Data at Rest (ข้อมูลขณะพักหรือจัดเก็บ) การป้องกันที่ตรงจุดที่สุดคือ Full Disk Encryption (FDE) เช่น BitLocker หรือการใช้ Self-Encrypting Drives (SED) ซึ่งจะเข้ารหัสทั้งไดรฟ์ด้วยอัลกอริทึมที่แข็งแกร่ง (AES) ทำให้หากไม่มีกุญแจถอดรหัส ข้อมูลในสื่อบันทึกจะไม่สามารถเปิดอ่านได้เลย
-:::
-
-:::scenario
-id: 3
-badge: Scenario 03
-topic: Hybrid Cryptography & Key Exchange
-situation: ในการออกแบบระบบโอนถ่ายไฟล์ความลับทางธุรกิจขนาดใหญ่ (10 GB) ข้ามเครือข่ายอินเทอร์เน็ต ทีมวิศวกรต้องการทั้งความเร็วในการประมวลผลสูง และความปลอดภัยสูงสุดในการส่งมอบกุญแจลับระหว่างต้นทางและปลายทางโดยที่ไม่มีกุญแจหลุดออกไประหว่างทาง
-question: สถาปัตยกรรมการเข้ารหัสแบบใดที่นำข้อดีของการเข้ารหัสแบบสมมาตร (Symmetric) และแบบอสมมาตร (Asymmetric) มารวมกันเพื่อตอบโจทย์นี้?
-answer: Hybrid Encryption (การเข้ารหัสแบบผสมผสาน)
-reasoning: Hybrid Encryption นำจุดเด่นของทั้งสองระบบมาประสานกัน: ใช้อสมมาตร (Asymmetric เช่น RSA หรือ ECC) เพื่อแลกเปลี่ยน Session Key แบบสมมาตรอย่างปลอดภัย จากนั้นใช้การเข้ารหัสแบบสมมาตร (Symmetric เช่น AES-256) เข้ารหัสไฟล์ข้อมูลขนาดใหญ่ เนื่องจาก Symmetric มีความเร็วและประสิทธิภาพสูงกว่า Asymmetric นับร้อยเท่า
-:::
-
-:::scenario
-id: 4
-badge: Scenario 04
-topic: Hardware Security Modules (HSM) vs. TPM
-situation: ศูนย์ข้อมูลของสถาบันการเงินต้องการระบบสร้าง ปกป้อง และบริหาร Root CA Keys และ Financial Transaction Keys สำหรับบริการหลายระบบ โดยต้องเลือกรุ่นที่รองรับภาระงานและมีใบรับรอง FIPS 140-3 ตรงตามข้อกำหนดของกรณีนี้ / A financial institution needs shared CA/payment-key operations and must select a module whose capacity and FIPS 140-3 validation meet this case's requirements.
-question: อุปกรณ์รักษาความมั่นคงปลอดภัยระดับฮาร์ดแวร์ชนิดใดที่เหมาะสมที่สุดสำหรับศูนย์ข้อมูลแห่งนี้?
-answer: Hardware Security Module (HSM)
-reasoning: HSM เหมาะกับงานกุญแจของบริการในกรณีนี้ แต่ต้องตรวจความสามารถและใบรับรองของโมดูลที่เลือก ส่วน TPM เน้นความเชื่อถือและกุญแจของแพลตฟอร์ม ไม่ได้จำกัดเฉพาะชิปแยกบนเมนบอร์ด / An HSM fits this service-key use case; verify the selected module's capabilities and certificate. A TPM focuses on platform trust and keys and need not be a discrete motherboard chip.
-:::
-
-:::scenario
-id: 5
-badge: Scenario 05
-topic: SIEM & Log Correlation
-situation: ระบบไฟร์วอลล์ตรวจพบการพยายามเชื่อมต่อผิดปกติจากอินเทอร์เน็ต แต่บันทึกเป็นเหตุการณ์ระดับต่ำ ขณะเดียวกันเครื่องเซิร์ฟเวอร์ Active Directory บันทึกการล็อกอินล้มเหลวติดต่อกัน 50 ครั้ง และเครื่องปลายทางของฝ่ายบัญชีตรวจพบการรันคำสั่ง PowerShell ที่น่าสงสัย
-question: ระบบความมั่นคงปลอดภัยใดทำหน้าที่รวบรวมบันทึกเหตุการณ์ (Log Aggregation) จากอุปกรณ์ที่หลากหลายเหล่านี้มาวิเคราะห์ความสัมพันธ์ (Event Correlation) เพื่อแจ้งเตือนการโจมตีภาพรวม?
-answer: SIEM (Security Information and Event Management)
-reasoning: SIEM ทำหน้าที่รวบรวมข้อมูล Log จากแหล่งข้อมูลที่หลากหลาย (Firewall, AD, Endpoint, Network Devices) เข้าสู่ศูนย์กลาง และใช้กฎเกณฑ์ความสัมพันธ์ (Correlation Rules) ตรวจจับรูปแบบพฤติกรรมที่หากมองแยกกันจะไม่พบความผิดปกติ แต่เมื่อนำมาร้อยเรียงกันจะพบว่าเป็นขั้นตอนการโจมตีแบบบูรณาการ
-:::
-
-:::scenario
-id: 6
-badge: Scenario 06
-topic: Security Alert Triage & Alert Fatigue
-situation: เจ้าหน้าที่ศูนย์เฝ้าระวังความมั่นคงปลอดภัย (SOC) ได้รับการแจ้งเตือนจากระบบตรวจจับมากกว่า 5,000 ครั้งต่อวัน โดยพบว่ามากกว่า 95% เป็นการแจ้งเตือนกิจกรรมปกติของระบบ ส่งผลให้นักวิเคราะห์ทำงานหนักเกินไปและมองข้ามการแจ้งเตือนภัยคุกคามจริงที่แฝงเข้ามา
-question: การเตือนกิจกรรมปกติว่าเป็นภัย (False Positive) สะสมทำให้เกิดอะไร และเหตุใดต้องประเมินผลกระทบของ False Positive กับ False Negative ตามบริบท?
-answer: False Positive ที่สะสมอาจทำให้ Alert Fatigue; False Negative คือภัยจริงที่ไม่ถูกตรวจพบ ความรุนแรงของทั้งสองขึ้นกับผลกระทบและบริบท
-reasoning: False Positive ที่สะสมอาจทำให้เจ้าหน้าที่ล้าและพลาดสัญญาณสำคัญ ขณะที่ False Negative ปล่อยให้ภัยจริงดำเนินต่อโดยไม่ถูกตรวจพบ ทั้งสองอาจรุนแรงได้ ต้องพิจารณาผลกระทบ ความเชื่อมั่น และความสำคัญของระบบ / False positives can cause fatigue or unnecessary disruption; false negatives leave real threats undetected. Assess impact and context rather than assuming one type is always worst.
-:::
-
-:::scenario
-id: 7
-badge: Scenario 07
-topic: MITRE ATT&CK Taxonomy: Tactics vs. Techniques
-situation: ในรายงานการวิเคราะห์ภัยคุกคามขั้นสูง ผู้เชี่ยวชาญระบุว่า "ผู้โจมตีพยายามดำเนินการในเป้าหมาย Lateral Movement (การเคลื่อนที่ในแนวราบ) โดยใช้วิธีการ Pass-the-Hash เพื่อขยายขอบเขตการเข้าถึงเซิร์ฟเวอร์เครื่องอื่นในโดเมน"
-question: ตามโครงสร้างของ MITRE ATT&CK Framework คำว่า "Lateral Movement" และ "Pass-the-Hash" จัดอยู่ในหมวดหมู่ใดตามลำดับ?
-answer: Lateral Movement คือ Tactic (เป้าหมาย/ทำไม) และ Pass-the-Hash คือ Technique (วิธีการ/ทำอย่างไร)
-reasoning: ใน MITRE ATT&CK: Tactics คือ "ทำไม" หรือเป้าหมายทางยุทธวิธีของศัตรู (เช่น Initial Access, Persistence, Lateral Movement, Exfiltration) ส่วน Techniques คือ "ทำอย่างไร" หรือเทคนิควิธีการเฉพาะที่ศัตรูใช้เพื่อให้บรรลุเป้าหมายทางยุทธวิธีนั้น (เช่น Pass-the-Hash, Phishing, DLL Side-Loading)
-:::
-
-:::scenario
-id: 8
-badge: Scenario 08
-topic: Incident Response Lifecycle: Containment
-situation: ศูนย์ SOC ตรวจพบว่าคอมพิวเตอร์ของฝ่ายทรัพยากรบุคคลเครื่องหนึ่งติดมัลแวร์เรียกค่าไถ่ (Ransomware) และกำลังพยายามเข้ารหัสไฟล์แชร์ในเครือข่าย เจ้าหน้าที่จึงตัดการเชื่อมต่อสาย LAN และปิดสัญญาณ Wi-Fi ของเครื่องดังกล่าวทันที ก่อนที่จะเริ่มกระบวนการสแกนและลบมัลแวร์
-question: การตัดการเชื่อมต่อเครือข่ายเพื่อหยุดยั้งการแพร่กระจายของมัลแวร์ จัดอยู่ในขั้นตอนใดของวงจรการตอบสนองต่อเหตุการณ์ความมั่นคงปลอดภัย (Incident Response Lifecycle)?
-answer: Containment (การควบคุมและจำกัดขอบเขตความเสียหาย)
-reasoning: ขั้นตอน Containment มีเป้าหมายเพื่อจำกัดรัศมีความเสียหาย (Blast Radius) และป้องกันไม่ให้ภัยคุกคามลุกลามไปยังระบบอื่น เช่น การกักกันโฮสต์ (Isolate Host) หรือปิดพอร์ตเชื่อมต่อ เมื่อจำกัดวงความเสียหายสำเร็จแล้ว จึงจะเข้าสู่ขั้นตอน Eradication (การกำจัดมัลแวร์และปิดช่องโหว่) และ Recovery (การกู้คืนระบบจากข้อมูลสำรอง)
-:::
-
-:::scenario
-id: 9
-badge: Scenario 09
-topic: Incident Response Exercises: Tabletop vs. Technical
-situation: ผู้บริหารระดับสูง ฝ่ายกฎหมาย ฝ่ายประชาสัมพันธ์ และทีมไอที นัดประชุมร่วมกันในห้องประชุมใหญ่เพื่อจำลองสถานการณ์สมมุติว่าบริษัทถูกขโมยฐานข้อมูลลูกค้าและถูกขู่กรรโชก โดยผู้เข้าร่วมประชุมได้ร่วมกันหารือถึงบทบาทหน้าที่ ช่องทางการสื่อสาร และกระบวนการตัดสินใจตามแผน IRP โดยไม่มีการแตะต้องระบบคอมพิวเตอร์จริง
-question: การฝึกซ้อมแผนการตอบสนองต่อเหตุการณ์ในรูปแบบการอภิปรายจำลองสถานการณ์เช่นนี้ เรียกว่าอะไร?
-answer: Tabletop Exercise (TTX) — การฝึกซ้อมบนโต๊ะหรือการซ้อมแบบจำลองการอภิปราย
-reasoning: Tabletop Exercise (TTX) เป็นการฝึกซ้อมตามสถานการณ์จำลองเชิงอภิปราย (Discussion-based) ในห้องประชุม เพื่อทดสอบความเข้าใจในบทบาท อำนาจการตัดสินใจ และขั้นตอนประสานงานตามแผน IRP โดยไม่มีค่าใช้จ่ายสูงและไม่มีความเสี่ยงต่อระบบงานจริง ต่างจาก Technical Testing / Simulation ที่ต้องลงมือปฏิบัติต่อระบบคอมพิวเตอร์และเครือข่ายจริง
-:::
-
-:::scenario
-id: 10
-badge: Scenario 10
-topic: Asset Protection & EOL Compensating Controls
-situation: โรงงานผลิตแห่งหนึ่งมีเครื่องควบคุมสายการผลิตที่ใช้ระบบปฏิบัติการรุ่นเก่าซึ่งผู้ผลิตประกาศสิ้นสุดการสนับสนุน (End of Support - EOS) และไม่มีแพตช์ความปลอดภัยอีกต่อไป แต่โรงงานยังไม่สามารถเปลี่ยนเครื่องใหม่ได้เนื่องจากมูลค่าเครื่องจักรสูงมาก
-question: มาตรการควบคุมชดเชย (Compensating Control) ใดที่มีประสิทธิภาพสูงสุดในการปกป้องอุปกรณ์ EOS นี้จากการถูกโจมตีผ่านเครือข่าย?
-answer: Network Segmentation / Isolation (การแบ่งแยกเครือข่ายและกักกันระบบอย่างเข้มงวด)
-reasoning: เมื่ออุปกรณ์เข้าสู่สภาวะ EOL/EOS และไม่สามารถอัปเดตแพตช์ความปลอดภัยได้ องค์กรต้องบังคับใช้ Compensating Controls โดยมาตรการที่ได้ผลที่สุดคือการแยกอุปกรณ์ออกไปอยู่ใน VLAN อิสระ (Isolated VLAN) หรือตัดขาดจากอินเทอร์เน็ตภายนอก พร้อมทั้งตั้งค่าไฟร์วอลล์กั้นการสื่อสารไม่ให้เข้าถึงระบบงานอื่น เพื่อลดโอกาสการถูกโจมตี
-:::
-
-:::scenario
-id: 11
-badge: Scenario 11
-topic: Patch Management & Change Advisory Board (CAB)
-situation: ผู้ดูแลระบบเซิร์ฟเวอร์ได้รับแจ้งช่องโหว่วิกฤตระดับ 9.8 บนเว็บแอปพลิเคชัน จึงรีบทดสอบแพตช์บนเซิร์ฟเวอร์ทดสอบ (Staging Environment) จากนั้นจัดทำเอกสารคำขอเปลี่ยนแปลง (RFC) พร้อมแผนการย้อนกลับ (Rollback Plan) เพื่อเสนอต่อคณะกรรมการเพื่อขออนุมัติติดตั้งในช่วงเวลาบำรุงรักษาระบบ (Maintenance Window)
-question: คณะกรรมการที่มีหน้าที่ประเมินผลกระทบ ความเสี่ยง และอนุมัติคำขอการเปลี่ยนแปลงระบบในกระบวนการ Change Management คือใคร?
-answer: CAB (Change Advisory Board) — คณะกรรมการที่ปรึกษาการเปลี่ยนแปลง
-reasoning: CAB เป็นคณะกรรมการสหสาขาวิชาชีพที่ทำหน้าที่ประเมินคำขอเปลี่ยนแปลง (Request for Change - RFC) ในแง่ของความเสี่ยงต่อธุรกิจ ผลกระทบต่อระบบงาน และความพร้อมของแผนย้อนกลับ (Rollback Plan) เพื่อป้องกันไม่ให้การปรับปรุงระบบก่อให้เกิดความเสียหายหรือระบบหยุดชะงัก
-:::
-
-:::scenario
-id: 12
-badge: Scenario 12
-topic: Security Testing: SAST vs. DAST
-situation: ในกระบวนการพัฒนาซอฟต์แวร์ตามแนวคิด DevSecOps ทีมพัฒนาต้องการตรวจหาช่องโหว่ความปลอดภัย เช่น ข้อผิดพลาดในการเขียนโปรแกรม (Insecure Coding Practices) และข้อบกพร่อง SQL Injection ตั้งแต่ระยะเริ่มต้นที่เขียนโค้ดเสร็จ โดยไม่จำเป็นต้องคอมไพล์หรือเปิดให้แอปพลิเคชันทำงาน
-question: เครื่องมือและวิธีการทดสอบความมั่นคงปลอดภัยของแอปพลิเคชันแบบใดที่ตอบโจทย์การทดสอบซอร์สโค้ดในระยะต้นนี้?
-answer: SAST (Static Application Security Testing) — การทดสอบความปลอดภัยของแอปพลิเคชันแบบสถิต
-reasoning: SAST เป็นการทดสอบแบบ White-box ที่วิเคราะห์ซอร์สโค้ด (Source Code) หรือไบนารีโดยตรงในขณะที่โปรแกรมยังไม่ทำงาน (At Rest) สอดคล้องกับแนวคิด "Shift-Left" ที่ตรวจพบช่องโหว่ได้ตั้งแต่เนิ่น ๆ ต่างจาก DAST ที่เป็นการทดสอบแบบ Black-box ซึ่งต้องรอให้แอปพลิเคชันรันทำงานจริงเพื่อทดสอบการตอบสนองผ่านเครือข่าย
-:::
-
-<h4 class="reading-concept-group-title">5 สถานการณ์บูรณาการแบบ SOC และ Incident Response (Integrated Scenarios A–E):</h4>
-
-<section class="reading-definition-unit">
-<h5>Scenario A: Account Compromise (การถูกยึดครองบัญชีและการวิเคราะห์แบบบูรณาการ):</h5>
-
-- **สถานการณ์:** ตรวจพบการพยายามล็อกอินล้มเหลวหลายสิบครั้ง ตามด้วยการล็อกอินสำเร็จ การยกระดับสิทธิ์ผ่าน PowerShell และการเข้าถึงไฟล์ข้อมูลการเงินลับ
-- **ขั้นตอนการวิเคราะห์และรับมือ:**
-  1. *Authentication Logs* เป็นหลักฐานเริ่มต้นในการตรวจจับรหัสผ่านถูกสุ่มเดา
-  2. *SIEM Event Correlation* เชื่อมโยงกิจกรรมทั้ง 4 เข้าด้วยกันเป็นเรื่องราวเดียว
-  3. *Triage* ประเมินความรุนแรงระดับสูง (P1) เนื่องจากเกี่ยวข้องกับสิทธิ์ผู้ดูแลระบบ
-  4. *Containment:* ระงับการใช้งานบัญชี (Disable Account) และตัดเซสชันการเชื่อมต่อทันที
-  5. *Eradication:* บังคับรีเซ็ตรหัสผ่าน เปิดใช้งาน MFA และลบสคริปต์อันตราย
-  6. *Recovery:* คืนสิทธิ์การใช้งานที่ปลอดภัย และตรวจสอบความถูกต้องของไฟล์
-  7. *Post-Incident Review:* ปรับปรุงนโยบายรหัสผ่านและสร้างกฎ SIEM ตรวจจับการสุ่มรหัสผ่าน
+<ol data-d5-takeaways>
+<li><strong>SIEM ทำ Event Correlation:</strong> ทำหน้าที่รวบรวม Log จากอุปกรณ์หลากหลายประเภทและเชื่อมโยงหาความสัมพันธ์ของเหตุการณ์เพื่อชี้เป้าภัยคุกคาม</li>
+<li><strong>IOC เป็นหลักฐานที่ <em>อาจ</em> บ่งชี้ Compromise:</strong> ไม่ใช่หลักฐานตัดสินเด็ดขาดเสมอ ต้องพิจารณาบริบท วันเวลา และค่าความเชื่อมั่นประกอบ</li>
+<li><strong>MITRE ATT&amp;CK:</strong> Tactics คือ <strong>เป้าหมาย (Why)</strong>, Techniques คือ <strong>วิธีการ (How)</strong></li>
+<li><strong>ความแตกต่างของ 3 ขั้นตอน IRP:</strong> Containment = หยุดการลาม; Eradication = กำจัดสาเหตุ; Recovery = กู้คืนบริการ</li>
+<li><strong>Tabletop vs. Technical:</strong> Tabletop คือการประชุมอภิปรายจำลองบนโต๊ะ; Technical Testing คือการลงมือประเมินในระบบหรือสภาพแวดล้อมที่อนุญาต</li>
+<li><strong>EOL / EOS:</strong> อายุสนับสนุนและแพตช์ขึ้นกับรุ่นและผู้ผลิต เมื่อแพตช์ไม่ได้ให้ประเมิน <strong>Compensating Controls</strong> และแผนเปลี่ยนระบบ</li>
+<li><strong>Baseline vs. Drift:</strong> Baseline คือค่ามาตรฐานที่ปลอดภัย (Desired State); Drift คือค่าจริงที่ต่างจาก Baseline อาจมาจากการแก้ที่อนุมัติแต่ยังไม่ปรับ Baseline ด้วย</li>
+<li><strong>Configuration vs. Change:</strong> Configuration Management ดูแลว่าระบบ <em>ควรมีสถานะอย่างไร</em>; Change Management ควบคุมว่า <em>การแก้ไขควรเกิดขึ้นเมื่อใดและทำอย่างไร</em></li>
+<li><strong>SAST vs. DAST:</strong> SAST ตรวจสอบซอร์สโค้ดโดยไม่ต้องรันโปรแกรม; DAST ทดสอบแอปพลิเคชันจากภายนอกขณะกำลังรันทำงานจริง</li>
+<li><strong>กลวิธี Social Engineering:</strong> Phishing คือหลอกผ่านข้อความ; Tailgating คือแอบเดินตามหลังคนอื่นผ่านประตู; Impersonation คือแอบอ้างสวมรอยเป็นบุคคลอื่น</li>
+</ol>
 
 </section>
-
-<section class="reading-definition-unit">
-<h5>Scenario B: EOL Server ถูกพบช่องโหว่วิกฤต (Legacy Server Vulnerability Management):</h5>
-
-- **สถานการณ์:** เซิร์ฟเวอร์ฐานข้อมูลเก่าของระบบบัญชีหมดอายุการสนับสนุน (EOS) ผู้ผลิตไม่ทำแพตช์อุดช่องโหว่อีกต่อไป แต่ยังไม่สามารถเปลี่ยนเครื่องได้เนื่องจากความซับซ้อนของซอฟต์แวร์
-- **ขั้นตอนการวิเคราะห์และรับมือ:**
-  1. *Asset Inventory* ชี้เป้าว่าระบบนี้เป็นสินทรัพย์ที่มีความสำคัญทางธุรกิจสูง
-  2. *Compensating Controls:* ดำเนินการตัดขาดเซิร์ฟเวอร์ออกจากอินเทอร์เน็ตทันที (Network Segmentation) และอนุญาตให้เฉพาะเครื่องเซิร์ฟเวอร์แอปพลิเคชันที่ระบุไอพีไว้เข้าถึงได้เท่านั้น
-  3. เพิ่มระดับการเฝ้าระวัง *Enhanced Logging &amp; Monitoring* ส่ง Log ตรงเข้า SIEM ตลอด 24 ชั่วโมง
-  4. นำแผนการย้ายระบบ (Migration Plan) เข้าสู่กระบวนการ *Change Management* เพื่อวางกรอบเวลาปลดระวางถาวร
-
 </section>
-
-<section class="reading-definition-unit">
-<h5>Scenario C: Deployment ทำให้เกิด Configuration Drift บนไฟร์วอลล์ (Firewall Drift Remediation):</h5>
-
-- **สถานการณ์:** มีการเปิดพอร์ตบริการทดสอบบนไฟร์วอลล์สู่สาธารณะเพื่อแก้ปัญหาด่วน แต่วิศวกรลืมปิดพอร์ตหลังจากทดสอบเสร็จ
-- **ขั้นตอนการวิเคราะห์และรับมือ:**
-  1. *Configuration Baseline* ระบุไว้ชัดเจนว่าพอร์ตดังกล่าวต้องปิดใช้งานสู่ภายนอก
-  2. การตรวจสอบ *Configuration Audit* อัตโนมัติตรวจพบความเบี่ยงเบน (Configuration Drift)
-  3. ตรวจสอบระบบ *Change Management* พบว่าไม่มีเอกสาร RFC อนุมัติการเปิดพอร์ตนี้
-  4. ดำเนินการปิดพอร์ตดังกล่าวให้กลับคืนสู่ค่ามาตรฐานความปลอดภัยทันที
-  5. บันทึกรายงานข้อผิดพลาดและทบทวนระเบียบวินัยการเปลี่ยนแปลงระบบ
-
-</section>
-
-<section class="reading-definition-unit">
-<h5>Scenario D: การทดสอบความปลอดภัยของ Web Application ก่อน Go-Live (SDLC Security Testing):</h5>
-
-- **สถานการณ์:** ธนาคารเตรียมเปิดตัวแอปพลิเคชัน Mobile Banking ตัวใหม่
-- **ขั้นตอนการวิเคราะห์และรับมือ:**
-  1. *Threat Modeling:* ดำเนินการตั้งแต่ช่วงออกแบบ (Design Phase) เพื่อระบุความเสี่ยง Account Takeover และ Credential Theft
-  2. *SAST:* สแกนซอร์สโค้ดในระหว่างพัฒนา เพื่อค้นหาจุดบกพร่อง Insecure Coding และ Hardcoded Secrets
-  3. *DAST:* ทดสอบแอปพลิเคชันขณะรันบน Staging เพื่อตรวจสอบ Session Management และ Input Validation
-  4. *Vulnerability Scanning:* ตรวจสอบเวอร์ชันของ Web Server และ Open Source Libraries
-  5. *Penetration Testing:* ว่าจ้างผู้เชี่ยวชาญอิสระเจาะระบบตามขอบเขตที่ได้รับอนุญาตเพื่อพิสูจน์การบุกรุกจริง
-
-</section>
-
-<section class="reading-definition-unit">
-<h5>Scenario E: การฝึกซ้อมแบบ Purple Team เมื่อระบบตรวจจับไม่พบ (Collaborative Retesting):</h5>
-
-- **สถานการณ์:** Red Team จำลองการขโมยรหัสผ่าน (Credential Dumping) แต่ Blue Team ไม่พบการแจ้งเตือนบน SIEM
-- **ขั้นตอนการวิเคราะห์และรับมือ:**
-  1. Red Team ชี้แจงลำดับคำสั่งและเวลาที่ใช้โจมตีให้ Blue Team ทราบ
-  2. ทั้งสองทีมตรวจสอบ Log พบว่าเครื่องปลายทางไม่ได้เปิดการบันทึก Audit Process Creation
-  3. Blue Team เปิดใช้งานการบันทึก Log และเขียนกฎ Correlation Rule ดักจับพฤติกรรมบน SIEM
-  4. Red Team ทำการจำลองการโจมตีซ้ำ (Retest)
-  5. Blue Team ยืนยันว่าหน้าจอ SIEM มีการแจ้งเตือน Alert เกิดขึ้นอย่างถูกต้องและรวดเร็ว
-
-</section>
-
-<h4 class="reading-concept-group-title">Cheat Sheet ทบทวนก่อนสอบ (Pre-Exam Fast Review):</h4>
-
-<section class="reading-definition-unit">
-<h5>คำจำแบบหนึ่งบรรทัด (One-Line Memory Cues):</h5>
-
-- **Encryption:** ปกป้องความลับ (Confidentiality) ด้วยการแปลง Plaintext &rarr; Ciphertext
-- **Hash:** การตรวจสอบความสมบูรณ์ทางเดียว (One-way Integrity Check) ไม่สามารถถอดรหัสกลับได้
-- **Digital Signature:** ตรวจความสมบูรณ์และสนับสนุนหลักฐานแหล่งที่มาเมื่อเชื่อถือ Public Key และการควบคุม Private Key ไม่คุ้มครองความลับ / Integrity and origin evidence depend on trusted key association and custody; no confidentiality.
-- **HSM:** อุปกรณ์ฮาร์ดแวร์ความปลอดภัยสูงเฉพาะทางสำหรับจัดเก็บและประมวลผลกุญแจเข้ารหัสลับ
-- **Logging:** การบันทึกเหตุการณ์ (Record Events) ลงในแฟ้มข้อมูล
-- **Monitoring:** การเฝ้าสังเกตและประเมินพฤติกรรม (Observe &amp; Evaluate) จากข้อมูล Log
-- **SIEM:** รวม Log จากทุกแหล่งและทำ Event Correlation เพื่อตรวจจับภัยคุกคาม
-- **DLP:** ควบคุมและป้องกันการรั่วไหลของข้อมูลความลับออกนอกองค์กร
-- **SNMP Trap:** อุปกรณ์เครือข่ายส่งข้อความเตือนฉับพลันหาเซิร์ฟเวอร์บริหารจัดการโดยไม่ต้องรอถาม
-- **Triage:** การคัดกรองและจัดลำดับความเร่งด่วนของการแจ้งเตือนภัย
-- **Event Correlation:** การเชื่อมโยงเหตุการณ์หลายรายการที่สัมพันธ์กันเพื่อระบุการโจมตี
-- **CTI (Cyber Threat Intelligence):** ข่าวกรองภัยคุกคามที่ผ่านการวิเคราะห์เพื่อใช้ตัดสินใจ
-- **IOC (Indicator of Compromise):** ร่องรอยหรือหลักฐานทางดิจิทัลที่บ่งชี้ว่าระบบถูกบุกรุก
-- **MITRE Tactic:** ทำไม (WHY / Attacker's Tactical Goal)
-- **MITRE Technique:** อย่างไร (HOW / Specific Method Used)
-- **IR Preparation:** การเตรียมความพร้อมล่วงหน้า (นโยบาย, ทีม CSIRT, Playbook, เครื่องมือ)
-- **Detection &amp; Analysis:** การตรวจจับ ยืนยันภัย และประเมินขอบเขตความเสียหาย
-- **Containment:** การจำกัดวงความเสียหายและหยุดยั้งการแพร่กระจาย (ดึงสาย LAN, กักกันโฮสต์)
-- **Eradication:** การกำจัดต้นตอ มัลแวร์ แบ็คดอร์ และอุดช่องโหว่ความปลอดภัย
-- **Recovery:** การกู้คืนระบบงานและข้อมูลจาก Clean Backup กลับมาให้บริการอย่างปลอดภัย
-- **Post-Incident Review:** การประชุมถอดบทเรียน (Lessons Learned) เพื่อปรับปรุงแผน IRP
-- **Tabletop Exercise:** การฝึกซ้อมแผนแบบอภิปรายจำลองสถานการณ์ในห้องประชุม (Discussion-based)
-- **Technical Testing:** การลงมือปฏิบัติทดสอบมาตรการและระบบงานจริงในสภาพแวดล้อมควบคุม
-- **Asset Lifecycle:** วงจรชีวิตสินทรัพย์ตั้งแต่ Plan &rarr; Acquire &rarr; Deploy &rarr; Maintain &rarr; Monitor &rarr; Dispose
-- **EOL / EOS:** สินค้าหมดอายุการสนับสนุน ขาดแพตช์ความปลอดภัย
-- **Compensating Controls:** มาตรการควบคุมชดเชยเพื่อบรรเทาความเสี่ยงเมื่อไม่สามารถใช้มาตรการหลักได้
-- **Baseline:** ค่าการตั้งค่าความมั่นคงปลอดภัยขั้นต่ำที่ได้รับอนุมัติ (Desired State)
-- **Configuration Drift:** ปรากฏการณ์ที่การตั้งค่าระบบค่อย ๆ เบี่ยงเบนออกจาก Baseline
-- **Patch Management:** กระบวนการอุดช่องโหว่ 5 ขั้นตอน (Identify &rarr; Assess &rarr; Test &rarr; Deploy &rarr; Verify)
-- **Change Management:** กระบวนการควบคุมการเปลี่ยนแปลง 7 ขั้นตอนผ่านการอนุมัติของ CAB
-- **Blue Team:** ฝ่ายตั้งรับ เฝ้าระวัง และตอบสนองต่อเหตุการณ์ (Defenders)
-- **Red Team:** ฝ่ายรุก จำลองบทบาทเป็นแฮกเกอร์จริงเพื่อทดสอบระบบ (Attackers)
-- **Purple Team:** ผสานความร่วมมือระหว่าง Red และ Blue เพื่อยกระดับการตรวจจับ
-- **Vulnerability Scanning:** การใช้เครื่องมืออัตโนมัติตรวจหาช่องโหว่ที่รู้จัก (Known Weaknesses)
-- **Penetration Testing:** การจำลองการโจมตีที่ได้รับอนุญาตเพื่อพิสูจน์การเจาะระบบได้จริง (Exploitability)
-- **SAST:** การสแกนวิเคราะห์ซอร์สโค้ดโดยไม่ต้องรันโปรแกรม (White-box / At Rest)
-- **DAST:** การทดสอบแอปพลิเคชันขณะกำลังทำงานจริงผ่านเครือข่าย (Black-box / In Runtime)
-- **Threat Modeling:** การวิเคราะห์ภัยคุกคามในระยะออกแบบระบบ (Design Phase) ก่อนเขียนโค้ด
-- **Physical Pentest:** การทดสอบความแข็งแกร่งของมาตรการควบคุมทางกายภาพ (รั้ว ประตู ล็อค)
-- **Phishing:** การหลอกลวงผ่านการสื่อสาร (อีเมล, SMS) เพื่อให้เหยื่อเปิดเผยข้อมูล
-- **Tailgating:** การแอบเดินตามหลังผู้มีสิทธิ์ผ่านประตูความปลอดภัยเข้าสู่พื้นที่หวงห้าม
-- **Impersonation:** การแอบอ้างสวมรอยเป็นบุคคลอื่น (เช่น ช่างไอที) เพื่อขอเข้าถึงระบบ
-
-</section>
-
-<section class="reading-definition-unit">
-<h5>5 ลำดับกระบวนการสำคัญที่ควรท่องจำ (Key Process Sequences):</h5>
-
-1. **Incident Response Teaching Model (6 กิจกรรม):** Preparation &rarr; Detection &amp; Analysis &rarr; Containment &rarr; Eradication &rarr; Recovery &rarr; Post-Incident Review เป็นภาพช่วยเรียน กิจกรรมอาจคาบเกี่ยวหรือย้อนกลับ ไม่ใช่ลำดับมาตรฐานบังคับ / A learning aid; activities can overlap or be revisited, rather than a mandatory standard sequence.
-2. **Patch Management Process (5 ขั้นตอน):** Identify &rarr; Assess &rarr; Test &rarr; Deploy &rarr; Verify
-3. **Change Management Process (7 ขั้นตอน):** Request &rarr; Assess &rarr; Approve (CAB) &rarr; Schedule &rarr; Test &rarr; Implement &rarr; Post-Implementation Review (PIR)
-4. **Asset Lifecycle Management (6 ขั้นตอน):** Plan &rarr; Acquire &rarr; Deploy &rarr; Maintain &rarr; Monitor &rarr; Dispose
-5. **Purple Team Collaborative Loop (5 ขั้นตอน):** Simulate Attack &rarr; Observe Detection &rarr; Identify Gaps &rarr; Improve Controls &rarr; Retest &amp; Validate
-
-</section>
-
-<section class="reading-definition-unit">
-<h5>10 ข้อที่ต้องจำให้แม่นที่สุดสำหรับการสอบ ISC2 CC:</h5>
-
-1. **SIEM ทำ Event Correlation:** ทำหน้าที่รวบรวม Log จากอุปกรณ์หลากหลายประเภทและเชื่อมโยงหาความสัมพันธ์ของเหตุการณ์เพื่อชี้เป้าภัยคุกคาม
-2. **IOC เป็นหลักฐานที่ *อาจ* บ่งชี้ Compromise:** ไม่ใช่หลักฐานตัดสินเด็ดขาดเสมอ ต้องพิจารณาบริบท วันเวลา และค่าความเชื่อมั่นประกอบ
-3. **MITRE ATT&amp;CK:** Tactics คือ **เป้าหมาย (Why)**, Techniques คือ **วิธีการ (How)**
-4. **ความแตกต่างของ 3 ขั้นตอน IRP:** Containment = หยุดการลาม; Eradication = กำจัดสาเหตุ; Recovery = กู้คืนบริการ
-5. **Tabletop vs. Technical:** Tabletop คือการประชุมอภิปรายจำลองบนโต๊ะ; Technical Testing คือการลงมือทดสอบระบบจริง
-6. **EOL / EOS:** เพิ่มความเสี่ยงอย่างมากเพราะผู้ผลิตหยุดออกแพตช์ ต้องบังคับใช้ **Compensating Controls (การแบ่งแยกเครือข่าย/กักกัน)** ระหว่างรอเปลี่ยน
-7. **Baseline vs. Drift:** Baseline คือค่ามาตรฐานที่ปลอดภัย (Desired State); Drift คือความเบี่ยงเบนที่เกิดขึ้นจากการแก้ไขระบบโดยพลการ
-8. **Configuration vs. Change:** Configuration Management ดูแลว่าระบบ *ควรมีสถานะอย่างไร*; Change Management ควบคุมว่า *การแก้ไขควรเกิดขึ้นเมื่อใดและทำอย่างไร*
-9. **SAST vs. DAST:** SAST ตรวจสอบซอร์สโค้ดโดยไม่ต้องรันโปรแกรม; DAST ทดสอบแอปพลิเคชันจากภายนอกขณะกำลังรันทำงานจริง
-10. **กลวิธี Social Engineering:** Phishing คือหลอกผ่านข้อความ; Tailgating คือแอบเดินตามหลังคนอื่นผ่านประตู; Impersonation คือแอบอ้างสวมรอยเป็นบุคคลอื่น
-
-</section>
-
-</section>
-
-</section>
-

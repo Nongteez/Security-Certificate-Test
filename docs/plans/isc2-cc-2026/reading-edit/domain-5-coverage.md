@@ -1,8 +1,10 @@
 # Domain 5: Security Operations — Source-to-Edit Coverage Worksheet
 
+Current acceptance: prior human rejection remains in force. The 2026-12-06 design remediation supersedes earlier delivery conclusions; see the remediation report.
+
 - **Read-Only Academic Sources:** `content/isc2-cc-2026/reading/domain-5.md`, `content/isc2-cc-2026/reading/domain-5-scenarios.js`, `ISC2 Update 2026/Domain 5/` (`Domain 5.md`, `D5 sum.md`, `D5 surm.md`, `D5 Example.md`).
 - **Editable Destination:** `content/isc2-cc-2026/reading-edit/domain-5.md`
-- **Current Scope Completed:** **Objective 5.1 (`5.1.1`–`5.1.8`, 8 topics)**, **Objective 5.3 (`5.3.1`–`5.3.5`, 5 topics)**, **Objective 5.4 (`5.4.1`–`5.4.5`, 5 topics)**, and **Objective 5.2 (`5.2.1`–`5.2.9`, 9 topics)** — `verified` & `Ready for human acceptance` *(Objective `5.5` and `domain-5-review` remain `Not started`)*.
+- **Current Scope Completed:** Objectives 5.1–5.5 and Summary & Review verified and ready for human acceptance. [Comprehensive refinement](domain-5-comprehensive-refinement-report.md) · [Independent review](domain-5-final-independent-review.md)
 
 ## Objective 5.1: Understand Data Security (`obj-5-1`) — Complete Coverage Mapping
 
@@ -56,6 +58,31 @@ All nine topics verified and ready for human acceptance. Original line ranges re
 | 5.2.8 Cyber Threat Intelligence (CTI) & Indicators of Compromise | 694–749 · D5 sum §§20–21 / Domain 5 §5.2–5.3 | Enrichment, taxonomy, five IOC cases, historical hunt and six pyramid levels | Ready for human acceptance |
 | 5.2.9 MITRE ATT&CK Framework: TTPs | 750–794 · D5 sum §22 / Domain 5 §5.4–5.5 | Goal/method distinction, three verified examples, historical/current tactics and shared knowledge check | Ready for human acceptance |
 
-## Remaining Domain 5 Scope
+## Objective 5.5 — Understand Security Testing
 
-- **Objective 5.5 (`5.5.1`–`5.5.6`) & `domain-5-review`:** `Not started` (baseline copy preserved verbatim).
+Original notes Topic 5.5.1–5.5.6, `D5 sum.md` Part 5, and `Domain 5.md` sections 12–14. [Comprehensive refinement](domain-5-comprehensive-refinement-report.md) · [Independent review](domain-5-final-independent-review.md)
+
+| Edit destination | Preserved knowledge and verified presentation |
+|---|---|
+| `topic-5-5-security-teaming` | Blue/Red/Purple responsibilities, monitoring and preparation, five cooperation steps, validation and retest; labeled accent colors and icons |
+| `topic-5-5-vulnerability-assessment-pentest` | Scanner examples, breadth vs depth, CVSS in context, supervised validation and combined impact; method/evidence comparison |
+| `topic-5-5-appsec-sast-dast` | Static source/compiled artifacts versus runtime behavior, timing, examples, limits, location of evidence; code/session comparison |
+| `topic-5-5-threat-modeling-design` | Assets, threats, design and revision, data flow and trust boundaries, all six STRIDE categories and controls; bounded banking diagram |
+| `topic-5-5-physical-penetration-testing` | Authorization, facilities and devices, access controls, evidence, surveillance and clean desk/screen; control/evidence matrix |
+| `topic-5-5-social-engineering-testing` | Phishing variants, Tailgating/Piggybacking, Impersonation/Pretexting, verification and escort; observed behavior comparison and five shared bilingual questions for 5.5 |
+
+## Domain 5 Summary & Review — acceptance remediation
+
+The earlier static-summary review is superseded by the six-section implementation. All 12 distinctions, eight traps, 12 source cases, A–E integrated cases, five processes, 42 cues and ten takeaways remain represented. Source narratives live in `reading-domain5-review-data.js`; their explanations are parsed into semantic HTML. Quiz scenarios retain the original OT cost constraint, CVSS9.8/maintenance-window context and SQL-injection source-code objective.
+
+| Source inventory | Current educational destination |
+|---|---|
+|12 distinctions|Objective-filtered expandable two/three-way comparison explorer|
+|8 traps|Bilingual search; misconception, correct understanding and topic-specific exam guidance|
+|12 cases|Shared bilingual quiz engine, first-attempt scoring, feedback, missed review and reset|
+|Integrated A–E|Synthetic evidence investigation, network comparison, configuration audit, testing strategy and Purple retest|
+|5 process models|Distinct loop/gate/parallel visuals plus complete source-model details|
+|42 cues|Search, objective filter, Quick Reference and Recall Practice|
+|10 takeaways|Directly readable exact semantic HTML list; explicit browser count check|
+
+[Remediation report](domain-5-human-acceptance-remediation.md) · [Design matrix](domain-5-design-compliance-matrix.md) · [All33 topic register](domain-5-topic-level-visual-review.md) · [Independent design review](domain-5-design-independent-review.md). Original source hashes and anchors pass contract checks. Human acceptance remains rejected pending explicit re-acceptance.
