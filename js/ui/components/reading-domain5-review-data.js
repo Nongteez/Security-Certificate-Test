@@ -301,7 +301,7 @@ export const domain5ReviewData = {
     },
     {
       "term": "Asset Lifecycle Management (6 ขั้นตอน):",
-      "text": " Plan &rarr; Acquire &rarr; Deploy &rarr; Maintain &rarr; Monitor &rarr; Dispose"
+      "text": " Plan &rarr; Acquire &rarr; Deploy &rarr; Maintain &amp; Monitor (ทำคู่ขนานตลอดอายุการใช้งาน) &rarr; Dispose"
     },
     {
       "term": "Purple Team Collaborative Loop (5 ขั้นตอน):",

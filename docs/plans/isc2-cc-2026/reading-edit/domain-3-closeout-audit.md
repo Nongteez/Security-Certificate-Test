@@ -174,3 +174,10 @@ Two background regression attempts crashed (exit 1) while the reviewer agent was
   - Re-run `tools/qa-domain-3-review.mjs`, the contract verifier, the build and the dist browser checks.
 - **To preview locally:** `python -m http.server 5310 --bind 127.0.0.1 --directory dist` after `node tools/build-production.mjs`, then hard-reload `#/reading-edit/domain-3#domain-3-review`.
 - **No further domain was started.**
+
+## 12. Post-closeout addendum (2026-12-06)
+
+- **Commit state changed after this audit was written.** The owner committed the Domain 3 work as `b415bfd5` ("DOMAIN 3 AGENT 3 CLAUDE"), followed by merge `8b93a280`. Agent 03 made no commit, push or deploy. The statements in sections 1 and 2 that nothing is committed and that HEAD is `fe0d1322` describe the state at audit time only. `domain-3.md`, the `domain-3-*.md` docs and `artifacts/reading-edit/domain-3/` are clean against HEAD.
+- **Concurrent edits by other sessions (not Agent 03).** Since the audit, other sessions changed `domain-4.md` (Objective 4.3) and the shared `implementation-tracker.md`: rows for Domains 1, 2, 4 and 5, and the Total row wording. The section 4 hunk list (tracker lines 12/23/26/101–117) is therefore no longer the complete working-tree diff. Agent 03 did not touch any of these changes.
+- **Domain 3 tracker rows re-verified after those edits.** Objective 3.1 rows are `Ready for human acceptance`, Objective 3.2 rows are `Human accepted`, `topic-3-review-scenarios` is `Ready for human acceptance`, and the accepted count is still `8 / 124`. The rewritten Total row is consistent with this status. The production `domain-3.md` SHA-256 is unchanged (`d48909b4e886551a…`).
+- **Final Domain 3 status is unchanged:** Objective 3.2 `Human accepted`; Objective 3.1 and the Domain 3 Review `Ready for human acceptance`; Domain 3 is not accepted as a whole.

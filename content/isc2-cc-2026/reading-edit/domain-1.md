@@ -138,7 +138,7 @@
   </div>
 </div>
 
-ความสำคัญของ Integrity เห็นได้ในธุรกรรมธนาคารด้วย ยอดโอน **&#36;10,000** ที่ถูกลบเลขศูนย์หนึ่งตัวกลายเป็น **&#36;1,000** ทำให้ข้อมูลยังอยู่แต่ความหมายเปลี่ยนไป การตรวจไฟล์ดาวน์โหลดด้วย Checksum หรือ Hash ต้องเทียบกับค่าจากแหล่งที่เชื่อถือได้ ต้นฉบับยก MD5 และ SHA เป็นตัวอย่าง แต่ MD5 มีข้ออ่อนด้าน Collision จึงควรใช้ Hash ที่เหมาะกับงานความมั่นคงปลอดภัย เช่น SHA-256 รวมถึงตรวจลายมือชื่อดิจิทัลของอีเมลและป้องกันการแก้ไข Log หรือรายการฐานข้อมูลโดยผู้ไม่มีสิทธิ์
+ความสำคัญของ Integrity เห็นได้ในธุรกรรมธนาคารด้วย ยอดโอน **&#36;10,000** ที่ถูกลบเลขศูนย์หนึ่งตัวกลายเป็น **&#36;1,000** ทำให้ข้อมูลยังอยู่แต่ความหมายเปลี่ยนไป การตรวจไฟล์ดาวน์โหลดด้วย Checksum หรือ Hash ต้องเทียบกับค่าจากแหล่งที่เชื่อถือได้ ตัวอย่างอัลกอริทึมที่พบบ่อยคือ MD5 และตระกูล SHA แต่ MD5 มีข้ออ่อนด้าน Collision จึงควรใช้ Hash ที่เหมาะกับงานความมั่นคงปลอดภัย เช่น SHA-256 รวมถึงตรวจลายมือชื่อดิจิทัลของอีเมลและป้องกันการแก้ไข Log หรือรายการฐานข้อมูลโดยผู้ไม่มีสิทธิ์
 
 #### Availability — ความพร้อมใช้งาน
 
@@ -299,8 +299,8 @@ Load Balancer กระจายทราฟฟิกและช่วยเป
 
 <div data-reading-quiz="mfa-pin" data-review-title="MFA — Knowledge Check">
 <div data-review-question="pin-and-password" data-review-correct="same">
-<p lang="th" data-review-stem><strong>ถ้าเพิ่ม PIN อีกหนึ่งชุดจาก Password เดิม จะได้ปัจจัยเพิ่มไหม</strong></p>
-<ol type="A"><li data-review-option="extra">ได้ เพราะมีข้อมูลลับสองชุด</li><li data-review-option="same">ไม่ได้ เพราะทั้งคู่เป็นปัจจัยประเภท Knowledge</li><li data-review-option="possession">ได้ เพราะ PIN เป็นปัจจัยประเภท Possession</li></ol>
+<p lang="th" data-review-stem>ระบบหนึ่งให้ผู้ใช้กรอก Password แล้วตอบคำถามลับ (Security Question) ก่อนเข้าระบบ <strong>การตรวจสองขั้นนี้นับเป็น MFA ได้ไหม</strong></p>
+<ol type="A"><li data-review-option="extra">ได้ เพราะมีข้อมูลลับสองชุด</li><li data-review-option="same">ไม่ได้ เพราะทั้งคู่เป็นปัจจัยประเภท Knowledge</li><li data-review-option="possession">ได้ เพราะคำตอบคำถามลับผูกกับประวัติส่วนตัวของผู้ใช้</li></ol>
 <details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>ไม่ได้ เพราะทั้งคู่เป็นปัจจัยประเภท Knowledge</strong></p><p lang="th" data-review-explanation>ยังเป็น Knowledge ประเภทเดิม การนับ MFA จึงต้องดูประเภทและความเป็นอิสระของหลักฐาน แยกจากจำนวนช่องที่ให้ผู้ใช้กรอก</p></details>
 </div>
 </div>
@@ -310,7 +310,7 @@ Load Balancer กระจายทราฟฟิกและช่วยเป
 <div class="re-compare">
   <figure class="reading-figure">
     <div class="reading-figure-img-wrap">
-      <img src="assets/images/reading/yubikey-5-nfc-token.png" alt="YubiKey 5 NFC Hardware Security Token" class="reading-figure-img" width="450" height="300" loading="lazy">
+      <img src="assets/images/reading/yubikey-5-nfc-token.png" style="--w:900;--h:600" alt="กุญแจความปลอดภัยฮาร์ดแวร์ YubiKey 5 NFC แบบ USB-A (Hardware Security Key)" class="reading-figure-img" width="900" height="600" loading="lazy">
     </div>
     <figcaption class="reading-figcaption">
       <div class="reading-figure-header">
@@ -318,21 +318,21 @@ Load Balancer กระจายทราฟฟิกและช่วยเป
         <h5 class="reading-figure-title">Cryptographic Hardware Security Key</h5>
       </div>
       <p class="reading-figure-desc">ตัวอย่างกุญแจความปลอดภัยฮาร์ดแวร์ (YubiKey 5 NFC) พิสูจน์ตัวตนด้วยกุญแจเข้ารหัสลับภายในชิป (FIDO2 / WebAuthn) ช่วยป้องกันการดักจับรหัสผ่านและการโจมตีแบบฟิชชิ่งได้อย่างมีประสิทธิภาพสูง เพราะใช้กลไกการยืนยันตัวตนด้วยกุญแจสาธารณะที่ผูกกับโดเมน (Origin-bound)</p>
-      <div class="reading-attribution">ภาพ: Wikimedia Commons (CC BY-SA 4.0 โดย FelixLadd)</div>
+      <p class="reading-attribution">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:YubiKey_5_NFC.png">YubiKey 5 NFC</a> โดย FelixLadd (Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · ไม่ได้ดัดแปลง</p>
     </figcaption>
   </figure>
 
   <figure class="reading-figure">
     <div class="reading-figure-img-wrap">
-      <img src="assets/images/reading/datacenter-biometric-scanner.jpg" alt="Data Center Biometric Fingerprint Access Control Scanner" class="reading-figure-img" width="280" height="380" loading="lazy">
+      <img src="assets/images/reading/datacenter-biometric-scanner.jpg" style="--w:281;--h:425" alt="เครื่องอ่านรูปทรงมือ (Hand Geometry Reader) ติดผนัง ผู้ใช้วางมือบนแท่นที่มีหมุดนำนิ้ว เหนือแท่นมีจอแสดงผลและแป้นกด PIN" class="reading-figure-img" width="281" height="425" loading="lazy">
     </div>
     <figcaption class="reading-figcaption">
       <div class="reading-figure-header">
         <span class="reading-figure-badge badge-are">Something You Are</span>
-        <h5 class="reading-figure-title">Biometric Access Control Scanner</h5>
+        <h5 class="reading-figure-title">Hand Geometry Reader (Biometric Access Control)</h5>
       </div>
-      <p class="reading-figure-desc">ตัวอย่างเครื่องสแกนลายนิ้วมือควบคุมการเข้าออก Data Center (Macquarie Telecom) เปรียบเทียบลักษณะทางกายภาพกับข้อมูลที่ลงทะเบียนไว้ แต่ยังอาจยอมรับผิดคน ปฏิเสธเจ้าของตัวจริง หรือถูกปลอมแปลงได้ จึงต้องปกป้องเซนเซอร์และข้อมูลชีวมิติ / Biometric matching can make errors or face spoofing; protect the sensor and biometric data.</p>
-      <div class="reading-attribution">ภาพ: Wikimedia Commons (CC BY 3.0 โดย Lgate74)</div>
+      <p class="reading-figure-desc">ตัวอย่างเครื่องอ่านรูปทรงมือ (Hand Geometry Reader) ควบคุมการเข้าออกพื้นที่ ผู้ใช้วางมือตามหมุดนำนิ้ว แล้วระบบวัดขนาดและรูปทรงของนิ้วและฝ่ามือเทียบกับข้อมูลที่ลงทะเบียนไว้ แต่ยังอาจยอมรับผิดคน ปฏิเสธเจ้าของตัวจริง หรือถูกปลอมแปลงได้ จึงต้องปกป้องเซนเซอร์และข้อมูลชีวมิติ / Biometric matching can make errors or face spoofing; protect the sensor and biometric data.</p>
+      <p class="reading-attribution">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:Physical_security_access_control_with_a_fingerprint_scanner.jpg">Physical security access control with a fingerprint scanner</a> โดย Lgate74 (Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · ไม่ได้ดัดแปลง</p>
     </figcaption>
   </figure>
 </div>
@@ -961,7 +961,13 @@ ALE ลดลง **&#36;35,000 ต่อปี** หักต้นทุนม�
 
 </div>
 
-**General Data Protection Regulation (GDPR)** คุ้มครองข้อมูลส่วนบุคคลตามเงื่อนไข Article 3 หากประมวลผลในบริบทกิจกรรมของสถานประกอบการของผู้ควบคุมหรือผู้ประมวลผลใน EU กฎหมายครอบคลุมแม้ประมวลผลนอก EU สำหรับผู้ควบคุมหรือผู้ประมวลผลที่ไม่มีสถานประกอบการใน EU ให้พิจารณาว่าการประมวลผลเกี่ยวกับ **การเสนอสินค้าหรือบริการแก่บุคคลที่อยู่ใน EU** ไม่ว่าจะเก็บเงินหรือไม่ หรือ **การติดตามพฤติกรรมที่เกิดขึ้นใน EU** หรือไม่ สัญชาติของบุคคลเพียงอย่างเดียวจึงบอกขอบเขตการใช้บังคับไม่ได้ Article 3(3) ยังครอบคลุมกรณีที่ผู้ควบคุมไม่มีสถานประกอบการใน EU แต่ประมวลผลในสถานที่ที่กฎหมายของรัฐสมาชิกใช้บังคับตามกฎหมายระหว่างประเทศแผนกคดีเมือง [GDPR Article 3](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/)
+**General Data Protection Regulation (GDPR)** คุ้มครองข้อมูลส่วนบุคคล โดย Article 3 กำหนดขอบเขตการใช้บังคับเป็นสองกรณีหลัก:
+
+- **Article 3(1) — มีสถานประกอบการใน EU:** หากการประมวลผลอยู่ในบริบทกิจกรรมของสถานประกอบการของผู้ควบคุมหรือผู้ประมวลผลใน EU กฎหมายใช้บังคับ แม้การประมวลผลจริงจะเกิดนอก EU
+- **Article 3(2)(a) — ไม่มีสถานประกอบการใน EU แต่เสนอสินค้าหรือบริการ** แก่บุคคลที่อยู่ใน EU ไม่ว่าจะเก็บเงินหรือไม่
+- **Article 3(2)(b) — ไม่มีสถานประกอบการใน EU แต่ติดตามพฤติกรรม** ของบุคคลที่เกิดขึ้นใน EU
+
+สัญชาติของบุคคลเพียงอย่างเดียวจึงบอกขอบเขตการใช้บังคับไม่ได้ ต้องดูที่ตั้งสถานประกอบการและลักษณะกิจกรรมการประมวลผล [GDPR Article 3](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/)
 
 **Health Insurance Portability and Accountability Act (HIPAA)** และกฎที่ออกตามกฎหมายคุ้มครอง **Protected Health Information (PHI)** ซึ่งโดยทั่วไปคือข้อมูลสุขภาพที่ระบุตัวบุคคลได้และอยู่ในขอบเขตของกฎ ทีมต้องตรวจว่านิติบุคคลเป็น Covered Entity เช่น แผนสุขภาพ สำนักหักบัญชีด้านสุขภาพ หรือผู้ให้บริการสุขภาพที่ทำธุรกรรมอิเล็กทรอนิกส์ที่กำหนด หรือเป็น Business Associate ที่ทำงานเกี่ยวกับ PHI แทน Covered Entity หรือไม่ [HHS · Covered Entities and Business Associates](https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html)
 
@@ -1122,7 +1128,7 @@ ALE ลดลง **&#36;35,000 ต่อปี** หักต้นทุนม�
 
 | ขอบเขต | เกณฑ์บังคับ |
 |---|---|
-| บัญชีสิทธิ์สูง (Privileged Accounts) | **MFA Required** · ใช้วิธีที่องค์กรอนุมัติ |
+| บัญชีสิทธิ์สูง (Privileged Accounts) | **MFA Required** · ใช้ FIDO2 Security Key หรือแอป Authenticator ที่องค์กรอนุมัติ · ห้ามใช้ SMS OTP |
 
 <p><strong>ข้อยกเว้น</strong> ส่งให้ผู้มีอำนาจพิจารณาตามกระบวนการที่อนุมัติไว้ จัดทำหลักฐานความเสี่ยง เหตุผล และเงื่อนไขการทบทวน</p>
 </section>
@@ -1171,9 +1177,9 @@ Guideline ปรับตามบริบทได้ เช่น คำแ�
 <details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Policy</strong></p><p lang="th" data-review-explanation>กำหนดผลที่องค์กรคาดหวังในภาพกว้าง</p></details>
 </div>
 <div data-review-question="standard" data-review-correct="standard">
-<p lang="th" data-review-stem>บัญชีสิทธิ์สูงต้องใช้ MFA ที่องค์กรอนุมัติ <strong>ข้อความนี้เป็นเอกสารประเภทใด</strong></p>
+<p lang="th" data-review-stem>บัญชีสิทธิ์สูงต้องยืนยันตัวตนด้วย FIDO2 Security Key หรือแอป Authenticator ที่อนุมัติ และห้ามใช้ SMS OTP <strong>ข้อความนี้เป็นเอกสารประเภทใด</strong></p>
 <ol type="A"><li data-review-option="procedure">Procedure</li><li data-review-option="guideline">Guideline</li><li data-review-option="policy">Policy</li><li data-review-option="standard">Standard</li></ol>
-<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Standard</strong></p><p lang="th" data-review-explanation>ระบุข้อกำหนดเฉพาะที่ตรวจได้และใช้กับบัญชีตามขอบเขต</p></details>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Standard</strong></p><p lang="th" data-review-explanation>ระบุข้อกำหนดเฉพาะที่วัดและตรวจได้ (ชนิด Authenticator ที่ยอมรับและที่ห้ามใช้) กับบัญชีตามขอบเขต ต่างจาก Policy ที่บอกเพียงทิศทางกว้าง ๆ ว่าต้องปกป้องบัญชี</p></details>
 </div>
 <div data-review-question="procedure" data-review-correct="procedure">
 <p lang="th" data-review-stem>เปิดพอร์ทัล ยืนยันตัวตน ตรวจ OTP แล้วบันทึกผล <strong>ข้อความนี้เป็นเอกสารประเภทใด</strong></p>
@@ -1350,13 +1356,13 @@ Guideline ปรับตามบริบทได้ เช่น คำแ�
 
 <figure class="reading-figure" data-teaching-focus="optical-turnstile">
 <div class="reading-figure-img-wrap">
-<img src="assets/images/reading/optical-access-turnstiles.jpg" alt="ช่องทางผ่านที่มีแขนกั้นออปติคัลสำหรับควบคุมการเข้าพื้นที่" class="reading-figure-img" width="960" height="720" loading="lazy">
+<img src="assets/images/reading/optical-access-turnstiles.jpg" style="--w:960;--h:720" alt="ช่องทางผ่านที่มีแขนกั้นออปติคัลสำหรับควบคุมการเข้าพื้นที่" class="reading-figure-img" width="960" height="720" loading="lazy">
 </div>
 <figcaption class="reading-figcaption">
 <h5 class="reading-figure-title">Optical Access Control Turnstiles</h5>
 <p class="reading-figure-desc"><strong>Preventive</strong> · แขนกั้นจำกัดการผ่านโดยไม่มีสิทธิ์ และอาจลดการเดินตามกันแบบ Tailgating หรือ Piggybacking ตามการออกแบบและการใช้งาน</p>
 <p class="reading-figure-desc"><strong>Detective</strong> · รุ่นที่มีเซนเซอร์อาจตรวจพบการผ่านผิดเงื่อนไขและแจ้งเจ้าหน้าที่หรือระบบเฝ้าระวังเมื่อกำหนด Alarm ไว้</p>
-<div class="reading-attribution">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:Drop_Arm_Optical_Turnstiles.jpg">Wikimedia Commons</a> · Fabtron · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></div>
+<p class="reading-attribution">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:Drop_Arm_Optical_Turnstiles.jpg">Drop Arm Optical Turnstiles</a> โดย Fabtron (Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · ย่อขนาดภาพ</p>
 </figcaption>
 </figure>
 
@@ -1567,7 +1573,7 @@ Antivirus หรือเครื่องมือกำจัดมัลแ�
 <div class="re-example" data-teaching-focus="directive-examples">
 <h5>คำสั่งในนโยบายกับกลไกที่นำคำสั่งไปใช้</h5>
 <ul>
-<li><strong>Directive</strong> · นโยบายกำหนดให้เปิด MFA ขั้นตอนการทำงานบอกว่าต้องตั้งค่าอย่างไร และป้ายทางหนีไฟชี้ทางออก</li>
+<li><strong>Directive</strong> · นโยบายกำหนดให้ปกป้องบัญชีสำคัญ มาตรฐานระบุว่าต้องใช้ MFA แบบใด ขั้นตอนการทำงานบอกว่าต้องตั้งค่าอย่างไร และป้ายทางหนีไฟชี้ทางออก</li>
 <li><strong>Preventive</strong> · ระบบ MFA ปฏิเสธการเข้าสู่ระบบเมื่อผู้ใช้ยืนยันปัจจัยตามเงื่อนไขไม่ครบ</li>
 <li><strong>Detective</strong> · ระบบเฝ้าระวังแจ้งเตือนเมื่อพบการเข้าสู่ระบบผิดปกติเพื่อให้ทีมตรวจสอบ</li>
 </ul>
@@ -1634,6 +1640,18 @@ Antivirus หรือเครื่องมือกำจัดมัลแ�
 </div>
 <div class="reading-diag-mobile" data-audit-diagram="cctv-overlap-svg"><ul><li>CCTV เป็น Physical ในบริบทอาคาร</li><li>เห็นกล้องแล้วลังเลคือ Deterrent · ดูภาพเพื่อค้นพบเหตุคือ Detective</li></ul></div>
 <figcaption>ติดให้เห็น → ยับยั้งใจ · ดูภาพ → ค้นพบเหตุ ทั้งสองหน้าที่เกิดกับกล้องตัวเดียว</figcaption>
+</figure>
+
+<figure class="reading-figure is-photo" data-real-image="d1-cctv-sign">
+<div class="reading-figure-img-wrap">
+<img src="assets/images/reading/domain-1/cctv-dome-camera-with-warning-sign.jpg" style="--w:960;--h:668" alt="กล้องวงจรปิดแบบโดมติดผนังด้านนอกอาคารร้านค้า ข้างกล้องมีป้ายเขียนว่า Security Cameras in Use" class="reading-figure-img" width="960" height="668" loading="lazy" decoding="async">
+</div>
+<figcaption class="reading-figcaption">
+<p class="reading-figure-title">ตัวอย่างจริง: กล้อง CCTV แบบโดมคู่กับป้ายเตือน (Security Camera + Warning Signage)</p>
+<p class="reading-figure-desc">ภาพนี้คือ Physical Control ชุดเดียวที่ทำงานได้สองหน้าที่ตามที่อธิบายด้านบน <strong>ป้ายเตือนและตัวกล้องที่มองเห็นได้</strong> ทำหน้าที่ <strong>Deterrent</strong> เพราะทำให้ผู้ที่คิดก่อเหตุรู้ว่ามีกล้องเฝ้าดูพื้นที่อยู่ ส่วน <strong>ภาพที่บันทึกไว้</strong> ทำหน้าที่ <strong>Detective</strong> เมื่อมีคนเฝ้าดูหรือนำภาพมาตรวจสอบเพื่อค้นพบเหตุการณ์</p>
+<p class="reading-figure-desc">กล้องเองไม่ได้หยุดการบุกรุกทางกายภาพ จึงไม่ควรจัดเป็น Preventive โดยอัตโนมัติ / A visible camera deters, recorded footage detects; neither physically blocks entry.</p>
+<p class="reading-attribution">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:Vandal_dome-style_security_camera_next_to_signage_on_exterior_of_Target_store.jpg">Vandal dome-style security camera next to signage on exterior of Target store</a> โดย Myotus (Wikimedia Commons) · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · ย่อขนาดภาพ</p>
+</figcaption>
 </figure>
 
 #### เทียบหมวดหมู่กับหน้าที่
@@ -1859,8 +1877,8 @@ rule="Block Guest to DB"
 <div data-teaching-focus="ethics-authority-check" data-review-question="hr-authority" data-review-correct="authorize">
 <p lang="en" data-review-stem>A domain administrator has file-level access to HR storage. Their approved change ticket covers storage maintenance only. A manager informally asks them to open a colleague’s medical file. <strong>What should the administrator do?</strong></p>
 <p lang="th" data-review-stem-th hidden>ผู้ดูแลระบบโดเมนมีสิทธิ์เข้าถึงไฟล์ในพื้นที่จัดเก็บข้อมูล HR โดยใบงานเปลี่ยนแปลง (Change Ticket) ที่ได้รับอนุมัติครอบคลุมเฉพาะงานบำรุงรักษาพื้นที่จัดเก็บเท่านั้น ผู้จัดการคนหนึ่งมาขออย่างไม่เป็นทางการให้ช่วยเปิดแฟ้มประวัติการรักษาของเพื่อนร่วมงาน <strong>ผู้ดูแลระบบควรดำเนินการอย่างไร?</strong></p>
-<ol type="A"><li data-review-option="readonly" data-review-option-th="เปิดดูไฟล์โดยไม่แก้ไขข้อมูลใด ๆ">Open the file without making changes.</li><li data-review-option="authorize" data-review-option-th="ปฏิเสธคำขอและใช้ขั้นตอนการขออนุญาตที่ได้รับอนุมัติหากมีความจำเป็นอันชอบธรรม">Decline the request and use the approved authorization process if there is a legitimate need.</li><li data-review-option="admin" data-review-option-th="เปิดดูข้อมูลเนื่องจากบัญชีผู้ดูแลระบบสามารถเข้าถึงได้อยู่แล้ว">Open the record because the administrator account can access it.</li><li data-review-option="after-hours" data-review-option-th="เข้าดูข้อมูลนอกเวลาทำการเมื่อมีคนออนไลน์น้อยกว่า">Access the record after hours, when fewer people are online.</li></ol>
-<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Decline the request and use the approved authorization process if there is a legitimate need.</strong></p><p lang="th" data-review-explanation>สิทธิ์ระดับบัญชีและการเปิดแบบอ่านอย่างเดียวไม่ได้ให้อำนาจเปิดข้อมูลสุขภาพ ใบงานครอบคลุมเฉพาะการบำรุงรักษา</p></details>
+<ol type="A"><li data-review-option="readonly" data-review-option-th="เปิดดูแบบอ่านอย่างเดียว เพราะการดูโดยไม่แก้ไขอยู่ในขอบเขตสิทธิ์งานบำรุงรักษา">Open the file read-only, since viewing without changes falls within maintenance access.</li><li data-review-option="authorize" data-review-option-th="ปฏิเสธ และแนะนำให้ผู้จัดการใช้ขั้นตอนขออนุญาตที่อนุมัติไว้หากมีความจำเป็นอันชอบธรรม">Decline and refer the manager to the approved authorization process for any legitimate need.</li><li data-review-option="admin" data-review-option-th="เปิดดู เพราะคำขอของผู้จัดการทำให้เป็นความจำเป็นทางธุรกิจ และบัญชีผู้ดูแลมีสิทธิ์อยู่แล้ว">Open it, since the manager’s request makes it a business need and admin rights allow access.</li><li data-review-option="after-hours" data-review-option-th="ขอให้ผู้จัดการส่งคำขอทางอีเมลก่อน แล้วจึงเปิดไฟล์เพื่อให้มีหลักฐาน">Ask the manager to send the request by email first, then open the file so there is a record.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Decline and refer the manager to the approved authorization process for any legitimate need.</strong></p><p lang="th" data-review-explanation>สิทธิ์ระดับบัญชีและการเปิดแบบอ่านอย่างเดียวไม่ได้ให้อำนาจเปิดข้อมูลสุขภาพ ใบงานครอบคลุมเฉพาะการบำรุงรักษา คำขอของผู้จัดการ แม้ส่งเป็นอีเมล ก็ไม่ใช่การอนุมัติตามกระบวนการ จึงไม่ทำให้การเปิดข้อมูลสุขภาพมีอำนาจรองรับ</p></details>
 </div>
 </div>
 
@@ -1962,7 +1980,7 @@ Original finding: Not detected
 #### คำปรารภ · Preamble
 
 <blockquote lang="en" data-teaching-focus="ethics-preamble">
-<p>The safety and welfare of society and the common good, duty to our principals, and duty to each other, require that we adhere, and be seen to adhere, to the highest ethical standards of behavior.</p>
+<p>The safety and welfare of society and the common good, duty to our principals, and duty to each other, requires that we adhere, and be seen to adhere, to the highest ethical standards of behavior.</p>
 <p>Therefore, strict adherence to this Code is a condition of certification.</p>
 </blockquote>
 
@@ -2191,8 +2209,8 @@ Original finding: Not detected
 <div data-teaching-focus="ethics-water-check" data-review-question="water-disclosure" data-review-correct="escalate">
 <p lang="en" data-review-stem>Management asks an administrator to hide a serious weakness in a municipal water control system because a report could affect the company’s share price. <strong>What is the most appropriate initial response?</strong></p>
 <p lang="th" data-review-stem-th hidden>ฝ่ายบริหารขอให้ผู้ดูแลระบบปกปิดจุดอ่อนร้ายแรงในระบบควบคุมการจ่ายน้ำประปาของเทศบาล เนื่องจากรายงานอาจส่งผลกระทบต่อราคาหุ้นของบริษัท <strong>การตอบสนองเบื้องต้นที่เหมาะสมที่สุดคือข้อใด?</strong></p>
-<ol type="A"><li data-review-option="publish" data-review-option-th="เผยแพร่รายละเอียดทางเทคนิคที่อ่อนไหวลงโซเชียลมีเดียทันที">Publish the sensitive technical details immediately on social media.</li><li data-review-option="hide" data-review-option-th="ปกปิดข้อค้นพบไว้จนกว่าราคาหุ้นจะทรงตัว">Conceal the finding until the share price stabilizes.</li><li data-review-option="destroy" data-review-option-th="ทำลายรายงานและเก็บไว้เพียงบันทึกย่ออย่างไม่เป็นทางการ">Destroy the report and keep only an informal note.</li><li data-review-option="escalate" data-review-option-th="รักษาหลักฐานที่เกี่ยวข้องไว้และเร่งขอคำแนะนำผ่านช่องทางด้านความปลอดภัย กฎหมาย หรือจริยธรรมที่มีอำนาจ">Preserve the relevant evidence and urgently seek guidance through authorized security, legal, or ethics channels.</li></ol>
-<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Preserve the relevant evidence and urgently seek guidance through authorized security, legal, or ethics channels.</strong></p><p lang="th" data-review-explanation>ช่วยให้ผู้มีอำนาจประเมินอันตรายและดำเนินการตามกฎหมาย ความปลอดภัยสาธารณะต้องได้รับการพิจารณาจริง การปกปิด ทำลาย หรือเผยแพร่โดยพลการอาจทำให้คนได้รับอันตรายและการตรวจสอบยากขึ้น</p></details>
+<ol type="A"><li data-review-option="publish" data-review-option-th="แจ้งสาธารณะทันทีพร้อมรายละเอียดทางเทคนิคทั้งหมด เพื่อให้ประชาชนป้องกันตนเองได้">Notify the public immediately with the full technical details so residents can protect themselves.</li><li data-review-option="hide" data-review-option-th="ปฏิบัติตามไปก่อนเพราะการเปิดเผยเป็นอำนาจของฝ่ายบริหาร และยกประเด็นขึ้นในการตรวจรอบถัดไป">Comply for now, since disclosure is management’s decision, and raise the issue at the next audit.</li><li data-review-option="destroy" data-review-option-th="ติดต่อนักข่าวแบบไม่เปิดเผยตัว เพื่อให้จุดอ่อนถูกเปิดโปงโดยไม่เสี่ยงต่องานของตนเอง">Contact a journalist anonymously so the weakness is exposed without risking the employee’s job.</li><li data-review-option="escalate" data-review-option-th="รักษาหลักฐานไว้ และเร่งยกระดับผ่านช่องทางด้านความปลอดภัย กฎหมาย หรือจริยธรรมที่มีอำนาจ">Preserve the evidence and urgently escalate through authorized security, legal, or ethics channels.</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Preserve the evidence and urgently escalate through authorized security, legal, or ethics channels.</strong></p><p lang="th" data-review-explanation>ช่วยให้ผู้มีอำนาจประเมินอันตรายและดำเนินการตามกฎหมาย ความปลอดภัยสาธารณะต้องได้รับการพิจารณาจริง การนิ่งเฉยตามคำสั่ง หรือเผยแพร่ต่อสาธารณะหรือสื่อโดยพลการอาจทำให้คนได้รับอันตรายและการตรวจสอบยากขึ้น การรอรอบตรวจถัดไปปล่อยให้อันตรายต่อสาธารณะค้างอยู่ ส่วนการแจ้งสื่อหรือสาธารณะพร้อมรายละเอียดทางเทคนิคอาจเปิดช่องให้ผู้ไม่หวังดีโจมตีก่อนแก้ไข</p></details>
 </div>
 </div>
 
@@ -2325,13 +2343,13 @@ Original finding: Not detected
 <p lang="en" data-review-stem>A security officer uses an approved vulnerability scanner on all in-scope organizational servers to prepare a risk report. <strong>Which description best fits the scanning activity?</strong></p>
 <p lang="th" data-review-stem-th hidden>เจ้าหน้าที่ความมั่นคงปลอดภัยใช้เครื่องมือสแกนช่องโหว่ที่ได้รับอนุมัติกับเซิร์ฟเวอร์ทั้งหมดในขอบเขตขององค์กรเพื่อจัดทำรายงานความเสี่ยง <strong>คำอธิบายข้อใดตรงกับกิจกรรมการสแกนนี้มากที่สุด?</strong></p>
 <ol type="A"><li data-review-option="care" data-review-option-th="Due Care โดยลงมือแก้ไขระบบที่ได้รับผลกระทบ">Due Care by applying a fix to the affected systems</li><li data-review-option="diligence" data-review-option-th="Due Diligence โดยรวบรวมหลักฐานของช่องโหว่และความเสี่ยง">Due Diligence by collecting evidence of exposure</li><li data-review-option="verification" data-review-option-th="Due Diligence โดยยืนยันว่าการแก้ไขครั้งก่อนได้ผล">Due Diligence by confirming a previous fix worked</li><li data-review-option="mitigation" data-review-option-th="Due Care โดยปิดกั้นทราฟฟิกที่ส่งไปยังระบบที่ได้รับผลกระทบ">Due Care by blocking traffic to the affected systems</li></ol>
-<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Due Diligence</strong></p><p lang="th" data-review-explanation>การค้นหาข้อเท็จจริงและประเมินเพื่อทำรายงานคือการตรวจสอบ</p></details>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Due Diligence by collecting evidence of exposure</strong></p><p lang="th" data-review-explanation>การค้นหาข้อเท็จจริงและประเมินเพื่อทำรายงานคือการตรวจสอบ (Due Diligence) และไม่ใช่การยืนยันผลการแก้ไขครั้งก่อน เพราะโจทย์เป็นการสแกนเพื่อจัดทำรายงานความเสี่ยง ไม่มีการแก้ไขก่อนหน้าให้ตรวจซ้ำ ส่วนการแก้ไขหรือปิดกั้นทราฟฟิกเป็นการลงมือ (Due Care)</p></details>
 </div>
 <div data-teaching-focus="ethics-review-question-5" data-review-question="patch" data-review-correct="care">
 <p lang="en" data-review-stem>After a scan finds a critical weakness, a team promptly installs a security patch through its authorized change process. <strong>Which description fits the activity at the time of installation?</strong></p>
 <p lang="th" data-review-stem-th hidden>หลังจากการสแกนพบจุดอ่อนระดับวิกฤต ทีมงานรีบติดตั้งแพตช์ความปลอดภัยผ่านกระบวนการเปลี่ยนแปลงที่ได้รับอนุมัติ <strong>คำอธิบายข้อใดตรงกับกิจกรรมในช่วงเวลาที่ทำการติดตั้ง?</strong></p>
 <ol type="A"><li data-review-option="diligence" data-review-option-th="Due Diligence โดยสืบค้นช่องโหว่และความเสี่ยง">Due Diligence by investigating the exposure</li><li data-review-option="verification" data-review-option-th="Due Diligence โดยตรวจสอบผลลัพธ์ของการเปลี่ยนแปลง">Due Diligence by verifying the outcome of a change</li><li data-review-option="planning" data-review-option-th="Due Care โดยจัดวางมาตรการป้องกันชั่วคราว">Due Care by putting an interim safeguard in place</li><li data-review-option="care" data-review-option-th="Due Care โดยลงมือดำเนินการกับจุดอ่อนที่ตรวจพบ">Due Care by acting on the identified weakness</li></ol>
-<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Due Care</strong></p><p lang="th" data-review-explanation>โจทย์ถามการลงมืออุดช่องโหว่ ขั้นสแกนและตรวจซ้ำเป็นงานตรวจคนละช่วง</p></details>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Due Care by acting on the identified weakness</strong></p><p lang="th" data-review-explanation>โจทย์ถามการลงมืออุดช่องโหว่ (Due Care) ขั้นสแกนและตรวจซ้ำเป็นงานตรวจคนละช่วง และไม่ใช่มาตรการป้องกันชั่วคราว เพราะทีมติดตั้งแพตช์ที่แก้จุดอ่อนโดยตรง</p></details>
 </div>
 <div data-teaching-focus="ethics-review-question-6" data-review-question="ddos" data-review-correct="acceptance">
 <p lang="en" data-review-stem>DDoS protection costs THB 1,000,000 per year. Estimated annualized loss expectancy (ALE) is THB 50,000. The authorized risk owner signs a decision to continue operating without the equipment and take responsibility for any remaining loss. <strong>Which risk treatment did the organization choose?</strong></p>

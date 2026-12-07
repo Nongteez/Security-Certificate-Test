@@ -14,7 +14,7 @@
 
 หลักคิดสำคัญที่ต้องจับให้ได้ตั้งแต่แรกคือ **Governance, Risk Management และ Compliance ไม่ใช่ขั้นตอนแบบเส้นตรง 1 → 2 → 3** ที่ต้องรอให้ส่วนหนึ่งเสร็จก่อนอีกส่วนจึงเริ่มได้ ทั้งสามเสาหลักเป็นหน้าที่ที่ทำงานประสานและเกื้อหนุนกันอย่างต่อเนื่องเพื่อสนับสนุน **Business Objectives** และ **Organizational Resilience**
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-grc-coordinated" class="reading-diagram-svg" viewBox="0 0 720 278" role="img" aria-label="แผนภาพความสัมพันธ์แบบประสานงานกันของ Governance, Risk Management และ Compliance ภายใต้ Business Objectives และ Organizational Resilience">
 <rect x="20" y="14" width="680" height="58" rx="10" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="1.75"></rect>
 <text x="360" y="39" text-anchor="middle" font-size="16.5" style="font-weight:700" fill="var(--text)">Business Objectives &amp; Organizational Resilience</text>
@@ -82,7 +82,7 @@
 
 วัตถุประสงค์หลักของ GRC จึงเป็นการเปลี่ยนการทำงานที่กระจัดกระจายให้เป็น **ระบบที่ประสานงานกันทั่วทั้งองค์กร (Integrated GRC)**:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-grc-silo-to-integrated" class="reading-diagram-svg" viewBox="0 0 720 288" role="img" aria-label="แผนภาพเปรียบเทียบการทำงานแบบแยกส่วน Siloed Approach กับการทำงานแบบบูรณาการ Integrated GRC">
 <rect x="14" y="14" width="306" height="260" rx="10" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.5"></rect>
 <text x="167" y="40" text-anchor="middle" font-size="15.5" style="font-weight:700" fill="var(--re-viz-red)">Before: Siloed Approach</text>
@@ -192,7 +192,7 @@
 2. **ISO/IEC 27001:** มาตรฐานสากลที่กำหนดข้อกำหนดสำหรับการจัดตั้ง นำไปปฏิบัติ บำรุงรักษา และปรับปรุงระบบบริหารจัดการความมั่นคงปลอดภัยสารสนเทศ หรือ **Information Security Management System (ISMS)** อย่างต่อเนื่อง และสามารถขอรับการตรวจประเมินเพื่อรับรองมาตรฐาน (**Certification**) ได้ ทั้งนี้ *การมีเพียงเอกสารนโยบายยังไม่ถือว่าผ่านข้อกำหนดของ ISMS หรือผ่านการรับรอง ISO/IEC 27001* เพราะต้องมีระบบบริหารจัดการ ความเสี่ยง การติดตามผล และการปรับปรุงต่อเนื่องจริง
 3. **COBIT:** กรอบแนวทางของ ISACA สำหรับ **การกำกับดูแลและการบริหารจัดการ IT ระดับองค์กร (Governance and Management of Enterprise IT)** เดิมย่อมาจาก *Control Objectives for Information and Related Technologies* (ปัจจุบันใช้ชื่อ COBIT เป็นชื่อเฉพาะ) เน้นเชื่อมโยงเป้าหมายทางธุรกิจเข้ากับกระบวนการ การจัดสรรความรับผิดชอบ และการวัดผลด้านเทคโนโลยีสารสนเทศ
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-nist-csf2-govern" class="reading-diagram-svg" viewBox="0 0 720 286" role="img" aria-label="แผนภาพโครงสร้าง NIST CSF 2.0 แสดงฟังก์ชัน Govern ที่กำกับและชี้นำทั้ง 5 ฟังก์ชันได้แก่ Identify, Protect, Detect, Respond และ Recover โดยไม่ใช่ลำดับขั้นบังคับแบบเส้นตรง">
 <rect x="20" y="14" width="680" height="66" rx="10" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="2"></rect>
 <text x="360" y="40" text-anchor="middle" font-size="16.5" style="font-weight:700" fill="var(--re-viz-blue)">GOVERN (GV) — Cross-Cutting Foundation</text>
@@ -252,7 +252,7 @@
 
 เมื่อองค์กรเติบโตขึ้น การติดตามความเสี่ยง นโยบาย มาตรการควบคุม และข้อกำหนดหลายร้อยรายการด้วยไฟล์ Spreadsheet ที่แยกกระจัดกระจายตามแต่ละแผนกมักทำให้ข้อมูลล้าสมัย เวอร์ชันชนกัน ตรวจสอบย้อนหลังได้ยาก และต้องไล่ขอเอกสารซ้ำทุกไตรมาส **GRC Tools** จึงถูกนำมาใช้เป็นแพลตฟอร์มซอฟต์แวร์ส่วนกลางเพื่อ **รวมศูนย์และติดตามกิจกรรม GRC (Centralize + Track)** จากแหล่งข้อมูลเดียวกัน
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-grc-platform-hub" class="reading-diagram-svg" viewBox="0 0 720 326" role="img" aria-label="แผนภาพระบบแพลตฟอร์ม GRC ส่วนกลางที่ประสานข้อมูลจากหลายแผนกเข้าสู่ความสามารถหลัก 6 ประการ ได้แก่ Centralized Risk Registers, Policy Management, Compliance Tracking, Control Management, Audit Management และ Risk Assessments">
 <text x="360" y="26" text-anchor="middle" font-size="13" style="font-weight:600" fill="var(--text-dim)">Departmental Records &amp; Evidence</text>
 <rect x="34" y="38" width="144" height="34" rx="7" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.3"></rect>
@@ -329,7 +329,7 @@
 
 ก่อนลงรายละเอียดทีละฟิลด์ ลองอ่าน **ตัวอย่างระเบียนจากกรณี Ransomware โจมตีเซิร์ฟเวอร์สำคัญ** เพื่อเห็นว่าฟิลด์ทั้งหมดทำงานร่วมกันอย่างไรในบันทึกเดียว:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-risk-register-record" class="reading-diagram-svg" viewBox="0 0 720 406" role="img" aria-label="ตัวอย่างระเบียน Risk Register กรณี Ransomware โจมตีเซิร์ฟเวอร์สำคัญ แสดงครบทั้ง 12 ฟิลด์ โดยเน้น Inherent Risk ความเสี่ยงดั้งเดิมระดับ Critical และ Expected Residual Risk ระดับ Low to Medium หลังติดตั้งมาตรการควบคุมครบ">
 <rect x="14" y="12" width="692" height="382" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.5"></rect>
 <rect x="14" y="12" width="692" height="58" rx="12" fill="var(--panel)" stroke="var(--line)" stroke-width="1"></rect>
@@ -431,7 +431,7 @@
 
 สิ่งสำคัญที่ต้องแยกให้ขาดตั้งแต่แรกคือ **BC ไม่ใช่แค่การกู้คืนระบบ IT** แต่เป็นระบบนิเวศความต่อเนื่องทั้งองค์กรที่เชื่อม **Critical Operations** เข้ากับองค์ประกอบสนับสนุนทั้ง 5 มิติซึ่งทำงานเกื้อหนุนกันตลอดเวลา (ไม่ใช่ขั้นตอนเรียงลำดับ):
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-bc-ecosystem" class="reading-diagram-svg" viewBox="0 0 720 286" role="img" aria-label="แผนภาพระบบนิเวศ Business Continuity เชื่อม Critical Operations กับ 5 มิติสนับสนุน ได้แก่ People, Processes, Facilities, Suppliers และ Technology">
 <line x1="360" y1="126" x2="146" y2="54" stroke="var(--line)" stroke-width="1.8" stroke-dasharray="4 3"></line>
 <line x1="360" y1="126" x2="360" y2="54" stroke="var(--line)" stroke-width="1.8" stroke-dasharray="4 3"></line>
@@ -465,7 +465,7 @@
 <figcaption>ทั้ง 5 มิติเป็นองค์ประกอบสนับสนุนที่ทำงานร่วมกันเพื่อรักษากิจกรรมธุรกิจสำคัญ ไม่ใช่ลำดับขั้นตามเวลา — เทคโนโลยีจึงเป็นเพียงหนึ่งในห้ามิติของ Business Continuity</figcaption>
 </figure>
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-bc-office-continuity" class="reading-diagram-svg" viewBox="0 0 720 164" role="img" aria-label="ตัวอย่างเมื่อสำนักงานหลักใช้งานไม่ได้ องค์กรย้ายพนักงานไปปฏิบัติงานจากสถานที่สำรองหรือทำงานทางไกลเพื่อให้ลูกค้ายังได้รับบริการต่อเนื่อง">
 <rect x="16" y="16" width="292" height="132" rx="10" fill="var(--panel-2)" stroke="var(--re-viz-red)" stroke-width="1.6"></rect>
 <g transform="translate(32, 30)" fill="none" stroke="var(--re-viz-red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="14" height="17" rx="1.5"></rect><line x1="2" y1="2" x2="20" y2="20"></line><path d="M9 20v-4h4v4"></path></g>
@@ -490,7 +490,7 @@
 
 เหตุรบกวนไม่ได้จำกัดอยู่แค่การโจมตีทางไซเบอร์ องค์กรจึงต้องเตรียมความต่อเนื่องให้ครอบคลุมเหตุการณ์ทั้ง 8 หมวดหลัก:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-bc-disruptions" class="reading-diagram-svg" viewBox="0 0 720 260" role="img" aria-label="หมวดหมู่เหตุหยุดชะงัก 8 รูปแบบ ได้แก่ Natural Disasters, Loss of Facilities, Power Outages, Equipment Failures, Network Outages, Cyberattacks, Pandemics และ Supply-Chain Disruptions">
 <rect x="16" y="14" width="336" height="52" rx="8" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.2"></rect>
 <g transform="translate(28, 28)" fill="none" stroke="var(--re-viz-blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a4 4 0 0 1 .5-7.9A5 5 0 0 1 14 4.5a3.5 3.5 0 0 1 1 6.9"></path><path d="M3 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 5 0"></path></g>
@@ -571,7 +571,7 @@
 
 ก่อนจะเลือกซื้อศูนย์สำรองราคาแพงหรือกำหนดเป้าหมายกู้คืนแบบคาดเดา องค์กรต้องประเมิน **ผลกระทบต่อธุรกิจ** อย่างเป็นระบบก่อนว่ากระบวนการใดสำคัญที่สุด มีจุดพึ่งพาอะไร และหากหยุดชะงักจะสร้างผลกระทบด้าน **การเงิน (Financial)**, **การดำเนินงาน (Operational)**, **กฎหมาย (Legal)**, **กฎระเบียบข้อบังคับ (Regulatory)** และ **ชื่อเสียง (Reputational)** มากน้อยเพียงใด กระบวนการที่ทำหน้าที่เป็น **สะพานเชื่อม (Bridge)** ระหว่างความต้องการของฝั่งธุรกิจกับข้อกำหนดการกู้คืนของฝั่งเทคโนโลยีคือ **Business Impact Analysis (BIA)**
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-bia-bridge" class="reading-diagram-svg" viewBox="0 0 720 226" role="img" aria-label="แผนภาพแสดงบทบาทของ BIA ที่เชื่อม Business Needs ไปสู่ IT Recovery Requirements ผ่าน 4 ผลลัพธ์หลัก ได้แก่ Critical Functions และ Dependencies, ผลกระทบทั้ง 5 ด้าน (Financial, Operational, Legal, Regulatory, Reputational), MTD และ Recovery Priorities">
 <rect x="14" y="42" width="156" height="142" rx="10" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.5"></rect>
 <g transform="translate(80, 52)" fill="none" stroke="var(--re-viz-blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></g>
@@ -601,7 +601,7 @@
 <figcaption>BIA ช่วยให้การลงทุนด้านเทคโนโลยียึดโยงกับผลกระทบทางธุรกิจทั้ง 5 ด้านจริง ไม่ใช่ตั้งค่า RTO/RPO ลอย ๆ — ทั้งนี้ผล BIA ชี้แนะเป้าหมายและลำดับความสำคัญ แต่ <strong>MTD ไม่ใช่สูตรคำนวณตรงสำหรับทั้ง RTO และ RPO</strong> เพราะ RPO ขึ้นกับอัตราการเปลี่ยนแปลงของข้อมูลและขีดความสามารถของระบบสำรองข้อมูลด้วย</figcaption>
 </figure>
 
-#### มิติผลกระทบทางธุรกิจที่ BIA ประเมินก่อนกำหนดเป้าหมายกู้คืน
+#### มิติผลกระทบทางธุรกิจที่ BIA ประเมินก่อนกำหนดเป้าหมายกู้คืน (5 ด้าน โดยจัด Legal และ Regulatory ไว้ในกลุ่มเดียวกัน)
 
 <ul class="re-rows">
 <li class="re-icon-row"><svg class="re-icon-badge is-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M14.5 9.5c0-1.1-1.1-2-2.5-2s-2.5.9-2.5 2 1.1 2 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2-2.5-.9-2.5-2"></path><line x1="12" y1="6" x2="12" y2="18"></line></svg><div><strong>Financial Impact (ผลกระทบทางการเงิน):</strong> ยอดขายที่หายไป รายได้สะดุด ค่าปรับ SLA และค่าใช้จ่ายในการกู้คืนฉุกเฉิน</div></li>
@@ -614,7 +614,7 @@
 
 **Maximum Tolerable Downtime (MTD)** คือเพดานระยะเวลาหยุดชะงักรวมสูงสุดที่ธุรกิจยอมรับได้ตั้งแต่เกิดเหตุจนกระบวนการธุรกิจกลับมาให้บริการจริง ดังนั้นเป้าหมายกู้คืนระบบ IT (**RTO**) ต้องอยู่ภายใต้เพดานบนสุดนี้ ($RTO \le MTD$) — หาก $RTO \gt MTD$ อาจเกิดผลกระทบเกินระดับที่องค์กรยอมรับได้ก่อนที่ฝ่าย IT จะกู้ระบบเสร็จสิ้น ที่สำคัญ การจัดสรรเวลาทั้งหมดให้ฝั่ง IT กู้เครื่องอาจทำให้ไม่เหลือเวลาสำหรับตรวจสอบข้อมูลและจัดการรายการค้าง (**Work Recovery Allowance**) ก่อนเปิดบริการจริง:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-bia-mtd-rto-bar" class="reading-diagram-svg" viewBox="0 0 720 184" role="img" aria-label="แผนภาพสัดส่วนเวลาจริงเปรียบเทียบ MTD 4 ชั่วโมง โดยแบ่งเป็น RTO 3 ชั่วโมง (75 เปอร์เซ็นต์) และเวลาฟื้นฟูงานและตรวจสอบอีก 1 ชั่วโมง (25 เปอร์เซ็นต์)">
 <text x="360" y="28" text-anchor="middle" font-size="15.5" style="font-weight:700" fill="var(--text)">MTD = 4 ชั่วโมง (เพดานเวลาหยุดชะงักรวมของธุรกิจ)</text>
 <line x1="40" y1="42" x2="680" y2="42" stroke="var(--re-viz-red)" stroke-width="2"></line>
@@ -668,7 +668,7 @@
 
 หลักคิดสำคัญทางสถาปัตยกรรมคือ **เมื่อศูนย์หลักล่มหรือเสียหาย เราไม่สามารถดึงข้อมูลสดมาจากเครื่องที่พังแล้วได้เสมอไป** การกู้คืนจึงอาศัย **ข้อมูลสำรองหรือการจำลองข้อมูลที่จัดเก็บไว้นอกสถานที่ก่อนเกิดเหตุ (Pre-Incident Off-Site Backup / Replication)** เพื่อนำมา Restore หรือ Failover บนสภาพแวดล้อมสำรอง:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-dr-architecture" class="reading-diagram-svg" viewBox="0 0 720 330" role="img" aria-label="สถาปัตยกรรมเชิงแนวคิดของ Disaster Recovery แสดง Primary Environment ที่ล่ม และ Secondary Environment ที่กู้คืน Servers, Databases, Applications, Networks, Storage และ Data จาก Pre-Incident Backup หรือ Replication">
 <rect x="12" y="14" width="206" height="218" rx="10" fill="var(--panel-2)" stroke="var(--re-viz-red)" stroke-width="1.8" stroke-dasharray="5 3"></rect>
 <text x="115" y="40" text-anchor="middle" font-size="14.5" style="font-weight:700" fill="var(--re-viz-red)">Primary Environment</text>
@@ -753,7 +753,7 @@
 
 คำตอบอยู่ที่การแยกบทบาทระหว่าง **Business Continuity (BC)** และ **Disaster Recovery (DR)** ให้ขาด: **BC** คือภาพใหญ่ระดับองค์กรที่ทำให้ธุรกิจดำเนินต่อได้ ส่วน **DR** คือความสามารถเฉพาะด้านการกู้คืนระบบ IT และข้อมูลที่ช่วยสนับสนุนให้แผน BC เดินหน้าได้จริง *(ความสัมพันธ์เชิงขอบเขตแบบ DR ⊂ BC สื่อถึงการสนับสนุนกันในเชิงแนวคิด ไม่ใช่ผังสายบังคับบัญชาของทุกองค์กร)*
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-bc-dr-scope" class="reading-diagram-svg" viewBox="0 0 720 268" role="img" aria-label="แผนภาพขอบเขตความสัมพันธ์แสดง Business Continuity เป็นขอบเขตระดับองค์กรทั้งหมด และ Disaster Recovery เป็นขอบเขตเฉพาะการกู้คืน IT และข้อมูลที่อยู่ภายในเพื่อสนับสนุน BC">
 <rect x="16" y="14" width="688" height="240" rx="14" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="2"></rect>
 <g transform="translate(36, 26)" fill="none" stroke="var(--re-viz-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><line x1="9" y1="8" x2="11" y2="8"></line><line x1="13" y1="8" x2="15" y2="8"></line><path d="M9 21v-5h6v5"></path></g>
@@ -790,7 +790,7 @@
 
 ในช่วงฤดูมรสุม สำนักงานใหญ่และศูนย์ข้อมูลหลักของธนาคารริมแม่น้ำถูกน้ำท่วมฉับพลันสูง **1.5 เมตร** จนชั้นใต้ดินจมน้ำ ไฟฟ้าหลักดับ และเครื่องกำเนิดไฟฟ้าสำรองไม่สามารถทำงานได้ **ประธานคณะกรรมการบริหารความต่อเนื่อง (BC Team Lead)** และ **ผู้จัดการฝ่าย IT Disaster Recovery** **ไม่ได้รอให้ฝ่ายหนึ่งทำเสร็จก่อน** แต่ประกาศใช้ **BCP** และ **DRP** **ปฏิบัติการคู่ขนานกันทันที**:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-flood-parallel" class="reading-diagram-svg" viewBox="0 0 720 362" role="img" aria-label="เหตุการณ์น้ำท่วม 1.5 เมตรที่สำนักงานใหญ่ธนาคาร แสดงการทำงานคู่ขนานของทีม BCP ที่ให้พนักงาน 300 คนทำงานทางไกลและเปิด Call Center สำรอง กับทีม DRP ที่กู้คืน Mobile Banking และ Core Banking API ภายใน 3 ชั่วโมง แม้สำนักงานใหญ่ใช้งานไม่ได้ 2 สัปดาห์">
 <rect x="16" y="14" width="688" height="62" rx="10" fill="var(--panel-2)" stroke="var(--re-viz-red)" stroke-width="1.8"></rect>
 <g transform="translate(36, 26)" fill="none" stroke="var(--re-viz-red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><circle cx="12" cy="17" r="0.8" fill="var(--re-viz-red)"></circle></g>
@@ -830,7 +830,7 @@
 
 ทั้ง **RPO** และ **RTO** วัดด้วยหน่วย "เวลา" เหมือนกัน แต่มองจากจุดเกิดเหตุ (**Outage**) ไป **คนละทิศทาง** — ตัวอย่างเช่น หากเซิร์ฟเวอร์หลักเกิดไฟไหม้และดับลงเวลา **17:00 น.** โดยตั้งเป้า **RPO = 30 นาที** (ต้องมีข้อมูลสมบูรณ์อย่างน้อยถึง **16:30 น.**) และ **RTO = 1 ชั่วโมง** (ต้องกู้ระบบให้พร้อมภายใน **18:00 น.**) ช่วง **RTO 1 ชั่วโมง** จะยาวเป็น **2 เท่าของช่วง RPO 30 นาที** ตามสัดส่วนเวลาจริง:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-rto-rpo-timeline" class="reading-diagram-svg" viewBox="0 0 720 258" role="img" aria-label="เส้นเวลาสัดส่วนจริง 1 ต่อ 2 เปรียบเทียบ RPO 30 นาทีนับย้อนหลังจาก 17:00 ไป 16:30 และ RTO 1 ชั่วโมงนับเดินหน้าจาก 17:00 ไป 18:00">
 <rect x="54" y="16" width="232" height="68" rx="9" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="1.6"></rect>
 <g transform="translate(68, 25)" fill="none" stroke="var(--re-viz-blue)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z"></path><path d="M4 6v10c0 1.7 3.6 3 8 3s8-1.3 8-3V6"></path></g>
@@ -880,7 +880,7 @@ $$MTD \ge RTO + WRT$$
 
 แพลตฟอร์มช้อปปิ้งออนไลน์มียอดสั่งซื้อเฉลี่ย **1,000 รายการ/ชั่วโมง** และทำ Database Snapshot อัตโนมัติทุก **2 ชั่วโมง** (10:00, 12:00, 14:00, ...) ต่อมาเวลา **14:00 น.** คอนโทรลเลอร์ของ SAN Storage ล้มเหลวจน **Snapshot รอบ 14:00 น. เสียหายไปด้วย** เหลือจุดสำรองสมบูรณ์ล่าสุดเวลา **12:00 น.** ทีม IT กู้ระบบเสร็จเวลา **17:30 น.** และฝ่ายธุรกิจเปิดร้านกลับมาปกติเวลา **18:00 น.** โดยมีเป้าหมายจาก BIA คือ **RPO = 2 ชม.**, **RTO = 4 ชม.** และ **MTD = 5 ชม.**:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-ecom-timeline" class="reading-diagram-svg" viewBox="0 0 720 278" role="img" aria-label="เส้นเวลาสัดส่วนจริงกรณี E-Commerce ล่มเวลา 14:00 น. แสดงช่วงข้อมูลหาย 2 ชั่วโมงหรือประมาณ 2,000 คำสั่งซื้อ (12:00 ถึง 14:00), กู้คืน IT จริง 3.5 ชั่วโมง (14:00 ถึง 17:30 เทียบเป้า RTO 4 ชั่วโมง), WRT 0.5 ชั่วโมง (17:30 ถึง 18:00) และเวลารวม 4.0 ชั่วโมงภายในเพดาน MTD 5 ชั่วโมง (19:00)">
 <text x="360" y="26" text-anchor="middle" font-size="15" style="font-weight:700" fill="var(--text)">E-Commerce Incident Timeline · เทียบค่าจริง (Actual) กับเป้าหมาย (Target)</text>
 <rect x="44" y="42" width="194" height="50" rx="8" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="1.6"></rect>
@@ -944,7 +944,7 @@ $$MTD \ge RTO + WRT$$
 
 ความแตกต่างระหว่าง **Full**, **Differential** และ **Incremental** ไม่ใช่แค่เรื่องชื่อเรียก แต่คือ **"ขอบเขตข้อมูลที่เก็บสะสมในแต่ละคืน"** ซึ่งกำหนดโดยตรงว่าตอนกู้คืนจะต้องหยิบชุดใดมาเรียงต่อกันบ้าง (เปรียบเทียบตัวอย่างรอบ **อาทิตย์–พุธ**):
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-backup-accumulation" class="reading-diagram-svg" viewBox="0 0 720 296" role="img" aria-label="แผนภาพเปรียบเทียบการสะสมบล็อกข้อมูลระหว่าง Full, Differential และ Incremental Backup ตั้งแต่วันอาทิตย์ถึงวันพุธ แสดงบล็อก BASE และส่วนเปลี่ยนแปลงรายวัน M, T, W ด้วยขนาดและลายเส้นที่ต่างกัน">
 <text x="16" y="24" font-size="14" style="font-weight:700" fill="var(--text)">กลยุทธ์การสำรองข้อมูล</text>
 <text x="234" y="24" text-anchor="middle" font-size="13.5" style="font-weight:700" fill="var(--text-dim)">Sun (เริ่มรอบ)</text>
@@ -1037,7 +1037,7 @@ $$MTD \ge RTO + WRT$$
 
 บริษัทโลจิสติกส์ถูก Ransomware เข้ารหัสไฟล์เซิร์ฟเวอร์ใน **วันพฤหัสบดี 15:00 น.** โดยมีนโยบายทำ **Full Backup ทุกคืนวันอาทิตย์ 02:00 น.** เมื่อล้างระบบและเริ่มกู้คืน ปรากฏว่าสื่อสำรองคืนวันอังคารเกิดข้อผิดพลาดในการอ่าน (**CRC Read Error**) — ลองดูความแตกต่างระหว่าง **ลำดับการสร้างสำรอง** กับ **ความพึ่งพาตอนกู้คืน (Restore Dependencies)**:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-backup-chains" class="reading-diagram-svg" viewBox="0 0 720 326" role="img" aria-label="เปรียบเทียบผลกระทบเมื่อชุดสำรองวันอังคารเกิด CRC Read Error: Incremental สายโซ่ขาดที่วันอังคารทำให้วันพุธกู้ต่อไม่ได้ เหลือข้อมูลถึงแค่วันจันทร์ ส่วน Differential ใช้เพียง Sun Full และ Wed Diff จึงข้ามชุดวันจันทร์และอังคารและกู้คืนได้ถึงวันพุธ">
 <text x="18" y="26" font-size="14.5" style="font-weight:700" fill="var(--text)">เหตุการณ์: Ransomware วันพฤหัสบดี 15:00 น. · สื่อสำรองคืนวันอังคารเสีย (CRC Read Error)</text>
 
@@ -1093,7 +1093,7 @@ $$MTD \ge RTO + WRT$$
 
 เมื่อศูนย์ข้อมูลหลักไม่สามารถใช้งานได้ องค์กรต้องสลับการทำงานไปยังสถานที่สำรองตามระดับ **ความพร้อมของโครงสร้างพื้นฐาน (Infrastructure Readiness)** และ **งบประมาณที่คุ้มค่ากับค่า MTD/RTO** จาก BIA โดยแบ่งเป็น 3 ระดับดั้งเดิมพร้อมทางเลือกยุคคลาวด์อย่าง **Cloud DR (DRaaS)**:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-dr-sites-visual" class="reading-diagram-svg" viewBox="0 0 720 296" role="img" aria-label="แผนภาพเปรียบเทียบโครงสร้างพื้นฐานและความพร้อมของศูนย์สำรอง 4 รูปแบบ ได้แก่ Hot Site, Warm Site, Cold Site และ Cloud DR หรือ DRaaS">
 <rect x="16" y="14" width="164" height="268" rx="10" fill="var(--panel-2)" stroke="var(--re-viz-red)" stroke-width="1.8"></rect>
 <text x="98" y="38" text-anchor="middle" font-size="15.5" style="font-weight:700" fill="var(--re-viz-red)">Hot Site</text>
@@ -1169,7 +1169,7 @@ $$MTD \ge RTO + WRT$$
 <h4>การเลือกศูนย์สำรองให้คุ้มค่าตามผล BIA: กรณีเครือโรงพยาบาลเอกชน</h4>
 <p>เครือโรงพยาบาลต้องออกแบบแผน DRP ให้กับ 2 ระบบที่มีระดับความวิกฤตต่างกันสุดขั้ว จึงไม่ควรใช้ศูนย์สำรองมาตรฐานเดียวกันทั้งหมด:</p>
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-hospital-bia-sites" class="reading-diagram-svg" viewBox="0 0 720 206" role="img" aria-label="เปรียบเทียบกรณีโรงพยาบาล: ระบบ Emergency EHR มี MTD 2 ชั่วโมงและ RTO 30 นาที เลือก Hot Site พร้อม Synchronous Replication ค่าประมาณการกู้คืนราว 15 นาที เทียบกับคลัง Billing Archive ย้อนหลัง 10 ปี มี MTD 14 วันและ RTO 7 วัน เลือก Cold Site และ Cloud Cold Storage">
 <rect x="12" y="10" width="340" height="184" rx="10" fill="var(--panel-2)" stroke="var(--re-viz-red)" stroke-width="1.8"></rect>
 <g transform="translate(26, 23)" fill="none" stroke="var(--re-viz-red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><line x1="12" y1="7" x2="12" y2="17"></line><line x1="7" y1="12" x2="17" y2="12"></line></g>
@@ -1246,7 +1246,7 @@ $$MTD \ge RTO + WRT$$
 
 #### แยกความต่างให้ชัด: Parallel Testing vs. Full Interruption / Cutover
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-parallel-vs-cutover" class="reading-diagram-svg" viewBox="0 0 720 304" role="img" aria-label="แผนภาพเปรียบเทียบ Parallel Testing ที่ทราฟฟิกผู้ใช้จริงยังคงอยู่ที่ Primary Prod ขณะศูนย์สำรองประมวลผลภาระงานทดสอบแยกส่วน กับ Full Interruption หรือ Cutover ที่ปิดระบบหลักในขอบเขตที่อนุมัติแล้วสลับทราฟฟิกผู้ใช้จริงทั้งหมดไปศูนย์สำรอง">
 <rect x="16" y="14" width="334" height="276" rx="11" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="1.8"></rect>
 <text x="183" y="40" text-anchor="middle" font-size="15.5" style="font-weight:700" fill="var(--re-viz-blue)">Parallel Testing</text>
@@ -1335,7 +1335,7 @@ $$MTD \ge RTO + WRT$$
 
 อย่างไรก็ตาม *ความรับผิดชอบร่วมกันไม่ได้หมายความว่าทุกคนมีหน้าที่เหมือนกันทุกประการ* และไม่ได้ลบล้างความรับผิดชอบส่วนบุคคล (Individual Accountability) หรือหน้าที่เฉพาะทางของทีม Security และฝ่าย IT แต่หมายความว่าทุกบทบาทมีส่วนร่วมในขอบเขตงานของตนเอง
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-shared-responsibility" class="reading-diagram-svg" viewBox="0 0 720 318" role="img" aria-label="Shared Responsibility Model linking Executive Leadership, Employees, IT Operations, Security Teams, and Business Departments around shared security responsibility">
 <line x1="360" y1="112" x2="360" y2="82" stroke="var(--re-viz-blue)" stroke-width="1.8" stroke-dasharray="4 3"/>
 <line x1="252" y1="142" x2="210" y2="128" stroke="var(--re-viz-blue)" stroke-width="1.8" stroke-dasharray="4 3"/>
@@ -1375,7 +1375,7 @@ $$MTD \ge RTO + WRT$$
 ในองค์กรที่มีวัฒนธรรมความปลอดภัยเชิงบวก พนักงานไม่ได้ปฏิบัติตามกฎเพียงเพราะกลัวถูกตรวจสอบ แต่หลอมรวมความปลอดภัยเป็นส่วนหนึ่งของงานประจำวันผ่านพฤติกรรมหลัก 5 ด้าน:
 
 <ul class="re-rows">
-<li class="re-icon-row"><svg class="re-icon-badge is-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg><div><strong>ให้ความสำคัญและมองเป็นหน้าที่ประจำวัน (Take Security Seriously &amp; Daily Responsibility):</strong> ถือว่าความมั่นคงปลอดภัยเป็นส่วนหนึ่งของงานประจำวันทุกขั้นตอน (ครอบคลุมแนวปฏิบัติทั้ง 6 ข้อจากแหล่งเนื้อหา) ไม่มองว่าเป็นงานเสริมที่ทำเฉพาะช่วงตรวจประเมิน</div></li>
+<li class="re-icon-row"><svg class="re-icon-badge is-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg><div><strong>ให้ความสำคัญและมองเป็นหน้าที่ประจำวัน (Take Security Seriously &amp; Daily Responsibility):</strong> ถือว่าความมั่นคงปลอดภัยเป็นส่วนหนึ่งของงานประจำวันทุกขั้นตอน ไม่มองว่าเป็นงานเสริมที่ทำเฉพาะช่วงตรวจประเมิน</div></li>
 <li class="re-icon-row"><svg class="re-icon-badge is-lg is-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg><div><strong>ปฏิบัติตามนโยบายด้วยความเข้าใจ (Follow Security Policies):</strong> ยึดถือแนวปฏิบัติขององค์กรเพราะเข้าใจเหตุผลด้านความเสี่ยง ไม่พยายามหาทางลัดหรือหลบเลี่ยงมาตรการควบคุมเพื่อความสะดวกชั่วคราว</div></li>
 <li class="re-icon-row"><svg class="re-icon-badge is-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><strong>ปกป้องข้อมูลอ่อนไหว (Protect Sensitive Information):</strong> ระมัดระวังในการจัดเก็บ แชร์ และทำลายข้อมูลลูกค้า ข้อมูลการเงิน และข้อมูลภายในองค์กรทั้งในรูปแบบดิจิทัลและเอกสารกระดาษ</div></li>
 <li class="re-icon-row"><svg class="re-icon-badge is-lg is-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><div><strong>กล้าซักถามเมื่อไม่แน่ใจ (Ask Questions When Unsure):</strong> หยุดตรวจสอบและสอบถามผู้เกี่ยวข้องหรือทีมความปลอดภัยก่อนตัดสินใจคลิกลิงก์ เปิดไฟล์แนบ หรือส่งข้อมูลสำคัญ</div></li>
@@ -1407,7 +1407,7 @@ $$MTD \ge RTO + WRT$$
 
 วัฒนธรรมความปลอดภัยไม่ได้เกิดขึ้นเองจากเอกสารนโยบายเพียงอย่างเดียว แต่ต้องอาศัยการขับเคลื่อนจากผู้บริหารระดับสูงและผู้นำองค์กรผ่านหลักการ **“Tone at the Top”** เพื่อกำหนดทิศทาง จัดสรรทรัพยากร และสร้างความชัดเจนด้านความรับผิดชอบ *(อย่างไรก็ตาม ความมุ่งมั่นของผู้นำเป็นปัจจัยสนับสนุนที่สำคัญ ไม่ใช่สิ่งที่รับประกันผลลัพธ์เชิงบวกได้โดยอัตโนมัติ หากขาดทรัพยากร การสื่อสาร และการติดตามผลอย่างต่อเนื่อง)*
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-leadership-influence" class="reading-diagram-svg" viewBox="0 0 720 272" role="img" aria-label="Security Leadership Influence model showing Commitment, Resources, Communication, and Lead by Example supporting Security Culture">
 <rect x="160" y="14" width="400" height="60" rx="10" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="2"/>
 <g transform="translate(182, 32)" fill="none" stroke="var(--re-viz-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></g>
@@ -1520,7 +1520,7 @@ $$MTD \ge RTO + WRT$$
 
 การสร้างความตระหนักรู้ไม่ใช่กิจกรรมที่อบรมเพียงครั้งเดียวในวันเริ่มงานแล้วจบลง แต่ต้องดำเนินการอย่างต่อเนื่องผ่านหลายรูปแบบควบคู่กันไปตลอดอายุการทำงานของบุคลากร:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-continuous-awareness" class="reading-diagram-svg" viewBox="0 0 720 264" role="img" aria-label="Non-sequential Continuous Security Awareness model with Onboarding, Annual Refresher, Phishing Simulations, and Role-Specific Training">
 <line x1="258" y1="108" x2="196" y2="82" stroke="var(--re-viz-blue)" stroke-width="1.8" stroke-dasharray="4 3"/>
 <line x1="462" y1="108" x2="524" y2="82" stroke="var(--re-viz-blue)" stroke-width="1.8" stroke-dasharray="4 3"/>
@@ -1588,7 +1588,7 @@ $$MTD \ge RTO + WRT$$
 
 จุดมุ่งเป้าหลักของการโจมตีลักษณะนี้คือ **การตัดสินใจของมนุษย์ (Human Element)** โดยผู้โจมตีไม่จำเป็นต้องเริ่มจากการเจาะช่องโหว่ทางซอฟต์แวร์ก่อนเสมอไป ตัวอย่างคลาสสิกจากบทเรียนคือ **ผู้โจมตีแอบอ้างเป็น IT Administrator แล้วขอรหัสผ่านจากพนักงาน** โดยอ้างว่าต้องรีบแก้ปัญหาระบบ
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-human-element-interaction" class="reading-diagram-svg" viewBox="0 0 720 264" role="img" aria-label="Interaction of Technical Controls, Organizational Policies, and Human Decisions showing Social Engineering targeting human judgment">
 <rect x="20" y="20" width="206" height="92" rx="10" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="1.8"/>
 <g transform="translate(34, 34)" fill="none" stroke="var(--re-viz-blue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g>
@@ -1684,7 +1684,7 @@ $$MTD \ge RTO + WRT$$
 
 #### A. ระดับความเจาะจงเป้าหมาย (Target Specificity): Phishing ⊃ Spear Phishing ⊃ Whaling
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-phishing-taxonomy" class="reading-diagram-svg" viewBox="0 0 720 278" role="img" aria-label="Nested taxonomy showing Phishing containing Spear Phishing, which contains Whaling">
 <rect x="16" y="14" width="688" height="250" rx="14" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="2"/>
 <text x="36" y="42" font-size="15.5" font-weight="700" fill="var(--re-viz-blue)">Phishing</text>
@@ -1711,11 +1711,24 @@ $$MTD \ge RTO + WRT$$
 <li class="re-icon-row"><svg class="re-icon-badge is-lg is-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="13" y2="11"/></svg><div><strong>Smishing (SMS Phishing):</strong> วิศวกรรมสังคมผ่าน<strong>ข้อความ SMS / Text Message</strong> บนมือถือ เช่น ข้อความปลอมเรื่องพัสดุตกค้างหรือบัญชีถูกระงับพร้อมลิงก์หลอก (Exam cues: <em>SMS, Text message</em>)</div></li>
 </ul>
 
+<figure class="reading-figure is-photo" data-real-image="d2-phishing-email">
+<div class="reading-figure-img-wrap">
+<img src="assets/images/reading/domain-2/phishing-email-sample-trustedbank.png" style="--w:549;--h:408" alt="ตัวอย่างอีเมลฟิชชิงจากธนาคารสมมุติชื่อ TrustedBank แจ้งว่ามีการพยายามถอนเงิน 135.25 ดอลลาร์จากต่างประเทศ และขอให้คลิกลิงก์เพื่อยืนยันข้อมูลส่วนตัว" class="reading-figure-img" width="549" height="408" loading="lazy" decoding="async">
+</div>
+<figcaption class="reading-figcaption">
+<p class="reading-figure-title">ตัวอย่างจริง: อีเมล Phishing ปลอมเป็นธนาคาร (Phishing Email Sample)</p>
+<p class="reading-figure-desc">อีเมลตัวอย่างนี้ใช้ชื่อธนาคารสมมุติ (TrustedBank) แต่มีรูปแบบเดียวกับฟิชชิงทางอีเมลจริง สัญญาณเตือน (Red Flags) ที่พบในอีเมลนี้:</p>
+<p class="reading-figure-desc"><strong>1. Urgency / Fear</strong> อ้างว่ามีการถอนเงินจากต่างประเทศเพื่อให้รีบตอบสนอง · <strong>2. Credential Harvesting Link</strong> ขอให้คลิกลิงก์เพื่อ “verify your personal information” ข้อความลิงก์ที่มองเห็นอาจไม่ใช่ปลายทางจริง · <strong>3. Generic Greeting</strong> ทักทายว่า “Dear valued customer” แทนชื่อลูกค้า · <strong>4. Spelling Error</strong> คำว่า “recieved” สะกดผิด · <strong>5. False Legitimacy</strong> ใช้โลโก้และข้อความท้ายอีเมลให้ดูน่าเชื่อถือ</p>
+<p class="reading-figure-desc">วิธีรับมือคือไม่คลิกลิงก์ในอีเมล แต่ติดต่อธนาคารผ่านช่องทางที่รู้จักอยู่แล้ว และรายงานอีเมลต่อทีมความปลอดภัย / Verify through a known channel; do not use the link in the message.</p>
+<p class="reading-attribution">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:PhishingTrustedBank.png">PhishingTrustedBank</a> โดย Andrew Levine (Wikimedia Commons) · สาธารณสมบัติ (Public domain) · ไม่ได้ดัดแปลง</p>
+</figcaption>
+</figure>
+
 #### C. การสร้างเรื่องราวและบทบาทสมมุติ (Pretexting — มิติที่ทำงานร่วมข้ามช่องทาง)
 
 **Pretexting** ไม่ใช่ชื่อช่องทางการสื่อสาร แต่คือการ **สร้างเรื่องราว สถานการณ์ หรือบทบาทสมมุติขึ้นล่วงหน้า (Fabricated Scenario / Identity)** เพื่อชักจูงให้เหยื่อเชื่อและให้ข้อมูล เช่น แอบอ้างเป็นผู้ตรวจสอบภายใน (Internal Auditor) ขอรายชื่อพนักงาน ดังนั้น Pretexting จึงไม่ได้แยกขาดจาก Phishing, Vishing, Smishing หรือ BEC แต่สามารถใช้ผสมผสานข้ามทุกช่องทางได้
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-pretexting-dimension" class="reading-diagram-svg" viewBox="0 0 720 236" role="img" aria-label="Pretexting as a cross-cutting fabricated story layer combining with Email Phishing, Voice Vishing, SMS Smishing, and BEC">
 <rect x="44" y="16" width="632" height="72" rx="10" fill="var(--panel)" stroke="var(--re-viz-amber)" stroke-width="2.2"/>
 <g transform="translate(62, 34)" fill="none" stroke="var(--re-viz-amber)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11" cy="13" r="2"/><path d="M8 18c.7-1.2 1.7-1.8 3-1.8s2.3.6 3 1.8"/></g>
@@ -1745,7 +1758,7 @@ $$MTD \ge RTO + WRT$$
 
 ความต่างสำคัญตามแนวทางบทเรียนนี้อยู่ที่ **การรับรู้และความยินยอมของผู้มีสิทธิ์ (Awareness &amp; Consent)** *(หมายเหตุ: ในเอกสารหรือมาตรฐานภายนอกบางแหล่งอาจใช้สองคำนี้ทับซ้อนกัน แต่สำหรับเนื้อหานี้ให้ยึดความต่างด้านการรับรู้และความยินยอมตามภาพด้านล่าง)*:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-tailgating-vs-piggybacking" class="reading-diagram-svg" viewBox="0 0 720 296" role="img" aria-label="Comparison of Tailgating (following without awareness or consent) versus Piggybacking (entry with authorized person's courtesy assistance or consent)">
 <rect x="12" y="12" width="338" height="272" rx="12" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.6"/>
 <text x="30" y="40" font-size="15" font-weight="700" fill="var(--re-viz-red)">Tailgating</text>
@@ -1811,7 +1824,7 @@ $$MTD \ge RTO + WRT$$
 | **Vishing** | ช่องทางเสียง/โทรศัพท์ | Voice, Phone call, Fake IT Helpdesk / Bank OTP call |
 | **Smishing** | ช่องทาง SMS | SMS, Text message, Urgent parcel/account text |
 | **Pretexting** | เรื่องราว/บทบาทปลอม | Fabricated scenario, Invented identity, Fake auditor |
-| **Tailgating** | กายภาพ (ไม่รู้ตัว/ไม่ยินยอม) | Following unauthorized person without awareness/consent |
+| **Tailgating** | กายภาพ (ไม่รู้ตัว/ไม่ยินยอม) | Unauthorized person follows an authorized user without their awareness/consent |
 | **Piggybacking** | กายภาพ (ยินยอม/เปิดให้) | Asking authorized person to hold door, Courtesy deception |
 | **Baiting** | เหยื่อล่อทางกายภาพ | Dropped USB drive in parking lot, Curiosity trap |
 | **Shoulder Surfing** | แอบมองหน้าจอ/PIN | Looking over shoulder, Spying on screen or PIN pad |
@@ -1846,7 +1859,7 @@ $$MTD \ge RTO + WRT$$
 
 <p><strong>เหตุการณ์ต่อเนื่องอีก 5 นาทีถัดมา (16:35 น. — Vishing + AI Voice Cloning):</strong> ผู้โจมตีโทรศัพท์เข้ามาพร้อมใช้ <strong>AI Voice Cloning</strong> เลียนแบบน้ำเสียงของ CFO เร่งรัดให้นิรันดร์โอนเงิน 1.5 ล้านบาททันที โดยอ้างว่ากำลังจะขึ้นเครื่องบินต่อและสัญญาณโทรศัพท์กำลังจะขาดหาย</p>
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-ai-voice-call" class="reading-diagram-svg" viewBox="0 0 720 176" role="img" aria-label="Illustrative conceptual call interface showing an incoming Vishing call 5 minutes later with illustrative AI Voice Cloning waveform">
 <rect x="16" y="14" width="688" height="148" rx="12" fill="var(--panel)" stroke="var(--re-viz-red)" stroke-width="1.8"/>
 <g transform="translate(34, 34)" fill="none" stroke="var(--re-viz-red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>
@@ -1922,7 +1935,7 @@ $$MTD \ge RTO + WRT$$
 
 แนวทางสมัยใหม่ให้ความสำคัญกับ **ความยาวของรหัสผ่าน / Passphrase** และการตรวจสอบรหัสผ่านเทียบกับ **รายการรหัสผ่านที่เคยรั่วไหลหรือพบบ่อย (Blocklists)** มากกว่าการบังคับเปลี่ยนรหัสผ่านบ่อย ๆ โดยไม่มีเหตุอันควร สำหรับ **NIST SP 800-63B-4** กำหนดเกณฑ์ความยาวขั้นต่ำต่างกันตามบริบทการใช้งาน:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-nist-password-length" class="reading-diagram-svg" viewBox="0 0 720 202" role="img" aria-label="NIST SP 800-63B-4 password length comparison: at least 15 characters for single-factor passwords versus minimum floor of 8 characters when used only with MFA">
 <text x="20" y="34" font-size="14.5" font-weight="700" fill="var(--text)">NIST SP 800-63B-4 — เกณฑ์ความยาวขั้นต่ำตามรูปแบบการยืนยันตัวตน</text>
 <text x="20" y="68" font-size="13.5" font-weight="700" fill="var(--text)">Single-Factor (ใช้รหัสผ่านเพียงปัจจัยเดียว)</text>
@@ -1941,7 +1954,7 @@ $$MTD \ge RTO + WRT$$
 
 ระบบที่ออกแบบอย่างปลอดภัยต้อง **ไม่เก็บรหัสผ่านเป็นข้อความธรรมดา (Plaintext)** และไม่ควรใช้ฟังก์ชันแฮชความเร็วสูงทั่วไป (เช่น SHA-256 เปล่า ๆ) เพียงอย่างเดียว เพราะผู้โจมตีสามารถสุ่มเดารหัสผ่านได้หลายพันล้านครั้งต่อวินาทีเมื่อฐานข้อมูลรั่วไหล ระบบจึงควรใช้ **Adaptive Password Hashing** (เช่น Argon2id, bcrypt หรือ PBKDF2 ตามความเหมาะสมของระบบ) ร่วมกับ **Unique Salt** และ **Cost / Work Factor**:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-password-storage-flow" class="reading-diagram-svg" viewBox="0 0 720 228" role="img" aria-label="Secure Password Storage transformation: Password plus Unique Salt plus Cost/Work Factor into Adaptive Password Hash stored in Credential Store">
 <rect x="12" y="24" width="188" height="54" rx="9" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="106" y="47" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">User Password</text>
@@ -2047,7 +2060,7 @@ $$MTD \ge RTO + WRT$$
 
 **Phishing-Resistant Authentication** (เช่น **FIDO2 / WebAuthn** ผ่าน Hardware Security Keys หรือ Passkeys) ใช้การเข้ารหัสแบบกุญแจสาธารณะ (**Public-Key Cryptography**) ที่ผูก Credential เข้ากับโดเมน (**Origin &amp; RP ID**) ของบริการจริง โดย **Private Key จะไม่ถูกส่งออกไปให้เว็บไซต์** *(หมายเหตุ: Hardware Security Keys มักผูกติดกับอุปกรณ์ทางกายภาพ ส่วน Passkeys อาจเป็นแบบผูกกับอุปกรณ์เครื่องเดียวหรือแบบซิงก์ข้ามอุปกรณ์อย่างปลอดภัยภายใต้บัญชีแพลตฟอร์มของผู้ใช้ก็ได้ — ภาพด้านล่างเป็นภาพจำลองเชิงแนวคิด ไม่ใช่รายละเอียดโปรโตคอล WebAuthn ฉบับสมบูรณ์)*:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-webauthn-origin-flow" class="reading-diagram-svg" viewBox="0 0 720 264" role="img" aria-label="Conceptual FIDO2 / WebAuthn public-key authentication flow showing Challenge, Origin and RP ID check, Private Key signing on Authenticator, and Public Key verification on Legitimate Relying Party">
 <rect x="16" y="24" width="214" height="178" rx="11" fill="var(--panel-2)" stroke="var(--re-viz-green)" stroke-width="2"/>
 <g transform="translate(32, 38)" fill="none" stroke="var(--re-viz-green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></g>
@@ -2122,7 +2135,7 @@ $$MTD \ge RTO + WRT$$
 
 คุณค่าของการวัดผลไม่ได้อยู่ที่การผลิตตัวเลขหรือรายงาน แต่คือการป้อนผลลัพธ์กลับเข้าสู่การปรับปรุงแก้ไขอย่างต่อเนื่อง *(อย่างไรก็ตาม การวัดผลเพียงอย่างเดียวไม่ได้รับประกันว่าความปลอดภัยจะดีขึ้นโดยอัตโนมัติ หากองค์กรไม่นำผลลัพธ์ไปดำเนินการแก้ไขจริง)*:
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-improvement-cycle" class="reading-diagram-svg" viewBox="0 0 720 278" role="img" aria-label="Continuous Improvement Cycle: 1 Set Goals, 2 Select Metrics, 3 Collect Data, 4 Compare Against Criteria, 5 Take Corrective Action, 6 Re-measure looping back to 1">
 <rect x="24" y="18" width="194" height="68" rx="10" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="1.8"/>
 <text x="121" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="var(--re-viz-blue)">1. Set Goals</text>
@@ -2209,7 +2222,7 @@ $$MTD \ge RTO + WRT$$
 
 $$\text{Patch Compliance} = (91 \div 100) \times 100 = 91\text{ (91 percent)}$$
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-patch-100-grid" class="reading-diagram-svg" viewBox="0 0 720 228" role="img" aria-label="100-unit proportional server grid showing 91 compliant servers in green and 9 non-compliant servers in red, totaling 91 percent patch compliance">
 <rect x="20" y="18" width="224" height="192" rx="10" fill="var(--panel)" stroke="var(--line)" stroke-width="1.4"/>
 <g transform="translate(34, 30)">
@@ -2307,7 +2320,7 @@ $$\text{Patch Compliance} = (91 \div 100) \times 100 = 91\text{ (91 percent)}$$
 </section>
 </div>
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-mttd-mttr-timeline" class="reading-diagram-svg" viewBox="0 0 720 236" role="img" aria-label="Single-incident timeline separating Incident Begins T0, Incident Detected T1, and Defined Response Completion Event T2, distinguishing individual TTD and TTR from multi-incident averages MTTD and MTTR">
 <line x1="48" y1="88" x2="672" y2="88" stroke="var(--line)" stroke-width="2.5"/>
 <rect x="64" y="64" width="280" height="48" rx="8" fill="#1d4ed8"/>
@@ -2408,7 +2421,7 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 
 #### กราฟคู่เปรียบเทียบในงาน Vulnerability Management (KPI vs. KRI)
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-kpi-vs-kri-charts" class="reading-diagram-svg" viewBox="0 0 720 278" role="img" aria-label="Paired charts comparing Vulnerability Management KPI (91 percent critical vulnerabilities patched within 15 days vs 95 percent target) against KRI (outstanding critical vulnerabilities rising from 6 to 12, crossing the threshold of fewer than 10)">
 <rect x="12" y="14" width="338" height="250" rx="11" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.5"/>
 <text x="28" y="40" font-size="14" font-weight="700" fill="var(--re-viz-blue)">KPI — Performance vs. Target</text>
@@ -2459,7 +2472,7 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 
 #### กับดักการตีความ: เมื่อ Phishing Reports เพิ่มสูงขึ้นต่อเนื่อง
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-phishing-reports-trend" class="reading-diagram-svg" viewBox="0 0 720 226" role="img" aria-label="Illustrative monthly phishing reports trend increasing from 18 in August to 26 in September, 39 in October, and 54 in November requiring corroborating evidence before interpretation">
 <text x="24" y="32" font-size="14" font-weight="700" fill="var(--text)">Employee Phishing Reports (Aug–Nov 2026 · Illustrative)</text>
 <line x1="60" y1="184" x2="412" y2="184" stroke="var(--line)" stroke-width="1.4"/>
@@ -2620,7 +2633,7 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 <div class="re-report-body">
 <section class="re-report-sec">
 <h5>Executive Summary</h5>
-<p><strong>ข้อสังเกตที่ยืนยันแล้ว:</strong> ภาพรวมการแพตช์ปรับตัวดีขึ้นต่อเนื่องตลอดช่วง 4 เดือน (ส.ค. 76% → พ.ย. 91%) และอัตราการอบรมพนักงานสูงกว่าเป้าหมาย (98% vs. 95%) แต่ยังมีช่องว่างสำคัญ 3 จุด ได้แก่ ช่องโหว่วิกฤตค้าง 12 รายการ (เกินเกณฑ์ &lt; 10), เซิร์ฟเวอร์ค้างแพตช์ 9 เครื่อง (91% vs. เป้า 95%) และบัญชีสิทธิ์สูงที่ยังไม่มี MFA 3 บัญชี (97% vs. เป้า 100%) รายงานนี้ไม่พบหลักฐานยืนยันการรั่วไหลของข้อมูลลูกค้าในรอบเดือนนี้</p>
+<p><strong>ข้อสังเกตที่ยืนยันแล้ว:</strong> ภาพรวมการแพตช์ปรับตัวดีขึ้นต่อเนื่องตลอดช่วง 4 เดือน (ส.ค. 76% → พ.ย. 91%) และอัตราการอบรมพนักงานสูงกว่าเป้าหมาย (98% vs. 95%) แต่ยังมีช่องว่างสำคัญ 3 จุด ได้แก่ ช่องโหว่วิกฤตค้าง 12 รายการ (เกินเกณฑ์ &lt; 10), เซิร์ฟเวอร์ค้างแพตช์ 9 เครื่อง (Patch Compliance 91% จาก 100 เครื่อง vs. เป้า 95%) และ MFA Adoption รวมทุกบัญชีอยู่ที่ 97% (เป้า 100%) โดยในจำนวนที่ยังขาดนี้มีบัญชีสิทธิ์สูง 3 บัญชีที่ยังไม่เปิด MFA รายงานนี้ไม่พบหลักฐานยืนยันการรั่วไหลของข้อมูลลูกค้าในรอบเดือนนี้</p>
 </section>
 <section class="re-report-sec">
 <h5>Incident Summary &amp; Supporting Metrics</h5>
@@ -2632,7 +2645,7 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 </section>
 <section class="re-report-sec">
 <h5>Compliance Findings &amp; Control Effectiveness</h5>
-<p><strong>การประเมินการปฏิบัติตามเกณฑ์:</strong> การที่ Patch Compliance (91%) และ MFA Adoption (97%) ต่ำกว่าเป้าหมายภายในองค์กรถือเป็น <strong>ช่องว่างเทียบกับเกณฑ์ภายใน (Internal Policy Gap)</strong> ที่ต้องเร่งปิด <em>แต่ไม่เท่ากับการละเมิดกฎหมายหรือข้อบังคับภายนอกโดยอัตโนมัติ</em> ด้าน Control Effectiveness พบว่าโครงการอบรมทำงานได้ตามเป้า (98%) ขณะที่กระบวนการอนุมัติ Maintenance Window ยังเป็นข้อจำกัดของการแพตช์ให้ทัน 15 วัน</p>
+<p><strong>การประเมินการปฏิบัติตามเกณฑ์:</strong> การที่ Patch Compliance (91%) และ MFA Adoption (97%) ต่ำกว่าเป้าหมายภายในองค์กรถือเป็น <strong>ช่องว่างเทียบกับเกณฑ์ภายใน (Internal Policy Gap)</strong> ที่ต้องเร่งปิด <em>แต่ไม่เท่ากับการละเมิดกฎหมายหรือข้อบังคับภายนอกโดยอัตโนมัติ</em> ด้าน Control Effectiveness พบว่าโครงการอบรมทำงานได้ตามเป้า (98%) ขณะที่กระบวนการอนุมัติ Maintenance Window ยังเป็นข้อจำกัดที่ทำให้การแพตช์เซิร์ฟเวอร์ล่าช้า (สะท้อนในตัวชี้วัด Patch Compliance)</p>
 </section>
 <section class="re-report-sec">
 <h5>Recommended Actions (Owner &amp; Target Timeframe)</h5>
@@ -2693,7 +2706,7 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 
 เพื่อทบทวนคำศัพท์สำคัญทั้ง 6 คำใน Objective 2.4 ให้เชื่อมโยงกันอย่างถูกต้อง เราแบ่งออกเป็น **2 กลุ่มตามหน้าที่** คือ **กลุ่มตัวชี้วัด (Measures)** และ **กลุ่มการสื่อสาร (Communication)** โดยย้ำหลักสำคัญ 2 ข้อคือ: (1) **KPI และ KRI เป็นชนิดหรือการใช้งานของ Metric** ไม่ใช่หมวดหมู่ที่แยกขาดจาก Metric และ (2) **ทั้ง 6 แนวคิดไม่ใช่ลำดับขั้นตอนบังคับที่ต้องทำเรียงข้อกัน** โดยเครื่องมือสื่อสารหนึ่งสามารถนำเสนอ Metric, KPI และ KRI ร่วมกันได้
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-measurement-memory-map" class="reading-diagram-svg" viewBox="0 0 720 278" role="img" aria-label="6-Part Measurement Memory Aid showing Measures group (Metric encompassing KPI and KRI) connected via non-sequential dashed links to Communication group (Dashboard, Scorecard, Report)">
 <rect x="16" y="16" width="308" height="246" rx="12" fill="var(--panel-2)" stroke="var(--re-viz-blue)" stroke-width="2"/>
 <text x="34" y="42" font-size="14.5" font-weight="700" fill="var(--re-viz-blue)">Group 1: Measures (สิ่งที่ใช้วัด)</text>
@@ -2756,7 +2769,7 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 
 **Security Governance** ไม่ใช่รายการเช็กลิสต์ที่ทำเรียงลำดับครั้งเดียวแล้วจบ (2.1 → 2.2 → 2.3 → 2.4) แต่เป็น **ระบบนิเวศที่สี่องค์ประกอบทำงานเกื้อหนุนและป้อนข้อมูลกลับถึงกันตลอดเวลา** — นโยบายและความเสี่ยง (2.1) กำหนดระดับความพร้อมในการรับมือเหตุหยุดชะงัก (2.2) และหัวข้อการสร้างวัฒนธรรมความปลอดภัย (2.3) ขณะที่ตัวชี้วัดและรายงาน (2.4) สะท้อนผลลัพธ์จริงกลับมายังผู้บริหารเพื่อปรับทิศทางการกำกับดูแลและการจัดสรรงบประมาณอย่างต่อเนื่อง
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-review-system-map" viewBox="0 0 760 452" role="img" aria-label="แผนภาพระบบนิเวศ Domain 2 แสดงความเชื่อมโยงแบบไม่เป็นเส้นตรงระหว่าง 2.1 GRC, 2.2 BC และ DR, 2.3 Awareness และ Culture, และ 2.4 Security Measurement โดยมี Security Governance เป็นศูนย์กลาง">
   <rect x="8" y="8" width="744" height="436" rx="14" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.5"/>
   <text x="380" y="38" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Domain 2: Security Governance System Map (Non-Sequential)</text>
@@ -2836,7 +2849,7 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
     <div>
       <strong>Objective 2.3 — Understand Security Awareness</strong>
       <p><strong>คนและวัฒนธรรม:</strong> <strong>Security Culture</strong> คือค่านิยมและพฤติกรรมร่วมที่ทุกคนเห็นว่าความปลอดภัยเป็นความรับผิดชอบร่วมกัน โดยมี <strong>Leadership</strong> เป็นแบบอย่างและจัดสรรทรัพยากร พร้อมจัด <strong>Security Awareness Program</strong> อย่างต่อเนื่องและปรับให้ตรงบทบาทงาน (Role-Based)</p>
-      <p><strong>การป้องกัน Social Engineering &amp; การยืนยันตัวตน:</strong> รู้เท่าทันกลไกจิตวิทยา (Urgency, Authority, Familiarity, Scarcity, Social Proof) และรูปแบบการโจมตี (Phishing / Bulk, Spear Phishing, Whaling, Vishing, Smishing, Pretexting, Tailgating, Baiting, BEC) ควบคู่สุขอนามัยรหัสผ่าน (Passphrases, Password Manager) และ <strong>MFA</strong> โดยเลือกปัจจัยที่ผูกกับต้นทาง (เช่น FIDO2 / Passkeys) เมื่อต้องต้านฟิชชิง</p>
+      <p><strong>การป้องกัน Social Engineering &amp; การยืนยันตัวตน:</strong> รู้เท่าทันกลไกจิตวิทยา (Trust, Fear, Urgency, Authority, Greed, Helpfulness) และรูปแบบการโจมตี (Phishing / Bulk, Spear Phishing, Whaling, Vishing, Smishing, Pretexting, Tailgating, Baiting, BEC) ควบคู่สุขอนามัยรหัสผ่าน (Passphrases, Password Manager) และ <strong>MFA</strong> โดยเลือกปัจจัยที่ผูกกับต้นทาง (เช่น FIDO2 / Passkeys) เมื่อต้องต้านฟิชชิง</p>
     </div>
   </div>
 </li>
@@ -2845,7 +2858,7 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
     <svg class="re-icon-badge is-lg is-red" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
     <div>
       <strong>Objective 2.4 — Measure Cybersecurity Effectiveness</strong>
-      <p><strong>ตัวชี้วัดที่ดีและการวัดเวลาตอบสนอง:</strong> Security Metrics ต้องมีความเกี่ยวข้อง วัดได้ นำไปตัดสินใจได้ ทันเวลา และสม่ำเสมอ · ติดตามเวลาตอบสนองผ่าน <strong>MTTD</strong> (เวลาเฉลี่ยกว่าจะตรวจพบเหตุ) และ <strong>MTTR</strong> (เวลาเฉลี่ยในการรับมือและกู้คืนระบบ)</p>
+      <p><strong>ตัวชี้วัดที่ดีและการวัดเวลาตอบสนอง:</strong> Security Metrics ที่ดีต้อง Relevant (เกี่ยวข้อง), Measurable (วัดได้), Consistent (วัดซ้ำได้สม่ำเสมอ) และ Meaningful to the Intended Audience (มีความหมายต่อผู้รับ) · ติดตามเวลาตอบสนองผ่าน <strong>MTTD</strong> (เวลาเฉลี่ยกว่าจะตรวจพบเหตุ) และ <strong>MTTR</strong> (Mean Time to Respond — ต้องระบุจุดเริ่มและจุดสิ้นสุดของการวัดให้ชัด เพราะในบริบทอื่น MTTR อาจหมายถึง Remediate/Restore)</p>
       <p><strong>KPI vs. KRI และ 3 เครื่องมือสื่อสาร:</strong> <strong>KPI</strong> วัดความก้าวหน้าเทียบเป้าหมายผลงาน (Performance) · <strong>KRI</strong> เตือนภัยล่วงหน้าถึงความเสี่ยงที่กำลังเปลี่ยนแปลง (Risk Exposure) · <strong>Dashboard</strong> = <em>Visualize</em> ภาพรวมและแนวโน้ม (Periodic / Near Real-Time) · <strong>Scorecard</strong> = <em>Compare</em> ผลงานจริงเทียบเป้า (Actual vs. Target) · <strong>Cybersecurity Report</strong> = <em>Communicate</em> รายละเอียดเชิงลึก ข้อค้นพบ และ Recommended Actions สำหรับผู้บริหาร</p>
     </div>
   </div>
@@ -3002,7 +3015,7 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 
 **บริบทเหตุการณ์:** เช้าวันอังคาร ผู้โจมตีส่งอีเมล **Spear Phishing** ถึงเจ้าหน้าที่จัดส่ง พร้อมโทร **Vishing** แอบอ้างเป็นทีม IT Support เพื่อกดดันให้บอกรหัสผ่านและรหัส OTP ก่อนเข้ายึดบัญชีสิทธิ์สูงที่ยังไม่ได้บังคับใช้ MFA และปล่อย **Ransomware** เข้ารหัสเซิร์ฟเวอร์จัดการคำสั่งซื้อ (Order Management Server) — เหตุการณ์เดียวนี้ไม่ได้จบที่ทีมเทคนิคทีมเดียว แต่เปิดใช้งาน **ทั้ง 4 มุมมองของ Domain 2 พร้อมกัน**
 
-<figure class="re-figure">
+<figure class="re-figure" tabindex="0">
 <svg id="d2-review-ransomware-lenses" viewBox="0 0 780 378" role="img" aria-label="แผนภาพกรณีศึกษาสมมุติ Meridian Logistics แสดง 4 มุมมองของ Domain 2 ที่ทำงานควบคู่กันเมื่อเกิดเหตุ Ransomware ผ่าน Spear Phishing และ Vishing">
   <rect x="8" y="8" width="764" height="362" rx="14" fill="var(--panel-2)" stroke="var(--line)" stroke-width="1.5"/>
   <text x="390" y="36" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">Fictional Case: Meridian Logistics Ransomware — 4 Concurrent Domain 2 Lenses</text>
@@ -3160,14 +3173,14 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 <details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Vishing (Voice Phishing)</strong></p><p lang="th" data-review-explanation>Vishing คือการหลอกลวงแบบวิศวกรรมสังคมที่ใช้เสียงหรือการโทรศัพท์เป็นช่องทางหลัก โดยมักแอบอ้างอำนาจ (Authority) สร้างความเร่งด่วน (Urgency) และใช้เรื่องแต่ง (Pretexting) เพื่อลวงเอาข้อมูลสำคัญ แตกต่างจาก Smishing ที่ใช้ข้อความ SMS, Whaling ที่พุ่งเป้าผู้บริหารระดับสูง และ Baiting ที่ใช้สื่อหรือข้อเสนอมาล่อใจ</p></details>
 </div>
 <div data-review-question="d2-s07-whaling" data-review-correct="whaling">
-<p lang="en" data-review-stem>An attacker researches a company’s Chief Financial Officer (CFO) in depth and sends a carefully crafted email attempting to trick the CFO into approving an urgent international wire transfer. <strong>Which specific type of phishing attack targets high-profile senior executives?</strong></p>
-<p lang="th" data-review-stem-th hidden>ผู้โจมตีสืบค้นข้อมูลของประธานเจ้าหน้าที่ฝ่ายการเงิน (CFO) ของบริษัทอย่างละเอียด แล้วส่งอีเมลที่ออกแบบอย่างแนบเนียนเพื่อหลอกให้ CFO อนุมัติการโอนเงินระหว่างประเทศอย่างเร่งด่วน <strong>การโจมตีแบบฟิชชิงเฉพาะประเภทใดที่พุ่งเป้าไปยังผู้บริหารระดับสูงที่มีบทบาทสำคัญ?</strong></p>
+<p lang="en" data-review-stem>An attacker researches a company’s Chief Financial Officer (CFO) in depth and sends a carefully crafted email attempting to trick the CFO into approving an urgent international wire transfer. <strong>Which type of phishing attack does this scenario describe?</strong></p>
+<p lang="th" data-review-stem-th hidden>ผู้โจมตีสืบค้นข้อมูลของประธานเจ้าหน้าที่ฝ่ายการเงิน (CFO) ของบริษัทอย่างละเอียด แล้วส่งอีเมลที่ออกแบบอย่างแนบเนียนเพื่อหลอกให้ CFO อนุมัติการโอนเงินระหว่างประเทศอย่างเร่งด่วน <strong>สถานการณ์นี้คือการโจมตีแบบฟิชชิงประเภทใด?</strong></p>
 <ol type="A"><li data-review-option="bulk-phishing" data-review-option-th="การส่งฟิชชิงแบบหว่านวงกว้าง (Bulk Phishing)">Bulk Phishing</li><li data-review-option="smishing" data-review-option-th="การโจมตีแบบ Smishing">Smishing</li><li data-review-option="pretexting" data-review-option-th="การสร้างเรื่องแอบอ้าง (Pretexting)">Pretexting</li><li data-review-option="whaling" data-review-option-th="การโจมตีแบบ Whaling">Whaling</li></ol>
 <details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Whaling</strong></p><p lang="th" data-review-explanation>Whaling เป็นประเภทย่อยที่เจาะจงที่สุดของ Spear Phishing โดยพุ่งเป้าไปยังบุคคลสำคัญหรือผู้บริหารระดับสูง (C-Level Executives เช่น CEO หรือ CFO) เพราะมีอำนาจอนุมัติการเงินและเข้าถึงข้อมูลความลับระดับสูง แตกต่างจาก Bulk Phishing ที่ส่งหว่านวงกว้าง Smishing ที่ใช้ SMS และ Pretexting ซึ่งเป็นเทคนิคสร้างบทบาทสมมุติ</p></details>
 </div>
 <div data-review-question="d2-s08-kri" data-review-correct="kri">
-<p lang="en" data-review-stem>A risk management team observes that the number of privileged administrator accounts without MFA enabled has been rising steadily, signaling growing exposure to credential compromise before a breach occurs. <strong>What type of indicator is this early-warning measure?</strong></p>
-<p lang="th" data-review-stem-th hidden>ทีมบริหารความเสี่ยงสังเกตพบว่าจำนวนบัญชีผู้ดูแลระบบที่มีสิทธิพิเศษซึ่งยังไม่ได้เปิดใช้งาน MFA เพิ่มขึ้นอย่างต่อเนื่อง ซึ่งส่งสัญญาณถึงระดับการเปิดรับความเสี่ยงต่อการถูกยึดครองข้อมูลรับรองที่สูงขึ้นก่อนจะเกิดเหตุละเมิดจริง <strong>ตัววัดสัญญาณเตือนล่วงหน้านี้จัดเป็นตัวชี้วัดประเภทใด?</strong></p>
+<p lang="en" data-review-stem>A risk management team observes that the number of privileged administrator accounts without MFA enabled has been rising steadily, signaling growing exposure to credential compromise before a breach occurs. <strong>How should the team classify this measure?</strong></p>
+<p lang="th" data-review-stem-th hidden>ทีมบริหารความเสี่ยงสังเกตพบว่าจำนวนบัญชีผู้ดูแลระบบที่มีสิทธิพิเศษซึ่งยังไม่ได้เปิดใช้งาน MFA เพิ่มขึ้นอย่างต่อเนื่อง ซึ่งส่งสัญญาณถึงระดับการเปิดรับความเสี่ยงต่อการถูกยึดครองข้อมูลรับรองที่สูงขึ้นก่อนจะเกิดเหตุละเมิดจริง <strong>ทีมควรจัดตัววัดนี้เป็นตัวชี้วัดประเภทใด?</strong></p>
 <ol type="A"><li data-review-option="kpi" data-review-option-th="ตัวชี้วัดผลการดำเนินงานหลัก (KPI)">Key Performance Indicator (KPI)</li><li data-review-option="kri" data-review-option-th="ตัวชี้วัดความเสี่ยงหลัก (KRI)">Key Risk Indicator (KRI)</li><li data-review-option="rpo" data-review-option-th="เป้าหมายจุดกู้คืนข้อมูล (RPO)">Recovery Point Objective (RPO)</li><li data-review-option="mttd" data-review-option-th="ระยะเวลาเฉลี่ยในการตรวจพบเหตุการณ์ (MTTD)">Mean Time to Detect (MTTD)</li></ol>
 <details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Key Risk Indicator (KRI)</strong></p><p lang="th" data-review-explanation>KRI คือตัวชี้วัดที่ให้สัญญาณเตือนภัยล่วงหน้า (Early Warning Indicator) ว่าแนวโน้มความเสี่ยงขององค์กรกำลังเพิ่มสูงขึ้นหรือเปลี่ยนแปลงก่อนเกิดเหตุร้ายแรงจริง ในขณะที่ KPI วัดความก้าวหน้าเทียบเป้าหมายผลการดำเนินงาน และ MTTD วัดเวลาเฉลี่ยกว่าจะตรวจพบเหตุการณ์</p></details>
 </div>
@@ -3178,14 +3191,14 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 <details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Key Performance Indicator (KPI)</strong></p><p lang="th" data-review-explanation>KPI วัดความก้าวหน้าไปสู่เป้าหมายการดำเนินงานที่กำหนดไว้อย่างชัดเจน ตอบคำถามว่า "เราดำเนินงานได้ตามเป้าหมายหรือไม่?" (ในที่นี้คือ ≥ 95% ภายใน 15 วัน) แตกต่างจาก KRI ที่เตือนภัยแนวโน้มความเสี่ยง และ MTTR ที่วัดเวลาตอบสนองเหตุการณ์เฉลี่ย</p></details>
 </div>
 <div data-review-question="d2-s10-scorecard" data-review-correct="scorecard">
-<p lang="en" data-review-stem>During a quarterly review, the security lead presents a summary table comparing actual performance (91% patch rate) against a predefined target (95%) and labels the status as "Needs Improvement." <strong>Which communication tool is designed primarily for this Actual-versus-Target comparison?</strong></p>
-<p lang="th" data-review-stem-th hidden>ในการทบทวนประจำไตรมาส หัวหน้าฝ่ายความมั่นคงปลอดภัยนำเสนอตารางสรุปเปรียบเทียบผลงานจริง (อัตราการแพตช์ 91%) กับเป้าหมายที่กำหนดไว้ล่วงหน้า (95%) พร้อมระบุสถานะว่า "Needs Improvement" <strong>เครื่องมือสื่อสารใดออกแบบมาเพื่อการเปรียบเทียบผลงานจริงกับเป้าหมายในลักษณะนี้เป็นหลัก?</strong></p>
+<p lang="en" data-review-stem>During a quarterly review, the security lead presents a summary table comparing actual performance (91% patch rate) against a predefined target (95%) and labels the status as "Needs Improvement." <strong>Which communication tool is the security lead presenting?</strong></p>
+<p lang="th" data-review-stem-th hidden>ในการทบทวนประจำไตรมาส หัวหน้าฝ่ายความมั่นคงปลอดภัยนำเสนอตารางสรุปเปรียบเทียบผลงานจริง (อัตราการแพตช์ 91%) กับเป้าหมายที่กำหนดไว้ล่วงหน้า (95%) พร้อมระบุสถานะว่า "Needs Improvement" <strong>หัวหน้าฝ่ายความมั่นคงปลอดภัยกำลังนำเสนอด้วยเครื่องมือสื่อสารประเภทใด?</strong></p>
 <ol type="A"><li data-review-option="dashboard" data-review-option-th="แดชบอร์ดความมั่นคงปลอดภัย (Security Dashboard)">Security Dashboard</li><li data-review-option="risk-register" data-review-option-th="ทะเบียนความเสี่ยง (Risk Register)">Risk Register</li><li data-review-option="scorecard" data-review-option-th="สกอร์การ์ดความมั่นคงปลอดภัย (Security Scorecard)">Security Scorecard</li><li data-review-option="report" data-review-option-th="รายงานความมั่นคงปลอดภัยไซเบอร์ (Cybersecurity Report)">Cybersecurity Report</li></ol>
 <details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Security Scorecard</strong></p><p lang="th" data-review-explanation>Security Scorecard ทำหน้าที่สรุปและเปรียบเทียบผลงานจริง (Actual) เทียบกับเป้าหมายที่กำหนดล่วงหน้า (Target) พร้อมแสดงสถานะ เช่น On Target หรือ Needs Improvement เพื่อให้ผู้บริหารเห็นช่องว่างได้ชัดเจน แตกต่างจาก Dashboard ที่เน้นภาพรวมแนวโน้มเชิงปฏิบัติการ และ Report ที่ให้รายละเอียดเชิงลึกพร้อมข้อเสนอแนะ</p></details>
 </div>
 <div data-review-question="d2-s11-dashboard" data-review-correct="dashboard">
-<p lang="en" data-review-stem>A SOC Manager needs a visual screen showing current operational security status—combining incident trend graphs, patch-compliance charts, and risk-level indicators—to support rapid operational awareness. <strong>Which tool is specifically intended to visualize current status and trends?</strong></p>
-<p lang="th" data-review-stem-th hidden>ผู้จัดการ SOC ต้องการหน้าจอแสดงภาพสถานะความมั่นคงปลอดภัยเชิงปฏิบัติการในปัจจุบัน โดยรวมกราฟแนวโน้มเหตุการณ์ แผนภูมิความสอดคล้องการแพตช์ และตัวบ่งชี้ระดับความเสี่ยง เพื่อช่วยให้รับรู้สถานการณ์ปฏิบัติการได้อย่างรวดเร็ว <strong>เครื่องมือใดมีวัตถุประสงค์เฉพาะสำหรับการแสดงภาพสถานะปัจจุบันและแนวโน้ม?</strong></p>
+<p lang="en" data-review-stem>A SOC Manager needs a visual screen showing current operational security status—combining incident trend graphs, patch-compliance charts, and risk-level indicators—to support rapid operational awareness. <strong>Which tool BEST meets this need?</strong></p>
+<p lang="th" data-review-stem-th hidden>ผู้จัดการ SOC ต้องการหน้าจอแสดงภาพสถานะความมั่นคงปลอดภัยเชิงปฏิบัติการในปัจจุบัน โดยรวมกราฟแนวโน้มเหตุการณ์ แผนภูมิความสอดคล้องการแพตช์ และตัวบ่งชี้ระดับความเสี่ยง เพื่อช่วยให้รับรู้สถานการณ์ปฏิบัติการได้อย่างรวดเร็ว <strong>เครื่องมือใดตอบโจทย์ความต้องการนี้ได้ดีที่สุด?</strong></p>
 <ol type="A"><li data-review-option="scorecard" data-review-option-th="สกอร์การ์ดความมั่นคงปลอดภัย (Security Scorecard)">Security Scorecard</li><li data-review-option="dashboard" data-review-option-th="แดชบอร์ดความมั่นคงปลอดภัย (Security Dashboard)">Security Dashboard</li><li data-review-option="report" data-review-option-th="รายงานความมั่นคงปลอดภัยไซเบอร์ (Cybersecurity Report)">Cybersecurity Report</li><li data-review-option="bcp" data-review-option-th="แผนความต่อเนื่องทางธุรกิจ (BCP)">Business Continuity Plan (BCP)</li></ol>
 <details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Security Dashboard</strong></p><p lang="th" data-review-explanation>Security Dashboard เน้นการนำเสนอข้อมูลและตัวชี้วัดในรูปแบบภาพ (Visual Representation) เช่น กราฟ แผนภูมิแนวโน้ม และตัวบ่งชี้สถานะ ตามรอบอัปเดต Periodic หรือ Near Real-Time เพื่อให้ทีมมองเห็นภาพรวมสถานการณ์ปัจจุบันได้รวดเร็ว แตกต่างจาก Scorecard ที่เน้นเทียบเป้า และ Report ที่เน้นการสื่อสารเชิงลึก</p></details>
 </div>
@@ -3211,20 +3224,20 @@ $$\text{MTTD} = (10 + 20 + 30) \div 3 = 60 \div 3 = 20\text{ นาที}$$
 <div data-review-question="d2-syn-2" data-review-correct="culture-failback">
 <p lang="en" data-review-stem>In the fictional Meridian Logistics ransomware incident, a dispatcher immediately reports a suspicious IT-impersonation phone call without fear of punishment, helping limit the blast radius while IT executes technical restoration from offline immutable backups and verifies clean system integrity before switching traffic back to the primary site. <strong>Which cross-objective combination is illustrated by the dispatcher’s reporting environment and IT’s controlled return to the primary site?</strong></p>
 <p lang="th" data-review-stem-th hidden>ในเหตุการณ์ Ransomware ของกรณีสมมุติ Meridian Logistics เจ้าหน้าที่ประสานงานขนส่งรีบแจ้งสายโทรศัพท์ต้องสงสัยที่แอบอ้างเป็นฝ่าย IT ทันทีโดยไม่กลัวถูกลงโทษ ซึ่งช่วยจำกัดขอบเขตความเสียหาย ขณะที่ฝ่าย IT ดำเนินการกู้คืนระบบทางเทคนิคจากชุดสำรองแบบออฟไลน์ที่ไม่สามารถแก้ไขได้ (Immutable Backup) และตรวจสอบความสะอาดสมบูรณ์ของระบบก่อนสลับทราฟฟิกกลับสู่ศูนย์หลัก <strong>คู่แนวคิดข้ามวัตถุประสงค์ใดสะท้อนสภาพแวดล้อมการรายงานของเจ้าหน้าที่และการสลับกลับสู่ศูนย์หลักอย่างมีการควบคุมของฝ่าย IT?</strong></p>
-<ol type="A"><li data-review-option="awareness-bcp" data-review-option-th="ความตระหนักรู้รายบุคคล (Individual Awareness) และแผนความต่อเนื่องทางธุรกิจ (BCP)">Individual Awareness and Business Continuity Plan (BCP)</li><li data-review-option="punitive-failover" data-review-option-th="การรายงานเชิงลงโทษ (Punitive Reporting) และการสลับไปยังระบบสำรอง (Failover)">Punitive Reporting and Failover</li><li data-review-option="training-rpo" data-review-option-th="การฝึกอบรมตามบทบาทหน้าที่ (Role-Based Training) และเป้าหมายจุดกู้คืนข้อมูล (RPO)">Role-Based Training and Recovery Point Objective (RPO)</li><li data-review-option="culture-failback" data-review-option-th="วัฒนธรรมความมั่นคงปลอดภัยที่ไม่กล่าวโทษ (Blameless Security Culture) และการสลับกลับสู่ระบบหลักที่ผ่านการตรวจสอบแล้ว (DR Failback)">Blameless Security Culture and validated DR Failback</li></ol>
-<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Blameless Security Culture and validated DR Failback</strong></p><p lang="th" data-review-explanation>เชื่อมโยง Objective 2.3 และ 2.2 เข้าด้วยกัน — สภาพแวดล้อมที่พนักงานกล้าแจ้งสายหลอกลวงทันทีโดยไม่กลัวถูกตำหนิคือ Blameless Security Culture (2.3) ส่วนการตรวจสอบความสะอาดและความสมบูรณ์ของระบบหลังฟื้นฟูจาก Immutable Backup ก่อนสลับกลับสู่ศูนย์หลักอย่างปลอดภัยคือขั้นตอน Failback ใน Disaster Recovery (2.2) แตกต่างจาก Failover ซึ่งเป็นการสลับไปยังระบบสำรองขณะเกิดเหตุ</p></details>
+<ol type="A"><li data-review-option="awareness-bcp" data-review-option-th="ความตระหนักรู้รายบุคคล (Individual Awareness) และแผนความต่อเนื่องทางธุรกิจ (BCP)">Individual Awareness and Business Continuity Plan (BCP)</li><li data-review-option="punitive-failover" data-review-option-th="การฝึกอบรมความตระหนักรู้ (Security Awareness Training) และการสลับไปยังระบบสำรอง (DR Failover)">Security Awareness Training and DR Failover</li><li data-review-option="training-rpo" data-review-option-th="การฝึกอบรมตามบทบาทหน้าที่ (Role-Based Training) และเป้าหมายจุดกู้คืนข้อมูล (RPO)">Role-Based Training and Recovery Point Objective (RPO)</li><li data-review-option="culture-failback" data-review-option-th="วัฒนธรรมความมั่นคงปลอดภัยที่ไม่กล่าวโทษ (Blameless Security Culture) และการสลับกลับสู่ระบบหลัก (DR Failback)">Blameless Security Culture and DR Failback</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Blameless Security Culture and DR Failback</strong></p><p lang="th" data-review-explanation>เชื่อมโยง Objective 2.3 และ 2.2 เข้าด้วยกัน — สภาพแวดล้อมที่พนักงานกล้าแจ้งสายหลอกลวงทันทีโดยไม่กลัวถูกตำหนิคือ Blameless Security Culture (2.3) ส่วนการตรวจสอบความสะอาดและความสมบูรณ์ของระบบหลังฟื้นฟูจาก Immutable Backup ก่อนสลับกลับสู่ศูนย์หลักอย่างปลอดภัยคือขั้นตอน Failback ใน Disaster Recovery (2.2) แตกต่างจาก Failover ซึ่งเป็นการสลับไปยังระบบสำรองขณะเกิดเหตุ ส่วน Awareness Training หรือ Individual Awareness อธิบายได้เพียงความรู้ของบุคคล ไม่ได้อธิบายว่าทำไมพนักงานจึงกล้ารายงานโดยไม่กลัวถูกลงโทษ และ RPO เป็นเป้าหมายด้านข้อมูล ไม่ใช่ขั้นตอนการสลับกลับ</p></details>
 </div>
 <div data-review-question="d2-syn-3" data-review-correct="origin-mfa-dual-metric">
 <p lang="en" data-review-stem>After deploying FIDO2 passkeys that cryptographically bind login responses to the legitimate website domain, a company notices that employee-submitted phishing reports doubled in the following quarter. <strong>Which authentication property protects against lookalike login sites, and why must analysts interpret the doubled report count cautiously?</strong></p>
 <p lang="th" data-review-stem-th hidden>หลังจากนำ FIDO2 Passkeys ซึ่งผูกการตอบสนองการเข้าสู่ระบบเข้ากับโดเมนเว็บไซต์จริงด้วยการเข้ารหัสมาใช้งาน บริษัทสังเกตพบว่าจำนวนรายงานฟิชชิงที่พนักงานส่งเข้ามาเพิ่มขึ้นเป็นสองเท่าในไตรมาสถัดมา <strong>คุณสมบัติการพิสูจน์ตัวตนใดช่วยป้องกันเว็บล็อกอินปลอมที่เลียนแบบหน้าตา และเหตุใดนักวิเคราะห์จึงต้องตีความจำนวนรายงานที่เพิ่มขึ้นสองเท่านี้ด้วยความระมัดระวัง?</strong></p>
-<ol type="A"><li data-review-option="origin-mfa-dual-metric" data-review-option-th="การพิสูจน์ตัวตนที่ผูกกับโดเมนต้นทาง (Origin-Bound Authentication); จำนวนรายงานที่สูงขึ้นอาจสะท้อนความตื่นตัวที่เพิ่มขึ้นของพนักงาน ไม่ใช่เพียงการโจมตีที่มากขึ้นอย่างเดียว">Origin-bound authentication; higher reports may reflect stronger awareness rather than only increased attacks</li><li data-review-option="sms-otp-kpi" data-review-option-th="รหัสผ่านใช้ครั้งเดียวผ่าน SMS (SMS OTP); จำนวนรายงานที่สูงขึ้นพิสูจน์เสมอว่าการฝึกอบรมตระหนักรู้ฟิชชิงล้มเหลว">SMS one-time passcodes; higher reports always prove that phishing awareness training failed</li><li data-review-option="password-masking-kri" data-review-option-th="การปิดบังอักขระรหัสผ่าน (Password Masking); จำนวนรายงานที่สูงขึ้นยืนยันโดยอัตโนมัติว่ากำลังเกิดเหตุระบบถูกละเมิด">Password masking; higher reports automatically confirm an active system breach</li><li data-review-option="single-factor-mttd" data-review-option-th="การยืนยันตัวตนปัจจัยเดียว (Single-Factor Verification); จำนวนรายงานที่สูงขึ้นใช้วัดระยะเวลาเฉลี่ยในการตรวจพบเหตุการณ์ (MTTD) เสมอ">Single-factor verification; higher reports always measure Mean Time to Detect (MTTD)</li></ol>
-<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Origin-bound authentication; higher reports may reflect stronger awareness rather than only increased attacks</strong></p><p lang="th" data-review-explanation>เชื่อมโยง Objective 2.3 และ 2.4 เข้าด้วยกัน — FIDO2/Passkeys ใช้การผูกตัวตนกับโดเมนต้นทาง (Origin-Bound Authentication, 2.3) จึงป้องกันเว็บฟิชชิงปลอมเลียนแบบได้ดี ส่วนจำนวนรายงานอีเมลฟิชชิงที่เพิ่มขึ้นต้องตีความด้วยความระมัดระวัง (2.4) เพราะอาจเกิดจากพนักงานตื่นตัวและรายงานเก่งขึ้น หรืออาจเกิดจากปริมาณการโจมตีจริงที่สูงขึ้น ไม่สามารถสรุปทางเดียวโดยไม่ดูบริบทประกอบ</p></details>
+<ol type="A"><li data-review-option="origin-mfa-dual-metric" data-review-option-th="การพิสูจน์ตัวตนที่ผูกกับโดเมนต้นทาง (Origin-Bound Authentication); รายงานที่เพิ่มขึ้นอาจสะท้อนการรายงานที่ดีขึ้น ไม่ใช่เพียงการโจมตีที่มากขึ้น">Origin-bound authentication; the rise may reflect better reporting, not only more attacks</li><li data-review-option="sms-otp-kpi" data-review-option-th="รหัส OTP แบบอิงเวลา (TOTP); รายงานที่เพิ่มขึ้นน่าจะเกิดจากพนักงานรายงานอีเมลปกติมากเกินไปหลังการอบรม">Time-based OTP codes; the rise most likely means staff now over-report harmless email</li><li data-review-option="password-masking-kri" data-review-option-th="การอนุมัติผ่าน Push Notification; รายงานที่เพิ่มขึ้นบ่งชี้ว่าปริมาณการโจมตีเพิ่มขึ้นราวสองเท่า">Push-notification approval; the rise indicates attack volume roughly doubled</li><li data-review-option="single-factor-mttd" data-review-option-th="รหัสผ่านแบบ Passphrase ที่ยาวขึ้น; รายงานที่เพิ่มขึ้นควรอ่านเป็น KRI ว่าความเสี่ยงสูงขึ้น">Longer passphrases; the rise should be read as a KRI showing higher risk</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Origin-bound authentication; the rise may reflect better reporting, not only more attacks</strong></p><p lang="th" data-review-explanation>เชื่อมโยง Objective 2.3 และ 2.4 เข้าด้วยกัน — FIDO2/Passkeys ใช้การผูกตัวตนกับโดเมนต้นทาง (Origin-Bound Authentication, 2.3) จึงป้องกันเว็บฟิชชิงปลอมเลียนแบบได้ดี ส่วนจำนวนรายงานอีเมลฟิชชิงที่เพิ่มขึ้นต้องตีความด้วยความระมัดระวัง (2.4) เพราะอาจเกิดจากพนักงานตื่นตัวและรายงานเก่งขึ้น หรืออาจเกิดจากปริมาณการโจมตีจริงที่สูงขึ้น ไม่สามารถสรุปทางเดียวโดยไม่ดูบริบทประกอบ ส่วน TOTP, Push Approval และ Passphrase ไม่ได้ผูกกับโดเมน ผู้ใช้จึงยังถูกหลอกให้กรอกหรือกดอนุมัติบนเว็บปลอมได้ และการสรุปว่าพนักงานรายงานเกินจริง การโจมตีเพิ่มเป็นสองเท่า หรือความเสี่ยงสูงขึ้น ล้วนเป็นการตีความทางเดียวจากตัวเลขเดียว</p></details>
 </div>
 <div data-review-question="d2-syn-4" data-review-correct="scorecard-cobit">
 <p lang="en" data-review-stem>A quarterly summary table reveals that actual third-party vendor audit completion is 78% against a 95% target ("Needs Improvement"). Senior leadership uses this gap to realign IT oversight policies with business objectives under an enterprise IT governance framework and allocate budget for remediation. <strong>Which cross-objective pair connects the benchmark comparison tool with the enterprise IT governance framework?</strong></p>
 <p lang="th" data-review-stem-th hidden>ตารางสรุปประจำไตรมาสแสดงให้เห็นว่าอัตราการตรวจประเมินคู่ค้าภายนอกที่ทำได้จริงอยู่ที่ 78% เทียบกับเป้าหมาย 95% ("Needs Improvement") ผู้บริหารระดับสูงใช้ช่องว่างนี้เพื่อปรับนโยบายการกำกับดูแล IT ให้สอดคล้องกับเป้าหมายทางธุรกิจภายใต้กรอบการกำกับดูแล IT ระดับองค์กร และจัดสรรงบประมาณเพื่อแก้ไข <strong>คู่แนวคิดข้ามวัตถุประสงค์ใดเชื่อมโยงเครื่องมือเปรียบเทียบตามเกณฑ์เป้าหมายกับกรอบการกำกับดูแล IT ระดับองค์กร?</strong></p>
-<ol type="A"><li data-review-option="dashboard-iso27001" data-review-option-th="แดชบอร์ดความมั่นคงปลอดภัย (Security Dashboard) และ ISO/IEC 27001">Security Dashboard and ISO/IEC 27001</li><li data-review-option="kri-bia" data-review-option-th="ตัวชี้วัดความเสี่ยงหลัก (KRI) และการวิเคราะห์ผลกระทบทางธุรกิจ (BIA)">Key Risk Indicator (KRI) and Business Impact Analysis (BIA)</li><li data-review-option="scorecard-cobit" data-review-option-th="สกอร์การ์ดความมั่นคงปลอดภัย (Security Scorecard) และ COBIT">Security Scorecard and COBIT</li><li data-review-option="report-vishing" data-review-option-th="รายงานความมั่นคงปลอดภัยไซเบอร์ (Cybersecurity Report) และการโจมตีแบบ Vishing">Cybersecurity Report and Vishing</li></ol>
-<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Security Scorecard and COBIT</strong></p><p lang="th" data-review-explanation>เชื่อมโยง Objective 2.4 และ 2.1 เข้าด้วยกัน — ตารางที่เปรียบเทียบผลงานจริง (78%) กับเป้าหมายที่กำหนดล่วงหน้า (95%) พร้อมระบุสถานะคือ Security Scorecard (2.4) ส่วนกรอบมาตรฐานที่เน้นการกำกับดูแลและจัดแนว IT ระดับองค์กรให้สอดคล้องเป้าหมายธุรกิจคือ COBIT (2.1) ซึ่งต่างจาก Dashboard ที่เน้นภาพรวมเชิงปฏิบัติการ และ ISO/IEC 27001 ที่เน้นข้อกำหนดระบบ ISMS</p></details>
+<ol type="A"><li data-review-option="dashboard-iso27001" data-review-option-th="แดชบอร์ดความมั่นคงปลอดภัย (Security Dashboard) และ ISO/IEC 27001">Security Dashboard and ISO/IEC 27001</li><li data-review-option="kri-bia" data-review-option-th="ตัวชี้วัดความเสี่ยงหลัก (KRI) และการวิเคราะห์ผลกระทบทางธุรกิจ (BIA)">Key Risk Indicator (KRI) and Business Impact Analysis (BIA)</li><li data-review-option="scorecard-cobit" data-review-option-th="สกอร์การ์ดความมั่นคงปลอดภัย (Security Scorecard) และ COBIT">Security Scorecard and COBIT</li><li data-review-option="report-vishing" data-review-option-th="ตัวชี้วัดผลการดำเนินงานหลัก (KPI) และ ISO/IEC 27002">Key Performance Indicator (KPI) and ISO/IEC 27002</li></ol>
+<details class="re-self-check"><summary>ดูคำตอบและเหตุผล</summary><p><strong>Security Scorecard and COBIT</strong></p><p lang="th" data-review-explanation>เชื่อมโยง Objective 2.4 และ 2.1 เข้าด้วยกัน — ตารางที่เปรียบเทียบผลงานจริง (78%) กับเป้าหมายที่กำหนดล่วงหน้า (95%) พร้อมระบุสถานะคือ Security Scorecard (2.4) ส่วนกรอบมาตรฐานที่เน้นการกำกับดูแลและจัดแนว IT ระดับองค์กรให้สอดคล้องเป้าหมายธุรกิจคือ COBIT (2.1) ซึ่งต่างจาก Dashboard ที่เน้นภาพรวมเชิงปฏิบัติการ และ ISO/IEC 27001 ที่เน้นข้อกำหนดระบบ ISMS ส่วน KPI คือตัวเลขที่ถูกวัด (78%) ไม่ใช่เครื่องมือนำเสนอการเทียบเป้า และ ISO/IEC 27002 เป็นแนวทางมาตรการควบคุม ไม่ใช่กรอบการกำกับดูแล IT ระดับองค์กร ขณะที่ KRI กับ BIA ไม่ได้ทำหน้าที่เปรียบเทียบผลงานจริงกับเป้า</p></details>
 </div>
 </div>
 

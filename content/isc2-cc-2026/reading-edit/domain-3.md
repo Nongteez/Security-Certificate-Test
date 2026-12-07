@@ -244,15 +244,16 @@
 
 <h4 style="margin-top:calc(var(--space-xl) + var(--space-xs))">Smart Card เป็น Credential ประเภทหนึ่ง</h4>
 
-<figure class="reading-figure" style="max-width: 680px; margin: var(--space-md) auto var(--space-lg);">
-  <div class="reading-figure-img-wrap" style="aspect-ratio: 16/9; max-height: 320px;">
-    <img src="assets/images/reading/piv-smart-card-features.jpg" alt="U.S. Personal Identity Verification (PIV) Smart Card showing integrated circuit microchip contact pad and physical security features" class="reading-figure-img" width="1017" height="1013" loading="lazy">
-  </div>
-  <figcaption class="reading-figcaption">
-    <span class="reading-figure-badge badge-have">Something You Have · Cryptographic Smart Card</span>
-    <strong>บัตร Personal Identity Verification (PIV / CAC Smart Card):</strong> แผ่นสัมผัสโลหะสีทองคือไมโครชิป (Integrated Circuit Chip) ที่เก็บ Private Key และ Digital Certificate ชิปออกแบบให้ใช้กุญแจภายในขอบเขตที่ป้องกันไว้ตามการตั้งค่า แต่ไม่ใช่หลักประกันว่าดึงกุญแจออกไม่ได้ในทุกสถานการณ์ ระดับการป้องกันขึ้นกับการออกแบบและการใช้งานจริง / A hardware token is designed to protect configured keys; protection is implementation-dependent.
-    <span class="reading-figure-attr">ภาพ: U.S. Government Accountability Office (GAO Report GAO-11-751) / Public Domain</span>
-  </figcaption>
+<figure class="reading-figure is-photo" data-real-image="d3-piv">
+<div class="reading-figure-img-wrap">
+<img src="assets/images/reading/domain-3/piv-card-smart-chip-nist.jpg" style="--w:960;--h:813" alt="บัตร PIV ของหน่วยงานรัฐบาลสหรัฐฯ ถ่ายระยะใกล้ เห็นแผ่นสัมผัสชิปสีทองชัดเจน ส่วนรูปถ่ายและชื่อผู้ถือบัตรถูกเบลอไว้" class="reading-figure-img" width="960" height="813" loading="lazy" decoding="async">
+</div>
+<figcaption class="reading-figcaption">
+<span class="reading-figure-badge badge-have">Something You Have · Cryptographic Smart Card</span>
+<p class="reading-figure-title">บัตร Personal Identity Verification (PIV Smart Card)</p>
+<p class="reading-figure-desc">แผ่นสัมผัสโลหะสีทองคือจุดเชื่อมต่อกับไมโครชิป (Integrated Circuit Chip) ซึ่งตามคำอธิบายของ NIST เก็บข้อมูลลายนิ้วมือ 2 นิ้ว หมายเลขที่ระบุตัวบุคคลในระบบ PIV, PIN ที่ไม่ถูกส่งออกจากบัตร และกุญแจเข้ารหัสลับ (Cryptographic Key) ที่ใช้พิสูจน์ตัวตนผู้ถือบัตร ชิปออกแบบให้ใช้กุญแจภายในขอบเขตที่ป้องกันไว้ตามการตั้งค่า แต่ไม่ใช่หลักประกันว่าดึงกุญแจออกไม่ได้ในทุกสถานการณ์ / A hardware token is designed to protect configured keys; protection is implementation-dependent.</p>
+<p class="reading-attribution">ภาพ: <a href="https://commons.wikimedia.org/wiki/File:PIV_card_(5940484419).jpg">PIV card (5940484419)</a> โดย K. Talbott / National Institute of Standards and Technology (Wikimedia Commons) · สาธารณสมบัติ (Public domain, งานของรัฐบาลสหรัฐฯ) · ย่อขนาดภาพ · ข้อมูลส่วนบุคคลถูกเบลอโดยต้นฉบับ</p>
+</figcaption>
 </figure>
 
 <h3 id="topic-3-1-access-review" style="margin-top:var(--space-2xl);padding-top:var(--space-lg);border-top:1px solid var(--line)">3.1.4 Access Review &amp; 6 Core Audit Findings: การทบทวนสิทธิ์เป็นระยะ</h3>
@@ -446,6 +447,12 @@
 <summary>ลองคิด: ถ้าผู้ดูแลหยุดหลังขั้นที่ 1 แล้วปิดงาน จะเกิดอะไรขึ้น</summary>
 <p>ผู้รับเหมายังอ่านข้อมูลผ่าน Session เดิมได้ต่อจนกว่า Session จะหมดอายุเอง แม้บัญชีกลางถูกปิดแล้ว การ Disable บัญชีจึงไม่พอสำหรับแอปลักษณะนี้ ต้องเพิกถอน Session และตรวจผลด้วย</p>
 </details>
+
+<div class="reading-callout info" role="note" style="margin-block:var(--space-xl) var(--space-lg)">
+<div class="reading-callout-header"><svg class="re-icon" data-icon="bot" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex:none;color:var(--re-viz-blue)"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><path d="M9 13h.01M15 13h.01"/><path d="M9 17h6"/></svg><span>ส่วนเสริม · Non-Human Identities: บอตและ Service Account ก็มีวงจร JML</span></div>
+<p>แอปพลิเคชัน บริการ และบอต (เช่น Service Account ของระบบสำรองข้อมูล หรือบอตอนุมัติงานอัตโนมัติ) ต้องผ่านวงจรเดียวกับบัญชีคน: กำหนด <strong>ผู้รับผิดชอบ (Owner)</strong> วัตถุประสงค์ และ <strong>สิทธิ์เท่าที่จำเป็น (Least Privilege)</strong> ตอนสร้าง ทบทวนสิทธิ์เมื่องานเปลี่ยน และ <strong>ถอน Credential, Token และ API Key</strong> เมื่อเลิกใช้ ไม่ปล่อยให้บัญชีที่ไม่มีเจ้าของค้างอยู่</p>
+<p style="margin-bottom:0">ใช้วิธียืนยันตัวตนที่เหมาะกับงานอัตโนมัติ (เช่น Certificate หรือ Managed Identity) เพราะคำขอ MFA ที่ต้องให้มนุษย์กดยืนยันทำงานโดยไม่มีคนดูแลไม่ได้ และยึด <strong>SoD</strong> เช่น บอตต้องไม่อนุมัติคำขอที่ตนเองสร้าง</p>
+</div>
 
 <h3 id="topic-3-1-iam-frameworks" style="margin-top:var(--space-2xl);padding-top:var(--space-lg);border-top:1px solid var(--line)">3.1.6 IAM Management Frameworks: NIST SP 800-63 vs CSF</h3>
 
@@ -666,6 +673,12 @@ CSF 2.0 มีหกฟังก์ชัน คือ **Govern, Identify, Prote
 <summary>ลองคิด: พนักงานกด “Sign in with Google” สำเร็จ แต่เปิดหน้าอนุมัติงบประมาณไม่ได้ ระบบทำงานผิดหรือไม่</summary>
 <p>ไม่ผิด OIDC ยืนยันแล้วว่าเขาเป็นใคร (AuthN ผ่าน) แต่นโยบายของแอปไม่ให้บทบาทของเขาอนุมัติงบประมาณ (AuthZ ปฏิเสธ) สองการตัดสินนี้เป็นคนละขั้น</p>
 </details>
+
+<div class="reading-callout info" role="note" style="margin-block:var(--space-xl) var(--space-lg)">
+<div class="reading-callout-header"><svg class="re-icon" data-icon="activity" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex:none;color:var(--re-viz-blue)"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.5"/></svg><span>ส่วนเสริม · AI-Assisted Login Monitoring และพื้นฐาน MFA</span></div>
+<p><strong>MFA</strong> ต้องใช้ปัจจัยต่างประเภท (สิ่งที่รู้ · สิ่งที่มี · สิ่งที่เป็น) Password + PIN ยังเป็นประเภทเดียว และ MFA ช่วยเพิ่มความมั่นใจด้าน AuthN เท่านั้น ไม่ได้ทำหน้าที่ AuthZ</p>
+<p style="margin-bottom:0">ระบบวิเคราะห์พฤติกรรม (มักใช้ AI/ML) ช่วยพบการเข้าสู่ระบบผิดปกติ เช่น <strong>Impossible Travel</strong> ที่ล็อกอินจากสองประเทศห่างกันเกินกว่าจะเดินทางทัน สัญญาณนี้ <strong>ต้องตรวจสอบ ไม่ใช่หลักฐานเด็ดขาด</strong> (อาจมาจาก VPN) การตอบสนองตามนโยบายอาจเป็นการขอยืนยันตัวตนซ้ำ ยุติ Session หรือส่งต่อทีมความปลอดภัย และการวิเคราะห์ความเสี่ยงไม่ใช่ปัจจัย MFA เพิ่มอีกหนึ่งตัว</p>
+</div>
 
 <h3 id="topic-3-1-least-privilege" style="margin-top:var(--space-2xl);padding-top:var(--space-lg);border-top:1px solid var(--line)">3.1.8 Principle of Least Privilege (PoLP): หลักสิทธิ์ขั้นต่ำที่จำเป็น</h3>
 
@@ -1110,7 +1123,7 @@ User C ถูกปฏิเสธเพราะ **ไม่มีรายก�
 <div class="re-compare-item" style="border:0;border-top:1px solid var(--line);border-radius:0;padding:var(--space-sm) 0 0">
 <p style="display:flex;align-items:center;gap:10px;margin:0 0 var(--space-xs)"><svg class="re-icon" data-icon="warning" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="flex:none;color:var(--re-viz-amber)"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><strong>ข้อจำกัด</strong></p>
 <p style="margin:0 0 var(--space-xs)">เจ้าของอาจตั้งสิทธิ์ผิดหรือแชร์กว้างเกินจำเป็น (<strong>Excessive Access</strong>)</p>
-<p style="margin:0 0 0">โปรแกรมประสงค์ร้าย เช่น Trojan Horse ที่ทำงานด้วยบัญชีผู้ใช้ จะได้สิทธิ์ทั้งหมดของผู้ใช้นั้นด้วย DAC อย่างเดียวจึงต้องใช้ร่วมกับมาตรการอื่น เช่น Anti-malware</p>
+<p style="margin:0 0 0">โปรแกรมประสงค์ร้าย เช่น Trojan Horse ที่ทำงานด้วยบัญชีผู้ใช้ จะได้สิทธิ์ทั้งหมดของผู้ใช้นั้นด้วย และเพราะเจ้าของแก้ ACL ได้เอง โปรแกรมนั้นจึงใช้ดุลยพินิจของเจ้าของเปลี่ยนสิทธิ์หรือแชร์ไฟล์ต่อให้ผู้อื่นได้ ซึ่ง MAC ป้องกันไว้เพราะผู้ใช้เปลี่ยน Label เองไม่ได้ DAC อย่างเดียวจึงต้องใช้ร่วมกับมาตรการอื่น เช่น Anti-malware</p>
 </div>
 </div>
 
@@ -1458,7 +1471,7 @@ RBAC ช่วยให้ทำ Least Privilege และ SoD ง่ายข�
 <p><strong>ผลลัพธ์</strong> <span class="re-status is-denied">DENY · ปฏิเสธ</span> เงื่อนไข <code>subject.department == "Finance"</code> ไม่เป็นจริง นโยบายจึงตกไปที่ <code>OTHERWISE DENY</code></p>
 </details>
 
-คำขอ 1 ได้รับอนุญาต แต่คำขอ 2–5 ถูกปฏิเสธ ทั้งที่เป็นอรคนเดิมกับไฟล์เดิม เพราะเปลี่ยนการกระทำ เวลา หรืออุปกรณ์ นี่คือจุดที่ ABAC ต่างจาก RBAC ซึ่งดูแค่ว่าผู้ใช้อยู่ในบทบาทใด
+คำขอ 1 ได้รับอนุญาต แต่คำขอ 2–5 ถูกปฏิเสธ ทั้งที่เป็นอรคนเดิมกับไฟล์เดิม คำขอ 2 (ลบไฟล์) RBAC ก็ปฏิเสธได้เช่นกัน หากบทบาทไม่มีสิทธิ์ลบ แต่คำขอ 3–5 คือจุดที่ ABAC ต่างจาก RBAC: บทบาทและไฟล์เหมือนคำขอ 1 ทุกอย่าง ต่างกันแค่เวลา อุปกรณ์ หรือการเข้ารหัส ซึ่ง RBAC ที่ดูแค่ว่าผู้ใช้อยู่ในบทบาทใดมองไม่เห็น
 
 <div class="reading-callout info" role="note" style="margin-block:var(--space-xl) var(--space-lg)">
 
@@ -2003,7 +2016,7 @@ RBAC ช่วยให้ทำ Least Privilege และ SoD ง่ายข�
 <div data-review-scenario="03" style="margin-top:36px;padding-top:var(--space-lg);border-top:1px solid var(--line)">
 <h4 style="margin:0 0 var(--space-sm)"><span style="display:block;color:var(--text-dim);font-size:var(--re-support-size);font-weight:400">Scenario 03</span>ย้ายจากฝ่ายบริการลูกค้าไปฝ่ายการตลาด</h4>
 <p style="margin:0 0 var(--space-md)"><strong>สถานการณ์:</strong> พนักงานคนหนึ่งเคยทำงานในฝ่ายบริการลูกค้า (Customer Support) และได้รับสิทธิ์เข้าถึงข้อมูลประวัติการซื้อของลูกค้า ต่อมาได้รับการเลื่อนตำแหน่งและย้ายไปอยู่ฝ่ายการตลาด (Marketing) แม้จะได้รับสิทธิ์ใหม่สำหรับงานการตลาดแล้ว แต่ทีม IT ไม่ได้เพิกถอนสิทธิ์เก่าของฝ่ายบริการลูกค้าออก ทำให้พนักงานรายนี้สามารถเข้าถึงข้อมูลของทั้งสองฝ่ายได้พร้อมกัน</p>
-<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> ปรากฏการณ์ที่ผู้ใช้มีสิทธิ์ในระบบสะสมเพิ่มขึ้นเรื่อย ๆ จากการเปลี่ยนบทบาทหรือย้ายแผนกโดยไม่มีการลบสิทธิ์เก่าออก เรียกว่าอะไร?</p>
+<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> ปัญหาสิทธิ์ที่เกิดขึ้นในสถานการณ์นี้เรียกว่าอะไร?</p>
 <details class="re-self-check" style="margin:0">
 <summary>ลองตอบก่อน แล้วเปิดดูคำตอบ</summary>
 <p data-answer style="margin:0 0 var(--space-xs)"><span class="re-status" style="border-color:var(--re-viz-blue)">Privilege Accumulation / Privilege Creep — การสะสมสิทธิ์เกินจำเป็น</span></p>
@@ -2023,7 +2036,7 @@ RBAC ช่วยให้ทำ Least Privilege และ SoD ง่ายข�
 <div data-review-scenario="04" style="margin-top:36px;padding-top:var(--space-lg);border-top:1px solid var(--line)">
 <h4 style="margin:0 0 var(--space-sm)"><span style="display:block;color:var(--text-dim);font-size:var(--re-support-size);font-weight:400">Scenario 04</span>นโยบายขั้นตอนสั่งซื้อและจ่ายเงิน</h4>
 <p style="margin:0 0 var(--space-md)"><strong>สถานการณ์:</strong> บริษัทกำหนดนโยบายทางการเงินว่า พนักงานผู้ทำหน้าที่กรอกข้อมูลคำขอสั่งซื้อสินค้า (Purchase Requisition) จะต้องไม่ใช่บุคคลเดียวกับผู้มีอำนาจกดอนุมัติการสั่งซื้อ (Payment Approval) และการกระทบยอดทางบัญชี (Reconciliation) จะต้องทำโดยเจ้าหน้าที่อีกคนหนึ่ง</p>
-<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> นโยบายที่ป้องกันไม่ให้บุคคลใดบุคคลหนึ่งมีอำนาจดำเนินกระบวนการที่สำคัญตั้งแต่ต้นจนจบเพียงลำพังนี้ สอดคล้องกับหลักการใด?</p>
+<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> นโยบายในสถานการณ์นี้สอดคล้องกับหลักการใดมากที่สุด?</p>
 <details class="re-self-check" style="margin:0">
 <summary>ลองตอบก่อน แล้วเปิดดูคำตอบ</summary>
 <p data-answer style="margin:0 0 var(--space-xs)"><span class="re-status" style="border-color:var(--re-viz-blue)">Segregation of Duties (SoD) — การแบ่งแยกหน้าที่ความรับผิดชอบ</span></p>
@@ -2043,7 +2056,7 @@ RBAC ช่วยให้ทำ Least Privilege และ SoD ง่ายข�
 <div data-review-scenario="05" style="margin-top:36px;padding-top:var(--space-lg);border-top:1px solid var(--line)">
 <h4 style="margin:0 0 var(--space-sm)"><span style="display:block;color:var(--text-dim);font-size:var(--re-support-size);font-weight:400">Scenario 05</span>ขอบเขตงานของทีม Helpdesk</h4>
 <p style="margin:0 0 var(--space-md)"><strong>สถานการณ์:</strong> ผู้บริหารระบบเครือข่ายตั้งค่านโยบายความปลอดภัยให้เจ้าหน้าที่ฝ่ายสนับสนุนด้านเทคนิค (Helpdesk) สามารถทำได้เพียงแค่การรีเซ็ตรหัสผ่านของผู้ใช้ทั่วไปเท่านั้น โดยไม่สามารถเข้าถึงฐานข้อมูลเงินเดือน ไม่สามารถแก้ไขไฟล์คอนฟิกูเรชันของไฟร์วอลล์ และไม่ได้รับสิทธิ์ Domain Admin</p>
-<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> การจำกัดสิทธิ์การเข้าถึงทรัพยากรสารสนเทศให้มีเฉพาะเท่าที่จำเป็นต่อการปฏิบัติหน้าที่ตามตำแหน่งงานเท่านั้น สอดคล้องกับหลักการใด?</p>
+<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> การกำหนดขอบเขตสิทธิ์ในสถานการณ์นี้สอดคล้องกับหลักการใดมากที่สุด?</p>
 <details class="re-self-check" style="margin:0">
 <summary>ลองตอบก่อน แล้วเปิดดูคำตอบ</summary>
 <p data-answer style="margin:0 0 var(--space-xs)"><span class="re-status" style="border-color:var(--re-viz-blue)">Principle of Least Privilege (PoLP) — หลักการให้สิทธิ์ขั้นต่ำที่จำเป็น</span></p>
@@ -2063,7 +2076,7 @@ RBAC ช่วยให้ทำ Least Privilege และ SoD ง่ายข�
 <div data-review-scenario="06" style="margin-top:36px;padding-top:var(--space-lg);border-top:1px solid var(--line)">
 <h4 style="margin:0 0 var(--space-sm)"><span style="display:block;color:var(--text-dim);font-size:var(--re-support-size);font-weight:400">Scenario 06</span>เอกสารผลการทดลองของนักวิจัย R&amp;D</h4>
 <p style="margin:0 0 var(--space-md)"><strong>สถานการณ์:</strong> นักวิจัยในแผนก R&amp;D ได้สร้างเอกสารผลการทดลองลับขึ้นมาบนระบบแชร์ไฟล์ของแผนก ในฐานะผู้สร้างไฟล์ เธอจึงสามารถเปิดการตั้งค่าของไฟล์และเลือกกำหนดได้ด้วยตนเองว่าจะอนุญาตให้เพื่อนร่วมทีมคนใดอ่านได้ (Read) ใครแก้ไขได้ (Write) และใครที่ไม่ได้รับอนุญาตให้เข้าถึง</p>
-<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> รูปแบบการควบคุมการเข้าถึงที่ให้อำนาจแก่ "เจ้าของทรัพยากร" (Resource Owner) เป็นผู้ตัดสินใจและกำหนดสิทธิ์แก่ผู้อื่นตามดุลยพินิจของตน เรียกว่าอะไร?</p>
+<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> หลักการหรือโมเดลใดอธิบายการควบคุมในสถานการณ์นี้ได้ดีที่สุด?</p>
 <details class="re-self-check" style="margin:0">
 <summary>ลองตอบก่อน แล้วเปิดดูคำตอบ</summary>
 <p data-answer style="margin:0 0 var(--space-xs)"><span class="re-status" style="border-color:var(--re-viz-blue)">Discretionary Access Control (DAC) — การควบคุมการเข้าถึงตามดุลยพินิจของเจ้าของ</span></p>
@@ -2082,7 +2095,7 @@ RBAC ช่วยให้ทำ Least Privilege และ SoD ง่ายข�
 <div data-review-scenario="07" style="margin-top:36px;padding-top:var(--space-lg);border-top:1px solid var(--line)">
 <h4 style="margin:0 0 var(--space-sm)"><span style="display:block;color:var(--text-dim);font-size:var(--re-support-size);font-weight:400">Scenario 07</span>เอกสารชั้นความลับในหน่วยงานความมั่นคง</h4>
 <p style="margin:0 0 var(--space-md)"><strong>สถานการณ์:</strong> ในระบบสารสนเทศของหน่วยงานความมั่นคง เอกสารทุกฉบับจะถูกระบบตีตรากำกับระดับชั้นความลับอย่างเข้มงวด เช่น Confidential, Secret หรือ Top Secret ผู้ใช้งานจะสามารถเปิดอ่านเอกสารได้ก็ต่อเมื่อระดับความไว้วางใจหรือระดับการตรวจสอบประวัติ (Security Clearance) ของผู้ใช้นั้นมีระดับเท่ากับหรือสูงกว่าระดับชั้นความลับของเอกสาร และต้องมี Need-to-Know พร้อมผ่านนโยบายที่เกี่ยวข้องด้วย โดยผู้ใช้ไม่มีสิทธิ์เปลี่ยนแปลงป้ายกำกับของเอกสารด้วยตนเอง</p>
-<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> รูปแบบการควบคุมการเข้าถึงที่ถูกบังคับใช้โดยนโยบายกลางของระบบโดยพิจารณาจาก "ป้ายกำกับความลับ" (Security Labels) และ "ระดับความไว้วางใจ" (Clearance) ของผู้ใช้ เรียกว่าอะไร?</p>
+<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> หลักการหรือโมเดลใดอธิบายการควบคุมในสถานการณ์นี้ได้ดีที่สุด?</p>
 <details class="re-self-check" style="margin:0">
 <summary>ลองตอบก่อน แล้วเปิดดูคำตอบ</summary>
 <p data-answer style="margin:0 0 var(--space-xs)"><span class="re-status" style="border-color:var(--re-viz-blue)">Mandatory Access Control (MAC) — การควบคุมการเข้าถึงแบบบังคับ</span></p>
@@ -2102,7 +2115,7 @@ RBAC ช่วยให้ทำ Least Privilege และ SoD ง่ายข�
 <div data-review-scenario="08" style="margin-top:36px;padding-top:var(--space-lg);border-top:1px solid var(--line)">
 <h4 style="margin:0 0 var(--space-sm)"><span style="display:block;color:var(--text-dim);font-size:var(--re-support-size);font-weight:400">Scenario 08</span>กลุ่มสิทธิ์ในระบบเวชระเบียน</h4>
 <p style="margin:0 0 var(--space-md)"><strong>สถานการณ์:</strong> โรงพยาบาลแห่งหนึ่งกำหนดกลุ่มสิทธิ์การใช้งานระบบเวชระเบียนอิเล็กทรอนิกส์ไว้ล่วงหน้า เช่น บทบาท "พยาบาลประจำตึก" สามารถดูประวัติคนไข้และบันทึกสัญญาณชีพได้, บทบาท "แพทย์เจ้าของไข้" สามารถสั่งยาได้, และบทบาท "เจ้าหน้าที่การเงิน" ดูได้เฉพาะข้อมูลค่ารักษาพยาบาล เมื่อมีพยาบาลใหม่เข้ามาทำงาน IT เพียงแค่กำหนดให้ผู้ใช้อยู่ในกลุ่มบทบาทพยาบาล ก็จะได้รับสิทธิ์ทั้งหมดที่พยาบาลพึงมีทันที</p>
-<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> รูปแบบการควบคุมการเข้าถึงที่กำหนดสิทธิ์ไว้กับ "บทบาทหน้าที่การทำงาน" (Job Roles) แล้วนำผู้ใช้ไปผูกไว้กับบทบาทเหล่านั้น เรียกว่าอะไร?</p>
+<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> หลักการหรือโมเดลใดอธิบายการควบคุมในสถานการณ์นี้ได้ดีที่สุด?</p>
 <details class="re-self-check" style="margin:0">
 <summary>ลองตอบก่อน แล้วเปิดดูคำตอบ</summary>
 <p data-answer style="margin:0 0 var(--space-xs)"><span class="re-status" style="border-color:var(--re-viz-blue)">Role-Based Access Control (RBAC) — การควบคุมการเข้าถึงตามบทบาทหน้าที่</span></p>
@@ -2121,7 +2134,7 @@ RBAC ช่วยให้ทำ Least Privilege และ SoD ง่ายข�
 <div data-review-scenario="09" style="margin-top:36px;padding-top:var(--space-lg);border-top:1px solid var(--line)">
 <h4 style="margin:0 0 var(--space-sm)"><span style="display:block;color:var(--text-dim);font-size:var(--re-support-size);font-weight:400">Scenario 09</span>เงื่อนไขระบบโอนเงินข้ามประเทศ</h4>
 <p style="margin:0 0 var(--space-md)"><strong>สถานการณ์:</strong> บริษัทด้านการเงินแห่งหนึ่งกำหนดเงื่อนไขการเข้าถึงระบบโอนเงินข้ามประเทศไว้ว่า: ผู้ใช้จะต้องมีตำแหน่งเป็น "ผู้จัดการฝ่ายการเงิน", เข้าถึงผ่าน "คอมพิวเตอร์แล็ปท็อปของบริษัทที่มีการเข้ารหัสฮาร์ดดิสก์และต่อผ่านเครือข่ายสำนักงานเท่านั้น", และต้องทำรายการโอนเงิน "ในวันจันทร์-ศุกร์ ระหว่างเวลา 08:30 - 17:00 น." เท่านั้น หากอยู่นอกเงื่อนไขเหล่านี้ระบบจะปฏิเสธการเข้าถึงทันที</p>
-<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> รูปแบบการควบคุมการเข้าถึงที่นำเอาคุณลักษณะหลายด้าน ทั้งตัวผู้ใช้ ทรัพยากร อุปกรณ์ และสภาพแวดล้อม มาประมวลผลร่วมกันแบบไดนามิก เรียกว่าอะไร?</p>
+<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> หลักการหรือโมเดลใดอธิบายการควบคุมในสถานการณ์นี้ได้ดีที่สุด?</p>
 <details class="re-self-check" style="margin:0">
 <summary>ลองตอบก่อน แล้วเปิดดูคำตอบ</summary>
 <p data-answer style="margin:0 0 var(--space-xs)"><span class="re-status" style="border-color:var(--re-viz-blue)">Attribute-Based Access Control (ABAC) — การควบคุมการเข้าถึงตามคุณลักษณะและบริบท</span></p>
@@ -2142,7 +2155,7 @@ RBAC ช่วยให้ทำ Least Privilege และ SoD ง่ายข�
 <div data-review-scenario="10" style="margin-top:36px;padding-top:var(--space-lg);border-top:1px solid var(--line)">
 <h4 style="margin:0 0 var(--space-sm)"><span style="display:block;color:var(--text-dim);font-size:var(--re-support-size);font-weight:400">Scenario 10</span>วันสุดท้ายของพนักงานฝ่ายขาย</h4>
 <p style="margin:0 0 var(--space-md)"><strong>สถานการณ์:</strong> ตามนโยบายองค์กรต้องเก็บบัญชีที่ปิดใช้งานเพื่อการตรวจสอบและการโอนความเป็นเจ้าของไฟล์ พนักงานฝ่ายขายได้ยื่นใบลาออกและทำงานวันสุดท้ายเสร็จสิ้น ทีม IT ได้รับแจ้งคำสั่งจึงทำการระงับการใช้งานบัญชี (Disable Account), เพิกถอนสิทธิ์การเข้าถึง VPN, อีเมล และระบบ CRM ทั้งหมดทันที แต่ไม่ได้ทำการลบชื่อบัญชีและประวัติการทำรายการทิ้งไปจากฐานข้อมูล Active Directory เพื่อเก็บไว้ใช้ในการตรวจสอบย้อนหลัง (Audit Trail)</p>
-<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> กระบวนการเพิกถอนสิทธิ์และระงับการเข้าถึงทรัพยากรเมื่อพนักงานสิ้นสุดสภาพการทำงานนี้ เรียกว่าอะไร และเหตุใดจึงควรใช้วิธี Disable มากกว่า Delete ทันที?</p>
+<p style="margin:0 0 var(--space-md)"><strong>คำถาม:</strong> ควรเรียกกระบวนการนี้ว่าอะไร และควรเลือก Disable หรือ Delete เพราะเหตุใด?</p>
 <details class="re-self-check" style="margin:0">
 <summary>ลองตอบก่อน แล้วเปิดดูคำตอบ</summary>
 <p data-answer style="margin:0 0 var(--space-xs)"><span class="re-status" style="border-color:var(--re-viz-blue)">Deprovisioning — การเพิกถอนสิทธิ์ โดยเลือก Disable เพื่อคงบัญชีไว้รองรับการตรวจสอบย้อนหลัง (Audit Trail) ตามนโยบาย</span></p>

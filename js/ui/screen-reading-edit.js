@@ -1020,7 +1020,7 @@ export function renderReadingEditScreen(container, onBack) {
           <button type="button" class="re-sim-btn" data-fo-state="failover" aria-pressed="false">2. Failover (Primary Failed)</button>
           <button type="button" class="re-sim-btn" data-fo-state="failback" aria-pressed="false">3. Failback (Validated Return)</button>
         </div>
-        <div class="re-sim-results" aria-live="polite" data-fo-output></div>
+        <div class="re-sim-results" aria-live="polite" tabindex="0" data-fo-output></div>
       `;
       const outEl = foHost.querySelector('[data-fo-output]');
       const btns = [...foHost.querySelectorAll('[data-fo-state]')];
@@ -1547,7 +1547,7 @@ export function renderReadingEditScreen(container, onBack) {
             <input type="range" min="5" max="120" step="5" value="30" data-in="d3" aria-label="Incident 3 detection time in minutes">
           </label>
         </div>
-        <div class="re-sim-results" aria-live="polite" data-mttd-output></div>
+        <div class="re-sim-results" aria-live="polite" tabindex="0" data-mttd-output></div>
       `;
       const in1 = mttdHost.querySelector('[data-in="d1"]');
       const in2 = mttdHost.querySelector('[data-in="d2"]');
@@ -1730,14 +1730,14 @@ export function renderReadingEditScreen(container, onBack) {
             </div>
           </div>
           <div class="re-dash-charts-grid">
-            <div class="re-dash-chart-box">
+            <div class="re-dash-chart-box" tabindex="0">
               <p class="re-dash-chart-title">Security Incidents (${isMon ? 'Weekly Breakdown · Total 48' : 'Daily Breakdown · Total 11'})</p>
               <svg class="reading-diagram-svg" viewBox="0 0 290 132" role="img" aria-label="Security incidents chart summing to ${incTotal}">
                 <line x1="26" y1="104" x2="278" y2="104" stroke="var(--line)" stroke-width="1.2"></line>
                 ${incBarsSvg}
               </svg>
             </div>
-            <div class="re-dash-chart-box">
+            <div class="re-dash-chart-box" tabindex="0">
               <p class="re-dash-chart-title">Open Vulnerabilities by Severity (Current Snapshot: 85)</p>
               <svg class="reading-diagram-svg" viewBox="0 0 290 132" role="img" aria-label="Vulnerability severity distribution: Critical 12, High 28, Medium 45">
                 <text x="68" y="34" text-anchor="end" font-size="12" font-weight="700" fill="var(--re-viz-red)">Critical</text>
@@ -1752,7 +1752,7 @@ export function renderReadingEditScreen(container, onBack) {
               </svg>
             </div>
           </div>
-          <div class="re-dash-chart-box">
+          <div class="re-dash-chart-box" tabindex="0">
             <p class="re-dash-chart-title">Patch Compliance Trend (Aug–Nov 2026) vs. 95% Target (0–100% Scale)</p>
             <svg class="reading-diagram-svg" viewBox="0 0 640 154" role="img" aria-label="Patch compliance trend from 76 percent in August to 82 in September, 88 in October, and 91 percent in November against 95 percent target">
               <line x1="56" y1="126" x2="610" y2="126" stroke="var(--line)" stroke-width="1.2"></line>

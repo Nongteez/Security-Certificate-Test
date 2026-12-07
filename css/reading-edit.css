@@ -688,7 +688,8 @@ html.light-theme body:has(.reading-screen) {
   margin-top: var(--space-lg) !important;
   margin-bottom: var(--space-xs) !important;
   display: flex;
-  align-items: center;
+  /* Anchor the icon to the first text line: a wrapped multi-line label would otherwise centre it mid-paragraph. */
+  align-items: flex-start;
   gap: 8px;
   break-after: avoid;
 }
@@ -696,6 +697,8 @@ html.light-theme body:has(.reading-screen) {
 .reading-intro-label .reading-label-icon {
   flex-shrink: 0;
   color: var(--blue);
+  /* Half of (line box − icon box): centres the icon on the first line for any font size/line-height. */
+  margin-top: calc((1lh - 1em) / 2 + 0.06em);
 }
 
 /* Smart Sibling Proximity: Tightly connect intro labels and H4s to what they introduce */
@@ -4775,6 +4778,90 @@ html[data-theme="light"] .reading-scroll-nav {
   color: var(--blue, #3b82f6);
 }
 
+/* --- Real-world educational images (photos + tool screenshots) --- */
+.reading-figure.is-photo,
+.reading-figure.is-screenshot {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.reading-figure-grid .reading-figure.is-photo {
+  max-width: none;
+}
+
+/* Caption typography: outrank the article-wide p font shorthand so figure captions stay compact. */
+.reading-edit-article .reading-body.reading-edit-content .reading-figcaption p.reading-figure-title {
+  font: 700 1rem/1.5 var(--re-text-font);
+  color: var(--text);
+  margin: 0 0 6px;
+}
+
+.reading-edit-article .reading-body.reading-edit-content .reading-figcaption p.reading-figure-desc {
+  font: 400 0.95rem/1.7 var(--re-text-font);
+  color: var(--text);
+  margin: 6px 0 8px;
+}
+
+.reading-edit-article .reading-body.reading-edit-content .reading-figcaption p.reading-attribution {
+  font: 400 0.78rem/1.6 var(--re-text-font);
+  color: var(--text-dim, #64748b);
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.reading-attribution a:focus-visible,
+.reading-figure-desc a:focus-visible {
+  outline: 2px solid var(--blue, #3b82f6);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.reading-figure-desc a {
+  color: var(--blue, #2563eb);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.reading-figure.is-screenshot .reading-figure-img-wrap {
+  display: block;
+  padding: 12px;
+  min-height: 0;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.reading-figure.is-screenshot .reading-figure-img {
+  width: 100%;
+  min-width: 720px;
+  max-height: none;
+  border-radius: 4px;
+  border: 1px solid var(--line, #e2e8f0);
+}
+
+.reading-figure.is-screenshot .reading-figure-img-wrap:focus-visible {
+  outline: 2px solid var(--blue, #3b82f6);
+  outline-offset: -2px;
+}
+
+/* Reserve each image's box before lazy load (the base rule's width/height:auto
+   overrides the HTML width/height hints, which caused layout shift). */
+.reading-figure .reading-figure-img[style*="--w"] {
+  aspect-ratio: var(--w) / var(--h);
+  width: min(100%, calc(var(--w) * 1px), calc(var(--fig-max-h, 340px) * var(--w) / var(--h)));
+  height: auto;
+  max-height: none;
+}
+
+.reading-figure-grid {
+  --fig-max-h: 220px;
+}
+
+.reading-figure.is-screenshot .reading-figure-img[style*="--w"] {
+  width: 100%;
+  min-width: 720px;
+}
+
 /* --- Data Masking Visual Pipeline Card --- */
 .reading-masking-card {
   margin: 24px 0;
@@ -5131,6 +5218,13 @@ html[data-theme="light"] .reading-scroll-nav {
 .reading-edit-article .reading-body.reading-edit-content {
   font: var(--re-regular) var(--re-body-size)/var(--re-body-leading) var(--re-text-font);
   overflow-wrap: anywhere;
+}
+
+/* Table cells: "anywhere" lets auto-layout columns shrink below one word, splitting terms and
+   IP addresses mid-token on phones. Keep whole words; wide tables scroll inside their wrapper. */
+.reading-edit-article .reading-body.reading-edit-content :is(td, th) {
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .reading-edit-article .reading-body.reading-edit-content :is(p, li, .reading-example-step, .reading-example-takeaway, .reading-scenario-context, .reading-scenario-answer-text) {
@@ -5967,6 +6061,23 @@ html[data-theme="dark"] .reading-edit-article .reading-domain-info-popover {
   padding: 0;
   margin-block: 18px 20px;
   background: transparent;
+}
+
+/* Domain 2 teaching diagrams use a 720-unit viewBox with 12–14 unit labels. Scaled to a phone
+   column they fell to ~5px; below 680px keep them at a legible width inside a contained scroller. */
+@media (max-width: 680px) {
+  .reading-edit-content :is(#obj-2-1, #obj-2-2, #obj-2-3, #obj-2-4, #domain-2-review) :is(.re-figure, .re-sim-results, .re-dash-chart-box):has(> svg:is(.reading-diagram-svg, [role="img"])) {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .reading-edit-content :is(#obj-2-1, #obj-2-2, #obj-2-3, #obj-2-4, #domain-2-review) :is(.re-figure, .re-sim-results, .re-dash-chart-box) > svg:is(.reading-diagram-svg, [role="img"]) {
+    min-width: 640px;
+  }
+}
+/* Those scrollers carry tabindex="0" so keyboard users can pan them; show where focus is. */
+.reading-edit-content :is(#obj-2-1, #obj-2-2, #obj-2-3, #obj-2-4, #domain-2-review) :is(.re-figure, .re-sim-results, .re-dash-chart-box)[tabindex]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 
 .reading-edit-article .reading-body.reading-edit-content :is(#obj-2-2, #obj-2-3, #obj-2-4, #domain-2-review) :is(.re-example, .re-worked-example) .reading-table-wrapper {
@@ -7862,7 +7973,7 @@ html[data-theme="dark"] .reading-edit-article .reading-domain-info-popover {
 .reading-edit-content #obj-5-5 .d5-team-section { display:grid; grid-template-columns: 56px minmax(0,1fr); gap:18px; border-block-end:1px solid var(--line); padding-block:24px; }
 .reading-edit-content #obj-5-5 .d5-team-section .d5-team-icon { display:grid; place-items:center; width:56px; height:56px; border-radius:12px; color:var(--d5-team-color); background:color-mix(in srgb,var(--d5-team-color) 12%,transparent); }
 .reading-edit-content #obj-5-5 .d5-team-section .d5-team-icon svg { width:32px; height:32px; }
-.reading-edit-content #obj-5-5 .d5-team-section h4 { margin-block:0 3px; color:var(--d5-team-color); font-size:20px; }
+.reading-edit-content #obj-5-5 .d5-team-section h4 { margin-block:0 3px; color:var(--d5-team-color); font-size:18px; }
 .reading-edit-content #obj-5-5 .d5-team-section .d5-team-subtitle { margin-block:0 12px; font-size:14px; color:var(--text-dim); }
 .reading-edit-content #obj-5-5 .d5-team-section ul { margin-block:8px; }
 @media(max-width:520px){.reading-edit-content #obj-5-5 .d5-team-section { grid-template-columns:48px minmax(0,1fr); gap:12px; }.reading-edit-content #obj-5-5 .d5-team-section .d5-team-icon{width:48px;height:48px;}}
@@ -7923,7 +8034,7 @@ html[data-theme="dark"] .reading-edit-article .reading-domain-info-popover {
   margin: 0 0 12px;
 }
 .reading-edit-content #obj-4-2 > h3 {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
   margin: 44px 0 14px;
@@ -7937,7 +8048,7 @@ html[data-theme="dark"] .reading-edit-article .reading-domain-info-popover {
   border-top: none;
 }
 .reading-edit-content #obj-4-2 > h4.reading-concept-group-title {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.45;
   margin: 30px 0 10px;
@@ -8668,7 +8779,7 @@ html[data-theme="dark"] .reading-edit-article .reading-domain-info-popover {
   color: var(--text);
 }
 .reading-edit-content #domain-4-review > h3 {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.4;
   margin: 44px 0 12px;
@@ -8682,7 +8793,7 @@ html[data-theme="dark"] .reading-edit-article .reading-domain-info-popover {
   border-top: none;
 }
 .reading-edit-content #domain-4-review > h4 {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.45;
   margin: 30px 0 10px;

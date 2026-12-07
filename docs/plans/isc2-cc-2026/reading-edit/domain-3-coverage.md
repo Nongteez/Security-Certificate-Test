@@ -338,3 +338,10 @@ Each scenario: number, neutral situation title, situation, question, `<details>`
 - In-content `href="#…"` links would break the `#/reading-edit/domain-3#anchor` route (only sidebar `[data-scroll-to]` links are routed), so the overview list is plain text.
 - The Review route is `#/reading-edit/domain-3#domain-3-review`. Deep links to the section H3 ids (`#topic-3-review-traps` etc.) fall back to Objective 3.1 in the shared view selector (`selectedView`, `js/ui/screen-reading-edit.js` L129–132, read from code; not exercised in the browser), so only the review anchor is a valid direct route; this is shared-shell behaviour and out of scope.
 - The matrix uses a labelled grid instead of a 4-column table so it stays readable at 390 px without horizontal scrolling or JS.
+
+## All-domains quality pass — 2026-12-07
+
+- Objective 3.1: two "ส่วนเสริม" info callouts added — non-human identity (bot / service account) lifecycle before 3.1.6, and AI-assisted login monitoring with an MFA factor-type recap before 3.1.8. Basis: KNOW-D3-014/-024/-025 in `ISC2 Update 2026/Domain 3/domain-3-knowledge-map.md` (marked Missing / Required supplementation in `source-review-and-coverage-analysis.md`); NIST SP 800-63B-4.
+- Objective 3.2 (human accepted 2026-12-05): 3.2.4 DAC weakness now names the trojan using owner discretion to change ACLs or re-share (MAC prevents this); 3.2.7 ABAC wrap-up notes that request 2 is also deniable by RBAC and requests 3–5 show what ABAC adds. Re-acceptance requested.
+- Domain 3 Review: question stems of Scenarios 03–10 made neutral so they no longer name the answer; answers and reasoning unchanged.
+- Details: [all-domains-quality-refinement.md](all-domains-quality-refinement.md).

@@ -93,7 +93,7 @@ const DISTINCTION_ITEMS = [
     purpose: 'เปรียบเทียบระดับชั้น OSI กลไกส่งต่อเฟรม/แพ็กเก็ต และขอบเขต Collision กับ Broadcast Domain ของอุปกรณ์เครือข่ายหลัก 4 ชนิด',
     visual: `
       <div class="d4r-table-wrap" tabindex="0" role="region" aria-label="Four-way network device comparison table">
-        <table class="d4r-table">
+        <table class="d4r-table" style="min-width:600px;word-break:normal;overflow-wrap:break-word">
           <thead>
             <tr>
               <th>อุปกรณ์</th>
@@ -1151,7 +1151,7 @@ const EXAM_TRAPS = [
   {
     id: 12, cat: '4.1', title: 'WPA3-Personal and SAE',
     trap: 'สับสนว่า WPA3 ทุกโหมดใช้กลไก SAE เหมือนกัน หรือเข้าใจว่า WPA3 ใช้ PSK แบบเดิมของ WPA2',
-    correct: 'WPA3-Personal ใช้กลไก Simultaneous Authentication of Equals (SAE) แทน 4-Way Handshake แบบ PSK เดิม เพื่อป้องกันการโจมตีแบบสุ่มรหัสผ่านออฟไลน์ (Offline Dictionary Attack) และให้ Forward Secrecy',
+    correct: 'WPA3-Personal ใช้กลไก Simultaneous Authentication of Equals (SAE) แทนการยืนยันตัวตนด้วย PSK แบบเดิม (4-Way Handshake ยังทำงานต่อหลัง SAE) เพื่อป้องกันการโจมตีแบบสุ่มรหัสผ่านออฟไลน์ (Offline Dictionary Attack) และให้ Forward Secrecy',
     qual: 'WPA3-Enterprise ใช้การยืนยันตัวตนผ่าน IEEE 802.1X / EAP ร่วมกับเซิร์ฟเวอร์ยืนยันตัวตน (เช่น RADIUS) ไม่ใช่ SAE',
     guidance: 'แยกให้ชัดระหว่าง WPA3-Personal (SAE ป้องกัน Offline Dictionary) กับ WPA3-Enterprise (802.1X/EAP)'
   },
@@ -1296,7 +1296,7 @@ const KEYWORD_CONCEPTS = [
   { id: 'kw-7', concept: 'Customer Data Duty', keywords: 'Always customer responsibility · Data classification · IAM', purpose: 'ลูกค้ายังคงรับผิดชอบการจัดชั้นข้อมูล การตัดสินใจให้สิทธิ์ และการตั้งค่าที่ตนควบคุมในทุกโมเดล (CSP ดูแลตัวบริการที่ตนบริหาร)', example: 'องค์กรย้ายไฟล์ขึ้นบริการ SaaS แล้วผู้ดูแลตั้งค่าสิทธิ์แชร์เป็นสาธารณะจนข้อมูลรั่ว' },
   { id: 'kw-8', concept: 'Hybrid Cloud', keywords: 'On-premises + public · Cloud bursting · Local sensitive data', purpose: 'เชื่อมผสานโครงสร้างคลาวด์ต่างชนิด (เช่น Private Cloud กับ Public Cloud) ให้ทำงานและถ่ายโอนเวิร์กโหลดร่วมกันได้', example: 'เก็บฐานข้อมูลบัญชีไว้ใน Private Cloud ส่วนตัวและเชื่อมใช้พลังประมวลผลวิเคราะห์บน Public Cloud' },
   { id: 'kw-9', concept: 'Community Cloud', keywords: 'Shared regulatory requirements · Specific mission · Hospitals', purpose: 'โครงสร้างพื้นฐานคลาวด์ที่ใช้งานร่วมกันเฉพาะกลุ่มองค์กรที่มีพันธกิจ กฎหมาย หรือข้อกำหนดความปลอดภัยร่วมกัน', example: 'กลุ่มโรงพยาบาล 5 แห่งในภูมิภาคใช้คลาวด์ร่วมกันสำหรับระบบเวชระเบียนภายใต้มาตรฐานสาธารณสุขเดียวกัน' },
-  { id: 'kw-10', concept: 'Multi-Cloud', keywords: 'Avoid vendor lock-in · Multiple CSPs · AWS + Azure', purpose: 'ใช้บริการจากผู้ให้บริการคลาวด์หลายรายพร้อมกันเพื่อลดการพึ่งพารายเดียวและเลือกจุดเด่นแต่ละคลาวด์', example: 'รันเซิร์ฟเวอร์ประมวลผลบน AWS ร่วมกับบริการ AI บน Google Cloud และระบบตัวตนบน Microsoft Azure' },
+  { id: 'kw-10', concept: 'Multi-Cloud', keywords: 'Reduce single-vendor dependency · Multiple CSPs · AWS + Azure', purpose: 'ใช้บริการจากผู้ให้บริการคลาวด์หลายรายพร้อมกันเพื่อลดการพึ่งพารายเดียวและเลือกจุดเด่นแต่ละคลาวด์', example: 'รันเซิร์ฟเวอร์ประมวลผลบน AWS ร่วมกับบริการ AI บน Google Cloud และระบบตัวตนบน Microsoft Azure' },
   { id: 'kw-11', concept: 'WPA3 SAE', keywords: 'Simultaneous Authentication of Equals · Prevent offline dictionary', purpose: 'กลไกแลกเปลี่ยนกุญแจใน WPA3-Personal ที่ป้องกันการดักจับ Handshake ไปสุ่มรหัสผ่านแบบออฟไลน์', example: 'อัปเกรดเครือข่าย Wi-Fi สำนักงานขนาดเล็กจาก WPA2-PSK เป็น WPA3-Personal เพื่อป้องกัน Offline Dictionary Attack' },
   { id: 'kw-12', concept: 'AWS Security Group', keywords: 'Stateful · Instance level · Virtual firewall · Allow only', purpose: 'ไฟร์วอลล์เสมือนแบบ Stateful ระดับอินเทอร์เฟซ/ทรัพยากรใน AWS ที่ใช้กฎ Allow และอนุญาตทราฟฟิกตอบกลับของ flow เดิมอัตโนมัติ', example: 'เปิด Inbound TCP 443 บน Security Group แล้วแพ็กเก็ตตอบกลับของเซสชัน HTTPS นั้นผ่านออกได้โดยไม่ต้องเปิดกฎ Outbound ใหม่แยก' }
 ];
