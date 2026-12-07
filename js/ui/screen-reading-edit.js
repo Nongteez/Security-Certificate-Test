@@ -667,7 +667,7 @@ export function renderReadingEditScreen(container, onBack) {
             </button>
           </div>
           <div class="reading-top-center">
-            <span class="reading-app-badge">ISC2 CC 2026 — Reading Note (Edit)</span>
+            <span class="reading-app-badge">ISC2 CC 2026 — Reading Notes</span>
           </div>
           <div class="reading-top-actions">
             ${renderThemeToggle('reading-theme-toggle')}

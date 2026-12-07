@@ -2,15 +2,17 @@ import { loadQuestionsForDomains, questionsMatchVersion } from './question-loade
 import { createPracticeSession } from './quiz-engine.js';
 import { resolveExamVersion } from '../../data/exam-versions.js';
 
-/** Strictly limited to the updated CC outline; the legacy ID is '2026'. */
+const SUPPORTED_STUDY_VERSIONS = ['2026', 'next-bank'];
+
+/** Supported ISC2 CC practice exam versions (legacy '2026' and current 'next-bank'). */
 export function canStudyAnswers(cert, version) {
   return cert?.id === 'isc2-cc' && cert.vendorId === 'isc2' && cert.certId === 'cc' &&
-    version === 'next-bank' && !!resolveExamVersion(cert.id, version);
+    SUPPORTED_STUDY_VERSIONS.includes(version) && !!resolveExamVersion(cert.id, version);
 }
 
 /** Selection only. Never starts, clears, persists or scores a quiz. */
 export async function createStudySelection(cert, version, preferences) {
-  if (!canStudyAnswers(cert, version)) throw new Error('Study Answers is available only for ISC2 CC 2026.');
+  if (!canStudyAnswers(cert, version)) throw new Error('Study Answers is available only for supported ISC2 CC exam versions.');
   const selectedDomainIds = Array.from(preferences.selectedDomains || []);
   if (!selectedDomainIds.length) throw new Error('Select at least one domain.');
   const questionsByDomain = await loadQuestionsForDomains({
@@ -23,42 +25,52 @@ export async function createStudySelection(cert, version, preferences) {
 }
 
 // Temporary UI state, deliberately separate from quiz attempts and browser storage.
-export const studyAnswers = { questions: [], index: 0, domains: [], token: 0 };
+export const studyAnswers = { questions: [], index: 0, domains: [], version: null, token: 0 };
 
 export function openStudyAnswers(questions, domains, state) {
-  if (!canStudyAnswers(state.selectedCertification, state.selectedExamVersion) ||
-    !questionsMatchVersion(questions, 'isc2-cc', 'next-bank')) return false;
+  const version = state.selectedExamVersion;
+  if (!canStudyAnswers(state.selectedCertification, version) ||
+    !questionsMatchVersion(questions, 'isc2-cc', version)) return false;
   studyAnswers.questions = questions;
   studyAnswers.domains = domains;
+  studyAnswers.version = version;
   studyAnswers.index = 0;
   studyAnswers.token++;
-  window.history.replaceState({ studyAnswers: 'config' }, '', '#isc2-cc-next-bank-config');
-  window.history.pushState({ studyAnswers: 'view', token: studyAnswers.token }, '', '#isc2-cc-next-bank-study');
+  window.history.replaceState({ studyAnswers: 'config', version }, '', `#isc2-cc-${version}-config`);
+  window.history.pushState({ studyAnswers: 'view', version, token: studyAnswers.token }, '', `#isc2-cc-${version}-study`);
   state.screen = 'study-answers';
   return true;
 }
 
 /** Narrow routing extension: ordinary app routes retain their existing behavior. */
 export function setupStudyHistory(state, cert, rerender) {
-  const isStudyHash = () => /^#isc2-cc-next-bank-(study|config)$/.test(window.location.hash);
-  if (isStudyHash()) {
+  const parseStudyHash = () => {
+    const match = window.location.hash.match(/^#isc2-cc-(2026|next-bank)-(study|config)$/);
+    return match ? { version: match[1], view: match[2] } : null;
+  };
+  const initial = parseStudyHash();
+  if (initial) {
     state.selectedCertification = cert;
-    state.selectedExamVersion = 'next-bank';
+    state.selectedExamVersion = initial.version;
     state.screen = 'cert-start';
-    window.history.replaceState({ studyAnswers: 'config' }, '', '#isc2-cc-next-bank-config');
+    window.history.replaceState({ studyAnswers: 'config', version: initial.version }, '', `#isc2-cc-${initial.version}-config`);
   }
   window.addEventListener('popstate', event => {
     // Other screens have their own navigation lifecycle (notably active exams).
     if (!['cert-start', 'study-answers'].includes(state.screen)) return;
-    if (!event.state?.studyAnswers && state.screen !== 'study-answers' && !isStudyHash()) return;
-    if (!isStudyHash()) {
+    const parsed = parseStudyHash();
+    if (!event.state?.studyAnswers && state.screen !== 'study-answers' && !parsed) return;
+    if (!parsed) {
       if (state.screen === 'study-answers') { state.screen = 'cert-start'; rerender(); }
       return;
     }
+    const version = SUPPORTED_STUDY_VERSIONS.includes(event.state?.version) ? event.state.version : parsed.version;
     state.selectedCertification = cert;
-    state.selectedExamVersion = 'next-bank';
+    state.selectedExamVersion = version;
     state.screen = event.state?.studyAnswers === 'view' &&
-      event.state.token === studyAnswers.token && studyAnswers.questions.length ? 'study-answers' : 'cert-start';
+      event.state.token === studyAnswers.token &&
+      studyAnswers.version === version &&
+      studyAnswers.questions.length ? 'study-answers' : 'cert-start';
     rerender();
   });
 }

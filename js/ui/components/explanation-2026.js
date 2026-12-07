@@ -259,8 +259,10 @@ export function renderStudyExplanation2026Content(question, lang) {
   const detail = question.explanation_detail;
   const wrapper = `study-explanation${lang === 'both' ? ' study-explanation-both' : ''}`;
   if (!detail?.correct) {
-    const paragraphs = studyLanguagePair(question.explanation, question.explanation_th, lang,
-      (text, code) => `<div lang="${code}">${formatParagraphs(text)}</div>`);
+    const renderGeneral = (text, code) => `<div class="study-explanation-language" lang="${code}">${formatParagraphs(text)}</div>`;
+    const paragraphs = lang === 'th' && !hasStudyText(question.explanation_th) && hasStudyText(question.explanation)
+      ? renderGeneral(question.explanation, 'en')
+      : studyLanguagePair(question.explanation, question.explanation_th, lang, renderGeneral);
     return paragraphs ? `<div class="${wrapper} study-explanation-general">${paragraphs}</div>` : '';
   }
 

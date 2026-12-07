@@ -4,6 +4,17 @@
  */
 
 export const UI_STRINGS = {
+  legacyExamTitle: { en: 'ISC2 CC — Legacy Practice Exam', th: 'ISC2 CC — แบบฝึกทำข้อสอบเวอร์ชันเดิม' },
+  currentExamTitle: { en: 'ISC2 CC 2026 — Practice Exam', th: 'ISC2 CC 2026 — แบบฝึกทำข้อสอบ' },
+  learningSlidesTitle: { en: 'ISC2 CC 2026 — Learning Slides', th: 'ISC2 CC 2026 — สไลด์บทเรียน' },
+  legacyExamDescription: { en: 'Practice questions based on the previous ISC2 CC exam outline.', th: 'ฝึกทำข้อสอบตามโครงร่างข้อสอบ ISC2 CC ฉบับเดิม' },
+  currentExamDescription: { en: 'Practice questions aligned with the updated ISC2 CC exam outline across all five domains, including AI security concepts.', th: 'ฝึกทำข้อสอบตามโครงร่าง ISC2 CC ฉบับปรับปรุง ครบทั้งห้าโดเมน รวมแนวคิดความปลอดภัยของ AI' },
+  legacyExamBadge: { en: 'Legacy', th: 'เวอร์ชันเดิม' },
+  currentExamBadge: { en: 'Current', th: 'เวอร์ชันปัจจุบัน' },
+  legacyExamDate: { en: 'Before September 1, 2026', th: 'ก่อนวันที่ 1 กันยายน 2026' },
+  currentExamDate: { en: 'Effective September 1, 2026', th: 'มีผลตั้งแต่วันที่ 1 กันยายน 2026' },
+  legacyExamStatus: { en: 'Previous version', th: 'หลักสูตรเดิม' },
+  currentExamStatus: { en: 'Recommended', th: 'แนะนำ' },
   appTitle: {
     en: "ISC2 CC — Combined Practice Bank",
     th: "ISC2 CC — คลังข้อสอบฝึกฝนรวม"

@@ -10,6 +10,7 @@ import { auditDomain1 } from './fixtures/domain-1-final-audit.mjs';
 import { verifyObjective52 } from './fixtures/objective-5-2-browser.mjs';
 import { verifyDomain5Comprehensive, verifyDomain5Learning } from './fixtures/domain-5-comprehensive-browser.mjs';
 import { verifyRemediation } from './fixtures/domain5-remediation.mjs';
+import { verifyFeatureNaming } from './fixtures/feature-naming-browser.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -741,7 +742,11 @@ async function verifyObjectiveTeaching() {
 }
 
 try {
-  if (process.argv.includes('--objective-teaching')) await verifyObjectiveTeaching();
+  if (process.argv.includes('--feature-naming')) {
+    await verifyFeatureNaming({port:PORT,send,evalJs,waitFor,check,screenshotDir});
+    check(consoleErrors.length === 0, JSON.stringify(consoleErrors));
+  }
+  else if (process.argv.includes('--objective-teaching')) await verifyObjectiveTeaching();
   else if (process.argv.includes('--domain5-remediation')) {
     await verifyRemediation({port:PORT,send,evalJs,waitFor,check,screenshotDir});
     check(consoleErrors.length === 0, JSON.stringify(consoleErrors));

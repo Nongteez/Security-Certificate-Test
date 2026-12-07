@@ -3,14 +3,20 @@ import { state, updateSetup } from '../core/state.js';
 import { renderThemeToggle, attachThemeToggle } from './components/theme-toggle.js';
 import information, { informationLabels } from '../../data/exam-version-info.js';
 
+const versionIcon = kind => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">${kind === 'legacy' ? '<path d="M3 12a9 9 0 1 0 2.7-6.3L3 8m0-5v5h5m4-1v5l3 2"/>' : kind === 'current' ? '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>' : '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 11h18"/>'}</svg>`;
+
+const EXAM_CARD_LABELS = {
+  legacy: { badge: 'Legacy', date: 'Before September 1, 2026', status: 'Previous version' },
+  current: { badge: 'Current', date: 'Effective September 1, 2026', status: 'Recommended' }
+};
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 }
 
-function localized(value, language) {
-  if (value.en === value.th) return `<span>${escapeHtml(value.en)}</span>`;
-  const languages = language === 'both' ? ['en', 'th'] : [language === 'th' ? 'th' : 'en'];
-  return languages.map(lang => `<span lang="${lang}">${escapeHtml(value[lang] || value.en)}</span>`).join('<br>');
+function localized(value) {
+  const text = typeof value === 'string' ? value : (value?.en ?? '');
+  return `<span>${escapeHtml(text)}</span>`;
 }
 
 function informationContent(info, language) {
@@ -83,8 +89,7 @@ function informationContent(info, language) {
 export function renderExamVersionsScreen(container, cert, onSelectVersion, onBack, error = '', activeInfoId = null, learningAvailable = false) {
   // Shared across local language rerenders so an in-flight check updates the live card only.
   const learningAvailability = typeof learningAvailable === 'object' && learningAvailable !== null ? learningAvailable : { available: learningAvailable === true };
-  const versions = getExamVersions(cert?.id);
-  const language = state.setup.language;
+  const versions = getExamVersions(cert?.id).filter(version => !version.hiddenFromSelection);
   let openInfoId = null;
   let selectionPending = false;
   container.innerHTML = `
@@ -118,20 +123,24 @@ export function renderExamVersionsScreen(container, cert, onSelectVersion, onBac
               const isVocabulary = version.type === 'vocabulary';
               const isLearning = version.type === 'learning';
               const isReading = version.type === 'reading';
+              const examStyle = ['legacy', 'current'].includes(version.versionStyle) ? version.versionStyle : null;
+              const examLabels = examStyle ? EXAM_CARD_LABELS[examStyle] : null;
               const available = isLearning ? learningAvailability.available : (isVocabulary || isReading) ? (version.status === 'available') : !!resolveExamVersion(cert.id, version.id);
               const info = information[version.id];
               const viewLabel = info?.viewLabel || informationLabels.view;
-              return `<article class="cert-card version-card ${available ? '' : 'cert-card-disabled'}"${isLearning ? ' data-learning-card' : ''}>
+              return `<article class="cert-card version-card ${examStyle ? 'version-card-exam version-card-' + examStyle : ''} ${available ? '' : 'cert-card-disabled'}"${isLearning ? ' data-learning-card' : ''}>
                 ${info ? `<button type="button" class="btn-version-info" data-info-version-id="${version.id}" aria-label="${escapeHtml(viewLabel.en || 'View exam version information')}: ${escapeHtml(version.title)}" aria-haspopup="dialog" aria-controls="version-info-modal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".75" fill="currentColor" stroke="none"/></svg></button>` : ''}
                 <div class="cert-card-body">
+                  ${examLabels ? `<span class="version-label">${versionIcon(examStyle)}<span>${examLabels.badge}</span></span>` : ''}
                   <h3 class="cert-card-title">${escapeHtml(version.title)}</h3>
                   <p class="cert-card-desc">${escapeHtml(version.description)}</p>
+                  ${examLabels ? `<p class="version-effective">${versionIcon('calendar')}<span>${examLabels.date}</span></p>` : ''}
                   ${version.questionCount !== undefined ? `<span class="meta-badge meta-badge-count">${version.questionCount} Questions</span>` : ''}
                   ${version.vocabularyCount !== undefined ? `<span class="meta-badge meta-badge-count">${version.vocabularyCount} Terms</span>` : ''}
                 </div>
                 <div class="cert-card-footer">
-                  <span class="status-badge ${available ? 'status-available' : 'status-planned'}${isLearning ? ' learning-entry-status' : ''}">${available ? 'Available' : 'Coming Soon'}</span>
-                  ${isLearning ? `<button type="button" class="btn ${available ? 'btn-primary' : 'btn-secondary btn-disabled'} btn-select-version btn-learning-entry" data-version-id="${version.id}"${available ? '' : ' disabled'}>${available ? 'Learning →' : 'Coming Soon'}</button>` : isReading ? `<button type="button" class="btn ${available ? 'btn-primary' : 'btn-secondary btn-disabled'} btn-select-version btn-reading-entry" data-version-id="${version.id}"${available ? '' : ' disabled'}>${available ? 'Read →' : 'Coming Soon'}</button>` : available ? `<button type="button" class="btn btn-primary btn-select-version" data-version-id="${version.id}">Select →</button>` : '<button type="button" class="btn btn-secondary btn-disabled" disabled>Coming Soon</button>'}
+                  <span class="status-badge ${examStyle ? 'version-status' : available ? 'status-available' : 'status-planned'}${isLearning ? ' learning-entry-status' : ''}">${examLabels ? examLabels.status : available ? 'Available' : 'Coming Soon'}</span>
+                  ${isLearning ? `<button type="button" class="btn ${available ? 'btn-primary' : 'btn-secondary btn-disabled'} btn-select-version btn-learning-entry" data-version-id="${version.id}"${available ? '' : ' disabled'}>${available ? 'Learning →' : 'Coming Soon'}</button>` : isReading ? `<button type="button" class="btn ${available ? 'btn-primary' : 'btn-secondary btn-disabled'} btn-select-version btn-reading-entry" data-version-id="${version.id}"${available ? '' : ' disabled'}>${available ? 'Read →' : 'Coming Soon'}</button>` : available ? `<button type="button" class="btn ${examStyle === 'legacy' ? 'btn-secondary' : 'btn-primary'} btn-select-version" data-version-id="${version.id}">Select →</button>` : '<button type="button" class="btn btn-secondary btn-disabled" disabled>Coming Soon</button>'}
                 </div>
               </article>`;
             }).join('')}
@@ -170,8 +179,8 @@ export function renderExamVersionsScreen(container, cert, onSelectVersion, onBac
     savedOverflow = body?.style.overflow;
     openInfoId = id;
     trigger = button;
-    title.innerHTML = localized({ en: version.title, th: info.titleTh }, language);
-    content.innerHTML = informationContent(info, language);
+    title.innerHTML = localized(version.title);
+    content.innerHTML = informationContent(info, 'en');
     content.scrollTop = 0;
     closeButton.textContent = 'Close';
     overlay.hidden = false;

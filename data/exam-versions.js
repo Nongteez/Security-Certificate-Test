@@ -5,8 +5,11 @@ const versions = [
   {
     id: '2026',
     certificationId: 'isc2-cc',
-    title: 'ISC2 CC — Pre-2026 Exam Outline',
-    description: '620 practice questions based on the previous ISC2 CC exam domain structure.',
+    title: 'ISC2 CC — Legacy Practice Exam',
+    titleKey: 'legacyExamTitle',
+    description: 'Practice questions based on the previous ISC2 CC exam outline.',
+    descriptionKey: 'legacyExamDescription',
+    versionStyle: 'legacy',
     badge: '2026 Exam Outline',
     status: 'available',
     questionCount: 620,
@@ -17,8 +20,11 @@ const versions = [
   {
     id: 'next-bank', // Provisional stable bank ID, not an official outline/date.
     certificationId: 'isc2-cc',
-    title: 'ISC2 CC 2026 — Exam Outline',
-    description: 'Updated exam domains effective September 1, 2026, including AI security concepts. Practice available across all five domains.',
+    title: 'ISC2 CC 2026 — Practice Exam',
+    titleKey: 'currentExamTitle',
+    description: 'Practice questions aligned with the updated ISC2 CC exam outline across all five domains, including AI security concepts.',
+    descriptionKey: 'currentExamDescription',
+    versionStyle: 'current',
     badge: '2026 Exam Outline',
     status: 'available',
     questionCount: updatedExamConfig.totalQuestions,
@@ -40,7 +46,8 @@ const versions = [
     id: 'isc2-cc-learning-slides',
     certificationId: 'isc2-cc',
     type: 'learning',
-    title: 'ISC2 CC 2026 — Update Slides',
+    title: 'ISC2 CC 2026 — Learning Slides',
+    titleKey: 'learningSlidesTitle',
     description: 'Explore cybersecurity concepts through interactive presentations, visual explanations, and structured lessons aligned with the 2026 exam outline.',
     status: 'coming-soon'
   },
@@ -48,6 +55,7 @@ const versions = [
     id: 'isc2-cc-reading-notes',
     certificationId: 'isc2-cc',
     type: 'reading',
+    hiddenFromSelection: true, // Remove to restore the preserved legacy reader card.
     title: 'ISC2 CC 2026 — Reading Notes',
     description: 'Read cybersecurity study notes with clear explanations, examples, and essential exam concepts.',
     status: 'available'
@@ -56,8 +64,8 @@ const versions = [
     id: 'isc2-cc-reading-notes-edit',
     certificationId: 'isc2-cc',
     type: 'reading',
-    title: 'ISC2 CC 2026 — Reading Note (Edit)',
-    description: 'Preview the Reading Notes UX/UI redesign using the existing study content.',
+    title: 'ISC2 CC 2026 — Reading Notes',
+    description: 'Study cybersecurity concepts through structured notes, visual explanations, interactive simulations, and review scenarios aligned with the 2026 exam outline.',
     status: 'available'
   }
 ];

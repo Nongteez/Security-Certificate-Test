@@ -1,5 +1,6 @@
 import { state, updateSetup } from '../core/state.js';
 import { canStudyAnswers, studyAnswers } from '../core/study-answers.js';
+import { resolveExamVersion } from '../../data/exam-versions.js';
 import { escapeHtml, renderStudyExplanation2026Content } from './components/explanation-2026.js';
 import { renderThemeToggle, attachThemeToggle } from './components/theme-toggle.js';
 
@@ -13,7 +14,9 @@ function bilingual(en, th, lang, isQuestion = false) {
 }
 
 export function renderStudyAnswersScreen(container, rerender, focusId) {
-  if (!canStudyAnswers(state.selectedCertification, state.selectedExamVersion) || !studyAnswers.questions.length) {
+  if (!canStudyAnswers(state.selectedCertification, state.selectedExamVersion) ||
+      !studyAnswers.questions.length ||
+      studyAnswers.version !== state.selectedExamVersion) {
     state.screen = 'cert-start';
     rerender();
     return;
@@ -23,6 +26,9 @@ export function renderStudyAnswersScreen(container, rerender, focusId) {
   const q = questions[index];
   const domain = domains.find(d => d.id === q.dom);
   const objective = q.objective || q.objective_id;
+  const versionEntry = resolveExamVersion(state.selectedCertification?.id, state.selectedExamVersion);
+  const outlineTitle = versionEntry?.title || 'ISC2 CC — Practice Exam';
+  const explanationHtml = renderStudyExplanation2026Content(q, lang);
   container.innerHTML = `
     <main class="quiz-container study-answers">
       <header class="quiz-header">
@@ -34,7 +40,7 @@ export function renderStudyAnswersScreen(container, rerender, focusId) {
           ${renderThemeToggle('study-theme-toggle')}
         </div>
       </header>
-      <div><h1>Study Answers</h1><p class="study-outline">ISC2 CC 2026 — Exam Outline</p></div>
+      <div><h1>Study Answers</h1><p class="study-outline">${escapeHtml(outlineTitle)}</p></div>
       <nav class="study-navigation" aria-label="Study question navigation">
         <button type="button" class="btn btn-secondary" id="study-previous" ${index === 0 ? 'disabled' : ''}>← Previous Question</button>
         <span role="status" aria-live="polite">Question ${index + 1} of ${questions.length}</span>
@@ -52,7 +58,7 @@ export function renderStudyAnswersScreen(container, rerender, focusId) {
       </article>
       <section class="explanation-box" aria-labelledby="study-explanation-title">
         <h2 class="explanation-header" id="study-explanation-title">Explanation</h2>
-        ${renderStudyExplanation2026Content(q, lang)}
+        ${explanationHtml || '<p class="exp-p">No explanation available for this question.</p>'}
       </section>
     </main>`;
   attachThemeToggle(container, 'study-theme-toggle');
