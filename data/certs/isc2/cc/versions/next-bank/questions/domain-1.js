@@ -1,11 +1,203 @@
 /**
  * ISC2 Certified in Cybersecurity (CC) - 2026 Outline
  * Domain 1: Security Principles
- * Question Count: 120
+ * Question Count: 150
  * Version: next-bank (ISC2 CC 2026 Exam Outline)
  */
 
 const questions = [
+  {
+    "id": 1286,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "An organization encrypts customer records to prevent unauthorized disclosure. Which security principle is being protected?",
+    "options": [
+      "Availability",
+      "Confidentiality",
+      "Integrity",
+      "Accounting"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Availability keeps systems and information accessible when needed. This does not match the concept asked about in this scenario.\nB. Correct: Encrypting customer records protects their confidentiality by preventing unauthorized disclosure.\nC. Incorrect: Integrity protects information against unauthorized modification. This does not match the concept asked about in this scenario.\nD. Incorrect: Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Encrypting customer records protects their confidentiality by preventing unauthorized disclosure.",
+    "question_th": "องค์กรเข้ารหัสข้อมูลลูกค้าเพื่อป้องกันการเปิดเผยโดยไม่ได้รับอนุญาต เป็นการปกป้องหลักการใด?",
+    "options_th": [
+      "ความพร้อมใช้งาน",
+      "การรักษาความลับ",
+      "ความถูกต้องสมบูรณ์",
+      "การบันทึกกิจกรรม"
+    ],
+    "explanation_th": "A. ผิด: ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ถูก: ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต ตรงกับสถานการณ์ในโจทย์\nC. ผิด: ป้องกันการแก้ไขข้อมูลโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Encrypting customer records protects their confidentiality by preventing unauthorized disclosure.",
+        "th": "ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Availability keeps systems and information accessible when needed. This does not match the concept asked about in this scenario.",
+          "text_th": "ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Integrity protects information against unauthorized modification. This does not match the concept asked about in this scenario.",
+          "text_th": "ป้องกันการแก้ไขข้อมูลโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.",
+          "text_th": "บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Confidentiality protects information against unauthorized disclosure.",
+        "th": "ความลับ = Confidentiality"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "encrypt",
+        "th": "เข้ารหัส"
+      },
+      {
+        "en": "disclosure",
+        "th": "การเปิดเผย"
+      },
+      {
+        "en": "Confidentiality",
+        "th": "การรักษาความลับ"
+      }
+    ]
+  },
+  {
+    "id": 1287,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A company discovers that its software has not been updated and contains a known weakness. What is this weakness called?",
+    "options": [
+      "Asset",
+      "Threat",
+      "Security control",
+      "Vulnerability"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: An asset is something valuable that needs protection. This does not match the concept asked about in this scenario.\nB. Incorrect: A threat is a potential cause of harm that may exploit a weakness. This does not match the concept asked about in this scenario.\nC. Incorrect: A security control is a safeguard used to manage risk. This does not match the concept asked about in this scenario.\nD. Correct: The known software weakness is a vulnerability; being unpatched leaves that weakness exposed.",
+    "short_explanation_en": "The known software weakness is a vulnerability; being unpatched leaves that weakness exposed.",
+    "question_th": "บริษัทพบว่าซอฟต์แวร์ไม่ได้รับการอัปเดตและมีจุดอ่อนที่ทราบอยู่แล้ว จุดอ่อนนี้เรียกว่าอะไร?",
+    "options_th": [
+      "ทรัพย์สิน",
+      "ภัยคุกคาม",
+      "มาตรการควบคุมความปลอดภัย",
+      "ช่องโหว่"
+    ],
+    "explanation_th": "A. ผิด: สิ่งที่มีคุณค่าและต้องปกป้อง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: สิ่งที่อาจก่อความเสียหาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: มาตรการที่จัดการความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ถูก: จุดอ่อนที่ภัยคุกคามอาจใช้ประโยชน์ ตรงกับสถานการณ์ในโจทย์",
+    "explanation_detail": {
+      "correct": {
+        "en": "The known software weakness is a vulnerability; being unpatched leaves that weakness exposed.",
+        "th": "จุดอ่อนที่ภัยคุกคามอาจใช้ประโยชน์ ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "An asset is something valuable that needs protection. This does not match the concept asked about in this scenario.",
+          "text_th": "สิ่งที่มีคุณค่าและต้องปกป้อง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "A threat is a potential cause of harm that may exploit a weakness. This does not match the concept asked about in this scenario.",
+          "text_th": "สิ่งที่อาจก่อความเสียหาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "A security control is a safeguard used to manage risk. This does not match the concept asked about in this scenario.",
+          "text_th": "มาตรการที่จัดการความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A vulnerability is a weakness that a threat may exploit.",
+        "th": "จุดอ่อน = Vulnerability"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "weakness",
+        "th": "จุดอ่อน"
+      },
+      {
+        "en": "updated",
+        "th": "ได้รับการอัปเดต"
+      },
+      {
+        "en": "Vulnerability",
+        "th": "ช่องโหว่"
+      }
+    ]
+  },
+  {
+    "id": 1288,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "An employee uses a smart card to log in. Which authentication factor is this?",
+    "options": [
+      "Something you have",
+      "Something you know",
+      "Something you are",
+      "Somewhere you are"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: The smart card is an object the employee possesses, so it is something you have.\nB. Incorrect: A knowledge factor uses a secret the user knows, such as a password or PIN. This does not match the concept asked about in this scenario.\nC. Incorrect: An inherence factor uses a biometric characteristic, such as a fingerprint. This does not match the concept asked about in this scenario.\nD. Incorrect: Location is contextual information, rather than one of the three traditional authentication factor types. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "The smart card is an object the employee possesses, so it is something you have.",
+    "question_th": "พนักงานใช้สมาร์ตการ์ดเข้าสู่ระบบ เป็นปัจจัยการยืนยันตัวตนประเภทใด?",
+    "options_th": [
+      "สิ่งที่คุณมี",
+      "สิ่งที่คุณรู้",
+      "สิ่งที่คุณเป็น",
+      "สถานที่ที่คุณอยู่"
+    ],
+    "explanation_th": "A. ถูก: ปัจจัยจากสิ่งที่ครอบครอง เช่น บัตร ตรงกับสถานการณ์ในโจทย์\nB. ผิด: ปัจจัยจากความรู้ เช่น รหัสผ่าน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: ปัจจัยชีวมิติ เช่น ลายนิ้วมือ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: บริบทตำแหน่ง ไม่ใช่หนึ่งในสามปัจจัยดั้งเดิม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "The smart card is an object the employee possesses, so it is something you have.",
+        "th": "ปัจจัยจากสิ่งที่ครอบครอง เช่น บัตร ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A knowledge factor uses a secret the user knows, such as a password or PIN. This does not match the concept asked about in this scenario.",
+          "text_th": "ปัจจัยจากความรู้ เช่น รหัสผ่าน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "An inherence factor uses a biometric characteristic, such as a fingerprint. This does not match the concept asked about in this scenario.",
+          "text_th": "ปัจจัยชีวมิติ เช่น ลายนิ้วมือ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Location is contextual information, rather than one of the three traditional authentication factor types. This does not match the concept asked about in this scenario.",
+          "text_th": "บริบทตำแหน่ง ไม่ใช่หนึ่งในสามปัจจัยดั้งเดิม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A possession factor uses an object held by the user, such as a smart card.",
+        "th": "บัตรคือสิ่งที่มี"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "smart card",
+        "th": "สมาร์ตการ์ด"
+      },
+      {
+        "en": "factor",
+        "th": "ปัจจัย"
+      },
+      {
+        "en": "Something you have",
+        "th": "สิ่งที่คุณมี"
+      }
+    ]
+  },
   {
     "id": 601,
     "dom": 1,
@@ -50,6 +242,134 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1289,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Senior management creates a document that defines acceptable use of company computers. What type of document is this?",
+    "options": [
+      "Procedure",
+      "Regulation",
+      "Policy",
+      "Audit log"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A procedure specifies the detailed steps for carrying out a task. This does not match the concept asked about in this scenario.\nB. Incorrect: A regulation is a legally enforceable requirement issued by an authority. This does not match the concept asked about in this scenario.\nC. Correct: Management is defining acceptable behavior and organizational rules, which is the purpose of a policy.\nD. Incorrect: An audit log is a record of activities that have already occurred. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Management is defining acceptable behavior and organizational rules, which is the purpose of a policy.",
+    "question_th": "ผู้บริหารระดับสูงสร้างเอกสารกำหนดการใช้งานคอมพิวเตอร์ของบริษัทที่ยอมรับได้ เอกสารนี้เป็นประเภทใด?",
+    "options_th": [
+      "ขั้นตอนปฏิบัติงาน",
+      "ข้อบังคับทางกฎหมาย",
+      "นโยบาย",
+      "บันทึกการตรวจสอบ"
+    ],
+    "explanation_th": "A. ผิด: ระบุขั้นตอนการทำงานโดยละเอียด ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ข้อกำหนดที่มีผลบังคับตามกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ถูก: กำหนดทิศทางและกฎเกณฑ์ขององค์กร ตรงกับสถานการณ์ในโจทย์\nD. ผิด: หลักฐานกิจกรรมที่เกิดขึ้น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Management is defining acceptable behavior and organizational rules, which is the purpose of a policy.",
+        "th": "กำหนดทิศทางและกฎเกณฑ์ขององค์กร ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A procedure specifies the detailed steps for carrying out a task. This does not match the concept asked about in this scenario.",
+          "text_th": "ระบุขั้นตอนการทำงานโดยละเอียด ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "A regulation is a legally enforceable requirement issued by an authority. This does not match the concept asked about in this scenario.",
+          "text_th": "ข้อกำหนดที่มีผลบังคับตามกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "An audit log is a record of activities that have already occurred. This does not match the concept asked about in this scenario.",
+          "text_th": "หลักฐานกิจกรรมที่เกิดขึ้น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A policy states management direction and organizational rules.",
+        "th": "Policy บอกกฎ Procedure บอกขั้นตอน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "acceptable use",
+        "th": "การใช้งานที่ยอมรับได้"
+      },
+      {
+        "en": "management",
+        "th": "ผู้บริหาร"
+      },
+      {
+        "en": "Policy",
+        "th": "นโยบาย"
+      }
+    ]
+  },
+  {
+    "id": 1290,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A security guard checks employee identification cards at a building entrance. What type of security control is this?",
+    "options": [
+      "Technical control",
+      "Physical control",
+      "Administrative control",
+      "Logical control"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: A technical control uses hardware or software to enforce security. This does not match the concept asked about in this scenario.\nB. Correct: The guard checks entry into a building, making this a physical access control.\nC. Incorrect: An administrative control uses management measures such as policies, procedures, and training. This does not match the concept asked about in this scenario.\nD. Incorrect: A logical control operates through systems or software to restrict access. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "The guard checks entry into a building, making this a physical access control.",
+    "question_th": "เจ้าหน้าที่รักษาความปลอดภัยตรวจบัตรพนักงานที่ทางเข้าอาคาร เป็นมาตรการควบคุมประเภทใด?",
+    "options_th": [
+      "มาตรการทางเทคนิค",
+      "มาตรการทางกายภาพ",
+      "มาตรการทางการบริหาร",
+      "มาตรการเชิงตรรกะ"
+    ],
+    "explanation_th": "A. ผิด: ใช้เทคโนโลยีควบคุมความปลอดภัย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ถูก: ป้องกันหรือควบคุมการเข้าถึงทางกายภาพ ตรงกับสถานการณ์ในโจทย์\nC. ผิด: ใช้กฎ นโยบาย หรือการอบรม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: ควบคุมผ่านระบบหรือซอฟต์แวร์ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "The guard checks entry into a building, making this a physical access control.",
+        "th": "ป้องกันหรือควบคุมการเข้าถึงทางกายภาพ ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A technical control uses hardware or software to enforce security. This does not match the concept asked about in this scenario.",
+          "text_th": "ใช้เทคโนโลยีควบคุมความปลอดภัย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "An administrative control uses management measures such as policies, procedures, and training. This does not match the concept asked about in this scenario.",
+          "text_th": "ใช้กฎ นโยบาย หรือการอบรม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "A logical control operates through systems or software to restrict access. This does not match the concept asked about in this scenario.",
+          "text_th": "ควบคุมผ่านระบบหรือซอฟต์แวร์ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A physical control protects facilities or controls physical access.",
+        "th": "คนเฝ้าประตู = Physical"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "guard",
+        "th": "เจ้าหน้าที่รักษาความปลอดภัย"
+      },
+      {
+        "en": "entrance",
+        "th": "ทางเข้า"
+      },
+      {
+        "en": "Physical control",
+        "th": "มาตรการทางกายภาพ"
+      }
+    ]
   },
   {
     "id": 1132,
@@ -97,6 +417,198 @@ const questions = [
     }
   },
   {
+    "id": 1291,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A company stops using an application because its security risk is too high. Which risk treatment is this?",
+    "options": [
+      "Risk avoidance",
+      "Risk transfer",
+      "Risk acceptance",
+      "Risk mitigation"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Stopping use of the risky application removes the activity creating the risk, which is avoidance.\nB. Incorrect: Risk transfer shifts some financial consequences or responsibility to a third party; it does not eliminate all accountability. This does not match the concept asked about in this scenario.\nC. Incorrect: Risk acceptance is an informed decision to retain a risk. This does not match the concept asked about in this scenario.\nD. Incorrect: Risk mitigation uses controls to reduce the likelihood or impact of a risk. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Stopping use of the risky application removes the activity creating the risk, which is avoidance.",
+    "question_th": "บริษัทหยุดใช้แอปพลิเคชันเนื่องจากมีความเสี่ยงด้านความปลอดภัยสูงเกินไป เป็นการจัดการความเสี่ยงแบบใด?",
+    "options_th": [
+      "การหลีกเลี่ยงความเสี่ยง",
+      "การถ่ายโอนความเสี่ยง",
+      "การยอมรับความเสี่ยง",
+      "การลดความเสี่ยง"
+    ],
+    "explanation_th": "A. ถูก: หยุดกิจกรรมที่ก่อความเสี่ยง ตรงกับสถานการณ์ในโจทย์\nB. ผิด: ถ่ายโอนผลกระทบบางส่วนให้บุคคลที่สาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: ตัดสินใจรับความเสี่ยงไว้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: ลดโอกาสหรือผลกระทบด้วยมาตรการ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Stopping use of the risky application removes the activity creating the risk, which is avoidance.",
+        "th": "หยุดกิจกรรมที่ก่อความเสี่ยง ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Risk transfer shifts some financial consequences or responsibility to a third party; it does not eliminate all accountability. This does not match the concept asked about in this scenario.",
+          "text_th": "ถ่ายโอนผลกระทบบางส่วนให้บุคคลที่สาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk acceptance is an informed decision to retain a risk. This does not match the concept asked about in this scenario.",
+          "text_th": "ตัดสินใจรับความเสี่ยงไว้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk mitigation uses controls to reduce the likelihood or impact of a risk. This does not match the concept asked about in this scenario.",
+          "text_th": "ลดโอกาสหรือผลกระทบด้วยมาตรการ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Risk avoidance stops or does not start the activity that creates the risk.",
+        "th": "หยุดกิจกรรม = Avoid"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "stops",
+        "th": "หยุด"
+      },
+      {
+        "en": "risk treatment",
+        "th": "การจัดการความเสี่ยง"
+      },
+      {
+        "en": "Risk avoidance",
+        "th": "การหลีกเลี่ยงความเสี่ยง"
+      }
+    ]
+  },
+  {
+    "id": 1292,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A user can log in to a system but cannot open the administrator settings. Which AAA component controls this?",
+    "options": [
+      "Authentication",
+      "Accounting",
+      "Identification",
+      "Authorization"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Authentication verifies a claimed identity. This does not match the concept asked about in this scenario.\nB. Incorrect: Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.\nC. Incorrect: Identification is claiming an identity, for example by supplying a username. This does not match the concept asked about in this scenario.\nD. Correct: The user has already logged in; restrictions on administrator settings are determined by authorization.",
+    "short_explanation_en": "The user has already logged in; restrictions on administrator settings are determined by authorization.",
+    "question_th": "ผู้ใช้เข้าสู่ระบบได้ แต่ไม่สามารถเปิดการตั้งค่าของผู้ดูแลระบบได้ องค์ประกอบใดของ AAA ควบคุมสิ่งนี้?",
+    "options_th": [
+      "การพิสูจน์ตัวตน",
+      "การบันทึกกิจกรรม",
+      "การระบุตัวตน",
+      "การกำหนดสิทธิ์"
+    ],
+    "explanation_th": "A. ผิด: ตรวจสอบว่าผู้ใช้เป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: กล่าวอ้างหรือระบุว่าตนเป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ถูก: กำหนดว่าผู้ใช้ทำอะไรได้ ตรงกับสถานการณ์ในโจทย์",
+    "explanation_detail": {
+      "correct": {
+        "en": "The user has already logged in; restrictions on administrator settings are determined by authorization.",
+        "th": "กำหนดว่าผู้ใช้ทำอะไรได้ ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Authentication verifies a claimed identity. This does not match the concept asked about in this scenario.",
+          "text_th": "ตรวจสอบว่าผู้ใช้เป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.",
+          "text_th": "บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Identification is claiming an identity, for example by supplying a username. This does not match the concept asked about in this scenario.",
+          "text_th": "กล่าวอ้างหรือระบุว่าตนเป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Authorization determines the actions and resources a user is permitted to access.",
+        "th": "เข้าได้แต่ทำไม่ได้ = Authorization"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "settings",
+        "th": "การตั้งค่า"
+      },
+      {
+        "en": "administrator",
+        "th": "ผู้ดูแลระบบ"
+      },
+      {
+        "en": "Authorization",
+        "th": "การกำหนดสิทธิ์"
+      }
+    ]
+  },
+  {
+    "id": 1293,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which ISC2 Code of Ethics canon focuses on protecting society and public trust?",
+    "options": [
+      "Canon 3",
+      "Canon 4",
+      "Canon 1",
+      "Canon 2"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Canon 3 concerns providing diligent and competent service to principals. This does not match the concept asked about in this scenario.\nB. Incorrect: Canon 4 concerns advancing and protecting the profession. This does not match the concept asked about in this scenario.\nC. Correct: Protecting society and public trust is the focus of Canon 1.\nD. Incorrect: Canon 2 concerns acting honorably, honestly, justly, responsibly, and legally. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Protecting society and public trust is the focus of Canon 1.",
+    "question_th": "หลักจรรยาบรรณ ISC2 ข้อใดเน้นการปกป้องสังคมและความไว้วางใจของสาธารณชน?",
+    "options_th": [
+      "หลักข้อที่ 3",
+      "หลักข้อที่ 4",
+      "หลักข้อที่ 1",
+      "หลักข้อที่ 2"
+    ],
+    "explanation_th": "A. ผิด: ให้บริการแก่ผู้ว่าจ้างอย่างขยันและมีความสามารถ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: พัฒนาและปกป้องวิชาชีพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ถูก: ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและโครงสร้างพื้นฐาน ตรงกับสถานการณ์ในโจทย์\nD. ผิด: ประพฤติอย่างซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Protecting society and public trust is the focus of Canon 1.",
+        "th": "ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและโครงสร้างพื้นฐาน ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Canon 3 concerns providing diligent and competent service to principals. This does not match the concept asked about in this scenario.",
+          "text_th": "ให้บริการแก่ผู้ว่าจ้างอย่างขยันและมีความสามารถ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Canon 4 concerns advancing and protecting the profession. This does not match the concept asked about in this scenario.",
+          "text_th": "พัฒนาและปกป้องวิชาชีพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Canon 2 concerns acting honorably, honestly, justly, responsibly, and legally. This does not match the concept asked about in this scenario.",
+          "text_th": "ประพฤติอย่างซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Canon 1 concerns protecting society, the common good, public trust, and infrastructure.",
+        "th": "Canon 1 สังคมมาก่อน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "society",
+        "th": "สังคม"
+      },
+      {
+        "en": "public trust",
+        "th": "ความไว้วางใจของสาธารณชน"
+      },
+      {
+        "en": "Canon 1",
+        "th": "หลักข้อที่ 1"
+      }
+    ]
+  },
+  {
     "id": 600,
     "dom": 1,
     "question": "A Chief Information Officer (CIO) wants to establish a comprehensive cybersecurity program for an expanding organization. The security team needs a structured, organized approach to assess cybersecurity capabilities, identify program gaps, guide security investment, and systematically improve security maturity over time. Which governance instrument is MOST suitable for this purpose?",
@@ -140,6 +652,134 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1294,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A hospital installs backup servers to keep its systems running during hardware failures. Which principle is being supported?",
+    "options": [
+      "Availability",
+      "Integrity",
+      "Confidentiality",
+      "Non-repudiation"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Backup servers support availability by keeping services running through hardware failures.\nB. Incorrect: Integrity protects information against unauthorized modification. This does not match the concept asked about in this scenario.\nC. Incorrect: Confidentiality protects information against unauthorized disclosure. This does not match the concept asked about in this scenario.\nD. Incorrect: Non-repudiation provides evidence supporting attribution of an action, such as signing a document. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Backup servers support availability by keeping services running through hardware failures.",
+    "question_th": "โรงพยาบาลติดตั้งเซิร์ฟเวอร์สำรองเพื่อให้ระบบทำงานต่อได้เมื่อฮาร์ดแวร์เสีย เป็นการสนับสนุนหลักการใด?",
+    "options_th": [
+      "ความพร้อมใช้งาน",
+      "ความถูกต้องสมบูรณ์",
+      "การรักษาความลับ",
+      "การไม่สามารถปฏิเสธการกระทำ"
+    ],
+    "explanation_th": "A. ถูก: ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ตรงกับสถานการณ์ในโจทย์\nB. ผิด: ป้องกันการแก้ไขข้อมูลโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: สร้างหลักฐานสนับสนุนการยืนยันการกระทำ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Backup servers support availability by keeping services running through hardware failures.",
+        "th": "ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Integrity protects information against unauthorized modification. This does not match the concept asked about in this scenario.",
+          "text_th": "ป้องกันการแก้ไขข้อมูลโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Confidentiality protects information against unauthorized disclosure. This does not match the concept asked about in this scenario.",
+          "text_th": "ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Non-repudiation provides evidence supporting attribution of an action, such as signing a document. This does not match the concept asked about in this scenario.",
+          "text_th": "สร้างหลักฐานสนับสนุนการยืนยันการกระทำ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Availability keeps systems and information accessible when needed.",
+        "th": "ระบบไม่หยุด = Availability"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "backup servers",
+        "th": "เซิร์ฟเวอร์สำรอง"
+      },
+      {
+        "en": "failure",
+        "th": "ความขัดข้อง"
+      },
+      {
+        "en": "Availability",
+        "th": "ความพร้อมใช้งาน"
+      }
+    ]
+  },
+  {
+    "id": 1295,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which organization is a U.S. government agency that publishes cybersecurity standards and guidance?",
+    "options": [
+      "ISO",
+      "NIST",
+      "IEEE",
+      "IETF"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: ISO develops international standards and is not a U.S. government agency. This does not match the concept asked about in this scenario.\nB. Correct: NIST matches both clues: it is a U.S. government agency and publishes cybersecurity standards and guidance.\nC. Incorrect: IEEE develops engineering and technology standards, including networking standards. This does not match the concept asked about in this scenario.\nD. Incorrect: The IETF develops standards for Internet communication protocols. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "NIST matches both clues: it is a U.S. government agency and publishes cybersecurity standards and guidance.",
+    "question_th": "องค์กรใดเป็นหน่วยงานรัฐบาลสหรัฐฯ ที่เผยแพร่มาตรฐานและแนวทางด้านความปลอดภัยไซเบอร์?",
+    "options_th": [
+      "องค์การระหว่างประเทศว่าด้วยการมาตรฐาน",
+      "สถาบันมาตรฐานและเทคโนโลยีแห่งชาติสหรัฐฯ",
+      "สถาบันวิศวกรไฟฟ้าและอิเล็กทรอนิกส์",
+      "คณะทำงานวิศวกรรมอินเทอร์เน็ต"
+    ],
+    "explanation_th": "A. ผิด: พัฒนามาตรฐานสากล ไม่ใช่หน่วยงานรัฐบาลสหรัฐฯ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ถูก: หน่วยงานรัฐบาลสหรัฐฯ ที่เผยแพร่มาตรฐานและแนวทาง ตรงกับสถานการณ์ในโจทย์\nC. ผิด: พัฒนามาตรฐานด้านวิศวกรรมและเครือข่าย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: พัฒนามาตรฐานโปรโตคอลอินเทอร์เน็ต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "NIST matches both clues: it is a U.S. government agency and publishes cybersecurity standards and guidance.",
+        "th": "หน่วยงานรัฐบาลสหรัฐฯ ที่เผยแพร่มาตรฐานและแนวทาง ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "ISO develops international standards and is not a U.S. government agency. This does not match the concept asked about in this scenario.",
+          "text_th": "พัฒนามาตรฐานสากล ไม่ใช่หน่วยงานรัฐบาลสหรัฐฯ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "IEEE develops engineering and technology standards, including networking standards. This does not match the concept asked about in this scenario.",
+          "text_th": "พัฒนามาตรฐานด้านวิศวกรรมและเครือข่าย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "The IETF develops standards for Internet communication protocols. This does not match the concept asked about in this scenario.",
+          "text_th": "พัฒนามาตรฐานโปรโตคอลอินเทอร์เน็ต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "NIST is a U.S. government agency that publishes standards and cybersecurity guidance.",
+        "th": "NIST = สหรัฐฯ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "government agency",
+        "th": "หน่วยงานรัฐบาล"
+      },
+      {
+        "en": "guidance",
+        "th": "แนวทาง"
+      },
+      {
+        "en": "NIST",
+        "th": "สถาบันมาตรฐานและเทคโนโลยีแห่งชาติสหรัฐฯ"
+      }
+    ]
   },
   {
     "id": 1123,
@@ -187,6 +827,198 @@ const questions = [
     }
   },
   {
+    "id": 1296,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A security analyst checks a vendor's security history before approving a contract. What does this demonstrate?",
+    "options": [
+      "Due care",
+      "Risk acceptance",
+      "Due diligence",
+      "Accounting"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Due care means taking reasonable protective action appropriate to the circumstances. This does not match the concept asked about in this scenario.\nB. Incorrect: Risk acceptance is an informed decision to retain a risk. This does not match the concept asked about in this scenario.\nC. Correct: Investigating a vendor before approving a contract demonstrates due diligence.\nD. Incorrect: Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Investigating a vendor before approving a contract demonstrates due diligence.",
+    "question_th": "นักวิเคราะห์ความปลอดภัยตรวจสอบประวัติด้านความปลอดภัยของผู้ให้บริการก่อนอนุมัติสัญญา แสดงถึงแนวคิดใด?",
+    "options_th": [
+      "การดำเนินการด้วยความระมัดระวังที่เหมาะสม",
+      "การยอมรับความเสี่ยง",
+      "การตรวจสอบอย่างรอบคอบ",
+      "การบันทึกกิจกรรม"
+    ],
+    "explanation_th": "A. ผิด: ลงมือใช้มาตรการป้องกันที่สมเหตุสมผล ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ตัดสินใจรับความเสี่ยงไว้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ถูก: ตรวจสอบและประเมินข้อมูลก่อนตัดสินใจและอย่างต่อเนื่อง ตรงกับสถานการณ์ในโจทย์\nD. ผิด: บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Investigating a vendor before approving a contract demonstrates due diligence.",
+        "th": "ตรวจสอบและประเมินข้อมูลก่อนตัดสินใจและอย่างต่อเนื่อง ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Due care means taking reasonable protective action appropriate to the circumstances. This does not match the concept asked about in this scenario.",
+          "text_th": "ลงมือใช้มาตรการป้องกันที่สมเหตุสมผล ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Risk acceptance is an informed decision to retain a risk. This does not match the concept asked about in this scenario.",
+          "text_th": "ตัดสินใจรับความเสี่ยงไว้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.",
+          "text_th": "บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Due diligence involves investigating and evaluating relevant information to make and maintain informed security decisions.",
+        "th": "ตรวจสอบก่อน = Diligence"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "vendor",
+        "th": "ผู้ให้บริการ"
+      },
+      {
+        "en": "contract",
+        "th": "สัญญา"
+      },
+      {
+        "en": "Due diligence",
+        "th": "การตรวจสอบอย่างรอบคอบ"
+      }
+    ]
+  },
+  {
+    "id": 1297,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which law protects health information in the United States?",
+    "options": [
+      "GDPR",
+      "PCI DSS",
+      "ISO 27001",
+      "HIPAA"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: The GDPR is an EU personal data protection regulation, rather than the U.S. health information law named in this question. This does not match the concept asked about in this scenario.\nB. Incorrect: PCI DSS is a payment card data security standard, rather than a U.S. health information law. This does not match the concept asked about in this scenario.\nC. Incorrect: ISO/IEC 27001 is an information security management system standard, rather than a U.S. health information law. This does not match the concept asked about in this scenario.\nD. Correct: Among these options, HIPAA is the U.S. law protecting health information within its scope.",
+    "short_explanation_en": "Among these options, HIPAA is the U.S. law protecting health information within its scope.",
+    "question_th": "กฎหมายใดคุ้มครองข้อมูลสุขภาพในสหรัฐอเมริกา?",
+    "options_th": [
+      "ข้อบังคับคุ้มครองข้อมูลส่วนบุคคลของ EU",
+      "มาตรฐานความปลอดภัยข้อมูลบัตรชำระเงิน",
+      "มาตรฐานระบบบริหารความมั่นคงปลอดภัยสารสนเทศ",
+      "กฎหมายคุ้มครองข้อมูลสุขภาพของสหรัฐฯ"
+    ],
+    "explanation_th": "A. ผิด: คุ้มครองข้อมูลส่วนบุคคลตามกฎหมาย EU ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: มุ่งคุ้มครองข้อมูลบัตรชำระเงิน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: กำหนดข้อกำหนดระบบบริหารความมั่นคงปลอดภัยสารสนเทศ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ถูก: กำกับข้อมูลสุขภาพที่ได้รับการคุ้มครอง ตรงกับสถานการณ์ในโจทย์",
+    "explanation_detail": {
+      "correct": {
+        "en": "Among these options, HIPAA is the U.S. law protecting health information within its scope.",
+        "th": "กำกับข้อมูลสุขภาพที่ได้รับการคุ้มครอง ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "The GDPR is an EU personal data protection regulation, rather than the U.S. health information law named in this question. This does not match the concept asked about in this scenario.",
+          "text_th": "คุ้มครองข้อมูลส่วนบุคคลตามกฎหมาย EU ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "PCI DSS is a payment card data security standard, rather than a U.S. health information law. This does not match the concept asked about in this scenario.",
+          "text_th": "มุ่งคุ้มครองข้อมูลบัตรชำระเงิน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "ISO/IEC 27001 is an information security management system standard, rather than a U.S. health information law. This does not match the concept asked about in this scenario.",
+          "text_th": "กำหนดข้อกำหนดระบบบริหารความมั่นคงปลอดภัยสารสนเทศ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "HIPAA is a U.S. law whose rules protect health information held by covered entities and their business associates.",
+        "th": "HIPAA = สุขภาพสหรัฐฯ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "health information",
+        "th": "ข้อมูลสุขภาพ"
+      },
+      {
+        "en": "law",
+        "th": "กฎหมาย"
+      },
+      {
+        "en": "HIPAA",
+        "th": "กฎหมายคุ้มครองข้อมูลสุขภาพของสหรัฐฯ"
+      }
+    ]
+  },
+  {
+    "id": 1298,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A company installs a firewall to reduce the chance of unauthorized network access. Which risk treatment is this?",
+    "options": [
+      "Risk mitigation",
+      "Risk acceptance",
+      "Risk avoidance",
+      "Risk transfer"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: A firewall reduces unauthorized access risk while the network remains in use, which is mitigation.\nB. Incorrect: Risk acceptance is an informed decision to retain a risk. This does not match the concept asked about in this scenario.\nC. Incorrect: Risk avoidance stops or does not start the activity that creates the risk. This does not match the concept asked about in this scenario.\nD. Incorrect: Risk transfer shifts some financial consequences or responsibility to a third party; it does not eliminate all accountability. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "A firewall reduces unauthorized access risk while the network remains in use, which is mitigation.",
+    "question_th": "บริษัทติดตั้งไฟร์วอลล์เพื่อลดโอกาสการเข้าถึงเครือข่ายโดยไม่ได้รับอนุญาต เป็นการจัดการความเสี่ยงแบบใด?",
+    "options_th": [
+      "การลดความเสี่ยง",
+      "การยอมรับความเสี่ยง",
+      "การหลีกเลี่ยงความเสี่ยง",
+      "การถ่ายโอนความเสี่ยง"
+    ],
+    "explanation_th": "A. ถูก: ลดโอกาสหรือผลกระทบด้วยมาตรการ ตรงกับสถานการณ์ในโจทย์\nB. ผิด: ตัดสินใจรับความเสี่ยงไว้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: หยุดกิจกรรมที่ก่อความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: ถ่ายโอนผลกระทบบางส่วนให้บุคคลที่สาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "A firewall reduces unauthorized access risk while the network remains in use, which is mitigation.",
+        "th": "ลดโอกาสหรือผลกระทบด้วยมาตรการ ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Risk acceptance is an informed decision to retain a risk. This does not match the concept asked about in this scenario.",
+          "text_th": "ตัดสินใจรับความเสี่ยงไว้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk avoidance stops or does not start the activity that creates the risk. This does not match the concept asked about in this scenario.",
+          "text_th": "หยุดกิจกรรมที่ก่อความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk transfer shifts some financial consequences or responsibility to a third party; it does not eliminate all accountability. This does not match the concept asked about in this scenario.",
+          "text_th": "ถ่ายโอนผลกระทบบางส่วนให้บุคคลที่สาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Risk mitigation uses controls to reduce the likelihood or impact of a risk.",
+        "th": "ลด = Mitigate"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "reduce",
+        "th": "ลด"
+      },
+      {
+        "en": "unauthorized",
+        "th": "ไม่ได้รับอนุญาต"
+      },
+      {
+        "en": "Risk mitigation",
+        "th": "การลดความเสี่ยง"
+      }
+    ]
+  },
+  {
     "id": 1108,
     "dom": 1,
     "question": "Which action BEST demonstrates ongoing risk management?",
@@ -230,6 +1062,134 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1299,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A user enters a password and a PIN to access a system. How many different authentication factor types are used?",
+    "options": [
+      "Two",
+      "Three",
+      "One",
+      "Four"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Two different secrets do not create two factor types: a password and PIN both use knowledge. This does not match the concept asked about in this scenario.\nB. Incorrect: This scenario does not combine knowledge, possession, and inherence; both credentials are knowledge factors. This does not match the concept asked about in this scenario.\nC. Correct: Both the password and PIN are knowledge factors, so only one different factor type is used.\nD. Incorrect: The number of factor types is not the number of credentials or login steps; this scenario uses knowledge only. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Both the password and PIN are knowledge factors, so only one different factor type is used.",
+    "question_th": "ผู้ใช้กรอกรหัสผ่านและ PIN เพื่อเข้าถึงระบบ มีการใช้ปัจจัยการยืนยันตัวตนที่แตกต่างกันกี่ประเภท?",
+    "options_th": [
+      "สองประเภท",
+      "สามประเภท",
+      "หนึ่งประเภท",
+      "สี่ประเภท"
+    ],
+    "explanation_th": "A. ผิด: รหัสผ่านและ PIN เป็น Something you know ทั้งคู่ จึงไม่ใช่ สองประเภท ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: รหัสผ่านและ PIN เป็น Something you know ทั้งคู่ จึงไม่ใช่ สามประเภท ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ถูก: รหัสผ่านและ PIN ต่างเป็นสิ่งที่รู้ จึงมีประเภทเดียว ตรงกับสถานการณ์ในโจทย์\nD. ผิด: รหัสผ่านและ PIN เป็น Something you know ทั้งคู่ จึงไม่ใช่ สี่ประเภท ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Both the password and PIN are knowledge factors, so only one different factor type is used.",
+        "th": "รหัสผ่านและ PIN ต่างเป็นสิ่งที่รู้ จึงมีประเภทเดียว ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Two different secrets do not create two factor types: a password and PIN both use knowledge. This does not match the concept asked about in this scenario.",
+          "text_th": "รหัสผ่านและ PIN เป็น Something you know ทั้งคู่ จึงไม่ใช่ สองประเภท ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "This scenario does not combine knowledge, possession, and inherence; both credentials are knowledge factors. This does not match the concept asked about in this scenario.",
+          "text_th": "รหัสผ่านและ PIN เป็น Something you know ทั้งคู่ จึงไม่ใช่ สามประเภท ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "The number of factor types is not the number of credentials or login steps; this scenario uses knowledge only. This does not match the concept asked about in this scenario.",
+          "text_th": "รหัสผ่านและ PIN เป็น Something you know ทั้งคู่ จึงไม่ใช่ สี่ประเภท ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A password and a PIN both use the same knowledge factor type: something you know.",
+        "th": "สองรหัสยังเป็น Know ประเภทเดียว"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "password",
+        "th": "รหัสผ่าน"
+      },
+      {
+        "en": "PIN",
+        "th": "รหัสตัวเลข"
+      },
+      {
+        "en": "One",
+        "th": "หนึ่งประเภท"
+      }
+    ]
+  },
+  {
+    "id": 1300,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A digital signature helps prove that a person signed an electronic document. Which security concept does this support?",
+    "options": [
+      "Availability",
+      "Non-repudiation",
+      "Risk avoidance",
+      "Privacy"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Availability keeps systems and information accessible when needed. This does not match the concept asked about in this scenario.\nB. Correct: A digital signature supports non-repudiation by providing evidence linking a signer to a signed document.\nC. Incorrect: Risk avoidance stops or does not start the activity that creates the risk. This does not match the concept asked about in this scenario.\nD. Incorrect: Privacy includes appropriate handling of personal information, including collecting only what is necessary. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "A digital signature supports non-repudiation by providing evidence linking a signer to a signed document.",
+    "question_th": "ลายเซ็นดิจิทัลช่วยพิสูจน์ว่าบุคคลหนึ่งได้ลงนามในเอกสารอิเล็กทรอนิกส์ สนับสนุนแนวคิดใด?",
+    "options_th": [
+      "ความพร้อมใช้งาน",
+      "การไม่สามารถปฏิเสธการกระทำ",
+      "การหลีกเลี่ยงความเสี่ยง",
+      "ความเป็นส่วนตัว"
+    ],
+    "explanation_th": "A. ผิด: ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ถูก: สร้างหลักฐานสนับสนุนการยืนยันการกระทำ ตรงกับสถานการณ์ในโจทย์\nC. ผิด: หยุดกิจกรรมที่ก่อความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: จัดการข้อมูลส่วนบุคคลอย่างเหมาะสม รวมถึงเก็บเท่าที่จำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "A digital signature supports non-repudiation by providing evidence linking a signer to a signed document.",
+        "th": "สร้างหลักฐานสนับสนุนการยืนยันการกระทำ ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Availability keeps systems and information accessible when needed. This does not match the concept asked about in this scenario.",
+          "text_th": "ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk avoidance stops or does not start the activity that creates the risk. This does not match the concept asked about in this scenario.",
+          "text_th": "หยุดกิจกรรมที่ก่อความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Privacy includes appropriate handling of personal information, including collecting only what is necessary. This does not match the concept asked about in this scenario.",
+          "text_th": "จัดการข้อมูลส่วนบุคคลอย่างเหมาะสม รวมถึงเก็บเท่าที่จำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Non-repudiation provides evidence supporting attribution of an action, such as signing a document.",
+        "th": "หลักฐานการลงนาม = Non-repudiation"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "digital signature",
+        "th": "ลายเซ็นดิจิทัล"
+      },
+      {
+        "en": "prove",
+        "th": "พิสูจน์"
+      },
+      {
+        "en": "Non-repudiation",
+        "th": "การไม่สามารถปฏิเสธการกระทำ"
+      }
+    ]
   },
   {
     "id": 589,
@@ -277,6 +1237,198 @@ const questions = [
     }
   },
   {
+    "id": 1301,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A company requires all employees to attend security awareness training. What type of control is this?",
+    "options": [
+      "Physical control",
+      "Technical control",
+      "Logical control",
+      "Administrative control"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: A physical control protects facilities or controls physical access. This does not match the concept asked about in this scenario.\nB. Incorrect: A technical control uses hardware or software to enforce security. This does not match the concept asked about in this scenario.\nC. Incorrect: A logical control operates through systems or software to restrict access. This does not match the concept asked about in this scenario.\nD. Correct: Requiring security awareness training is a management and personnel measure, so it is an administrative control.",
+    "short_explanation_en": "Requiring security awareness training is a management and personnel measure, so it is an administrative control.",
+    "question_th": "บริษัทกำหนดให้พนักงานทุกคนเข้ารับการอบรมความตระหนักด้านความปลอดภัย เป็นมาตรการควบคุมประเภทใด?",
+    "options_th": [
+      "มาตรการทางกายภาพ",
+      "มาตรการทางเทคนิค",
+      "มาตรการเชิงตรรกะ",
+      "มาตรการทางการบริหาร"
+    ],
+    "explanation_th": "A. ผิด: ป้องกันหรือควบคุมการเข้าถึงทางกายภาพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ใช้เทคโนโลยีควบคุมความปลอดภัย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: ควบคุมผ่านระบบหรือซอฟต์แวร์ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ถูก: ใช้กฎ นโยบาย หรือการอบรม ตรงกับสถานการณ์ในโจทย์",
+    "explanation_detail": {
+      "correct": {
+        "en": "Requiring security awareness training is a management and personnel measure, so it is an administrative control.",
+        "th": "ใช้กฎ นโยบาย หรือการอบรม ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A physical control protects facilities or controls physical access. This does not match the concept asked about in this scenario.",
+          "text_th": "ป้องกันหรือควบคุมการเข้าถึงทางกายภาพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "A technical control uses hardware or software to enforce security. This does not match the concept asked about in this scenario.",
+          "text_th": "ใช้เทคโนโลยีควบคุมความปลอดภัย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "A logical control operates through systems or software to restrict access. This does not match the concept asked about in this scenario.",
+          "text_th": "ควบคุมผ่านระบบหรือซอฟต์แวร์ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "An administrative control uses management measures such as policies, procedures, and training.",
+        "th": "อบรม = Administrative"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "awareness",
+        "th": "ความตระหนัก"
+      },
+      {
+        "en": "training",
+        "th": "การอบรม"
+      },
+      {
+        "en": "Administrative control",
+        "th": "มาตรการทางการบริหาร"
+      }
+    ]
+  },
+  {
+    "id": 1302,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which document explains the exact steps employees must follow to report a security incident?",
+    "options": [
+      "Framework",
+      "Regulation",
+      "Procedure",
+      "Policy"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A framework organizes activities and objectives at a high level rather than listing exact operational steps. This does not match the concept asked about in this scenario.\nB. Incorrect: A regulation is a legally enforceable requirement issued by an authority. This does not match the concept asked about in this scenario.\nC. Correct: Exact incident reporting steps belong in a procedure.\nD. Incorrect: A policy states management direction and organizational rules. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Exact incident reporting steps belong in a procedure.",
+    "question_th": "เอกสารใดอธิบายขั้นตอนที่พนักงานต้องปฏิบัติตามเพื่อรายงานเหตุการณ์ด้านความปลอดภัย?",
+    "options_th": [
+      "กรอบการดำเนินงาน",
+      "ข้อบังคับทางกฎหมาย",
+      "ขั้นตอนปฏิบัติงาน",
+      "นโยบาย"
+    ],
+    "explanation_th": "A. ผิด: จัดโครงสร้างกิจกรรมและเป้าหมายในภาพรวม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ข้อกำหนดที่มีผลบังคับตามกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ถูก: ระบุขั้นตอนการทำงานโดยละเอียด ตรงกับสถานการณ์ในโจทย์\nD. ผิด: กำหนดทิศทางและกฎเกณฑ์ขององค์กร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Exact incident reporting steps belong in a procedure.",
+        "th": "ระบุขั้นตอนการทำงานโดยละเอียด ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A framework organizes activities and objectives at a high level rather than listing exact operational steps. This does not match the concept asked about in this scenario.",
+          "text_th": "จัดโครงสร้างกิจกรรมและเป้าหมายในภาพรวม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "A regulation is a legally enforceable requirement issued by an authority. This does not match the concept asked about in this scenario.",
+          "text_th": "ข้อกำหนดที่มีผลบังคับตามกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "A policy states management direction and organizational rules. This does not match the concept asked about in this scenario.",
+          "text_th": "กำหนดทิศทางและกฎเกณฑ์ขององค์กร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A procedure specifies the detailed steps for carrying out a task.",
+        "th": "Step by step = Procedure"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "exact steps",
+        "th": "ขั้นตอนที่ชัดเจน"
+      },
+      {
+        "en": "incident",
+        "th": "เหตุการณ์"
+      },
+      {
+        "en": "Procedure",
+        "th": "ขั้นตอนปฏิบัติงาน"
+      }
+    ]
+  },
+  {
+    "id": 1303,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Management decides that a low-level risk is acceptable and documents its decision. Which risk treatment is this?",
+    "options": [
+      "Risk acceptance",
+      "Risk avoidance",
+      "Risk transfer",
+      "Risk mitigation"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Management has explicitly decided to retain the low-level risk and recorded that decision, which is acceptance.\nB. Incorrect: Risk avoidance stops or does not start the activity that creates the risk. This does not match the concept asked about in this scenario.\nC. Incorrect: Risk transfer shifts some financial consequences or responsibility to a third party; it does not eliminate all accountability. This does not match the concept asked about in this scenario.\nD. Incorrect: Risk mitigation uses controls to reduce the likelihood or impact of a risk. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Management has explicitly decided to retain the low-level risk and recorded that decision, which is acceptance.",
+    "question_th": "ผู้บริหารตัดสินใจว่าความเสี่ยงระดับต่ำสามารถยอมรับได้และบันทึกการตัดสินใจ เป็นการจัดการความเสี่ยงแบบใด?",
+    "options_th": [
+      "การยอมรับความเสี่ยง",
+      "การหลีกเลี่ยงความเสี่ยง",
+      "การถ่ายโอนความเสี่ยง",
+      "การลดความเสี่ยง"
+    ],
+    "explanation_th": "A. ถูก: ตัดสินใจรับความเสี่ยงไว้ ตรงกับสถานการณ์ในโจทย์\nB. ผิด: หยุดกิจกรรมที่ก่อความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: ถ่ายโอนผลกระทบบางส่วนให้บุคคลที่สาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: ลดโอกาสหรือผลกระทบด้วยมาตรการ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Management has explicitly decided to retain the low-level risk and recorded that decision, which is acceptance.",
+        "th": "ตัดสินใจรับความเสี่ยงไว้ ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Risk avoidance stops or does not start the activity that creates the risk. This does not match the concept asked about in this scenario.",
+          "text_th": "หยุดกิจกรรมที่ก่อความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Risk transfer shifts some financial consequences or responsibility to a third party; it does not eliminate all accountability. This does not match the concept asked about in this scenario.",
+          "text_th": "ถ่ายโอนผลกระทบบางส่วนให้บุคคลที่สาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk mitigation uses controls to reduce the likelihood or impact of a risk. This does not match the concept asked about in this scenario.",
+          "text_th": "ลดโอกาสหรือผลกระทบด้วยมาตรการ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Risk acceptance is an informed decision to retain a risk.",
+        "th": "ยอมรับ = Accept"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "acceptable",
+        "th": "ยอมรับได้"
+      },
+      {
+        "en": "decision",
+        "th": "การตัดสินใจ"
+      },
+      {
+        "en": "Risk acceptance",
+        "th": "การยอมรับความเสี่ยง"
+      }
+    ]
+  },
+  {
     "id": 1103,
     "dom": 1,
     "question": "A company stops offering a risky online service entirely. Which risk response is used?",
@@ -322,6 +1474,134 @@ const questions = [
     }
   },
   {
+    "id": 1304,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A security administrator refuses to use privileged access for personal reasons. Which ISC2 canon does this best demonstrate?",
+    "options": [
+      "Canon 4",
+      "Canon 3",
+      "Canon 1",
+      "Canon 2"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Canon 4 concerns advancing and protecting the profession. This does not match the concept asked about in this scenario.\nB. Incorrect: Canon 3 concerns providing diligent and competent service to principals. This does not match the concept asked about in this scenario.\nC. Incorrect: Canon 1 concerns protecting society, the common good, public trust, and infrastructure. This does not match the concept asked about in this scenario.\nD. Correct: Refusing to misuse privileged access reflects the honest and responsible conduct required by Canon 2.",
+    "short_explanation_en": "Refusing to misuse privileged access reflects the honest and responsible conduct required by Canon 2.",
+    "question_th": "ผู้ดูแลระบบปฏิเสธการใช้สิทธิ์ระดับสูงเพื่อเหตุผลส่วนตัว แสดงถึงหลักจรรยาบรรณ ISC2 ข้อใดมากที่สุด?",
+    "options_th": [
+      "หลักข้อที่ 4",
+      "หลักข้อที่ 3",
+      "หลักข้อที่ 1",
+      "หลักข้อที่ 2"
+    ],
+    "explanation_th": "A. ผิด: พัฒนาและปกป้องวิชาชีพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ให้บริการแก่ผู้ว่าจ้างอย่างขยันและมีความสามารถ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและโครงสร้างพื้นฐาน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ถูก: ประพฤติอย่างซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย ตรงกับสถานการณ์ในโจทย์",
+    "explanation_detail": {
+      "correct": {
+        "en": "Refusing to misuse privileged access reflects the honest and responsible conduct required by Canon 2.",
+        "th": "ประพฤติอย่างซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Canon 4 concerns advancing and protecting the profession. This does not match the concept asked about in this scenario.",
+          "text_th": "พัฒนาและปกป้องวิชาชีพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Canon 3 concerns providing diligent and competent service to principals. This does not match the concept asked about in this scenario.",
+          "text_th": "ให้บริการแก่ผู้ว่าจ้างอย่างขยันและมีความสามารถ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Canon 1 concerns protecting society, the common good, public trust, and infrastructure. This does not match the concept asked about in this scenario.",
+          "text_th": "ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและโครงสร้างพื้นฐาน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Canon 2 concerns acting honorably, honestly, justly, responsibly, and legally.",
+        "th": "Canon 2 ซื่อสัตย์และรับผิดชอบ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "privileged access",
+        "th": "สิทธิ์ระดับสูง"
+      },
+      {
+        "en": "refuses",
+        "th": "ปฏิเสธ"
+      },
+      {
+        "en": "Canon 2",
+        "th": "หลักข้อที่ 2"
+      }
+    ]
+  },
+  {
+    "id": 1305,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A system keeps records of user logins and file access. Which AAA component is this?",
+    "options": [
+      "Authorization",
+      "Accounting",
+      "Authentication",
+      "Identification"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Authorization determines the actions and resources a user is permitted to access. This does not match the concept asked about in this scenario.\nB. Correct: Recording logins and file access is the accounting component of AAA.\nC. Incorrect: Authentication verifies a claimed identity. This does not match the concept asked about in this scenario.\nD. Incorrect: Identification is claiming an identity, for example by supplying a username. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Recording logins and file access is the accounting component of AAA.",
+    "question_th": "ระบบเก็บบันทึกการเข้าสู่ระบบและการเข้าถึงไฟล์ของผู้ใช้ เป็นองค์ประกอบใดของ AAA?",
+    "options_th": [
+      "การกำหนดสิทธิ์",
+      "การบันทึกกิจกรรม",
+      "การพิสูจน์ตัวตน",
+      "การระบุตัวตน"
+    ],
+    "explanation_th": "A. ผิด: กำหนดว่าผู้ใช้ทำอะไรได้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ถูก: บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ตรงกับสถานการณ์ในโจทย์\nC. ผิด: ตรวจสอบว่าผู้ใช้เป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: กล่าวอ้างหรือระบุว่าตนเป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Recording logins and file access is the accounting component of AAA.",
+        "th": "บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Authorization determines the actions and resources a user is permitted to access. This does not match the concept asked about in this scenario.",
+          "text_th": "กำหนดว่าผู้ใช้ทำอะไรได้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Authentication verifies a claimed identity. This does not match the concept asked about in this scenario.",
+          "text_th": "ตรวจสอบว่าผู้ใช้เป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Identification is claiming an identity, for example by supplying a username. This does not match the concept asked about in this scenario.",
+          "text_th": "กล่าวอ้างหรือระบุว่าตนเป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Accounting records user activity so it can be reviewed and attributed later.",
+        "th": "Accounting = บันทึกกิจกรรม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "records",
+        "th": "บันทึก"
+      },
+      {
+        "en": "file access",
+        "th": "การเข้าถึงไฟล์"
+      },
+      {
+        "en": "Accounting",
+        "th": "การบันทึกกิจกรรม"
+      }
+    ]
+  },
+  {
     "id": 597,
     "dom": 1,
     "question": "Which of the following BEST describes the core role and primary objective of cybersecurity governance within an enterprise?",
@@ -365,6 +1645,198 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1306,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "An attacker changes the amount in a financial transaction without permission. Which security principle has been violated?",
+    "options": [
+      "Availability",
+      "Confidentiality",
+      "Integrity",
+      "Authentication"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Availability keeps systems and information accessible when needed. This does not match the concept asked about in this scenario.\nB. Incorrect: Confidentiality protects information against unauthorized disclosure. This does not match the concept asked about in this scenario.\nC. Correct: Changing a transaction amount without permission violates the integrity of the information.\nD. Incorrect: Authentication verifies a claimed identity. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Changing a transaction amount without permission violates the integrity of the information.",
+    "question_th": "ผู้โจมตีเปลี่ยนแปลงจำนวนเงินในธุรกรรมทางการเงินโดยไม่ได้รับอนุญาต เป็นการละเมิดหลักการใด?",
+    "options_th": [
+      "ความพร้อมใช้งาน",
+      "การรักษาความลับ",
+      "ความถูกต้องสมบูรณ์",
+      "การพิสูจน์ตัวตน"
+    ],
+    "explanation_th": "A. ผิด: ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ถูก: ป้องกันการแก้ไขข้อมูลโดยไม่ได้รับอนุญาต ตรงกับสถานการณ์ในโจทย์\nD. ผิด: ตรวจสอบว่าผู้ใช้เป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Changing a transaction amount without permission violates the integrity of the information.",
+        "th": "ป้องกันการแก้ไขข้อมูลโดยไม่ได้รับอนุญาต ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Availability keeps systems and information accessible when needed. This does not match the concept asked about in this scenario.",
+          "text_th": "ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Confidentiality protects information against unauthorized disclosure. This does not match the concept asked about in this scenario.",
+          "text_th": "ป้องกันการเปิดเผยข้อมูลโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Authentication verifies a claimed identity. This does not match the concept asked about in this scenario.",
+          "text_th": "ตรวจสอบว่าผู้ใช้เป็นใคร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Integrity protects information against unauthorized modification.",
+        "th": "ข้อมูลถูกแก้ = Integrity"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "transaction",
+        "th": "ธุรกรรม"
+      },
+      {
+        "en": "violated",
+        "th": "ถูกละเมิด"
+      },
+      {
+        "en": "Integrity",
+        "th": "ความถูกต้องสมบูรณ์"
+      }
+    ]
+  },
+  {
+    "id": 1307,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which organization develops standards for Internet communication protocols?",
+    "options": [
+      "IETF",
+      "NIST",
+      "ISO",
+      "ISC2"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: The IETF is the organization associated with developing Internet communication protocol standards.\nB. Incorrect: NIST is a U.S. government agency that publishes standards and cybersecurity guidance. This does not match the concept asked about in this scenario.\nC. Incorrect: ISO develops international standards and is not a U.S. government agency. This does not match the concept asked about in this scenario.\nD. Incorrect: ISC2 is a cybersecurity professional certification organization, rather than the body developing Internet protocol standards. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "The IETF is the organization associated with developing Internet communication protocol standards.",
+    "question_th": "องค์กรใดพัฒนามาตรฐานโปรโตคอลการสื่อสารผ่านอินเทอร์เน็ต?",
+    "options_th": [
+      "คณะทำงานวิศวกรรมอินเทอร์เน็ต",
+      "สถาบันมาตรฐานและเทคโนโลยีแห่งชาติสหรัฐฯ",
+      "องค์การระหว่างประเทศว่าด้วยการมาตรฐาน",
+      "องค์กรรับรองวิชาชีพด้านความมั่นคงปลอดภัยไซเบอร์"
+    ],
+    "explanation_th": "A. ถูก: พัฒนามาตรฐานโปรโตคอลอินเทอร์เน็ต ตรงกับสถานการณ์ในโจทย์\nB. ผิด: หน่วยงานรัฐบาลสหรัฐฯ ที่เผยแพร่มาตรฐานและแนวทาง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: พัฒนามาตรฐานสากล ไม่ใช่หน่วยงานรัฐบาลสหรัฐฯ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: มุ่งรับรองและพัฒนาวิชาชีพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "The IETF is the organization associated with developing Internet communication protocol standards.",
+        "th": "พัฒนามาตรฐานโปรโตคอลอินเทอร์เน็ต ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "NIST is a U.S. government agency that publishes standards and cybersecurity guidance. This does not match the concept asked about in this scenario.",
+          "text_th": "หน่วยงานรัฐบาลสหรัฐฯ ที่เผยแพร่มาตรฐานและแนวทาง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "ISO develops international standards and is not a U.S. government agency. This does not match the concept asked about in this scenario.",
+          "text_th": "พัฒนามาตรฐานสากล ไม่ใช่หน่วยงานรัฐบาลสหรัฐฯ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "ISC2 is a cybersecurity professional certification organization, rather than the body developing Internet protocol standards. This does not match the concept asked about in this scenario.",
+          "text_th": "มุ่งรับรองและพัฒนาวิชาชีพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "The IETF develops standards for Internet communication protocols.",
+        "th": "IETF = Internet"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "protocol",
+        "th": "โปรโตคอล"
+      },
+      {
+        "en": "develops",
+        "th": "พัฒนา"
+      },
+      {
+        "en": "IETF",
+        "th": "คณะทำงานวิศวกรรมอินเทอร์เน็ต"
+      }
+    ]
+  },
+  {
+    "id": 1308,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A company applies a security patch after learning about a serious vulnerability. What does this demonstrate?",
+    "options": [
+      "Due diligence",
+      "Risk acceptance",
+      "Accounting",
+      "Due care"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Due diligence involves investigating and evaluating relevant information to make and maintain informed security decisions. This does not match the concept asked about in this scenario.\nB. Incorrect: Risk acceptance is an informed decision to retain a risk. This does not match the concept asked about in this scenario.\nC. Incorrect: Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.\nD. Correct: Applying the patch is reasonable protective action, demonstrating due care.",
+    "short_explanation_en": "Applying the patch is reasonable protective action, demonstrating due care.",
+    "question_th": "บริษัทติดตั้งแพตช์ความปลอดภัยหลังทราบว่ามีช่องโหว่ร้ายแรง แสดงถึงแนวคิดใด?",
+    "options_th": [
+      "การตรวจสอบอย่างรอบคอบ",
+      "การยอมรับความเสี่ยง",
+      "การบันทึกกิจกรรม",
+      "การดำเนินการด้วยความระมัดระวังที่เหมาะสม"
+    ],
+    "explanation_th": "A. ผิด: ตรวจสอบและประเมินข้อมูลก่อนตัดสินใจและอย่างต่อเนื่อง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ตัดสินใจรับความเสี่ยงไว้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ถูก: ลงมือใช้มาตรการป้องกันที่สมเหตุสมผล ตรงกับสถานการณ์ในโจทย์",
+    "explanation_detail": {
+      "correct": {
+        "en": "Applying the patch is reasonable protective action, demonstrating due care.",
+        "th": "ลงมือใช้มาตรการป้องกันที่สมเหตุสมผล ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Due diligence involves investigating and evaluating relevant information to make and maintain informed security decisions. This does not match the concept asked about in this scenario.",
+          "text_th": "ตรวจสอบและประเมินข้อมูลก่อนตัดสินใจและอย่างต่อเนื่อง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Risk acceptance is an informed decision to retain a risk. This does not match the concept asked about in this scenario.",
+          "text_th": "ตัดสินใจรับความเสี่ยงไว้ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.",
+          "text_th": "บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Due care means taking reasonable protective action appropriate to the circumstances.",
+        "th": "ลงมือป้องกัน = Care"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "patch",
+        "th": "แพตช์"
+      },
+      {
+        "en": "serious",
+        "th": "ร้ายแรง"
+      },
+      {
+        "en": "Due care",
+        "th": "การดำเนินการด้วยความระมัดระวังที่เหมาะสม"
+      }
+    ]
   },
   {
     "id": 1273,
@@ -416,6 +1888,134 @@ const questions = [
     }
   },
   {
+    "id": 1309,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A company's customer database is valuable and needs protection. What is the database considered?",
+    "options": [
+      "Threat",
+      "Asset",
+      "Vulnerability",
+      "Risk treatment"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: A threat is a potential cause of harm that may exploit a weakness. This does not match the concept asked about in this scenario.\nB. Correct: The valuable customer database is the asset that requires protection.\nC. Incorrect: A vulnerability is a weakness that a threat may exploit. This does not match the concept asked about in this scenario.\nD. Incorrect: Risk treatment is the selection and application of a response to risk. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "The valuable customer database is the asset that requires protection.",
+    "question_th": "ฐานข้อมูลลูกค้าของบริษัทมีคุณค่าและจำเป็นต้องได้รับการปกป้อง ฐานข้อมูลนี้ถือเป็นอะไร?",
+    "options_th": [
+      "ภัยคุกคาม",
+      "ทรัพย์สิน",
+      "ช่องโหว่",
+      "การจัดการความเสี่ยง"
+    ],
+    "explanation_th": "A. ผิด: สิ่งที่อาจก่อความเสียหาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ถูก: สิ่งที่มีคุณค่าและต้องปกป้อง ตรงกับสถานการณ์ในโจทย์\nC. ผิด: จุดอ่อนที่ภัยคุกคามอาจใช้ประโยชน์ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: กระบวนการเลือกวิธีรับมือความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "The valuable customer database is the asset that requires protection.",
+        "th": "สิ่งที่มีคุณค่าและต้องปกป้อง ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A threat is a potential cause of harm that may exploit a weakness. This does not match the concept asked about in this scenario.",
+          "text_th": "สิ่งที่อาจก่อความเสียหาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "A vulnerability is a weakness that a threat may exploit. This does not match the concept asked about in this scenario.",
+          "text_th": "จุดอ่อนที่ภัยคุกคามอาจใช้ประโยชน์ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk treatment is the selection and application of a response to risk. This does not match the concept asked about in this scenario.",
+          "text_th": "กระบวนการเลือกวิธีรับมือความเสี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "An asset is something valuable that needs protection.",
+        "th": "มีคุณค่า = Asset"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "valuable",
+        "th": "มีคุณค่า"
+      },
+      {
+        "en": "database",
+        "th": "ฐานข้อมูล"
+      },
+      {
+        "en": "Asset",
+        "th": "ทรัพย์สิน"
+      }
+    ]
+  },
+  {
+    "id": 1310,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "An organization collects only the personal information necessary to provide its services. Which concept is most directly supported?",
+    "options": [
+      "Privacy",
+      "Availability",
+      "Accounting",
+      "Risk transfer"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Collecting only necessary personal information applies data minimization and directly supports privacy.\nB. Incorrect: Availability keeps systems and information accessible when needed. This does not match the concept asked about in this scenario.\nC. Incorrect: Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.\nD. Incorrect: Risk transfer shifts some financial consequences or responsibility to a third party; it does not eliminate all accountability. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Collecting only necessary personal information applies data minimization and directly supports privacy.",
+    "question_th": "องค์กรเก็บรวบรวมเฉพาะข้อมูลส่วนบุคคลที่จำเป็นต่อการให้บริการ เป็นการสนับสนุนแนวคิดใดโดยตรงที่สุด?",
+    "options_th": [
+      "ความเป็นส่วนตัว",
+      "ความพร้อมใช้งาน",
+      "การบันทึกกิจกรรม",
+      "การถ่ายโอนความเสี่ยง"
+    ],
+    "explanation_th": "A. ถูก: จัดการข้อมูลส่วนบุคคลอย่างเหมาะสม รวมถึงเก็บเท่าที่จำเป็น ตรงกับสถานการณ์ในโจทย์\nB. ผิด: ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: ถ่ายโอนผลกระทบบางส่วนให้บุคคลที่สาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Collecting only necessary personal information applies data minimization and directly supports privacy.",
+        "th": "จัดการข้อมูลส่วนบุคคลอย่างเหมาะสม รวมถึงเก็บเท่าที่จำเป็น ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Availability keeps systems and information accessible when needed. This does not match the concept asked about in this scenario.",
+          "text_th": "ทำให้ระบบพร้อมใช้งานเมื่อจำเป็น ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Accounting records user activity so it can be reviewed and attributed later. This does not match the concept asked about in this scenario.",
+          "text_th": "บันทึกการใช้งานเพื่อการตรวจสอบย้อนหลัง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk transfer shifts some financial consequences or responsibility to a third party; it does not eliminate all accountability. This does not match the concept asked about in this scenario.",
+          "text_th": "ถ่ายโอนผลกระทบบางส่วนให้บุคคลที่สาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Privacy includes appropriate handling of personal information, including collecting only what is necessary.",
+        "th": "เก็บเท่าที่จำเป็น = Privacy"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "collects",
+        "th": "เก็บรวบรวม"
+      },
+      {
+        "en": "necessary",
+        "th": "จำเป็น"
+      },
+      {
+        "en": "Privacy",
+        "th": "ความเป็นส่วนตัว"
+      }
+    ]
+  },
+  {
     "id": 1272,
     "dom": 1,
     "question": "Which framework is specifically designed to help organizations understand and manage cybersecurity risk?",
@@ -465,6 +2065,198 @@ const questions = [
     }
   },
   {
+    "id": 1311,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A firewall automatically blocks unauthorized network connections. What type of control is this?",
+    "options": [
+      "Physical control",
+      "Administrative control",
+      "Technical control",
+      "Personnel control"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A physical control protects facilities or controls physical access. This does not match the concept asked about in this scenario.\nB. Incorrect: An administrative control uses management measures such as policies, procedures, and training. This does not match the concept asked about in this scenario.\nC. Correct: The firewall enforces security through technology, so it is a technical control.\nD. Incorrect: A personnel control concerns people and personnel security measures rather than automated network filtering. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "The firewall enforces security through technology, so it is a technical control.",
+    "question_th": "ไฟร์วอลล์ปิดกั้นการเชื่อมต่อเครือข่ายที่ไม่ได้รับอนุญาตโดยอัตโนมัติ เป็นมาตรการควบคุมประเภทใด?",
+    "options_th": [
+      "มาตรการทางกายภาพ",
+      "มาตรการทางการบริหาร",
+      "มาตรการทางเทคนิค",
+      "มาตรการด้านบุคลากร"
+    ],
+    "explanation_th": "A. ผิด: ป้องกันหรือควบคุมการเข้าถึงทางกายภาพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ใช้กฎ นโยบาย หรือการอบรม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ถูก: ใช้เทคโนโลยีควบคุมความปลอดภัย ตรงกับสถานการณ์ในโจทย์\nD. ผิด: มุ่งจัดการความเสี่ยงเกี่ยวกับบุคลากร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "The firewall enforces security through technology, so it is a technical control.",
+        "th": "ใช้เทคโนโลยีควบคุมความปลอดภัย ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A physical control protects facilities or controls physical access. This does not match the concept asked about in this scenario.",
+          "text_th": "ป้องกันหรือควบคุมการเข้าถึงทางกายภาพ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "An administrative control uses management measures such as policies, procedures, and training. This does not match the concept asked about in this scenario.",
+          "text_th": "ใช้กฎ นโยบาย หรือการอบรม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "A personnel control concerns people and personnel security measures rather than automated network filtering. This does not match the concept asked about in this scenario.",
+          "text_th": "มุ่งจัดการความเสี่ยงเกี่ยวกับบุคลากร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A technical control uses hardware or software to enforce security.",
+        "th": "ใช้เทคโนโลยี = Technical"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "automatically",
+        "th": "โดยอัตโนมัติ"
+      },
+      {
+        "en": "blocks",
+        "th": "ปิดกั้น"
+      },
+      {
+        "en": "Technical control",
+        "th": "มาตรการทางเทคนิค"
+      }
+    ]
+  },
+  {
+    "id": 1312,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A security team recommends using long passphrases but allows other approved methods. What type of document provides this recommendation?",
+    "options": [
+      "Law",
+      "Mandatory standard",
+      "Procedure",
+      "Guideline"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: A law is legally binding, rather than an optional organizational recommendation. This does not match the concept asked about in this scenario.\nB. Incorrect: A mandatory standard specifies required practices rather than optional recommendations. This does not match the concept asked about in this scenario.\nC. Incorrect: A procedure specifies the detailed steps for carrying out a task. This does not match the concept asked about in this scenario.\nD. Correct: The recommendation permits other approved methods, which is characteristic of a guideline.",
+    "short_explanation_en": "The recommendation permits other approved methods, which is characteristic of a guideline.",
+    "question_th": "ทีมความปลอดภัยแนะนำให้ใช้วลีรหัสผ่านที่ยาว แต่อนุญาตให้ใช้วิธีอื่นที่ได้รับการอนุมัติ เอกสารประเภทใดให้คำแนะนำนี้?",
+    "options_th": [
+      "กฎหมาย",
+      "มาตรฐานที่บังคับใช้",
+      "ขั้นตอนปฏิบัติงาน",
+      "แนวทางแนะนำ"
+    ],
+    "explanation_th": "A. ผิด: ข้อกำหนดที่มีผลบังคับตามกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ข้อกำหนดที่ต้องปฏิบัติตาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: ระบุขั้นตอนการทำงานโดยละเอียด ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ถูก: ให้คำแนะนำที่ยืดหยุ่นภายใต้ข้อกำหนดบังคับ ตรงกับสถานการณ์ในโจทย์",
+    "explanation_detail": {
+      "correct": {
+        "en": "The recommendation permits other approved methods, which is characteristic of a guideline.",
+        "th": "ให้คำแนะนำที่ยืดหยุ่นภายใต้ข้อกำหนดบังคับ ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A law is legally binding, rather than an optional organizational recommendation. This does not match the concept asked about in this scenario.",
+          "text_th": "ข้อกำหนดที่มีผลบังคับตามกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "A mandatory standard specifies required practices rather than optional recommendations. This does not match the concept asked about in this scenario.",
+          "text_th": "ข้อกำหนดที่ต้องปฏิบัติตาม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "A procedure specifies the detailed steps for carrying out a task. This does not match the concept asked about in this scenario.",
+          "text_th": "ระบุขั้นตอนการทำงานโดยละเอียด ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A guideline provides recommended practices and allows flexibility.",
+        "th": "แนะนำและยืดหยุ่น = Guideline"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "recommends",
+        "th": "แนะนำ"
+      },
+      {
+        "en": "passphrase",
+        "th": "วลีรหัสผ่าน"
+      },
+      {
+        "en": "Guideline",
+        "th": "แนวทางแนะนำ"
+      }
+    ]
+  },
+  {
+    "id": 1313,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "An employee uses a fingerprint to prove their identity. Which authentication factor is this?",
+    "options": [
+      "Something you know",
+      "Something you are",
+      "Something you have",
+      "Somewhere you are"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: A knowledge factor uses a secret the user knows, such as a password or PIN. This does not match the concept asked about in this scenario.\nB. Correct: A fingerprint is a biometric characteristic, so it is something you are.\nC. Incorrect: A possession factor uses an object held by the user, such as a smart card. This does not match the concept asked about in this scenario.\nD. Incorrect: Location is contextual information, rather than one of the three traditional authentication factor types. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "A fingerprint is a biometric characteristic, so it is something you are.",
+    "question_th": "พนักงานใช้ลายนิ้วมือเพื่อพิสูจน์ตัวตน เป็นปัจจัยการยืนยันตัวตนประเภทใด?",
+    "options_th": [
+      "สิ่งที่คุณรู้",
+      "สิ่งที่คุณเป็น",
+      "สิ่งที่คุณมี",
+      "สถานที่ที่คุณอยู่"
+    ],
+    "explanation_th": "A. ผิด: ปัจจัยจากความรู้ เช่น รหัสผ่าน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ถูก: ปัจจัยชีวมิติ เช่น ลายนิ้วมือ ตรงกับสถานการณ์ในโจทย์\nC. ผิด: ปัจจัยจากสิ่งที่ครอบครอง เช่น บัตร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: บริบทตำแหน่ง ไม่ใช่หนึ่งในสามปัจจัยดั้งเดิม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "A fingerprint is a biometric characteristic, so it is something you are.",
+        "th": "ปัจจัยชีวมิติ เช่น ลายนิ้วมือ ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A knowledge factor uses a secret the user knows, such as a password or PIN. This does not match the concept asked about in this scenario.",
+          "text_th": "ปัจจัยจากความรู้ เช่น รหัสผ่าน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "A possession factor uses an object held by the user, such as a smart card. This does not match the concept asked about in this scenario.",
+          "text_th": "ปัจจัยจากสิ่งที่ครอบครอง เช่น บัตร ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Location is contextual information, rather than one of the three traditional authentication factor types. This does not match the concept asked about in this scenario.",
+          "text_th": "บริบทตำแหน่ง ไม่ใช่หนึ่งในสามปัจจัยดั้งเดิม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "An inherence factor uses a biometric characteristic, such as a fingerprint.",
+        "th": "ชีวมิติ = Are"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "fingerprint",
+        "th": "ลายนิ้วมือ"
+      },
+      {
+        "en": "identity",
+        "th": "ตัวตน"
+      },
+      {
+        "en": "Something you are",
+        "th": "สิ่งที่คุณเป็น"
+      }
+    ]
+  },
+  {
     "id": 603,
     "dom": 1,
     "question": "Following a sophisticated ransomware infection that encrypted critical accounting databases, the disaster recovery team isolates the infected network segment, wipes the compromised virtual machines, and restores clean financial data from an offline, write-once backup copy. In terms of functional control types, what role does restoring systems from backup media fulfill?",
@@ -508,6 +2300,134 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1314,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A company implements security controls, but some risk still remains. What is this remaining risk called?",
+    "options": [
+      "Inherent risk",
+      "Avoided risk",
+      "Residual risk",
+      "Transferred risk"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Inherent risk is the risk before considering the effect of controls. This does not match the concept asked about in this scenario.\nB. Incorrect: Avoided risk concerns an activity that has been stopped or not undertaken, rather than risk remaining after controls. This does not match the concept asked about in this scenario.\nC. Correct: The risk left after applying security controls is residual risk.\nD. Incorrect: Transferred risk concerns consequences or responsibilities shifted to a third party, rather than all remaining risk after controls. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "The risk left after applying security controls is residual risk.",
+    "question_th": "บริษัทนำมาตรการควบคุมความปลอดภัยมาใช้ แต่ยังคงมีความเสี่ยงเหลืออยู่ ความเสี่ยงนี้เรียกว่าอะไร?",
+    "options_th": [
+      "ความเสี่ยงก่อนใช้มาตรการควบคุม",
+      "ความเสี่ยงที่หลีกเลี่ยงแล้ว",
+      "ความเสี่ยงคงเหลือ",
+      "ความเสี่ยงที่ถ่ายโอนแล้ว"
+    ],
+    "explanation_th": "A. ผิด: ความเสี่ยงก่อนพิจารณามาตรการควบคุม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nB. ผิด: ความเสี่ยงจากกิจกรรมที่เลือกหลีกเลี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ถูก: ความเสี่ยงที่ยังเหลือหลังใช้มาตรการควบคุม ตรงกับสถานการณ์ในโจทย์\nD. ผิด: ความเสี่ยงหรือผลกระทบที่ถ่ายโอนบางส่วน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "The risk left after applying security controls is residual risk.",
+        "th": "ความเสี่ยงที่ยังเหลือหลังใช้มาตรการควบคุม ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Inherent risk is the risk before considering the effect of controls. This does not match the concept asked about in this scenario.",
+          "text_th": "ความเสี่ยงก่อนพิจารณามาตรการควบคุม ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Avoided risk concerns an activity that has been stopped or not undertaken, rather than risk remaining after controls. This does not match the concept asked about in this scenario.",
+          "text_th": "ความเสี่ยงจากกิจกรรมที่เลือกหลีกเลี่ยง ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Transferred risk concerns consequences or responsibilities shifted to a third party, rather than all remaining risk after controls. This does not match the concept asked about in this scenario.",
+          "text_th": "ความเสี่ยงหรือผลกระทบที่ถ่ายโอนบางส่วน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Residual risk is the risk remaining after controls have been applied.",
+        "th": "เหลือหลังควบคุม = Residual"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "remains",
+        "th": "ยังเหลืออยู่"
+      },
+      {
+        "en": "implements",
+        "th": "นำมาใช้"
+      },
+      {
+        "en": "Residual risk",
+        "th": "ความเสี่ยงคงเหลือ"
+      }
+    ]
+  },
+  {
+    "id": 1315,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "An experienced security professional mentors junior analysts to improve the cybersecurity profession. Which ISC2 canon does this support?",
+    "options": [
+      "Canon 4",
+      "Canon 2",
+      "Canon 1",
+      "Canon 3"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Mentoring junior analysts helps advance the profession, matching Canon 4.\nB. Incorrect: Canon 2 concerns acting honorably, honestly, justly, responsibly, and legally. This does not match the concept asked about in this scenario.\nC. Incorrect: Canon 1 concerns protecting society, the common good, public trust, and infrastructure. This does not match the concept asked about in this scenario.\nD. Incorrect: Canon 3 concerns providing diligent and competent service to principals. This does not match the concept asked about in this scenario.",
+    "short_explanation_en": "Mentoring junior analysts helps advance the profession, matching Canon 4.",
+    "question_th": "ผู้เชี่ยวชาญด้านความปลอดภัยที่มีประสบการณ์ให้คำแนะนำแก่นักวิเคราะห์รุ่นใหม่เพื่อพัฒนาวิชาชีพไซเบอร์ สนับสนุนหลักจรรยาบรรณ ISC2 ข้อใด?",
+    "options_th": [
+      "หลักข้อที่ 4",
+      "หลักข้อที่ 2",
+      "หลักข้อที่ 1",
+      "หลักข้อที่ 3"
+    ],
+    "explanation_th": "A. ถูก: พัฒนาและปกป้องวิชาชีพ ตรงกับสถานการณ์ในโจทย์\nB. ผิด: ประพฤติอย่างซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nC. ผิด: ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและโครงสร้างพื้นฐาน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง\nD. ผิด: ให้บริการแก่ผู้ว่าจ้างอย่างขยันและมีความสามารถ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Mentoring junior analysts helps advance the profession, matching Canon 4.",
+        "th": "พัฒนาและปกป้องวิชาชีพ ตรงกับสถานการณ์ในโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Canon 2 concerns acting honorably, honestly, justly, responsibly, and legally. This does not match the concept asked about in this scenario.",
+          "text_th": "ประพฤติอย่างซื่อสัตย์ ยุติธรรม รับผิดชอบ และถูกกฎหมาย ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Canon 1 concerns protecting society, the common good, public trust, and infrastructure. This does not match the concept asked about in this scenario.",
+          "text_th": "ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและโครงสร้างพื้นฐาน ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Canon 3 concerns providing diligent and competent service to principals. This does not match the concept asked about in this scenario.",
+          "text_th": "ให้บริการแก่ผู้ว่าจ้างอย่างขยันและมีความสามารถ ซึ่งไม่ใช่สิ่งที่โจทย์ถามโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Canon 4 concerns advancing and protecting the profession.",
+        "th": "Canon 4 พัฒนาวิชาชีพ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "mentors",
+        "th": "ให้คำแนะนำ"
+      },
+      {
+        "en": "profession",
+        "th": "วิชาชีพ"
+      },
+      {
+        "en": "Canon 4",
+        "th": "หลักข้อที่ 4"
+      }
+    ]
   },
   {
     "id": 1097,

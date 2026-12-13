@@ -1,6 +1,6 @@
 /**
  * ISC2 CC September 2026 - Domain 4: Networking and Cloud Security Concepts
- * 171 original practice questions: 41 existing plus 130 user-supplied V2 items.
+ * 200 practice questions: 171 existing plus 29 user-supplied Easy items.
  * D4-V2-001..130 map to IDs 1134..1263; reviewed source records are under
  * content/isc2-cc-2026/questions/domain4-v2-reviewed/.
  * Bilingual/technical model desk review; qualified human acceptance is not claimed.
@@ -8,6 +8,159 @@
  */
 
 const questions = [
+  {
+    "id": 1316,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A company needs to automatically assign IP addresses to new computers. Which protocol should it use?",
+    "options": [
+      "DNS",
+      "NTP",
+      "DHCP",
+      "SNMP"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.\nB. Incorrect: NTP synchronizes device clocks. This does not meet the specific requirement in the question.\nC. Correct: The computers need automatic address assignment. DHCP supplies IP addresses and related network settings.\nD. Incorrect: SNMP monitors and manages network devices, including reading interface counters. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "The computers need automatic address assignment. DHCP supplies IP addresses and related network settings.",
+    "question_th": "บริษัทต้องการแจก IP ให้คอมพิวเตอร์ใหม่โดยอัตโนมัติ ควรใช้โปรโตคอลใด?",
+    "options_th": [
+      "DNS — แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address",
+      "NTP — ปรับเวลาอุปกรณ์ให้ตรงกัน",
+      "DHCP — แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ",
+      "SNMP — ตรวจสอบและจัดการอุปกรณ์เครือข่าย"
+    ],
+    "explanation_th": "A. ผิด: DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ถูก: DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ จึงตรงกับงานที่โจทย์ระบุ\nD. ผิด: SNMP: ตรวจสอบและจัดการอุปกรณ์เครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "The computers need automatic address assignment. DHCP supplies IP addresses and related network settings.",
+        "th": "DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+          "text_th": "DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "NTP synchronizes device clocks. This does not meet the specific requirement in the question.",
+          "text_th": "NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "SNMP monitors and manages network devices, including reading interface counters. This does not meet the specific requirement in the question.",
+          "text_th": "SNMP: ตรวจสอบและจัดการอุปกรณ์เครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "DHCP automatically assigns IP addresses and other network configuration.",
+        "th": "DHCP = แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ"
+      }
+    },
+    "keywords": "DHCP (ดีเอชซีพี) — แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ"
+  },
+  {
+    "id": 1317,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "An employee needs to securely transfer files over SSH. Which protocol should be used?",
+    "options": [
+      "HTTP",
+      "SFTP",
+      "Telnet",
+      "FTP"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Plain HTTP carries web data without built-in TLS protection. This does not meet the specific requirement in the question.\nB. Correct: The requirement explicitly says file transfer over SSH, which identifies SFTP.\nC. Incorrect: Telnet provides remote terminal access without built-in encryption. This does not meet the specific requirement in the question.\nD. Incorrect: Basic FTP transfers files without built-in encryption. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "The requirement explicitly says file transfer over SSH, which identifies SFTP.",
+    "question_th": "พนักงานต้องการส่งไฟล์อย่างปลอดภัยผ่าน SSH ควรใช้โปรโตคอลใด?",
+    "options_th": [
+      "HTTP — รับส่งข้อมูลเว็บโดยไม่มี TLS ในตัว",
+      "SFTP — ส่งไฟล์ผ่าน SSH อย่างปลอดภัย",
+      "Telnet — เข้าถึงเทอร์มินัลระยะไกลแบบไม่เข้ารหัส",
+      "FTP — ส่งไฟล์แบบทั่วไปโดยไม่มีการเข้ารหัสในตัว"
+    ],
+    "explanation_th": "A. ผิด: HTTP: รับส่งข้อมูลเว็บโดยไม่มี TLS ในตัว ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ถูก: SFTP: ส่งไฟล์ผ่าน SSH อย่างปลอดภัย จึงตรงกับงานที่โจทย์ระบุ\nC. ผิด: Telnet: เข้าถึงเทอร์มินัลระยะไกลแบบไม่เข้ารหัส ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: FTP: ส่งไฟล์แบบทั่วไปโดยไม่มีการเข้ารหัสในตัว ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "The requirement explicitly says file transfer over SSH, which identifies SFTP.",
+        "th": "SFTP: ส่งไฟล์ผ่าน SSH อย่างปลอดภัย จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Plain HTTP carries web data without built-in TLS protection. This does not meet the specific requirement in the question.",
+          "text_th": "HTTP: รับส่งข้อมูลเว็บโดยไม่มี TLS ในตัว ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Telnet provides remote terminal access without built-in encryption. This does not meet the specific requirement in the question.",
+          "text_th": "Telnet: เข้าถึงเทอร์มินัลระยะไกลแบบไม่เข้ารหัส ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Basic FTP transfers files without built-in encryption. This does not meet the specific requirement in the question.",
+          "text_th": "FTP: ส่งไฟล์แบบทั่วไปโดยไม่มีการเข้ารหัสในตัว ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "SFTP transfers files securely over SSH.",
+        "th": "SFTP = ส่งไฟล์ผ่าน SSH อย่างปลอดภัย"
+      }
+    },
+    "keywords": "SFTP (เอสเอฟทีพี) — ส่งไฟล์ผ่าน SSH อย่างปลอดภัย"
+  },
+  {
+    "id": 1318,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A company uses a cloud reserved exclusively for its own organization. Which cloud model is this?",
+    "options": [
+      "Public Cloud",
+      "Private Cloud",
+      "Community Cloud",
+      "Hybrid Cloud"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: A public cloud is provisioned for open use by the general public. This does not meet the specific requirement in the question.\nB. Correct: Exclusive use by one organization defines a private cloud, regardless of whether it is on or off premises.\nC. Incorrect: A community cloud is reserved for organizations with shared concerns, such as compliance needs. This does not meet the specific requirement in the question.\nD. Incorrect: A hybrid cloud connects distinct cloud infrastructures to support data or application portability. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "Exclusive use by one organization defines a private cloud, regardless of whether it is on or off premises.",
+    "question_th": "บริษัทใช้คลาวด์ที่สงวนไว้เฉพาะองค์กรตนเอง เป็นคลาวด์รูปแบบใด?",
+    "options_th": [
+      "Public Cloud — คลาวด์เปิดให้ประชาชนทั่วไปใช้บริการ",
+      "Private Cloud — คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ",
+      "Community Cloud — คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน",
+      "Hybrid Cloud — คลาวด์ต่างรูปแบบที่เชื่อมโยงกันเพื่อเคลื่อนย้ายข้อมูลหรือแอป"
+    ],
+    "explanation_th": "A. ผิด: Public Cloud: คลาวด์เปิดให้ประชาชนทั่วไปใช้บริการ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ถูก: Private Cloud: คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ จึงตรงกับงานที่โจทย์ระบุ\nC. ผิด: Community Cloud: คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: Hybrid Cloud: คลาวด์ต่างรูปแบบที่เชื่อมโยงกันเพื่อเคลื่อนย้ายข้อมูลหรือแอป ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Exclusive use by one organization defines a private cloud, regardless of whether it is on or off premises.",
+        "th": "Private Cloud: คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A public cloud is provisioned for open use by the general public. This does not meet the specific requirement in the question.",
+          "text_th": "Public Cloud: คลาวด์เปิดให้ประชาชนทั่วไปใช้บริการ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "A community cloud is reserved for organizations with shared concerns, such as compliance needs. This does not meet the specific requirement in the question.",
+          "text_th": "Community Cloud: คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "A hybrid cloud connects distinct cloud infrastructures to support data or application portability. This does not meet the specific requirement in the question.",
+          "text_th": "Hybrid Cloud: คลาวด์ต่างรูปแบบที่เชื่อมโยงกันเพื่อเคลื่อนย้ายข้อมูลหรือแอป ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "A private cloud is provisioned for exclusive use by a single organization.",
+        "th": "Private Cloud = คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ"
+      }
+    },
+    "keywords": "Private Cloud (ไพรเวต คลาวด์) — คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ"
+  },
   {
     "id": 677,
     "dom": 4,
@@ -52,6 +205,108 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1319,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A team wants to detect suspicious network traffic and generate alerts without blocking traffic. Which control is best?",
+    "options": [
+      "IPS",
+      "NAT",
+      "VPN",
+      "IDS"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: An IPS detects intrusions and can actively block offending traffic. This does not meet the specific requirement in the question.\nB. Incorrect: NAT translates IP addresses rather than providing intrusion detection or access authentication. This does not meet the specific requirement in the question.\nC. Incorrect: A VPN provides a private connection over a network; a remote-access VPN can provide an encrypted tunnel. This does not meet the specific requirement in the question.\nD. Correct: The requirement is detection and alerting without blocking traffic. An IDS fits this role.",
+    "short_explanation_en": "The requirement is detection and alerting without blocking traffic. An IDS fits this role.",
+    "question_th": "ทีมต้องการตรวจจับทราฟฟิกน่าสงสัยและแจ้งเตือนโดยไม่ปิดกั้น มาตรการใดเหมาะที่สุด?",
+    "options_th": [
+      "IPS — ตรวจจับและสามารถปิดกั้นการบุกรุก",
+      "NAT — แปลงหมายเลข IP",
+      "VPN — สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส",
+      "IDS — ตรวจจับการบุกรุกและแจ้งเตือน"
+    ],
+    "explanation_th": "A. ผิด: IPS: ตรวจจับและสามารถปิดกั้นการบุกรุก ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: NAT: แปลงหมายเลข IP ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: VPN: สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ถูก: IDS: ตรวจจับการบุกรุกและแจ้งเตือน จึงตรงกับงานที่โจทย์ระบุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "The requirement is detection and alerting without blocking traffic. An IDS fits this role.",
+        "th": "IDS: ตรวจจับการบุกรุกและแจ้งเตือน จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "An IPS detects intrusions and can actively block offending traffic. This does not meet the specific requirement in the question.",
+          "text_th": "IPS: ตรวจจับและสามารถปิดกั้นการบุกรุก ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "NAT translates IP addresses rather than providing intrusion detection or access authentication. This does not meet the specific requirement in the question.",
+          "text_th": "NAT: แปลงหมายเลข IP ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "A VPN provides a private connection over a network; a remote-access VPN can provide an encrypted tunnel. This does not meet the specific requirement in the question.",
+          "text_th": "VPN: สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "An IDS detects suspicious activity and generates alerts rather than acting as an inline blocking control.",
+        "th": "IDS = ตรวจจับการบุกรุกและแจ้งเตือน"
+      }
+    },
+    "keywords": "IDS (ไอดีเอส) — ตรวจจับการบุกรุกและแจ้งเตือน"
+  },
+  {
+    "id": 1320,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A company wants to separate guest and employee networks logically on a managed switch. Which technology should it use?",
+    "options": [
+      "NTP",
+      "TLS",
+      "VLAN",
+      "DNS"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: NTP synchronizes device clocks. This does not meet the specific requirement in the question.\nB. Incorrect: TLS encrypts and protects data in transit between communicating endpoints. This does not meet the specific requirement in the question.\nC. Correct: VLANs logically separate guest and employee LAN traffic on a managed switch. Policies such as ACLs or firewall rules are still needed to control permitted communication between VLANs.\nD. Incorrect: DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "VLANs logically separate guest and employee LAN traffic on a managed switch. Policies such as ACLs or firewall rules are still needed to control permitted communication between VLANs.",
+    "question_th": "บริษัทต้องการแยกเครือข่ายแขกและพนักงานทางตรรกะบนสวิตช์ ควรใช้เทคโนโลยีใด?",
+    "options_th": [
+      "NTP — ปรับเวลาอุปกรณ์ให้ตรงกัน",
+      "TLS — ป้องกันข้อมูลระหว่างการสื่อสารด้วยการเข้ารหัส",
+      "VLAN — แบ่งเครือข่าย LAN ทางตรรกะ",
+      "DNS — แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address"
+    ],
+    "explanation_th": "A. ผิด: NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: TLS: ป้องกันข้อมูลระหว่างการสื่อสารด้วยการเข้ารหัส ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ถูก: VLAN: แบ่งเครือข่าย LAN ทางตรรกะ จึงตรงกับงานที่โจทย์ระบุ\nD. ผิด: DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "VLANs logically separate guest and employee LAN traffic on a managed switch. Policies such as ACLs or firewall rules are still needed to control permitted communication between VLANs.",
+        "th": "VLAN: แบ่งเครือข่าย LAN ทางตรรกะ จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "NTP synchronizes device clocks. This does not meet the specific requirement in the question.",
+          "text_th": "NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "TLS encrypts and protects data in transit between communicating endpoints. This does not meet the specific requirement in the question.",
+          "text_th": "TLS: ป้องกันข้อมูลระหว่างการสื่อสารด้วยการเข้ารหัส ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+          "text_th": "DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "A VLAN logically separates a switched LAN into distinct broadcast domains.",
+        "th": "VLAN = แบ่งเครือข่าย LAN ทางตรรกะ"
+      }
+    },
+    "keywords": "VLAN (วีแลน) — แบ่งเครือข่าย LAN ทางตรรกะ"
   },
   {
     "id": 1231,
@@ -103,6 +358,159 @@ const questions = [
     }
   },
   {
+    "id": 1321,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A user enters a website name and needs its IP address. Which service performs this task?",
+    "options": [
+      "DNS",
+      "SNMP",
+      "DHCP",
+      "NTP"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: DNS resolves the website name to an IP address record that the client can use.\nB. Incorrect: SNMP monitors and manages network devices, including reading interface counters. This does not meet the specific requirement in the question.\nC. Incorrect: DHCP automatically assigns IP addresses and other network configuration. This does not meet the specific requirement in the question.\nD. Incorrect: NTP synchronizes device clocks. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "DNS resolves the website name to an IP address record that the client can use.",
+    "question_th": "ผู้ใช้ป้อนชื่อเว็บไซต์และต้องการหมายเลข IP บริการใดทำหน้าที่นี้?",
+    "options_th": [
+      "DNS — แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address",
+      "SNMP — ตรวจสอบและจัดการอุปกรณ์เครือข่าย",
+      "DHCP — แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ",
+      "NTP — ปรับเวลาอุปกรณ์ให้ตรงกัน"
+    ],
+    "explanation_th": "A. ถูก: DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address จึงตรงกับงานที่โจทย์ระบุ\nB. ผิด: SNMP: ตรวจสอบและจัดการอุปกรณ์เครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "DNS resolves the website name to an IP address record that the client can use.",
+        "th": "DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "SNMP monitors and manages network devices, including reading interface counters. This does not meet the specific requirement in the question.",
+          "text_th": "SNMP: ตรวจสอบและจัดการอุปกรณ์เครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "DHCP automatically assigns IP addresses and other network configuration. This does not meet the specific requirement in the question.",
+          "text_th": "DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "NTP synchronizes device clocks. This does not meet the specific requirement in the question.",
+          "text_th": "NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "DNS resolves domain names to records, including IP address records.",
+        "th": "DNS = แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address"
+      }
+    },
+    "keywords": "DNS (ดีเอ็นเอส) — แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address"
+  },
+  {
+    "id": 1322,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "Logs from two servers show different times for the same event. Which protocol helps synchronize their clocks?",
+    "options": [
+      "NTP",
+      "DHCP",
+      "Syslog",
+      "DNS"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: NTP synchronizes the server clocks so their event timestamps can be compared.\nB. Incorrect: DHCP automatically assigns IP addresses and other network configuration. This does not meet the specific requirement in the question.\nC. Incorrect: Syslog carries system event messages to logging systems. This does not meet the specific requirement in the question.\nD. Incorrect: DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "NTP synchronizes the server clocks so their event timestamps can be compared.",
+    "question_th": "ล็อกจากสองเซิร์ฟเวอร์แสดงเวลาต่างกันสำหรับเหตุการณ์เดียวกัน โปรโตคอลใดช่วยปรับเวลาให้ตรงกัน?",
+    "options_th": [
+      "NTP — ปรับเวลาอุปกรณ์ให้ตรงกัน",
+      "DHCP — แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ",
+      "Syslog — ส่งข้อความเหตุการณ์ของระบบ",
+      "DNS — แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address"
+    ],
+    "explanation_th": "A. ถูก: NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน จึงตรงกับงานที่โจทย์ระบุ\nB. ผิด: DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: Syslog: ส่งข้อความเหตุการณ์ของระบบ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "NTP synchronizes the server clocks so their event timestamps can be compared.",
+        "th": "NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "DHCP automatically assigns IP addresses and other network configuration. This does not meet the specific requirement in the question.",
+          "text_th": "DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Syslog carries system event messages to logging systems. This does not meet the specific requirement in the question.",
+          "text_th": "Syslog: ส่งข้อความเหตุการณ์ของระบบ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+          "text_th": "DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "NTP synchronizes device clocks.",
+        "th": "NTP = ปรับเวลาอุปกรณ์ให้ตรงกัน"
+      }
+    },
+    "keywords": "NTP (เอ็นทีพี) — ปรับเวลาอุปกรณ์ให้ตรงกัน"
+  },
+  {
+    "id": 1323,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "An administrator wants to collect interface counters from routers. Which protocol is designed for this?",
+    "options": [
+      "NTP",
+      "SNMP",
+      "DNS",
+      "SFTP"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: NTP synchronizes device clocks. This does not meet the specific requirement in the question.\nB. Correct: SNMP supports querying management information such as interface counters on routers.\nC. Incorrect: DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.\nD. Incorrect: SFTP transfers files securely over SSH. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "SNMP supports querying management information such as interface counters on routers.",
+    "question_th": "ผู้ดูแลต้องการรวบรวมค่าตัวนับของอินเทอร์เฟซจากเราเตอร์ โปรโตคอลใดออกแบบมาสำหรับงานนี้?",
+    "options_th": [
+      "NTP — ปรับเวลาอุปกรณ์ให้ตรงกัน",
+      "SNMP — ตรวจสอบและจัดการอุปกรณ์เครือข่าย",
+      "DNS — แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address",
+      "SFTP — ส่งไฟล์ผ่าน SSH อย่างปลอดภัย"
+    ],
+    "explanation_th": "A. ผิด: NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ถูก: SNMP: ตรวจสอบและจัดการอุปกรณ์เครือข่าย จึงตรงกับงานที่โจทย์ระบุ\nC. ผิด: DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: SFTP: ส่งไฟล์ผ่าน SSH อย่างปลอดภัย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "SNMP supports querying management information such as interface counters on routers.",
+        "th": "SNMP: ตรวจสอบและจัดการอุปกรณ์เครือข่าย จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "NTP synchronizes device clocks. This does not meet the specific requirement in the question.",
+          "text_th": "NTP: ปรับเวลาอุปกรณ์ให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+          "text_th": "DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "SFTP transfers files securely over SSH. This does not meet the specific requirement in the question.",
+          "text_th": "SFTP: ส่งไฟล์ผ่าน SSH อย่างปลอดภัย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "SNMP monitors and manages network devices, including reading interface counters.",
+        "th": "SNMP = ตรวจสอบและจัดการอุปกรณ์เครือข่าย"
+      }
+    },
+    "keywords": "SNMP (เอสเอ็นเอ็มพี) — ตรวจสอบและจัดการอุปกรณ์เครือข่าย"
+  },
+  {
     "id": 1176,
     "dom": 4,
     "question": "A stateful firewall denies unsolicited inbound traffic. An internal client starts an authorized HTTPS connection. How should valid replies be handled?",
@@ -150,6 +558,108 @@ const questions = [
         "th": "ไฟร์วอลล์แบบ stateful ตรวจบริบทของการเชื่อมต่อ ไม่เชื่อถือเพียงหมายเลขพอร์ตต้นทาง"
       }
     }
+  },
+  {
+    "id": 1324,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A firewall needs to forward event messages to a central log server. Which protocol is commonly used?",
+    "options": [
+      "SNMP",
+      "Syslog",
+      "ARP",
+      "DHCP"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: SNMP monitors and manages network devices, including reading interface counters. This does not meet the specific requirement in the question.\nB. Correct: Syslog commonly forwards device event messages to a central logging server.\nC. Incorrect: ARP resolves an IPv4 address to a link-layer address on a local network. This does not meet the specific requirement in the question.\nD. Incorrect: DHCP automatically assigns IP addresses and other network configuration. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "Syslog commonly forwards device event messages to a central logging server.",
+    "question_th": "ไฟร์วอลล์ต้องส่งข้อความเหตุการณ์ไปยังเซิร์ฟเวอร์ล็อกกลาง มักใช้โปรโตคอลใด?",
+    "options_th": [
+      "SNMP — ตรวจสอบและจัดการอุปกรณ์เครือข่าย",
+      "Syslog — ส่งข้อความเหตุการณ์ของระบบ",
+      "ARP — ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น",
+      "DHCP — แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ"
+    ],
+    "explanation_th": "A. ผิด: SNMP: ตรวจสอบและจัดการอุปกรณ์เครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ถูก: Syslog: ส่งข้อความเหตุการณ์ของระบบ จึงตรงกับงานที่โจทย์ระบุ\nC. ผิด: ARP: ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Syslog commonly forwards device event messages to a central logging server.",
+        "th": "Syslog: ส่งข้อความเหตุการณ์ของระบบ จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "SNMP monitors and manages network devices, including reading interface counters. This does not meet the specific requirement in the question.",
+          "text_th": "SNMP: ตรวจสอบและจัดการอุปกรณ์เครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "ARP resolves an IPv4 address to a link-layer address on a local network. This does not meet the specific requirement in the question.",
+          "text_th": "ARP: ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "DHCP automatically assigns IP addresses and other network configuration. This does not meet the specific requirement in the question.",
+          "text_th": "DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Syslog carries system event messages to logging systems.",
+        "th": "Syslog = ส่งข้อความเหตุการณ์ของระบบ"
+      }
+    },
+    "keywords": "Syslog (ซิสล็อก) — ส่งข้อความเหตุการณ์ของระบบ"
+  },
+  {
+    "id": 1325,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "Two different IP networks need to communicate. Which device forwards packets between them?",
+    "options": [
+      "Repeater",
+      "Hub",
+      "Router",
+      "Layer 2 Switch"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A repeater regenerates signals to extend transmission distance. This does not meet the specific requirement in the question.\nB. Incorrect: A hub repeats incoming signals to other ports without selecting a destination by MAC address. This does not meet the specific requirement in the question.\nC. Correct: A router forwards IP packets between different networks.\nD. Incorrect: A Layer 2 switch forwards Ethernet frames using destination MAC addresses. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "A router forwards IP packets between different networks.",
+    "question_th": "เครือข่าย IP สองเครือข่ายต้องสื่อสารกัน อุปกรณ์ใดส่งต่อแพ็กเก็ตระหว่างเครือข่าย?",
+    "options_th": [
+      "Repeater — ทวนสัญญาณเพื่อขยายระยะทาง",
+      "Hub — กระจายสัญญาณไปยังพอร์ตอื่นโดยไม่เลือกตาม MAC",
+      "Router — ส่งต่อแพ็กเก็ตระหว่างเครือข่าย IP",
+      "Layer 2 Switch — ส่งต่อเฟรมตาม MAC Address"
+    ],
+    "explanation_th": "A. ผิด: Repeater: ทวนสัญญาณเพื่อขยายระยะทาง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: Hub: กระจายสัญญาณไปยังพอร์ตอื่นโดยไม่เลือกตาม MAC ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ถูก: Router: ส่งต่อแพ็กเก็ตระหว่างเครือข่าย IP จึงตรงกับงานที่โจทย์ระบุ\nD. ผิด: Layer 2 Switch: ส่งต่อเฟรมตาม MAC Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "A router forwards IP packets between different networks.",
+        "th": "Router: ส่งต่อแพ็กเก็ตระหว่างเครือข่าย IP จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A repeater regenerates signals to extend transmission distance. This does not meet the specific requirement in the question.",
+          "text_th": "Repeater: ทวนสัญญาณเพื่อขยายระยะทาง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "A hub repeats incoming signals to other ports without selecting a destination by MAC address. This does not meet the specific requirement in the question.",
+          "text_th": "Hub: กระจายสัญญาณไปยังพอร์ตอื่นโดยไม่เลือกตาม MAC ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "A Layer 2 switch forwards Ethernet frames using destination MAC addresses. This does not meet the specific requirement in the question.",
+          "text_th": "Layer 2 Switch: ส่งต่อเฟรมตาม MAC Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "A router forwards IP packets between different networks.",
+        "th": "Router = ส่งต่อแพ็กเก็ตระหว่างเครือข่าย IP"
+      }
+    },
+    "keywords": "Router (เราเตอร์) — ส่งต่อแพ็กเก็ตระหว่างเครือข่าย IP"
   },
   {
     "id": 1172,
@@ -201,6 +711,159 @@ const questions = [
     }
   },
   {
+    "id": 1326,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "Computers on the same Ethernet LAN exchange frames using MAC addresses. Which device forwards frames based on MAC addresses?",
+    "options": [
+      "Hub",
+      "Layer 2 Switch",
+      "Router",
+      "Repeater"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: A hub repeats incoming signals to other ports without selecting a destination by MAC address. This does not meet the specific requirement in the question.\nB. Correct: A Layer 2 switch uses MAC address information to forward Ethernet frames within a LAN.\nC. Incorrect: A router forwards IP packets between different networks. This does not meet the specific requirement in the question.\nD. Incorrect: A repeater regenerates signals to extend transmission distance. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "A Layer 2 switch uses MAC address information to forward Ethernet frames within a LAN.",
+    "question_th": "คอมพิวเตอร์ใน Ethernet LAN เดียวกันแลกเปลี่ยนเฟรมโดยใช้ MAC Address อุปกรณ์ใดส่งต่อเฟรมตาม MAC Address?",
+    "options_th": [
+      "Hub — กระจายสัญญาณไปยังพอร์ตอื่นโดยไม่เลือกตาม MAC",
+      "Layer 2 Switch — ส่งต่อเฟรมตาม MAC Address",
+      "Router — ส่งต่อแพ็กเก็ตระหว่างเครือข่าย IP",
+      "Repeater — ทวนสัญญาณเพื่อขยายระยะทาง"
+    ],
+    "explanation_th": "A. ผิด: Hub: กระจายสัญญาณไปยังพอร์ตอื่นโดยไม่เลือกตาม MAC ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ถูก: Layer 2 Switch: ส่งต่อเฟรมตาม MAC Address จึงตรงกับงานที่โจทย์ระบุ\nC. ผิด: Router: ส่งต่อแพ็กเก็ตระหว่างเครือข่าย IP ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: Repeater: ทวนสัญญาณเพื่อขยายระยะทาง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "A Layer 2 switch uses MAC address information to forward Ethernet frames within a LAN.",
+        "th": "Layer 2 Switch: ส่งต่อเฟรมตาม MAC Address จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A hub repeats incoming signals to other ports without selecting a destination by MAC address. This does not meet the specific requirement in the question.",
+          "text_th": "Hub: กระจายสัญญาณไปยังพอร์ตอื่นโดยไม่เลือกตาม MAC ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "A router forwards IP packets between different networks. This does not meet the specific requirement in the question.",
+          "text_th": "Router: ส่งต่อแพ็กเก็ตระหว่างเครือข่าย IP ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "A repeater regenerates signals to extend transmission distance. This does not meet the specific requirement in the question.",
+          "text_th": "Repeater: ทวนสัญญาณเพื่อขยายระยะทาง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "A Layer 2 switch forwards Ethernet frames using destination MAC addresses.",
+        "th": "Layer 2 Switch = ส่งต่อเฟรมตาม MAC Address"
+      }
+    },
+    "keywords": "Layer 2 Switch (เลเยอร์ทู สวิตช์) — ส่งต่อเฟรมตาม MAC Address"
+  },
+  {
+    "id": 1327,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A file download requires ordered delivery and retransmission of lost data. Which transport protocol provides this?",
+    "options": [
+      "ARP",
+      "UDP",
+      "IP",
+      "TCP"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: ARP resolves an IPv4 address to a link-layer address on a local network. This does not meet the specific requirement in the question.\nB. Incorrect: UDP sends datagrams without built-in guarantees of delivery, ordering, or retransmission. This does not meet the specific requirement in the question.\nC. Incorrect: IP addresses and forwards packets across networks without guaranteeing delivery. This does not meet the specific requirement in the question.\nD. Correct: TCP provides ordered delivery and retransmits lost data, meeting the file download requirements.",
+    "short_explanation_en": "TCP provides ordered delivery and retransmits lost data, meeting the file download requirements.",
+    "question_th": "การดาวน์โหลดไฟล์ต้องการข้อมูลตามลำดับและส่งข้อมูลที่สูญหายใหม่ โปรโตคอลขนส่งใดมีคุณสมบัตินี้?",
+    "options_th": [
+      "ARP — ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น",
+      "UDP — ส่งดาตาแกรมโดยไม่รับประกันลำดับหรือการส่งถึง",
+      "IP — ระบุที่อยู่และส่งแพ็กเก็ตข้ามเครือข่ายโดยไม่รับประกันการส่งถึง",
+      "TCP — ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย"
+    ],
+    "explanation_th": "A. ผิด: ARP: ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: UDP: ส่งดาตาแกรมโดยไม่รับประกันลำดับหรือการส่งถึง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: IP: ระบุที่อยู่และส่งแพ็กเก็ตข้ามเครือข่ายโดยไม่รับประกันการส่งถึง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ถูก: TCP: ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย จึงตรงกับงานที่โจทย์ระบุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "TCP provides ordered delivery and retransmits lost data, meeting the file download requirements.",
+        "th": "TCP: ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "ARP resolves an IPv4 address to a link-layer address on a local network. This does not meet the specific requirement in the question.",
+          "text_th": "ARP: ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "UDP sends datagrams without built-in guarantees of delivery, ordering, or retransmission. This does not meet the specific requirement in the question.",
+          "text_th": "UDP: ส่งดาตาแกรมโดยไม่รับประกันลำดับหรือการส่งถึง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "IP addresses and forwards packets across networks without guaranteeing delivery. This does not meet the specific requirement in the question.",
+          "text_th": "IP: ระบุที่อยู่และส่งแพ็กเก็ตข้ามเครือข่ายโดยไม่รับประกันการส่งถึง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "TCP provides a reliable, ordered byte stream with retransmission of lost data.",
+        "th": "TCP = ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย"
+      }
+    },
+    "keywords": "TCP (ทีซีพี) — ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย"
+  },
+  {
+    "id": 1328,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A live audio application prefers low delay and can tolerate some lost packets. Which transport protocol is a suitable choice?",
+    "options": [
+      "TCP",
+      "ARP",
+      "UDP",
+      "DNS"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: TCP provides a reliable, ordered byte stream with retransmission of lost data. This does not meet the specific requirement in the question.\nB. Incorrect: ARP resolves an IPv4 address to a link-layer address on a local network. This does not meet the specific requirement in the question.\nC. Correct: UDP is suitable when low delay is preferred and some loss is tolerable, because it does not require built-in retransmission or ordered delivery. Application design still determines actual latency and recovery.\nD. Incorrect: DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "UDP is suitable when low delay is preferred and some loss is tolerable, because it does not require built-in retransmission or ordered delivery. Application design still determines actual latency and recovery.",
+    "question_th": "แอปเสียงสดต้องการความหน่วงต่ำและยอมรับแพ็กเก็ตสูญหายบางส่วนได้ โปรโตคอลขนส่งใดเหมาะสม?",
+    "options_th": [
+      "TCP — ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย",
+      "ARP — ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น",
+      "UDP — ส่งดาตาแกรมโดยไม่รับประกันลำดับหรือการส่งถึง",
+      "DNS — แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address"
+    ],
+    "explanation_th": "A. ผิด: TCP: ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: ARP: ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ถูก: UDP: ส่งดาตาแกรมโดยไม่รับประกันลำดับหรือการส่งถึง จึงตรงกับงานที่โจทย์ระบุ\nD. ผิด: DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "UDP is suitable when low delay is preferred and some loss is tolerable, because it does not require built-in retransmission or ordered delivery. Application design still determines actual latency and recovery.",
+        "th": "UDP: ส่งดาตาแกรมโดยไม่รับประกันลำดับหรือการส่งถึง จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "TCP provides a reliable, ordered byte stream with retransmission of lost data. This does not meet the specific requirement in the question.",
+          "text_th": "TCP: ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "ARP resolves an IPv4 address to a link-layer address on a local network. This does not meet the specific requirement in the question.",
+          "text_th": "ARP: ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+          "text_th": "DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "UDP sends datagrams without built-in guarantees of delivery, ordering, or retransmission.",
+        "th": "UDP = ส่งดาตาแกรมโดยไม่รับประกันลำดับหรือการส่งถึง"
+      }
+    },
+    "keywords": "UDP (ยูดีพี) — ส่งดาตาแกรมโดยไม่รับประกันลำดับหรือการส่งถึง"
+  },
+  {
     "id": 687,
     "dom": 4,
     "question": "Two application workloads share a large server segment. Only workload A needs the database service; workload B must not reach it. Managed host agents can enforce workload-specific rules, but the organization has no software-defined networking platform. Which approach BEST meets the stated need?",
@@ -244,6 +907,108 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1329,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A website needs to protect data in transit between the browser and server. Which protocol provides encryption for HTTPS?",
+    "options": [
+      "TCP",
+      "DNS",
+      "ARP",
+      "TLS"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: TCP provides a reliable, ordered byte stream with retransmission of lost data. This does not meet the specific requirement in the question.\nB. Incorrect: DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.\nC. Incorrect: ARP resolves an IPv4 address to a link-layer address on a local network. This does not meet the specific requirement in the question.\nD. Correct: HTTPS uses TLS to encrypt and protect communication between the browser and web server.",
+    "short_explanation_en": "HTTPS uses TLS to encrypt and protect communication between the browser and web server.",
+    "question_th": "เว็บไซต์ต้องปกป้องข้อมูลระหว่างเบราว์เซอร์และเซิร์ฟเวอร์ โปรโตคอลใดให้การเข้ารหัสสำหรับ HTTPS?",
+    "options_th": [
+      "TCP — ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย",
+      "DNS — แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address",
+      "ARP — ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น",
+      "TLS — ป้องกันข้อมูลระหว่างการสื่อสารด้วยการเข้ารหัส"
+    ],
+    "explanation_th": "A. ผิด: TCP: ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: ARP: ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ถูก: TLS: ป้องกันข้อมูลระหว่างการสื่อสารด้วยการเข้ารหัส จึงตรงกับงานที่โจทย์ระบุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "HTTPS uses TLS to encrypt and protect communication between the browser and web server.",
+        "th": "TLS: ป้องกันข้อมูลระหว่างการสื่อสารด้วยการเข้ารหัส จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "TCP provides a reliable, ordered byte stream with retransmission of lost data. This does not meet the specific requirement in the question.",
+          "text_th": "TCP: ส่งข้อมูลแบบเชื่อถือได้ตามลำดับและส่งซ้ำเมื่อสูญหาย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+          "text_th": "DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "ARP resolves an IPv4 address to a link-layer address on a local network. This does not meet the specific requirement in the question.",
+          "text_th": "ARP: ค้นหา MAC Address ที่สัมพันธ์กับ IPv4 ในเครือข่ายท้องถิ่น ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "TLS encrypts and protects data in transit between communicating endpoints.",
+        "th": "TLS = ป้องกันข้อมูลระหว่างการสื่อสารด้วยการเข้ารหัส"
+      }
+    },
+    "keywords": "TLS (ทีแอลเอส) — ป้องกันข้อมูลระหว่างการสื่อสารด้วยการเข้ารหัส"
+  },
+  {
+    "id": 1330,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A firewall must recognize reply packets belonging to an existing connection. Which type of firewall tracks connection state?",
+    "options": [
+      "Hub",
+      "Stateless Firewall",
+      "Stateful Firewall",
+      "Repeater"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A hub repeats incoming signals to other ports without selecting a destination by MAC address. This does not meet the specific requirement in the question.\nB. Incorrect: A stateless firewall evaluates packets against rules without tracking connection state. This does not meet the specific requirement in the question.\nC. Correct: A stateful firewall keeps connection state, allowing it to recognize reply packets associated with existing connections.\nD. Incorrect: A repeater regenerates signals to extend transmission distance. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "A stateful firewall keeps connection state, allowing it to recognize reply packets associated with existing connections.",
+    "question_th": "ไฟร์วอลล์ต้องรู้จักแพ็กเก็ตตอบกลับของการเชื่อมต่อเดิม ไฟร์วอลล์ประเภทใดติดตามสถานะการเชื่อมต่อ?",
+    "options_th": [
+      "Hub — กระจายสัญญาณไปยังพอร์ตอื่นโดยไม่เลือกตาม MAC",
+      "Stateless Firewall — กรองแพ็กเก็ตแต่ละรายการตามกฎโดยไม่ติดตามสถานะ",
+      "Stateful Firewall — กรองทราฟฟิกโดยติดตามสถานะการเชื่อมต่อ",
+      "Repeater — ทวนสัญญาณเพื่อขยายระยะทาง"
+    ],
+    "explanation_th": "A. ผิด: Hub: กระจายสัญญาณไปยังพอร์ตอื่นโดยไม่เลือกตาม MAC ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: Stateless Firewall: กรองแพ็กเก็ตแต่ละรายการตามกฎโดยไม่ติดตามสถานะ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ถูก: Stateful Firewall: กรองทราฟฟิกโดยติดตามสถานะการเชื่อมต่อ จึงตรงกับงานที่โจทย์ระบุ\nD. ผิด: Repeater: ทวนสัญญาณเพื่อขยายระยะทาง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "A stateful firewall keeps connection state, allowing it to recognize reply packets associated with existing connections.",
+        "th": "Stateful Firewall: กรองทราฟฟิกโดยติดตามสถานะการเชื่อมต่อ จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A hub repeats incoming signals to other ports without selecting a destination by MAC address. This does not meet the specific requirement in the question.",
+          "text_th": "Hub: กระจายสัญญาณไปยังพอร์ตอื่นโดยไม่เลือกตาม MAC ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "A stateless firewall evaluates packets against rules without tracking connection state. This does not meet the specific requirement in the question.",
+          "text_th": "Stateless Firewall: กรองแพ็กเก็ตแต่ละรายการตามกฎโดยไม่ติดตามสถานะ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "A repeater regenerates signals to extend transmission distance. This does not meet the specific requirement in the question.",
+          "text_th": "Repeater: ทวนสัญญาณเพื่อขยายระยะทาง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "A stateful firewall tracks connections and recognizes traffic belonging to an established connection.",
+        "th": "Stateful Firewall = กรองทราฟฟิกโดยติดตามสถานะการเชื่อมต่อ"
+      }
+    },
+    "keywords": "Stateful Firewall (สเตตฟูล ไฟร์วอลล์) — กรองทราฟฟิกโดยติดตามสถานะการเชื่อมต่อ"
   },
   {
     "id": 1180,
@@ -295,6 +1060,159 @@ const questions = [
     }
   },
   {
+    "id": 1331,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A company wants to host a public web server in a separate network zone. Which architecture is designed for this purpose?",
+    "options": [
+      "NAT",
+      "VPN",
+      "DNS",
+      "DMZ"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: NAT translates IP addresses rather than providing intrusion detection or access authentication. This does not meet the specific requirement in the question.\nB. Incorrect: A VPN provides a private connection over a network; a remote-access VPN can provide an encrypted tunnel. This does not meet the specific requirement in the question.\nC. Incorrect: DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.\nD. Correct: A DMZ separates a public-facing web server from internal network zones. Firewall policy controls traffic between these zones.",
+    "short_explanation_en": "A DMZ separates a public-facing web server from internal network zones. Firewall policy controls traffic between these zones.",
+    "question_th": "บริษัทต้องการวางเว็บเซิร์ฟเวอร์สาธารณะในเขตเครือข่ายแยก สถาปัตยกรรมใดออกแบบมาสำหรับจุดประสงค์นี้?",
+    "options_th": [
+      "NAT — แปลงหมายเลข IP",
+      "VPN — สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส",
+      "DNS — แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address",
+      "DMZ — เขตเครือข่ายแยกสำหรับบริการที่เปิดให้ภายนอกเข้าถึง"
+    ],
+    "explanation_th": "A. ผิด: NAT: แปลงหมายเลข IP ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: VPN: สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ถูก: DMZ: เขตเครือข่ายแยกสำหรับบริการที่เปิดให้ภายนอกเข้าถึง จึงตรงกับงานที่โจทย์ระบุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "A DMZ separates a public-facing web server from internal network zones. Firewall policy controls traffic between these zones.",
+        "th": "DMZ: เขตเครือข่ายแยกสำหรับบริการที่เปิดให้ภายนอกเข้าถึง จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "NAT translates IP addresses rather than providing intrusion detection or access authentication. This does not meet the specific requirement in the question.",
+          "text_th": "NAT: แปลงหมายเลข IP ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "A VPN provides a private connection over a network; a remote-access VPN can provide an encrypted tunnel. This does not meet the specific requirement in the question.",
+          "text_th": "VPN: สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "DNS resolves domain names to records, including IP address records. This does not meet the specific requirement in the question.",
+          "text_th": "DNS: แปลงชื่อโดเมนเป็นข้อมูล เช่น IP Address ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "A DMZ is a separate network zone commonly used for publicly accessible services.",
+        "th": "DMZ = เขตเครือข่ายแยกสำหรับบริการที่เปิดให้ภายนอกเข้าถึง"
+      }
+    },
+    "keywords": "DMZ (ดีเอ็มแซด) — เขตเครือข่ายแยกสำหรับบริการที่เปิดให้ภายนอกเข้าถึง"
+  },
+  {
+    "id": 1332,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "An employee works remotely and needs an encrypted tunnel to the corporate network. Which technology is most suitable?",
+    "options": [
+      "VPN",
+      "IDS",
+      "DHCP",
+      "VLAN"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: A remote-access VPN can provide the encrypted tunnel required to reach the corporate network.\nB. Incorrect: An IDS detects suspicious activity and generates alerts rather than acting as an inline blocking control. This does not meet the specific requirement in the question.\nC. Incorrect: DHCP automatically assigns IP addresses and other network configuration. This does not meet the specific requirement in the question.\nD. Incorrect: A VLAN logically separates a switched LAN into distinct broadcast domains. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "A remote-access VPN can provide the encrypted tunnel required to reach the corporate network.",
+    "question_th": "พนักงานทำงานระยะไกลและต้องการอุโมงค์เข้ารหัสไปยังเครือข่ายองค์กร เทคโนโลยีใดเหมาะสมที่สุด?",
+    "options_th": [
+      "VPN — สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส",
+      "IDS — ตรวจจับการบุกรุกและแจ้งเตือน",
+      "DHCP — แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ",
+      "VLAN — แบ่งเครือข่าย LAN ทางตรรกะ"
+    ],
+    "explanation_th": "A. ถูก: VPN: สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส จึงตรงกับงานที่โจทย์ระบุ\nB. ผิด: IDS: ตรวจจับการบุกรุกและแจ้งเตือน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: VLAN: แบ่งเครือข่าย LAN ทางตรรกะ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "A remote-access VPN can provide the encrypted tunnel required to reach the corporate network.",
+        "th": "VPN: สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "An IDS detects suspicious activity and generates alerts rather than acting as an inline blocking control. This does not meet the specific requirement in the question.",
+          "text_th": "IDS: ตรวจจับการบุกรุกและแจ้งเตือน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "DHCP automatically assigns IP addresses and other network configuration. This does not meet the specific requirement in the question.",
+          "text_th": "DHCP: แจกหมายเลข IP และค่าตั้งเครือข่ายอัตโนมัติ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "A VLAN logically separates a switched LAN into distinct broadcast domains. This does not meet the specific requirement in the question.",
+          "text_th": "VLAN: แบ่งเครือข่าย LAN ทางตรรกะ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "A VPN provides a private connection over a network; a remote-access VPN can provide an encrypted tunnel.",
+        "th": "VPN = สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส"
+      }
+    },
+    "keywords": "VPN (วีพีเอ็น) — สร้างการเชื่อมต่อส่วนตัวผ่านเครือข่าย เช่น อุโมงค์เข้ารหัส"
+  },
+  {
+    "id": 1333,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A company wants to use a modern Wi-Fi security standard on supported devices. Which option is most appropriate?",
+    "options": [
+      "MAC Filtering",
+      "WPA3",
+      "WEP",
+      "Open Wi-Fi"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: MAC filtering restricts access by device address; it does not provide strong wireless encryption or prevent address spoofing. This does not meet the specific requirement in the question.\nB. Correct: Among the listed options, WPA3 is the modern Wi-Fi security standard for supported devices; WEP is obsolete and the other options do not provide equivalent wireless protection.\nC. Incorrect: WEP is an obsolete wireless protection scheme with known weaknesses. This does not meet the specific requirement in the question.\nD. Incorrect: Open Wi-Fi does not use WPA protection; merely being open does not provide secure authentication. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "Among the listed options, WPA3 is the modern Wi-Fi security standard for supported devices; WEP is obsolete and the other options do not provide equivalent wireless protection.",
+    "question_th": "บริษัทต้องการใช้มาตรฐานความปลอดภัย Wi-Fi สมัยใหม่บนอุปกรณ์ที่รองรับ ตัวเลือกใดเหมาะสมที่สุด?",
+    "options_th": [
+      "MAC Filtering — กรองอุปกรณ์ตาม MAC Address ซึ่งปลอมแปลงได้",
+      "WPA3 — มาตรฐานความปลอดภัย Wi-Fi รุ่นใหม่",
+      "WEP — มาตรฐานเข้ารหัส Wi-Fi เก่าที่ไม่ปลอดภัย",
+      "Open Wi-Fi — เครือข่าย Wi-Fi แบบเปิดที่ไม่มีการป้องกันแบบ WPA"
+    ],
+    "explanation_th": "A. ผิด: MAC Filtering: กรองอุปกรณ์ตาม MAC Address ซึ่งปลอมแปลงได้ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ถูก: WPA3: มาตรฐานความปลอดภัย Wi-Fi รุ่นใหม่ จึงตรงกับงานที่โจทย์ระบุ\nC. ผิด: WEP: มาตรฐานเข้ารหัส Wi-Fi เก่าที่ไม่ปลอดภัย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: Open Wi-Fi: เครือข่าย Wi-Fi แบบเปิดที่ไม่มีการป้องกันแบบ WPA ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Among the listed options, WPA3 is the modern Wi-Fi security standard for supported devices; WEP is obsolete and the other options do not provide equivalent wireless protection.",
+        "th": "WPA3: มาตรฐานความปลอดภัย Wi-Fi รุ่นใหม่ จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "MAC filtering restricts access by device address; it does not provide strong wireless encryption or prevent address spoofing. This does not meet the specific requirement in the question.",
+          "text_th": "MAC Filtering: กรองอุปกรณ์ตาม MAC Address ซึ่งปลอมแปลงได้ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "WEP is an obsolete wireless protection scheme with known weaknesses. This does not meet the specific requirement in the question.",
+          "text_th": "WEP: มาตรฐานเข้ารหัส Wi-Fi เก่าที่ไม่ปลอดภัย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Open Wi-Fi does not use WPA protection; merely being open does not provide secure authentication. This does not meet the specific requirement in the question.",
+          "text_th": "Open Wi-Fi: เครือข่าย Wi-Fi แบบเปิดที่ไม่มีการป้องกันแบบ WPA ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "WPA3 is a modern Wi-Fi security standard for compatible devices.",
+        "th": "WPA3 = มาตรฐานความปลอดภัย Wi-Fi รุ่นใหม่"
+      }
+    },
+    "keywords": "WPA3 (ดับเบิลยูพีเอทรี) — มาตรฐานความปลอดภัย Wi-Fi รุ่นใหม่"
+  },
+  {
     "id": 1192,
     "dom": 4,
     "question": "An inbound packet has source port 443 but matches no tracked connection on a stateful firewall. No rule permits this new inbound connection. Under a default-deny policy, which response is BEST?",
@@ -342,6 +1260,108 @@ const questions = [
         "th": "ทราฟฟิกที่ยังไม่มีสถานะอาจเป็นการเชื่อมต่อใหม่ที่ได้รับอนุญาต จึงต้องตรวจทั้งนโยบายและสถานะ"
       }
     }
+  },
+  {
+    "id": 1334,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A developer uploads application code while the cloud provider manages the operating system and runtime. Which service model is this?",
+    "options": [
+      "PaaS",
+      "SaaS",
+      "Private Cloud",
+      "IaaS"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: The developer deploys application code while the provider manages the OS and runtime. This is Platform as a Service (PaaS).\nB. Incorrect: SaaS provides a ready-to-use application managed by the provider. This does not meet the specific requirement in the question.\nC. Incorrect: A private cloud is provisioned for exclusive use by a single organization. This does not meet the specific requirement in the question.\nD. Incorrect: IaaS provides infrastructure such as virtual machines while the customer manages guest operating systems. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "The developer deploys application code while the provider manages the OS and runtime. This is Platform as a Service (PaaS).",
+    "question_th": "นักพัฒนาอัปโหลดโค้ดโดยผู้ให้บริการคลาวด์ดูแลระบบปฏิบัติการและรันไทม์ เป็นบริการรูปแบบใด?",
+    "options_th": [
+      "PaaS — บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์",
+      "SaaS — บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล",
+      "Private Cloud — คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ",
+      "IaaS — บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS"
+    ],
+    "explanation_th": "A. ถูก: PaaS: บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์ จึงตรงกับงานที่โจทย์ระบุ\nB. ผิด: SaaS: บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: Private Cloud: คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: IaaS: บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "The developer deploys application code while the provider manages the OS and runtime. This is Platform as a Service (PaaS).",
+        "th": "PaaS: บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์ จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "SaaS provides a ready-to-use application managed by the provider. This does not meet the specific requirement in the question.",
+          "text_th": "SaaS: บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "A private cloud is provisioned for exclusive use by a single organization. This does not meet the specific requirement in the question.",
+          "text_th": "Private Cloud: คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "IaaS provides infrastructure such as virtual machines while the customer manages guest operating systems. This does not meet the specific requirement in the question.",
+          "text_th": "IaaS: บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "PaaS lets customers deploy applications while the provider manages the operating system and runtime.",
+        "th": "PaaS = บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์"
+      }
+    },
+    "keywords": "PaaS (แพส) — บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์"
+  },
+  {
+    "id": 1335,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A company rents virtual machines and manages their guest operating systems. Which service model is this?",
+    "options": [
+      "PaaS",
+      "Community Cloud",
+      "IaaS",
+      "SaaS"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: PaaS lets customers deploy applications while the provider manages the operating system and runtime. This does not meet the specific requirement in the question.\nB. Incorrect: A community cloud is reserved for organizations with shared concerns, such as compliance needs. This does not meet the specific requirement in the question.\nC. Correct: The company rents virtual machines but manages their guest operating systems. This is Infrastructure as a Service (IaaS).\nD. Incorrect: SaaS provides a ready-to-use application managed by the provider. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "The company rents virtual machines but manages their guest operating systems. This is Infrastructure as a Service (IaaS).",
+    "question_th": "บริษัทเช่าเครื่องเสมือนและดูแลระบบปฏิบัติการภายในเอง เป็นบริการรูปแบบใด?",
+    "options_th": [
+      "PaaS — บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์",
+      "Community Cloud — คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน",
+      "IaaS — บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS",
+      "SaaS — บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล"
+    ],
+    "explanation_th": "A. ผิด: PaaS: บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: Community Cloud: คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ถูก: IaaS: บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS จึงตรงกับงานที่โจทย์ระบุ\nD. ผิด: SaaS: บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "The company rents virtual machines but manages their guest operating systems. This is Infrastructure as a Service (IaaS).",
+        "th": "IaaS: บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "PaaS lets customers deploy applications while the provider manages the operating system and runtime. This does not meet the specific requirement in the question.",
+          "text_th": "PaaS: บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "A community cloud is reserved for organizations with shared concerns, such as compliance needs. This does not meet the specific requirement in the question.",
+          "text_th": "Community Cloud: คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "SaaS provides a ready-to-use application managed by the provider. This does not meet the specific requirement in the question.",
+          "text_th": "SaaS: บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "IaaS provides infrastructure such as virtual machines while the customer manages guest operating systems.",
+        "th": "IaaS = บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS"
+      }
+    },
+    "keywords": "IaaS (ไอแอส) — บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS"
   },
   {
     "id": 1256,
@@ -393,6 +1413,159 @@ const questions = [
     }
   },
   {
+    "id": 1336,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "Employees use a provider-managed online email application. Which service model is this?",
+    "options": [
+      "IaaS",
+      "Hybrid Cloud",
+      "PaaS",
+      "SaaS"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: IaaS provides infrastructure such as virtual machines while the customer manages guest operating systems. This does not meet the specific requirement in the question.\nB. Incorrect: A hybrid cloud connects distinct cloud infrastructures to support data or application portability. This does not meet the specific requirement in the question.\nC. Incorrect: PaaS lets customers deploy applications while the provider manages the operating system and runtime. This does not meet the specific requirement in the question.\nD. Correct: Employees use a provider-managed email application rather than managing its runtime or operating system. This is Software as a Service (SaaS).",
+    "short_explanation_en": "Employees use a provider-managed email application rather than managing its runtime or operating system. This is Software as a Service (SaaS).",
+    "question_th": "พนักงานใช้แอปอีเมลออนไลน์ที่ผู้ให้บริการดูแล เป็นบริการรูปแบบใด?",
+    "options_th": [
+      "IaaS — บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS",
+      "Hybrid Cloud — คลาวด์ต่างรูปแบบที่เชื่อมโยงกันเพื่อเคลื่อนย้ายข้อมูลหรือแอป",
+      "PaaS — บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์",
+      "SaaS — บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล"
+    ],
+    "explanation_th": "A. ผิด: IaaS: บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: Hybrid Cloud: คลาวด์ต่างรูปแบบที่เชื่อมโยงกันเพื่อเคลื่อนย้ายข้อมูลหรือแอป ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: PaaS: บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ถูก: SaaS: บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล จึงตรงกับงานที่โจทย์ระบุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Employees use a provider-managed email application rather than managing its runtime or operating system. This is Software as a Service (SaaS).",
+        "th": "SaaS: บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "IaaS provides infrastructure such as virtual machines while the customer manages guest operating systems. This does not meet the specific requirement in the question.",
+          "text_th": "IaaS: บริการโครงสร้างพื้นฐานที่ลูกค้าดูแล guest OS ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "A hybrid cloud connects distinct cloud infrastructures to support data or application portability. This does not meet the specific requirement in the question.",
+          "text_th": "Hybrid Cloud: คลาวด์ต่างรูปแบบที่เชื่อมโยงกันเพื่อเคลื่อนย้ายข้อมูลหรือแอป ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "PaaS lets customers deploy applications while the provider manages the operating system and runtime. This does not meet the specific requirement in the question.",
+          "text_th": "PaaS: บริการแพลตฟอร์มที่ผู้ให้บริการดูแล OS และรันไทม์ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "SaaS provides a ready-to-use application managed by the provider.",
+        "th": "SaaS = บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล"
+      }
+    },
+    "keywords": "SaaS (แซส) — บริการแอปพลิเคชันสำเร็จรูปที่ผู้ให้บริการดูแล"
+  },
+  {
+    "id": 1337,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "Several hospitals share a cloud reserved for organizations with common compliance needs. Which deployment model is this?",
+    "options": [
+      "Community Cloud",
+      "Hybrid Cloud",
+      "Private Cloud",
+      "Public Cloud"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: A cloud reserved for several hospitals with shared compliance concerns is a community cloud.\nB. Incorrect: A hybrid cloud connects distinct cloud infrastructures to support data or application portability. This does not meet the specific requirement in the question.\nC. Incorrect: A private cloud is provisioned for exclusive use by a single organization. This does not meet the specific requirement in the question.\nD. Incorrect: A public cloud is provisioned for open use by the general public. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "A cloud reserved for several hospitals with shared compliance concerns is a community cloud.",
+    "question_th": "โรงพยาบาลหลายแห่งใช้คลาวด์ร่วมกันที่สงวนไว้สำหรับองค์กรที่มีข้อกำหนดร่วมกัน เป็นคลาวด์รูปแบบใด?",
+    "options_th": [
+      "Community Cloud — คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน",
+      "Hybrid Cloud — คลาวด์ต่างรูปแบบที่เชื่อมโยงกันเพื่อเคลื่อนย้ายข้อมูลหรือแอป",
+      "Private Cloud — คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ",
+      "Public Cloud — คลาวด์เปิดให้ประชาชนทั่วไปใช้บริการ"
+    ],
+    "explanation_th": "A. ถูก: Community Cloud: คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน จึงตรงกับงานที่โจทย์ระบุ\nB. ผิด: Hybrid Cloud: คลาวด์ต่างรูปแบบที่เชื่อมโยงกันเพื่อเคลื่อนย้ายข้อมูลหรือแอป ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: Private Cloud: คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: Public Cloud: คลาวด์เปิดให้ประชาชนทั่วไปใช้บริการ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "A cloud reserved for several hospitals with shared compliance concerns is a community cloud.",
+        "th": "Community Cloud: คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A hybrid cloud connects distinct cloud infrastructures to support data or application portability. This does not meet the specific requirement in the question.",
+          "text_th": "Hybrid Cloud: คลาวด์ต่างรูปแบบที่เชื่อมโยงกันเพื่อเคลื่อนย้ายข้อมูลหรือแอป ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "A private cloud is provisioned for exclusive use by a single organization. This does not meet the specific requirement in the question.",
+          "text_th": "Private Cloud: คลาวด์สำหรับองค์กรเดียวโดยเฉพาะ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "A public cloud is provisioned for open use by the general public. This does not meet the specific requirement in the question.",
+          "text_th": "Public Cloud: คลาวด์เปิดให้ประชาชนทั่วไปใช้บริการ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "A community cloud is reserved for organizations with shared concerns, such as compliance needs.",
+        "th": "Community Cloud = คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน"
+      }
+    },
+    "keywords": "Community Cloud (คอมมิวนิตี คลาวด์) — คลาวด์สำหรับกลุ่มองค์กรที่มีข้อกังวลร่วมกัน"
+  },
+  {
+    "id": 1338,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A cloud application adds capacity during busy periods and releases it afterward. Which cloud characteristic is demonstrated?",
+    "options": [
+      "Broad Network Access",
+      "Measured Service",
+      "Resource Pooling",
+      "Rapid Elasticity"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Broad network access makes cloud services accessible over networks using varied client devices. This does not meet the specific requirement in the question.\nB. Incorrect: Measured service meters and reports resource usage, supporting usage-based billing. This does not meet the specific requirement in the question.\nC. Incorrect: Resource pooling shares provider resources among multiple consumers. This does not meet the specific requirement in the question.\nD. Correct: Adding capacity when demand grows and releasing it afterward demonstrates rapid elasticity.",
+    "short_explanation_en": "Adding capacity when demand grows and releasing it afterward demonstrates rapid elasticity.",
+    "question_th": "แอปคลาวด์เพิ่มทรัพยากรช่วงงานหนาแน่นและคืนทรัพยากรภายหลัง แสดงคุณลักษณะคลาวด์ใด?",
+    "options_th": [
+      "Broad Network Access — เข้าถึงบริการผ่านเครือข่ายจากอุปกรณ์หลากหลาย",
+      "Measured Service — วัดและรายงานการใช้ทรัพยากร",
+      "Resource Pooling — รวมทรัพยากรเพื่อจัดสรรให้ผู้ใช้หลายราย",
+      "Rapid Elasticity — เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ"
+    ],
+    "explanation_th": "A. ผิด: Broad Network Access: เข้าถึงบริการผ่านเครือข่ายจากอุปกรณ์หลากหลาย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: Measured Service: วัดและรายงานการใช้ทรัพยากร ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: Resource Pooling: รวมทรัพยากรเพื่อจัดสรรให้ผู้ใช้หลายราย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ถูก: Rapid Elasticity: เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ จึงตรงกับงานที่โจทย์ระบุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Adding capacity when demand grows and releasing it afterward demonstrates rapid elasticity.",
+        "th": "Rapid Elasticity: เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Broad network access makes cloud services accessible over networks using varied client devices. This does not meet the specific requirement in the question.",
+          "text_th": "Broad Network Access: เข้าถึงบริการผ่านเครือข่ายจากอุปกรณ์หลากหลาย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "Measured service meters and reports resource usage, supporting usage-based billing. This does not meet the specific requirement in the question.",
+          "text_th": "Measured Service: วัดและรายงานการใช้ทรัพยากร ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Resource pooling shares provider resources among multiple consumers. This does not meet the specific requirement in the question.",
+          "text_th": "Resource Pooling: รวมทรัพยากรเพื่อจัดสรรให้ผู้ใช้หลายราย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Rapid elasticity expands or releases resources quickly as demand changes.",
+        "th": "Rapid Elasticity = เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ"
+      }
+    },
+    "keywords": "Rapid Elasticity (แรพิด อีแลสติซิตี) — เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ"
+  },
+  {
     "id": 670,
     "dom": 4,
     "question": "A training diagram labels IP forwarding as OSI Layer 3 and as the Internet layer in a four-layer TCP/IP model. A reviewer says one label must be wrong because the layer numbers do not match. Which response is MOST accurate?",
@@ -436,6 +1609,108 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1339,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A cloud provider records how much storage each customer uses for billing. Which characteristic is demonstrated?",
+    "options": [
+      "Measured Service",
+      "Rapid Elasticity",
+      "Resource Pooling",
+      "Broad Network Access"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Metering each customer's storage use for billing demonstrates measured service.\nB. Incorrect: Rapid elasticity expands or releases resources quickly as demand changes. This does not meet the specific requirement in the question.\nC. Incorrect: Resource pooling shares provider resources among multiple consumers. This does not meet the specific requirement in the question.\nD. Incorrect: Broad network access makes cloud services accessible over networks using varied client devices. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "Metering each customer's storage use for billing demonstrates measured service.",
+    "question_th": "ผู้ให้บริการคลาวด์บันทึกปริมาณพื้นที่จัดเก็บที่ลูกค้าใช้เพื่อคิดค่าบริการ แสดงคุณลักษณะใด?",
+    "options_th": [
+      "Measured Service — วัดและรายงานการใช้ทรัพยากร",
+      "Rapid Elasticity — เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ",
+      "Resource Pooling — รวมทรัพยากรเพื่อจัดสรรให้ผู้ใช้หลายราย",
+      "Broad Network Access — เข้าถึงบริการผ่านเครือข่ายจากอุปกรณ์หลากหลาย"
+    ],
+    "explanation_th": "A. ถูก: Measured Service: วัดและรายงานการใช้ทรัพยากร จึงตรงกับงานที่โจทย์ระบุ\nB. ผิด: Rapid Elasticity: เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: Resource Pooling: รวมทรัพยากรเพื่อจัดสรรให้ผู้ใช้หลายราย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: Broad Network Access: เข้าถึงบริการผ่านเครือข่ายจากอุปกรณ์หลากหลาย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Metering each customer's storage use for billing demonstrates measured service.",
+        "th": "Measured Service: วัดและรายงานการใช้ทรัพยากร จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Rapid elasticity expands or releases resources quickly as demand changes. This does not meet the specific requirement in the question.",
+          "text_th": "Rapid Elasticity: เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Resource pooling shares provider resources among multiple consumers. This does not meet the specific requirement in the question.",
+          "text_th": "Resource Pooling: รวมทรัพยากรเพื่อจัดสรรให้ผู้ใช้หลายราย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Broad network access makes cloud services accessible over networks using varied client devices. This does not meet the specific requirement in the question.",
+          "text_th": "Broad Network Access: เข้าถึงบริการผ่านเครือข่ายจากอุปกรณ์หลากหลาย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Measured service meters and reports resource usage, supporting usage-based billing.",
+        "th": "Measured Service = วัดและรายงานการใช้ทรัพยากร"
+      }
+    },
+    "keywords": "Measured Service (เมเชิร์ด เซอร์วิส) — วัดและรายงานการใช้ทรัพยากร"
+  },
+  {
+    "id": 1340,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "An employee is already on the internal network but must still prove identity and authorization before accessing an application. Which security approach does this illustrate?",
+    "options": [
+      "NAT",
+      "Zero Trust",
+      "Implicit Trust",
+      "Open Wi-Fi"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: NAT translates IP addresses rather than providing intrusion detection or access authentication. This does not meet the specific requirement in the question.\nB. Correct: Internal network location does not automatically grant access. Verifying identity and authorization before resource access reflects Zero Trust.\nC. Incorrect: Implicit trust assumes a user or device is trustworthy, for example because it is on an internal network. This does not meet the specific requirement in the question.\nD. Incorrect: Open Wi-Fi does not use WPA protection; merely being open does not provide secure authentication. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "Internal network location does not automatically grant access. Verifying identity and authorization before resource access reflects Zero Trust.",
+    "question_th": "พนักงานอยู่ในเครือข่ายภายในแล้วแต่ยังต้องยืนยันตัวตนและสิทธิ์ก่อนเข้าถึงแอป แสดงแนวทางความปลอดภัยใด?",
+    "options_th": [
+      "NAT — แปลงหมายเลข IP",
+      "Zero Trust — ไม่ให้ความไว้วางใจโดยปริยายและตรวจสอบสิทธิ์เข้าถึงทรัพยากร",
+      "Implicit Trust — ไว้วางใจโดยปริยาย เช่น จากตำแหน่งเครือข่าย",
+      "Open Wi-Fi — เครือข่าย Wi-Fi แบบเปิดที่ไม่มีการป้องกันแบบ WPA"
+    ],
+    "explanation_th": "A. ผิด: NAT: แปลงหมายเลข IP ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ถูก: Zero Trust: ไม่ให้ความไว้วางใจโดยปริยายและตรวจสอบสิทธิ์เข้าถึงทรัพยากร จึงตรงกับงานที่โจทย์ระบุ\nC. ผิด: Implicit Trust: ไว้วางใจโดยปริยาย เช่น จากตำแหน่งเครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: Open Wi-Fi: เครือข่าย Wi-Fi แบบเปิดที่ไม่มีการป้องกันแบบ WPA ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Internal network location does not automatically grant access. Verifying identity and authorization before resource access reflects Zero Trust.",
+        "th": "Zero Trust: ไม่ให้ความไว้วางใจโดยปริยายและตรวจสอบสิทธิ์เข้าถึงทรัพยากร จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "NAT translates IP addresses rather than providing intrusion detection or access authentication. This does not meet the specific requirement in the question.",
+          "text_th": "NAT: แปลงหมายเลข IP ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Implicit trust assumes a user or device is trustworthy, for example because it is on an internal network. This does not meet the specific requirement in the question.",
+          "text_th": "Implicit Trust: ไว้วางใจโดยปริยาย เช่น จากตำแหน่งเครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Open Wi-Fi does not use WPA protection; merely being open does not provide secure authentication. This does not meet the specific requirement in the question.",
+          "text_th": "Open Wi-Fi: เครือข่าย Wi-Fi แบบเปิดที่ไม่มีการป้องกันแบบ WPA ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Zero Trust grants no implicit trust solely from network location and evaluates access to resources.",
+        "th": "Zero Trust = ไม่ให้ความไว้วางใจโดยปริยายและตรวจสอบสิทธิ์เข้าถึงทรัพยากร"
+      }
+    },
+    "keywords": "Zero Trust (ซีโร ทรัสต์) — ไม่ให้ความไว้วางใจโดยปริยายและตรวจสอบสิทธิ์เข้าถึงทรัพยากร"
   },
   {
     "id": 1169,
@@ -487,6 +1762,159 @@ const questions = [
     }
   },
   {
+    "id": 1341,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A company uses a firewall, endpoint protection and access controls together. Which principle is illustrated?",
+    "options": [
+      "Implicit Trust",
+      "Single Point of Failure",
+      "Rapid Elasticity",
+      "Defense in Depth"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Implicit trust assumes a user or device is trustworthy, for example because it is on an internal network. This does not meet the specific requirement in the question.\nB. Incorrect: A single point of failure is one component whose failure can stop a system. This does not meet the specific requirement in the question.\nC. Incorrect: Rapid elasticity expands or releases resources quickly as demand changes. This does not meet the specific requirement in the question.\nD. Correct: Using firewall, endpoint protection, and access controls together creates multiple defensive layers, illustrating defense in depth.",
+    "short_explanation_en": "Using firewall, endpoint protection, and access controls together creates multiple defensive layers, illustrating defense in depth.",
+    "question_th": "บริษัทใช้ไฟร์วอลล์ การป้องกันเครื่องปลายทาง และการควบคุมการเข้าถึงร่วมกัน แสดงหลักการใด?",
+    "options_th": [
+      "Implicit Trust — ไว้วางใจโดยปริยาย เช่น จากตำแหน่งเครือข่าย",
+      "Single Point of Failure — จุดเดียวที่ขัดข้องแล้วทำให้ระบบหยุดทำงาน",
+      "Rapid Elasticity — เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ",
+      "Defense in Depth — ใช้มาตรการป้องกันหลายชั้นร่วมกัน"
+    ],
+    "explanation_th": "A. ผิด: Implicit Trust: ไว้วางใจโดยปริยาย เช่น จากตำแหน่งเครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: Single Point of Failure: จุดเดียวที่ขัดข้องแล้วทำให้ระบบหยุดทำงาน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: Rapid Elasticity: เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ถูก: Defense in Depth: ใช้มาตรการป้องกันหลายชั้นร่วมกัน จึงตรงกับงานที่โจทย์ระบุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Using firewall, endpoint protection, and access controls together creates multiple defensive layers, illustrating defense in depth.",
+        "th": "Defense in Depth: ใช้มาตรการป้องกันหลายชั้นร่วมกัน จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Implicit trust assumes a user or device is trustworthy, for example because it is on an internal network. This does not meet the specific requirement in the question.",
+          "text_th": "Implicit Trust: ไว้วางใจโดยปริยาย เช่น จากตำแหน่งเครือข่าย ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "A single point of failure is one component whose failure can stop a system. This does not meet the specific requirement in the question.",
+          "text_th": "Single Point of Failure: จุดเดียวที่ขัดข้องแล้วทำให้ระบบหยุดทำงาน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Rapid elasticity expands or releases resources quickly as demand changes. This does not meet the specific requirement in the question.",
+          "text_th": "Rapid Elasticity: เพิ่มหรือลดทรัพยากรอย่างรวดเร็วตามความต้องการ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Defense in depth combines multiple layers of protective controls.",
+        "th": "Defense in Depth = ใช้มาตรการป้องกันหลายชั้นร่วมกัน"
+      }
+    },
+    "keywords": "Defense in Depth (ดีเฟนซ์ อิน เดปธ์) — ใช้มาตรการป้องกันหลายชั้นร่วมกัน"
+  },
+  {
+    "id": 1342,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "An industrial controller cannot be patched safely until scheduled maintenance. The team restricts access in the meantime. What does this temporary action represent?",
+    "options": [
+      "Mitigation",
+      "Risk Acceptance",
+      "Remediation",
+      "Failover"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Restricting access reduces exposure while the vulnerability remains unpatched. This is mitigation through a temporary compensating measure, rather than remediation of the flaw.\nB. Incorrect: Risk acceptance is an authorized decision to retain a risk. This does not meet the specific requirement in the question.\nC. Incorrect: Remediation fixes a vulnerability or its underlying cause. This does not meet the specific requirement in the question.\nD. Incorrect: Failover switches service to a backup system when the primary system fails. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "Restricting access reduces exposure while the vulnerability remains unpatched. This is mitigation through a temporary compensating measure, rather than remediation of the flaw.",
+    "question_th": "อุปกรณ์ควบคุมอุตสาหกรรมยังแพตช์อย่างปลอดภัยไม่ได้จนกว่าจะถึงช่วงบำรุงรักษา ทีมจึงจำกัดการเข้าถึงชั่วคราว การดำเนินการชั่วคราวนี้คืออะไร?",
+    "options_th": [
+      "Mitigation — ลดความเสี่ยงหรือผลกระทบโดยอาจยังไม่แก้ช่องโหว่",
+      "Risk Acceptance — ยอมรับความเสี่ยงโดยผู้มีอำนาจตัดสินใจ",
+      "Remediation — แก้ไขช่องโหว่หรือต้นเหตุ",
+      "Failover — สลับการทำงานไปยังระบบสำรอง"
+    ],
+    "explanation_th": "A. ถูก: Mitigation: ลดความเสี่ยงหรือผลกระทบโดยอาจยังไม่แก้ช่องโหว่ จึงตรงกับงานที่โจทย์ระบุ\nB. ผิด: Risk Acceptance: ยอมรับความเสี่ยงโดยผู้มีอำนาจตัดสินใจ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: Remediation: แก้ไขช่องโหว่หรือต้นเหตุ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: Failover: สลับการทำงานไปยังระบบสำรอง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Restricting access reduces exposure while the vulnerability remains unpatched. This is mitigation through a temporary compensating measure, rather than remediation of the flaw.",
+        "th": "Mitigation: ลดความเสี่ยงหรือผลกระทบโดยอาจยังไม่แก้ช่องโหว่ จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Risk acceptance is an authorized decision to retain a risk. This does not meet the specific requirement in the question.",
+          "text_th": "Risk Acceptance: ยอมรับความเสี่ยงโดยผู้มีอำนาจตัดสินใจ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Remediation fixes a vulnerability or its underlying cause. This does not meet the specific requirement in the question.",
+          "text_th": "Remediation: แก้ไขช่องโหว่หรือต้นเหตุ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Failover switches service to a backup system when the primary system fails. This does not meet the specific requirement in the question.",
+          "text_th": "Failover: สลับการทำงานไปยังระบบสำรอง ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Mitigation reduces risk or impact and may leave the underlying vulnerability unresolved.",
+        "th": "Mitigation = ลดความเสี่ยงหรือผลกระทบโดยอาจยังไม่แก้ช่องโหว่"
+      }
+    },
+    "keywords": "Mitigation (มิทิเกชัน) — ลดความเสี่ยงหรือผลกระทบโดยอาจยังไม่แก้ช่องโหว่"
+  },
+  {
+    "id": 1343,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A backup server takes over when the primary server fails. What is this process called?",
+    "options": [
+      "Failover",
+      "Segmentation",
+      "Encryption",
+      "Load Balancing"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: When the backup server takes over from a failed primary, the process is failover.\nB. Incorrect: Segmentation divides networks into parts to control communication between them. This does not meet the specific requirement in the question.\nC. Incorrect: Encryption protects data against unauthorized reading. This does not meet the specific requirement in the question.\nD. Incorrect: Load balancing distributes work across systems rather than specifically describing takeover after failure. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "When the backup server takes over from a failed primary, the process is failover.",
+    "question_th": "เซิร์ฟเวอร์สำรองรับงานแทนเมื่อเซิร์ฟเวอร์หลักขัดข้อง กระบวนการนี้เรียกว่าอะไร?",
+    "options_th": [
+      "Failover — สลับการทำงานไปยังระบบสำรอง",
+      "Segmentation — แบ่งเครือข่ายออกเป็นส่วนเพื่อควบคุมการสื่อสาร",
+      "Encryption — เข้ารหัสข้อมูลเพื่อป้องกันการอ่านโดยไม่ได้รับอนุญาต",
+      "Load Balancing — กระจายภาระงานระหว่างระบบ"
+    ],
+    "explanation_th": "A. ถูก: Failover: สลับการทำงานไปยังระบบสำรอง จึงตรงกับงานที่โจทย์ระบุ\nB. ผิด: Segmentation: แบ่งเครือข่ายออกเป็นส่วนเพื่อควบคุมการสื่อสาร ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ผิด: Encryption: เข้ารหัสข้อมูลเพื่อป้องกันการอ่านโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nD. ผิด: Load Balancing: กระจายภาระงานระหว่างระบบ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "When the backup server takes over from a failed primary, the process is failover.",
+        "th": "Failover: สลับการทำงานไปยังระบบสำรอง จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Segmentation divides networks into parts to control communication between them. This does not meet the specific requirement in the question.",
+          "text_th": "Segmentation: แบ่งเครือข่ายออกเป็นส่วนเพื่อควบคุมการสื่อสาร ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Encryption protects data against unauthorized reading. This does not meet the specific requirement in the question.",
+          "text_th": "Encryption: เข้ารหัสข้อมูลเพื่อป้องกันการอ่านโดยไม่ได้รับอนุญาต ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Load balancing distributes work across systems rather than specifically describing takeover after failure. This does not meet the specific requirement in the question.",
+          "text_th": "Load Balancing: กระจายภาระงานระหว่างระบบ ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Failover switches service to a backup system when the primary system fails.",
+        "th": "Failover = สลับการทำงานไปยังระบบสำรอง"
+      }
+    },
+    "keywords": "Failover (เฟลโอเวอร์) — สลับการทำงานไปยังระบบสำรอง"
+  },
+  {
     "id": 1246,
     "dom": 4,
     "question": "A port-based firewall permits TCP 443. An unauthorized application also uses that port. What is the best improvement?",
@@ -534,6 +1962,57 @@ const questions = [
         "th": "พอร์ตบ่งชี้บริการที่อาจใช้ ไม่ใช่ตัวตนแอปพลิเคชันที่เชื่อถือได้ ควรตรวจว่าระบบบังคับนโยบายมองเห็นอะไรได้จริง"
       }
     }
+  },
+  {
+    "id": 1344,
+    "dom": 4,
+    "difficulty": "easy",
+    "question": "A new smart camera still uses its factory-set password. Which action directly reduces the risk of unauthorized login?",
+    "options": [
+      "Hide SSID",
+      "Increase Bandwidth",
+      "Change Default Password",
+      "Enable NTP"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Hiding an SSID suppresses its usual broadcast but does not secure the camera login credentials. This does not meet the specific requirement in the question.\nB. Incorrect: Increasing bandwidth raises network capacity rather than fixing weak login credentials. This does not meet the specific requirement in the question.\nC. Correct: Replacing the known factory-set password with a strong unique password directly addresses the unauthorized login risk described.\nD. Incorrect: Enabling NTP synchronizes time rather than changing insecure login credentials. This does not meet the specific requirement in the question.",
+    "short_explanation_en": "Replacing the known factory-set password with a strong unique password directly addresses the unauthorized login risk described.",
+    "question_th": "กล้องอัจฉริยะใหม่ยังใช้รหัสผ่านจากโรงงาน การดำเนินการใดลดความเสี่ยงการเข้าสู่ระบบโดยไม่ได้รับอนุญาตโดยตรง?",
+    "options_th": [
+      "Hide SSID — ซ่อนชื่อเครือข่าย Wi-Fi ซึ่งไม่ใช่การยืนยันตัวตน",
+      "Increase Bandwidth — เพิ่มความจุการรับส่งข้อมูล",
+      "Change Default Password — เปลี่ยนรหัสผ่านจากโรงงานเป็นรหัสที่ปลอดภัย",
+      "Enable NTP — เปิดการปรับเวลาให้ตรงกัน"
+    ],
+    "explanation_th": "A. ผิด: Hide SSID: ซ่อนชื่อเครือข่าย Wi-Fi ซึ่งไม่ใช่การยืนยันตัวตน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nB. ผิด: Increase Bandwidth: เพิ่มความจุการรับส่งข้อมูล ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม\nC. ถูก: Change Default Password: เปลี่ยนรหัสผ่านจากโรงงานเป็นรหัสที่ปลอดภัย จึงตรงกับงานที่โจทย์ระบุ\nD. ผิด: Enable NTP: เปิดการปรับเวลาให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Replacing the known factory-set password with a strong unique password directly addresses the unauthorized login risk described.",
+        "th": "Change Default Password: เปลี่ยนรหัสผ่านจากโรงงานเป็นรหัสที่ปลอดภัย จึงตรงกับงานที่โจทย์ระบุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Hiding an SSID suppresses its usual broadcast but does not secure the camera login credentials. This does not meet the specific requirement in the question.",
+          "text_th": "Hide SSID: ซ่อนชื่อเครือข่าย Wi-Fi ซึ่งไม่ใช่การยืนยันตัวตน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "Increasing bandwidth raises network capacity rather than fixing weak login credentials. This does not meet the specific requirement in the question.",
+          "text_th": "Increase Bandwidth: เพิ่มความจุการรับส่งข้อมูล ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Enabling NTP synchronizes time rather than changing insecure login credentials. This does not meet the specific requirement in the question.",
+          "text_th": "Enable NTP: เปิดการปรับเวลาให้ตรงกัน ซึ่งไม่ใช่หน้าที่หรือคุณสมบัติหลักที่โจทย์ถาม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Changing a factory-set password to a strong unique password directly reduces unauthorized login risk.",
+        "th": "Change Default Password = เปลี่ยนรหัสผ่านจากโรงงานเป็นรหัสที่ปลอดภัย"
+      }
+    },
+    "keywords": "Change Default Password (เชนจ์ ดีฟอลต์ พาสเวิร์ด) — เปลี่ยนรหัสผ่านจากโรงงานเป็นรหัสที่ปลอดภัย"
   },
   {
     "id": 1175,

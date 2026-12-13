@@ -2,14 +2,14 @@
   "domain_id": 3,
   "domain_name": "Identity and Access Management Concepts",
   "version": "2026",
-  "total_entries": 102,
-  "last_updated": "2026-11-24",
+  "total_entries": 205,
+  "last_updated": "2026-12-14",
   "categories_summary": {
-    "core_term": 61,
-    "acronym": 17,
+    "core_term": 144,
+    "acronym": 22,
     "confusing_term": 14,
-    "scenario_vocabulary": 5,
-    "exam_language": 5
+    "scenario_vocabulary": 12,
+    "exam_language": 13
   },
   "entries": [
     {
@@ -75,7 +75,8 @@
         "Mover",
         "Leaver",
         "JML",
-        "Offboarding"
+        "Offboarding",
+        "Non-human Identity Lifecycle"
       ],
       "sources": [
         {
@@ -149,7 +150,8 @@
         "Username",
         "Unique ID",
         "Label",
-        "Identification"
+        "Identification",
+        "Unique Identifier"
       ],
       "sources": [
         {
@@ -208,8 +210,8 @@
       "category": "core_term",
       "domain": 3,
       "objective": "3.1",
-      "exam_relevance": "Per NIST SP 800-63, a credential binds an identity to an authenticator. Passwords, digital certificates, and smart cards represent credentials or authenticators.",
-      "exam_relevance_th": "ตามมาตรฐาน NIST SP 800-63 ข้อมูลรับรอง (Credential) จะทำหน้าที่ผูกโยงอัตลักษณ์เข้ากับอุปกรณ์หรือกลไกยืนยันตัวตน รหัสผ่าน ใบรับรองดิจิทัล และสมาร์ตการ์ด จัดเป็นข้อมูลรับรองหรือกลไกยืนยันตัวตน",
+      "exam_relevance": "In NIST terminology, a credential binds an identity to an authenticator. A password is an authenticator; a username alone is only an identifier. Product terminology can vary.",
+      "exam_relevance_th": "ตามศัพท์ของ NIST ข้อมูลรับรองผูกตัวตนเข้ากับสิ่งที่ใช้ยืนยันตัวตน รหัสผ่านเป็นสิ่งที่ใช้ยืนยันตัวตน ส่วนชื่อผู้ใช้อย่างเดียวเป็นเพียงตัวระบุ ทั้งนี้ชื่อเรียกในแต่ละผลิตภัณฑ์อาจต่างกัน",
       "example_en": "The organization issued a smart card credential containing a cryptographic certificate to enable secure workstation login.",
       "example_th": "องค์กรออกสิ่งรับรองในรูปแบบสมาร์ตการ์ดที่บรรจุใบรับรองการเข้ารหัสเพื่อเปิดใช้งานการลงชื่อเข้าใช้เวิร์กสเตชันอย่างปลอดภัย",
       "confused_with": [
@@ -230,10 +232,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-002",
           "locator": "S03",
           "concept_id": "KNOW-D3-002"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-007",
@@ -277,14 +283,14 @@
       "term": "Identity Proofing",
       "acronym": null,
       "full_form": null,
-      "thai_meaning": "การพิสูจน์อัตลักษณ์ (ก่อนออกบัญชี)",
+      "thai_meaning": "การพิสูจน์อัตลักษณ์จากหลักฐาน",
       "definition_en": "The process by which an enrollment service validates that an applicant is a real person and is the specific individual they claim to be, using verified evidence.",
       "explanation_th": "กระบวนการที่บริการรับลงทะเบียนตรวจสอบและยืนยันว่าผู้สมัครมีตัวตนจริงและเป็นบุคคลที่ตนกล่าวอ้างจริง โดยใช้หลักฐานที่เชื่อถือได้และได้รับการตรวจสอบ",
       "category": "core_term",
       "domain": 3,
       "objective": "3.1",
-      "exam_relevance": "Crucial exam distinction: Identity proofing happens BEFORE an account or credentials are created (e.g., HR vetting/passport check); authentication happens AFTER during login.",
-      "exam_relevance_th": "ข้อแตกต่างสำคัญยิ่งในข้อสอบ: การตรวจพิสูจน์อัตลักษณ์ (Identity Proofing) จะเกิดขึ้น 'ก่อนหน้า' ที่บัญชีหรือข้อมูลรับรองจะถูกสร้างขึ้น (เช่น การตรวจสอบประวัติโดย HR / การตรวจหนังสือเดินทาง) ส่วนการพิสูจน์ตัวตน (Authentication) จะเกิดขึ้น 'ภายหลัง' ในระหว่างการเข้าสู่ระบบ",
+      "exam_relevance": "Distinguish proofing a real-world identity from authenticating control of an account. Complete required evidence checks before issuing the credentials or access that depend on them; some services also support unproofed accounts.",
+      "exam_relevance_th": "แยกการตรวจหลักฐานตัวตนจริงออกจากการยืนยันว่าควบคุมบัญชีได้ ต้องตรวจหลักฐานให้ครบก่อนออกข้อมูลรับรองหรือสิทธิ์ที่กำหนดให้ต้องผ่านการตรวจนั้น แต่ไม่ใช่ทุกระบบหรือทุกบัญชีต้องผ่านการพิสูจน์ตัวตนจริงในระดับเดียวกัน",
       "example_en": "During remote employee onboarding, HR performs identity proofing by verifying government photo identification and background check records.",
       "example_th": "ในระหว่างการรับพนักงานทางไกล ฝ่ายบุคคลจะทำการพิสูจน์อัตลักษณ์โดยตรวจบัตรประจำตัวที่รัฐออกให้และประวัติภูมิหลัง",
       "confused_with": [
@@ -298,17 +304,22 @@
         "Applicant",
         "Vetting",
         "NIST SP 800-63A",
-        "Enrollment"
+        "Enrollment",
+        "Identity Verification"
       ],
       "sources": [
         {
           "source_id": "ISC2-CC-2026-D3-KNOW-015",
           "locator": "S07",
           "concept_id": "KNOW-D3-015"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-009",
@@ -560,7 +571,8 @@
         "Transfer",
         "Role Transition",
         "Privilege Accumulation",
-        "Revocation"
+        "Revocation",
+        "Role Change"
       ],
       "sources": [
         {
@@ -819,7 +831,8 @@
         "Last Logon",
         "Dormant",
         "Inactivity",
-        "Monitoring"
+        "Monitoring",
+        "Dormant Account"
       ],
       "sources": [
         {
@@ -1008,7 +1021,8 @@
         "SAML",
         "OIDC",
         "Assertions",
-        "Authentication Server"
+        "Authentication Server",
+        "Identity Provider (IdP)"
       ],
       "sources": [
         {
@@ -1138,14 +1152,14 @@
       "term": "Authentication Assertion",
       "acronym": null,
       "full_form": null,
-      "thai_meaning": "ข้อความยืนยันการยืนยันตัวตน (Token / Assertion)",
+      "thai_meaning": "ข้อความรับรองผลการยืนยันตัวตน (Assertion)",
       "definition_en": "A digitally signed and cryptographically verifiable statement issued by an Identity Provider asserting that a subject was successfully authenticated.",
-      "explanation_th": "ข้อความที่ลงลายมือชื่อดิจิทัลและสามารถตรวจสอบความถูกต้องทางวิทยาการรหัสลับได้ ซึ่งออกโดยผู้ให้บริการอัตลักษณ์เพื่อยืนยันว่าผู้ใช้ได้ผ่านการพิสูจน์ตัวตนแล้ว",
+      "explanation_th": "ข้อความที่ผู้ให้บริการตัวตนส่งให้ระบบปลายทางเพื่อรับรองผลการยืนยันตัวตน ต้องตรวจความถูกต้องและเงื่อนไขของข้อความตามโพรโทคอลก่อนใช้งาน ไม่ใช่โทเค็นทุกชนิดจะเป็นข้อความรับรองตัวตน",
       "category": "core_term",
       "domain": 3,
       "objective": "3.1",
-      "exam_relevance": "Standardized as SAML assertions or OIDC/JWT tokens. The relying party checks the signature, audience, and expiry before granting session access.",
-      "exam_relevance_th": "มีมาตรฐานในรูปของ SAML Assertions หรือ OIDC/JWT Tokens โดยผู้ให้บริการปลายทางจะตรวจสอบลายมือชื่อ ผู้รับสารเป้าหมาย (Audience) และวันหมดอายุก่อนจะอนุญาตให้เริ่มเซสชันการทำงาน",
+      "exam_relevance": "SAML assertions and OIDC ID tokens can convey authentication results. Validate issuer, intended audience, integrity protection, validity and applicable protocol conditions; an arbitrary JWT is not automatically a trusted identity assertion.",
+      "exam_relevance_th": "SAML Assertion และ OIDC ID Token ใช้ส่งผลการยืนยันตัวตนได้ ต้องตรวจผู้ออก ผู้รับที่ตั้งใจไว้ การป้องกันความถูกต้อง ช่วงเวลาที่มีผล และเงื่อนไขของโพรโทคอล ไม่ควรเชื่อถือ JWT ใด ๆ ว่าเป็นหลักฐานตัวตนโดยอัตโนมัติ",
       "example_en": "The cloud portal validated the SAML assertion's digital signature and timestamp before admitting the user.",
       "example_th": "พอร์ทัลบนคลาวด์ได้ตรวจสอบลายมือชื่อดิจิทัลและเวลาที่ระบุในข้อความยืนยัน SAML ก่อนที่จะอนุญาตให้ผู้ใช้เข้าสู่ระบบ",
       "confused_with": [
@@ -1165,10 +1179,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-012",
           "locator": "S08",
           "concept_id": "KNOW-D3-012"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-032",
@@ -1307,7 +1325,9 @@
         "Least Privilege",
         "Minimum Rights",
         "Blast Radius",
-        "Access Limitation"
+        "Access Limitation",
+        "Least Privilege (PoLP)",
+        "Least Privilege for AI"
       ],
       "sources": [
         {
@@ -1381,7 +1401,8 @@
         "Separation of Duties",
         "Segregation of Duties",
         "Fraud Prevention",
-        "Unilateral Abuse"
+        "Unilateral Abuse",
+        "Separation of Duties (SoD)"
       ],
       "sources": [
         {
@@ -1404,8 +1425,8 @@
       "category": "core_term",
       "domain": 3,
       "objective": "3.2",
-      "exam_relevance": "Often used in cryptographic master key management or physical vault access. Similar to SoD, but typically requires both parties present at the same time for a single action.",
-      "exam_relevance_th": "มักนำมาใช้ในการจัดการกุญแจเข้ารหัสระดับมาสเตอร์หรือการเปิดห้องมั่นคงทางกายภาพ คล้ายกับ SoD แต่โดยทั่วไปจะกำหนดให้บุคคลทั้งสองคนต้องอยู่ร่วมกันในเวลาเดียวกันเพื่อดำเนินการในขั้นตอนนั้น",
+      "exam_relevance": "Dual control requires two authorized people to participate as policy specifies, either together or in an enforced sequence. Two accounts controlled by one person do not establish independent participation.",
+      "exam_relevance_th": "Dual Control ต้องมีบุคคลที่ได้รับอนุญาตสองคนร่วมดำเนินการตามนโยบาย อาจทำพร้อมกันหรือเป็นลำดับที่ระบบบังคับ ไม่ได้หมายความว่าต้องอยู่พร้อมกันเสมอ และสองบัญชีของคนเดียวไม่ทำให้เกิดการควบคุมอิสระสองฝ่าย",
       "example_en": "Opening the master cryptographic key safe requires dual control, with two officers entering separate physical keys simultaneously.",
       "example_th": "การเปิดตู้เซฟเก็บกุญแจเข้ารหัสหลักต้องใช้การควบคุมแบบสองฝ่าย โดยมีเจ้าหน้าที่ 2 คนนำกุญแจคนละดอกมาไขพร้อมกัน",
       "confused_with": [
@@ -1425,10 +1446,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-017",
           "locator": "S11",
           "concept_id": "KNOW-D3-017"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-039",
@@ -1473,8 +1498,8 @@
       "acronym": "DAC",
       "full_form": "Discretionary Access Control",
       "thai_meaning": "การควบคุมการเข้าถึงตามดุลยพินิจ (DAC)",
-      "definition_en": "An access control model where the resource owner (or authorized creator) has full discretion to determine which users or groups can access their files and what permissions they hold.",
-      "explanation_th": "แบบจำลองควบคุมการเข้าถึงที่เจ้าของทรัพยากร (หรือผู้สร้าง) มีดุลยพินิจเต็มที่ในการตัดสินใจว่าผู้ใช้หรือกลุ่มใดสามารถเข้าถึงไฟล์ของตนได้และมีสิทธิ์ทำอะไรได้บ้าง",
+      "definition_en": "An access control model in which a resource owner or authorized delegate determines sharing permissions within constraints enforced by the system and organizational policy.",
+      "explanation_th": "แบบจำลองที่เจ้าของทรัพยากรหรือผู้ได้รับมอบอำนาจกำหนดสิทธิ์แบ่งปันได้ภายในข้อจำกัดของระบบและนโยบายองค์กร ไม่ได้มีอิสระข้ามข้อบังคับทุกอย่าง",
       "category": "core_term",
       "domain": 3,
       "objective": "3.2",
@@ -1500,10 +1525,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-019",
           "locator": "S15",
           "concept_id": "KNOW-D3-019"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-041",
@@ -1511,8 +1540,8 @@
       "acronym": "MAC",
       "full_form": "Mandatory Access Control",
       "thai_meaning": "การควบคุมการเข้าถึงแบบบังคับ (MAC)",
-      "definition_en": "A centrally managed access control model where authorization is enforced by the operating system based on fixed security labels (classification) assigned to resources and clearances assigned to subjects.",
-      "explanation_th": "แบบจำลองควบคุมการเข้าถึงที่บริหารจัดการจากส่วนกลาง ซึ่งการอนุญาตสิทธิ์จะถูกบังคับใช้โดยระบบปฏิบัติการตามป้ายกำกับความปลอดภัย (ชั้นความลับ) ของทรัพยากรและระดับอนุญาต (Clearance) ของผู้เข้าถึง",
+      "definition_en": "An access control model that enforces centrally governed mandatory policy, commonly using resource classification labels and subject clearances that ordinary owners cannot override.",
+      "explanation_th": "แบบจำลองที่ระบบบังคับใช้นโยบายส่วนกลาง มักใช้ป้ายชั้นความลับของทรัพยากรและระดับอนุญาตของผู้เข้าถึง เจ้าของทั่วไปไม่สามารถข้ามกฎได้ การปรับชั้นความลับต้องเป็นไปตามอำนาจและกระบวนการที่กำหนด",
       "category": "core_term",
       "domain": 3,
       "objective": "3.2",
@@ -1538,10 +1567,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-020",
           "locator": "S16",
           "concept_id": "KNOW-D3-020"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-042",
@@ -1554,8 +1587,8 @@
       "category": "core_term",
       "domain": 3,
       "objective": "3.2",
-      "exam_relevance": "The most popular enterprise access model. Simplifies administration and enforces consistency across large user populations. However, poorly designed roles can lead to role explosion or over-permissioning.",
-      "exam_relevance_th": "รูปแบบการควบคุมการเข้าถึงที่นิยมใช้มากที่สุดในระดับองค์กร ช่วยลดความซับซ้อนในการบริหารจัดการและสร้างความสม่ำเสมอให้กับผู้ใช้จำนวนมาก อย่างไรก็ตาม หากออกแบบบทบาทหน้าที่ไม่ดีก็อาจทำให้เกิดปัญหามีบทบาทมากเกินไป (Role Explosion) หรือการให้สิทธิ์เกินจำเป็น",
+      "exam_relevance": "RBAC simplifies consistent permission assignment by job function. Roles and assignments can change; poorly designed or combined roles can still create excessive access or separation-of-duties conflicts.",
+      "exam_relevance_th": "RBAC ช่วยกำหนดสิทธิ์ตามหน้าที่งานอย่างสม่ำเสมอ บทบาทและการมอบหมายเปลี่ยนแปลงได้ หากออกแบบหรือรวมบทบาทไม่เหมาะสมก็ยังเกิดสิทธิ์เกินจำเป็นหรือขัดหลักแบ่งแยกหน้าที่ได้",
       "example_en": "In the hospital information system, anyone assigned the 'Nurse' role automatically receives read access to patient vital signs across their assigned ward.",
       "example_th": "ในระบบข้อมูลโรงพยาบาล ผู้ใดที่ได้รับการกำหนดบทบาท 'พยาบาล' จะได้รับสิทธิ์อ่านสัญญาณชีพของผู้ป่วยในหอผู้ป่วยที่ได้รับมอบหมายโดยอัตโนมัติ",
       "confused_with": [
@@ -1576,10 +1609,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-021",
           "locator": "S17",
           "concept_id": "KNOW-D3-021"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-043",
@@ -1890,14 +1927,14 @@
       "term": "Just-in-Time Access",
       "acronym": "JIT",
       "full_form": "Just-in-Time Access",
-      "thai_meaning": "การให้สิทธิ์แบบทันเวลาพอดี (JIT Access)",
+      "thai_meaning": "การให้สิทธิ์เมื่อจำเป็นแบบจำกัดเวลา (JIT Access)",
       "definition_en": "A security practice where administrative permissions are granted dynamically for a strictly limited duration to perform a specific authorized task, then automatically revoked.",
       "explanation_th": "แนวปฏิบัติด้านความปลอดภัยที่ให้สิทธิ์ผู้ดูแลระบบแบบไดนามิกเฉพาะในช่วงเวลาที่จำกัดอย่างเข้มงวดเพื่อทำงานที่ได้รับอนุมัติ แล้วถอนสิทธิ์ออกโดยอัตโนมัติเมื่อหมดเวลา",
       "category": "core_term",
       "domain": 3,
       "objective": "3.2",
-      "exam_relevance": "Drastically limits standing privileges (eliminates 24/7 administrator rights). A key tenet of modern Zero Trust and Least Privilege architectures.",
-      "exam_relevance_th": "จำกัดสิทธิ์การใช้งานที่ค้างอยู่แบบถาวรได้อย่างมาก (ขจัดสิทธิ์ผู้ดูแลระบบที่เปิดทิ้งไว้ 24/7) เป็นหลักการสำคัญของสถาปัตยกรรม Zero Trust และหลักการ Least Privilege ในยุคปัจจุบัน",
+      "exam_relevance": "JIT reduces standing privileges by limiting when approved elevation is available. The expiry must actually be enforced, and temporary access can still be misused while valid.",
+      "exam_relevance_th": "JIT ลดสิทธิ์ที่เปิดรอไว้ด้วยการจำกัดช่วงเวลาที่ใช้สิทธิ์ระดับสูง ต้องบังคับการหมดอายุจริง และสิทธิ์ชั่วคราวยังอาจถูกใช้ผิดระหว่างที่มีผลได้",
       "example_en": "Under the JIT access model, database engineers request 2-hour elevated access, which is automatically revoked once maintenance finishes.",
       "example_th": "ภายใต้แบบจำลอง JIT วิศวกรฐานข้อมูลจะขอสิทธิ์ระดับสูงชั่วคราวเป็นเวลา 2 ชั่วโมง ซึ่งสิทธิ์จะถูกเพิกถอนอัตโนมัติเมื่อทำงานบำรุงรักษาเสร็จสิ้น",
       "confused_with": [
@@ -1917,10 +1954,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-016",
           "locator": "S09",
           "concept_id": "KNOW-D3-016"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-052",
@@ -2161,8 +2202,8 @@
       "objective": "3.2",
       "exam_relevance": "A multi-factor cryptographic authenticator (like a FIDO security key activated by a PIN) satisfies MFA (possession + knowledge) within a single physical device.",
       "exam_relevance_th": "กลไกยืนยันตัวตนทางวิทยาการรหัสลับแบบหลายปัจจัย (เช่น คีย์ความปลอดภัย FIDO ที่เปิดใช้งานด้วยรหัส PIN) สามารถตอบสนองคุณสมบัติ MFA (การครอบครอง + ความรู้) ได้ครบถ้วนภายในอุปกรณ์ชิ้นเดียว",
-      "example_en": "Hardware security keys act as cryptographic authenticators that are immune to credential phishing.",
-      "example_th": "กุญแจความปลอดภัยแบบฮาร์ดแวร์ทำหน้าที่เป็นอุปกรณ์พิสูจน์ตัวตนแบบเข้ารหัสลับที่ทนทานต่อการโจมตีแบบฟิชชิ่ง",
+      "example_en": "A properly implemented FIDO security key can provide phishing-resistant authentication by binding its response to the legitimate service.",
+      "example_th": "กุญแจความปลอดภัย FIDO ที่ใช้งานอย่างถูกต้องช่วยต้านทานฟิชชิ่งด้วยการผูกคำตอบยืนยันตัวตนกับบริการที่ถูกต้อง",
       "confused_with": [
         "Password",
         "Digital Certificate",
@@ -2180,10 +2221,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-024",
           "locator": "S08",
           "concept_id": "KNOW-D3-024"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-059",
@@ -2264,20 +2309,19 @@
       "term": "Atypical Travel",
       "acronym": null,
       "full_form": "Impossible Travel Detection",
-      "thai_meaning": "การเดินทางที่เป็นไปไม่ได้ในเวลาจริง (Impossible Travel)",
-      "definition_en": "An anomaly detection signal triggered when consecutive sign-ins for the same account occur from geographically distant locations within a timeframe that is physically impossible to travel.",
-      "explanation_th": "สัญญาณตรวจจับสิ่งผิดปกติที่ถูกกระตุ้นเมื่อมีการลงชื่อเข้าใช้บัญชีเดียวกันติดต่อกันจากสองสถานที่ที่อยู่ห่างไกลกัน ในช่วงเวลาที่มนุษย์ไม่สามารถเดินทางไปถึงได้จริงในทางกายภาพ",
+      "thai_meaning": "การเดินทางหรือรูปแบบเข้าสู่ระบบที่ผิดจากปกติ (Atypical Travel)",
+      "definition_en": "A sign-in risk signal based on geographically distant sign-ins and behavior unusual for the user, considering timing and travel context. It is not identical to every product's impossible-travel detection.",
+      "explanation_th": "สัญญาณความเสี่ยงจากการเข้าสู่ระบบในพื้นที่ห่างกันและพฤติกรรมที่ต่างจากรูปแบบเดิม โดยพิจารณาเวลาและบริบทการเดินทาง ไม่ควรใช้แทนคำว่า Impossible Travel โดยถือว่าความหมายและกลไกตรวจเหมือนกันทุกผลิตภัณฑ์",
       "category": "core_term",
       "domain": 3,
       "objective": "3.2",
       "exam_relevance": "Common exam indicator of credential theft or proxy/VPN usage. The security response must validate context (e.g. corporate VPN egress) before permanently deleting the account.",
       "exam_relevance_th": "ตัวบ่งชี้ข้อสอบยอดนิยมของการขโมยข้อมูลประจำตัวหรือการใช้งานพร็อกซี/VPN กระบวนการตอบสนองความปลอดภัยต้องตรวจสอบบริบทก่อน (เช่น ทางออกเครือข่าย VPN ของบริษัท) ก่อนที่จะสั่งลบบัญชีทิ้งอย่างถาวร",
-      "example_en": "Logging in from New York at 1:00 PM and from Tokyo at 1:15 PM triggers an atypical travel security alert.",
-      "example_th": "การลงชื่อเข้าใช้จากนิวยอร์กเวลา 13:00 น. และจากโตเกียวเวลา 13:15 น. จะกระตุ้นการแจ้งเตือนความปลอดภัยว่าเป็นการเดินทางที่เป็นไปไม่ได้",
+      "example_en": "An analyst reviews unusual sign-ins from distant regions and checks VPN use before concluding the account is compromised.",
+      "example_th": "นักวิเคราะห์ตรวจการเข้าสู่ระบบที่ผิดจากปกติจากภูมิภาคห่างกัน และตรวจการใช้ VPN ก่อนสรุปว่าบัญชีถูกยึด",
       "confused_with": [
-        "Brute Force Detection",
-        "Session Hijacking",
-        "Geolocation Tagging"
+        "Impossible Travel",
+        "False Positive"
       ],
       "keywords": [
         "Atypical Travel",
@@ -2291,10 +2335,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-025",
           "locator": "S08",
           "concept_id": "KNOW-D3-025"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-062",
@@ -2666,8 +2714,8 @@
       "acronym": "MAC",
       "full_form": "Mandatory Access Control",
       "thai_meaning": "การควบคุมการเข้าถึงแบบบังคับ (MAC)",
-      "definition_en": "A centrally administered access model where the operating system enforces access decisions by comparing fixed security labels on objects against security clearances of subjects.",
-      "explanation_th": "แบบจำลองการเข้าถึงที่บริหารจัดการจากส่วนกลาง ซึ่งระบบปฏิบัติการจะบังคับใช้การตัดสินใจโดยเทียบป้ายกำกับความปลอดภัยของวัตถุกับระดับอนุญาตของผู้เข้าถึง",
+      "definition_en": "A centrally governed access model that enforces mandatory rules using security labels and subject clearances; ordinary resource owners cannot override those rules.",
+      "explanation_th": "แบบจำลองที่บังคับใช้นโยบายส่วนกลางโดยพิจารณาป้ายชั้นความลับและระดับอนุญาต เจ้าของทรัพยากรทั่วไปไม่สามารถข้ามกฎได้ ไม่ได้จำกัดว่าต้องบังคับใช้โดยระบบปฏิบัติการเพียงชั้นเดียว",
       "category": "acronym",
       "domain": 3,
       "objective": "3.2",
@@ -2692,10 +2740,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-020",
           "locator": "S16",
           "concept_id": "KNOW-D3-020"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-073",
@@ -3033,7 +3085,7 @@
       "full_form": null,
       "thai_meaning": "ข้อมูลรับรองตัวตน (Credential) เทียบกับ อุปกรณ์/สิ่งที่ใช้พิสูจน์ตัวตน (Authenticator)",
       "definition_en": "An authenticator is the physical device or secret controlled by the claimant (e.g. smart card, password), whereas a credential binds that authenticator to a verified identity.",
-      "explanation_th": "สิ่งที่ใช้พิสูจน์ตัวตน (Authenticator) คืออุปกรณ์หรือความลับที่ผู้ใช้ครอบครอง (เช่น สมาร์ตการ์ด รหัสผ่าน) ส่วนสิ่งรับรอง (Credential) คือสิ่งที่ผูกวัตถุพิสูจน์ตัวตนนั้นเข้ากับอัตลักษณ์ที่ตรวจสอบแล้ว",
+      "explanation_th": "สิ่งที่ใช้ยืนยันตัวตน (Authenticator) คือความลับหรือกลไกที่ผู้ใช้ควบคุม เช่น รหัสผ่านหรือกุญแจความปลอดภัย ส่วนข้อมูลรับรอง (Credential) ในความหมายของ NIST ผูกสิ่งนั้นกับตัวตน ชื่อเรียกในผลิตภัณฑ์ทั่วไปอาจใช้ต่างกัน",
       "category": "confusing_term",
       "domain": 3,
       "objective": "3.1",
@@ -3056,10 +3108,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-002",
           "locator": "S03",
           "concept_id": "KNOW-D3-002"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-083",
@@ -3067,8 +3123,8 @@
       "acronym": null,
       "full_form": null,
       "thai_meaning": "บัญชีที่ไม่ได้ใช้งาน (Inactive Account) เทียบกับ บัญชีที่ไร้ผู้รับผิดชอบ (Orphaned Account)",
-      "definition_en": "An inactive account has no recent login activity but retains a documented owner; an orphaned account lacks an accountable owner regardless of whether it is actively running tasks.",
-      "explanation_th": "บัญชีไม่เคลื่อนไหว (Inactive) คือไม่มีการเข้าใช้เมื่อเร็วๆ นี้แต่ยังมีเจ้าของที่ระบุได้ ส่วนบัญชีขาดผู้รับผิดชอบ (Orphaned) คือไม่มีเจ้าของรับผิดชอบ แม้ว่าบัญชีนั้นอาจยังถูกรันงานอยู่ทุกวันก็ตาม",
+      "definition_en": "An inactive account has no recent relevant activity; an orphaned account lacks an accountable owner. These are independent dimensions, so an account can be inactive, orphaned, both, or neither.",
+      "explanation_th": "บัญชีที่ไม่ได้ใช้งานพิจารณาจากการไม่มีกิจกรรมตามช่วงเวลาที่กำหนด ส่วนบัญชีไร้ผู้รับผิดชอบพิจารณาจากเจ้าของที่รับผิดชอบ บัญชีหนึ่งอาจเข้าทั้งสองกรณีพร้อมกันได้ จึงไม่ควรสรุปว่าบัญชีที่ไม่ใช้งานต้องมีเจ้าของอยู่เสมอ",
       "category": "confusing_term",
       "domain": 3,
       "objective": "3.1",
@@ -3092,10 +3148,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-007",
           "locator": "S04",
           "concept_id": "KNOW-D3-007"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-084",
@@ -3209,13 +3269,13 @@
       "acronym": null,
       "full_form": null,
       "thai_meaning": "การควบคุมตามบทบาท (RBAC) เทียบกับ การควบคุมตามคุณลักษณะ (ABAC)",
-      "definition_en": "RBAC grants permissions based on static job role assignments; ABAC grants access dynamically by evaluating multiple attributes of the subject, resource, action, and environment.",
-      "explanation_th": "RBAC ให้สิทธิ์ตามบทบาทหน้าที่งานที่กำหนดไว้คงที่ ส่วน ABAC ให้สิทธิ์แบบไดนามิกโดยประเมินคุณลักษณะหลายด้านของผู้เข้าถึง ทรัพยากร การกระทำ และสภาพแวดล้อม",
+      "definition_en": "RBAC associates permissions with roles; ABAC evaluates attributes of subjects, resources, actions and context against policy. The approaches may be combined, and RBAC roles or assignments need not be immutable.",
+      "explanation_th": "RBAC ผูกสิทธิ์กับบทบาท ส่วน ABAC ประเมินคุณลักษณะของผู้เข้าถึง ทรัพยากร การกระทำ และบริบทตามนโยบาย ทั้งสองแบบใช้ร่วมกันได้ และไม่ได้แปลว่าบทบาทของ RBAC จะเปลี่ยนแปลงไม่ได้",
       "category": "confusing_term",
       "domain": 3,
       "objective": "3.2",
-      "exam_relevance": "RBAC is simple and scalable for standard jobs; ABAC is required when access depends on contextual variables like device health, location, or time of day.",
-      "exam_relevance_th": "RBAC ใช้งานง่ายและปรับขนาดได้ดีสำหรับตำแหน่งงานมาตรฐาน ส่วน ABAC จำเป็นเมื่อการเข้าถึงต้องขึ้นอยู่กับตัวแปรตามบริบท เช่น ความสมบูรณ์ของอุปกรณ์ ตำแหน่ง หรือช่วงเวลา",
+      "exam_relevance": "Choose by the policy described: job-role permissions suggest RBAC; evaluation of multiple contextual attributes suggests ABAC. Time restrictions can also be implemented as rules or constraints, so avoid claiming ABAC is the only possible implementation.",
+      "exam_relevance_th": "ดูเกณฑ์ที่โจทย์ระบุ สิทธิ์ตามหน้าที่งานชี้ไปที่ RBAC ส่วนการประเมินคุณลักษณะหลายด้านชี้ไปที่ ABAC การจำกัดเวลายังทำผ่านกฎหรือข้อจำกัดอื่นได้ จึงไม่ควรสรุปว่าต้องใช้ ABAC ได้เพียงวิธีเดียว",
       "example_en": "Allowing all 'Doctors' to view records is RBAC; allowing 'Doctors' to view records only from clinic tablets during their shift is ABAC.",
       "example_th": "การอนุญาตให้ 'แพทย์' ทุกคนดูเวชระเบียนได้คือ RBAC ส่วนการอนุญาตให้ 'แพทย์' ดูได้เฉพาะจากแท็บเล็ตของคลินิกในระหว่างเข้าเวรคือ ABAC",
       "confused_with": [
@@ -3233,10 +3293,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-021",
           "locator": "S14-S17",
           "concept_id": "KNOW-D3-021"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-088",
@@ -3456,15 +3520,15 @@
       "acronym": null,
       "full_form": null,
       "thai_meaning": "สิทธิ์ระดับสูงที่คงค้างอยู่ตลอดเวลา (Standing Privileges)",
-      "definition_en": "Administrative permissions permanently assigned to user accounts, remaining active 24/7 regardless of whether an active administrative task is being performed.",
-      "explanation_th": "สิทธิ์ระดับผู้ดูแลระบบที่มอบหมายให้กับบัญชีผู้ใช้อย่างถาวร โดยเปิดใช้งานอยู่ตลอด 24 ชั่วโมงไม่ว่าในขณะนั้นจะมีการทำงานดูแลระบบจริงหรือไม่",
+      "definition_en": "Elevated permissions available on an ongoing basis without a task-specific activation, rather than granted only for a currently approved task.",
+      "explanation_th": "สิทธิ์ระดับสูงที่พร้อมใช้งานต่อเนื่องโดยไม่ต้องเปิดใช้เฉพาะงาน ไม่ได้หมายความว่าเพิกถอนไม่ได้หรือจะต้องคงอยู่ตลอดไป",
       "category": "scenario_vocabulary",
       "domain": 3,
       "objective": "3.2",
       "exam_relevance": "Modern access controls seek 'zero standing privileges' by replacing permanent administrative rights with Just-in-Time (JIT) elevation and temporary access brokers.",
       "exam_relevance_th": "การควบคุมการเข้าถึงยุคใหม่มุ่งสู่การไม่มีสิทธิ์ค้างไว้ถาวร (Zero Standing Privileges) โดยแทนที่สิทธิ์ผู้ดูแลระบบถาวรด้วยการยกระดับสิทธิ์แบบทันเวลา (JIT) และตัวกลางจัดสรรสิทธิ์ชั่วคราว",
-      "example_en": "Eliminating standing privileges protects cloud infrastructure by ensuring admin accounts cannot be abused when idle.",
-      "example_th": "การขจัดสิทธิ์ระดับสูงที่คงค้างตลอดเวลาช่วยปกป้องโครงสร้างพื้นฐานคลาวด์ โดยทำให้มั่นใจว่าบัญชีแอดมินจะไม่ถูกนำไปใช้ในทางที่ผิดขณะว่าง",
+      "example_en": "Replacing standing administrator access with scoped temporary elevation reduces exposure, but monitoring and authorization are still required.",
+      "example_th": "การแทนสิทธิ์ผู้ดูแลที่เปิดรอไว้ด้วยสิทธิ์ชั่วคราวเฉพาะงานช่วยลดความเสี่ยง แต่ยังต้องมีการอนุมัติและเฝ้าระวัง",
       "confused_with": [
         "Just-in-Time Access",
         "Least Privilege"
@@ -3480,10 +3544,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-016",
           "locator": "S09",
           "concept_id": "KNOW-D3-016"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-095",
@@ -3563,13 +3631,13 @@
       "acronym": null,
       "full_form": null,
       "thai_meaning": "ความสัมพันธ์แบบไว้วางใจระหว่างระบบ (Trust Relationship)",
-      "definition_en": "A formal technical and legal configuration established between an Identity Provider and a Relying Party using public key cryptography to exchange verifiable authentication tokens.",
-      "explanation_th": "การกำหนดค่าทางเทคนิคและข้อตกลงอย่างเป็นทางการที่สร้างขึ้นระหว่างผู้ให้บริการอัตลักษณ์และผู้พึ่งพาข้อมูล โดยใช้การเข้ารหัสลับแบบกุญแจสาธารณะเพื่อแลกเปลี่ยนโทเค็นที่ตรวจสอบได้",
+      "definition_en": "An agreed and technically configured basis for an identity provider and relying party to exchange and validate identity assertions under defined rules.",
+      "explanation_th": "ข้อตกลงและการตั้งค่าทางเทคนิคที่กำหนดว่าระบบปลายทางจะยอมรับและตรวจข้อมูลตัวตนจากผู้ให้บริการใด ภายใต้เงื่อนไขใด ไม่จำเป็นต้องเป็นสัญญากฎหมายแยกต่างหากหรือแลกใบรับรองด้วยมือเสมอ",
       "category": "scenario_vocabulary",
       "domain": 3,
       "objective": "3.1",
-      "exam_relevance": "Without establishing a trust relationship (exchanging signing certificates and metadata), single sign-on assertions cannot be validated or accepted.",
-      "exam_relevance_th": "หากปราศจากการสร้างความสัมพันธ์ที่ไว้วางใจกัน (การแลกเปลี่ยนใบรับรองลงนามและข้อมูล Metadata) การยืนยันสิทธิ์ SSO จะไม่สามารถตรวจสอบความถูกต้องหรือยอมรับได้",
+      "exam_relevance": "Trust involves authorized issuers, validation keys, identifiers and agreed protocol conditions. Discovery or trusted metadata may distribute configuration; receiving any token alone does not establish trust.",
+      "exam_relevance_th": "ต้องกำหนดผู้ออกที่เชื่อถือ กุญแจตรวจสอบ ตัวระบุ และเงื่อนไขของโพรโทคอล อาจรับการตั้งค่าผ่าน Discovery หรือ Metadata ที่เชื่อถือได้ การได้รับโทเค็นเพียงอย่างเดียวไม่ทำให้เชื่อถือได้",
       "example_en": "The systems team configured a federated trust relationship between the company's Azure AD and the cloud vendor's payroll platform.",
       "example_th": "ทีมระบบได้กำหนดค่าความสัมพันธ์แบบไว้วางใจระหว่าง Azure AD ของบริษัทและแพลตฟอร์มเงินเดือนบนคลาวด์ของผู้ให้บริการ",
       "confused_with": [
@@ -3590,10 +3658,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-012",
           "locator": "S08",
           "concept_id": "KNOW-D3-012"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-098",
@@ -3606,8 +3678,8 @@
       "category": "exam_language",
       "domain": 3,
       "objective": "exam_strategy",
-      "exam_relevance": "Exam rule: In access request scenarios, obtaining proper owner approval is always required FIRST before administrators provision access. In departure scenarios, immediate access revocation comes FIRST.",
-      "exam_relevance_th": "กฎข้อสอบ: ในสถานการณ์ขอสิทธิ์เข้าถึง การขออนุมัติจากเจ้าของข้อมูลที่ถูกต้องเป็นสิ่งที่ต้องทำเป็น 'ลำดับแรก' (FIRST) ก่อนที่ผู้ดูแลระบบจะให้สิทธิ์ ส่วนในสถานการณ์การลาออก การระงับสิทธิ์เข้าถึงทันทีต้องทำเป็นลำดับแรก",
+      "exam_relevance": "Read which steps are already complete and what policy requires next. If required approval is missing, obtain it before provisioning; if approval is already complete, do not repeat it without reason. Departure actions follow the stated offboarding policy.",
+      "exam_relevance_th": "ดูว่าขั้นตอนใดทำแล้วและนโยบายกำหนดอะไร หากยังขาดการอนุมัติที่จำเป็นต้องขอก่อนให้สิทธิ์ แต่ถ้าอนุมัติครบแล้วไม่ควรย้อนขอซ้ำโดยไม่มีเหตุผล ส่วนการออกจากองค์กรให้ทำตามลำดับที่นโยบายกำหนด",
       "example_en": "When an urgent account request arrives without manager approval, obtaining approval must occur FIRST.",
       "example_th": "เมื่อมีคำขอสร้างบัญชีแบบเร่งด่วนโดยไม่มีการอนุมัติของผู้จัดการ การขออนุมัติจะต้องทำเป็นอันดับแรก",
       "confused_with": [
@@ -3620,17 +3692,22 @@
         "Prerequisite",
         "Procedural Order",
         "Exam Qualifier",
-        "Sequence"
+        "Sequence",
+        "INITIAL"
       ],
       "sources": [
         {
           "source_id": "ISC2-CC-2026-D3-EXAM-QUAL-001",
           "locator": "Outline",
           "concept_id": "KNOW-D3-003"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-099",
@@ -3638,8 +3715,8 @@
       "acronym": null,
       "full_form": null,
       "thai_meaning": "ทางเลือกที่เหมาะสมที่สุด (ความเหมาะสมในการกำกับดูแล)",
-      "definition_en": "An exam stem qualifier instructing the test-taker to choose the response providing the most academically sound, policy-grounded, and sustainable governance outcome.",
-      "explanation_th": "คำระบุในโจทย์ข้อสอบที่ให้ผู้สอบเลือกคำตอบที่ถูกต้องตามหลักวิชาการ มีนโยบายรองรับ และให้ผลลัพธ์การกำกับดูแลที่ยั่งยืนที่สุดในบรรดาตัวเลือก",
+      "definition_en": "An exam qualifier asking for the option that best meets the stated goal, constraints and circumstances among the available answers.",
+      "explanation_th": "คำกำกับโจทย์ที่ให้เลือกตัวเลือกซึ่งตอบเป้าหมาย เงื่อนไข และบริบทที่ระบุได้เหมาะสมที่สุด ไม่ใช่เลือกคำตอบด้านนโยบายหรือด้านเทคนิคแบบตายตัวทุกครั้ง",
       "category": "exam_language",
       "domain": 3,
       "objective": "exam_strategy",
@@ -3656,17 +3733,22 @@
         "BEST",
         "Governance Fit",
         "Policy-Grounded",
-        "Exam Qualifier"
+        "Exam Qualifier",
+        "MOST appropriate"
       ],
       "sources": [
         {
           "source_id": "ISC2-CC-2026-D3-EXAM-QUAL-002",
           "locator": "Outline",
           "concept_id": "KNOW-D3-005"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-100",
@@ -3708,7 +3790,7 @@
       "term": "Incompatible Duties",
       "acronym": null,
       "full_form": null,
-      "thai_meaning": "หน้าที่ที่ขัดแย้งกันในตัวเอง",
+      "thai_meaning": "หน้าที่ที่ไม่ควรรวมอำนาจไว้กับผู้ปฏิบัติคนเดียว",
       "definition_en": "Two or more operational responsibilities that, if held by the same person or automated identity, create an unacceptable risk of undetected error, fraud, or abuse.",
       "explanation_th": "ความรับผิดชอบในการปฏิบัติงานตั้งแต่สองหน้าที่ขึ้นไป ซึ่งหากอยู่ในมือของบุคคลหรือระบบอัตโนมัติเดียวกัน จะก่อให้เกิดความเสี่ยงต่อข้อผิดพลาด การทุจริต หรือการใช้อำนาจมิชอบที่ตรวจไม่พบ",
       "category": "exam_language",
@@ -3733,10 +3815,14 @@
           "source_id": "ISC2-CC-2026-D3-KNOW-017",
           "locator": "S11",
           "concept_id": "KNOW-D3-017"
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D3-102",
@@ -3772,6 +3858,3422 @@
       ],
       "source_status": "source_supported",
       "review_status": "approved"
+    },
+    {
+      "id": "VOC-CC26-D3-103",
+      "term": "Namespace",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ขอบเขตการตั้งชื่อ",
+      "definition_en": "A naming scope within which identifiers are interpreted, allowing the same name to refer to different entities in different scopes.",
+      "explanation_th": "บริบทที่ใช้แยกชื่อซ้ำกัน",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Distinguish identity data and account names from proof that a person or service controls an account.",
+      "exam_relevance_th": "แยกข้อมูลตัวตนและชื่อบัญชีออกจากหลักฐานที่ยืนยันว่าบุคคลหรือบริการควบคุมบัญชีได้",
+      "example_en": "Two domains both contain a user named Alex.",
+      "example_th": "สองโดเมนมีผู้ใช้ชื่อ Alex เหมือนกัน",
+      "confused_with": [],
+      "keywords": [
+        "Namespace",
+        "เนมสเปซ"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V006",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 44,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เนมสเปซ"
+    },
+    {
+      "id": "VOC-CC26-D3-104",
+      "term": "Account Linking",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การเชื่อมบัญชี",
+      "definition_en": "The association of accounts in different systems with an identity whose ownership has been verified.",
+      "explanation_th": "เชื่อมบัญชีหลายระบบกับตัวตนที่ตรวจสอบแล้ว",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Distinguish identity data and account names from proof that a person or service controls an account.",
+      "exam_relevance_th": "แยกข้อมูลตัวตนและชื่อบัญชีออกจากหลักฐานที่ยืนยันว่าบุคคลหรือบริการควบคุมบัญชีได้",
+      "example_en": "HR links a payroll account to an employee ID.",
+      "example_th": "ฝ่ายบุคคลเชื่อมบัญชีเงินเดือนกับรหัสพนักงาน",
+      "confused_with": [],
+      "keywords": [
+        "Account Linking",
+        "อะเคานต์ ลิงกิง"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V007",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 51,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อะเคานต์ ลิงกิง"
+    },
+    {
+      "id": "VOC-CC26-D3-105",
+      "term": "SFA",
+      "acronym": "SFA",
+      "full_form": "Single-Factor Authentication",
+      "thai_meaning": "การยืนยันปัจจัยเดียว",
+      "definition_en": "Authentication using one factor type, even if more than one input of that same type is requested.",
+      "explanation_th": "ใช้ปัจจัยเพียงประเภทเดียว",
+      "category": "acronym",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Identify the factor type and what evidence is verified; multiple inputs do not automatically mean multiple factor types.",
+      "exam_relevance_th": "ดูประเภทปัจจัยและสิ่งที่ตรวจสอบ การกรอกข้อมูลหลายครั้งไม่ได้แปลว่าใช้ปัจจัยต่างประเภทเสมอ",
+      "example_en": "A website requires only a password.",
+      "example_th": "เว็บไซต์ต้องการเพียงรหัสผ่าน",
+      "confused_with": [],
+      "keywords": [
+        "SFA",
+        "เอสเอฟเอ"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V019",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 137,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เอสเอฟเอ"
+    },
+    {
+      "id": "VOC-CC26-D3-106",
+      "term": "Passwordless Authentication",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การยืนยันแบบไม่ใช้รหัสผ่าน",
+      "definition_en": "Authentication that does not require the account password, using another supported authenticator such as a passkey.",
+      "explanation_th": "ใช้วิธีอื่นแทนรหัสผ่านบัญชี ไม่ได้แปลว่าเป็น MFA เสมอ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Passwordless does not automatically mean MFA; inspect the actual factors and authenticator configuration.",
+      "exam_relevance_th": "ไม่ใช้รหัสผ่านไม่ได้แปลว่าเป็น MFA เสมอ ต้องดูปัจจัยและการตั้งค่าสิ่งที่ใช้ยืนยันตัวตนจริง",
+      "example_en": "A user signs in with a passkey.",
+      "example_th": "ผู้ใช้เข้าสู่ระบบด้วยพาสคีย์",
+      "confused_with": [],
+      "keywords": [
+        "Passwordless Authentication",
+        "พาสเวิร์ดเลส ออเธนทิเคชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V021",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 151,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "พาสเวิร์ดเลส ออเธนทิเคชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-107",
+      "term": "OTP",
+      "acronym": "OTP",
+      "full_form": "One-Time Password",
+      "thai_meaning": "รหัสใช้ครั้งเดียว",
+      "definition_en": "A one-time password or code accepted only once under the system's validity rules.",
+      "explanation_th": "รหัสที่ใช้ยืนยันได้ครั้งเดียวตามเงื่อนไขระบบ",
+      "category": "acronym",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "An OTP is not automatically phishing-resistant or a separate factor; its factor depends on how the code is produced and controlled.",
+      "exam_relevance_th": "OTP ไม่ได้ต้านทานฟิชชิ่งหรือเป็นปัจจัยเพิ่มเติมเสมอ ต้องดูวิธีสร้างรหัสและสิ่งที่ผู้ใช้ควบคุม",
+      "example_en": "An app generates a one-time code.",
+      "example_th": "แอปสร้างรหัสใช้ครั้งเดียว",
+      "confused_with": [],
+      "keywords": [
+        "OTP",
+        "โอทีพี"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V022",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 158,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "โอทีพี"
+    },
+    {
+      "id": "VOC-CC26-D3-108",
+      "term": "Security Key",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "กุญแจความปลอดภัย",
+      "definition_en": "A physical authentication device that demonstrates possession and control of a cryptographic key.",
+      "explanation_th": "อุปกรณ์ยืนยันตัวตนที่พิสูจน์การครอบครอง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Identify the factor type and what evidence is verified; multiple inputs do not automatically mean multiple factor types.",
+      "exam_relevance_th": "ดูประเภทปัจจัยและสิ่งที่ตรวจสอบ การกรอกข้อมูลหลายครั้งไม่ได้แปลว่าใช้ปัจจัยต่างประเภทเสมอ",
+      "example_en": "A worker taps a registered security key.",
+      "example_th": "พนักงานแตะกุญแจที่ลงทะเบียน",
+      "confused_with": [],
+      "keywords": [
+        "Security Key",
+        "ซีเคียวริตี คีย์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V023",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 165,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ซีเคียวริตี คีย์"
+    },
+    {
+      "id": "VOC-CC26-D3-109",
+      "term": "Role",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "บทบาท",
+      "definition_en": "A set of responsibilities or permissions associated with a particular job or function.",
+      "explanation_th": "ชุดหน้าที่หรือสิทธิ์ที่สัมพันธ์กับงาน",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "The payroll role includes payroll access.",
+      "example_th": "บทบาทเงินเดือนมีสิทธิ์เข้าระบบเงินเดือน",
+      "confused_with": [],
+      "keywords": [
+        "Role",
+        "โรล",
+        "Job Role"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V025",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 181,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "โรล"
+    },
+    {
+      "id": "VOC-CC26-D3-110",
+      "term": "Role Definition",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การกำหนดบทบาท",
+      "definition_en": "A specification of a role's responsibilities and the permissions required to carry them out.",
+      "explanation_th": "ระบุหน้าที่และสิทธิ์ของบทบาท",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "HR defines the analyst role.",
+      "example_th": "ฝ่ายบุคคลกำหนดบทบาทนักวิเคราะห์",
+      "confused_with": [],
+      "keywords": [
+        "Role Definition",
+        "โรล เดฟินิชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V026",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 188,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "โรล เดฟินิชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-111",
+      "term": "Role Assignment",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การมอบบทบาท",
+      "definition_en": "The approved association of a user or other identity with an access role.",
+      "explanation_th": "เชื่อมผู้ใช้กับบทบาทที่ได้รับอนุมัติ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "IT assigns the analyst role to Maya.",
+      "example_th": "ไอทีมอบบทบาทนักวิเคราะห์ให้ Maya",
+      "confused_with": [],
+      "keywords": [
+        "Role Assignment",
+        "โรล อะไซน์เมนต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V027",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 195,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "โรล อะไซน์เมนต์"
+    },
+    {
+      "id": "VOC-CC26-D3-112",
+      "term": "Conflicting Roles",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "บทบาทขัดแย้ง",
+      "definition_en": "Roles whose combined authorities may violate separation-of-duties requirements when held by the same entity.",
+      "explanation_th": "บทบาทที่รวมกันแล้วอาจละเมิดการแบ่งหน้าที่",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Check the combined authorities, not only whether each role is individually approved.",
+      "exam_relevance_th": "ตรวจอำนาจเมื่อรวมบทบาท ไม่ใช่ดูเพียงว่าแต่ละบทบาทได้รับอนุมัติแยกกัน",
+      "example_en": "A requester also receives the approver role.",
+      "example_th": "ผู้ร้องขอได้รับบทบาทผู้อนุมัติด้วย",
+      "confused_with": [],
+      "keywords": [
+        "Conflicting Roles",
+        "คอนฟลิกทิง โรลส์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V028",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 202,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "คอนฟลิกทิง โรลส์"
+    },
+    {
+      "id": "VOC-CC26-D3-113",
+      "term": "Access Revocation",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การเพิกถอนสิทธิ์",
+      "definition_en": "The invalidation or removal of access rights that were previously granted.",
+      "explanation_th": "ยกเลิกสิทธิ์ที่เคยได้รับ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "A manager revokes access to a sensitive folder.",
+      "example_th": "ผู้จัดการเพิกถอนสิทธิ์โฟลเดอร์สำคัญ",
+      "confused_with": [],
+      "keywords": [
+        "Access Revocation",
+        "แอ็กเซส เรโวเคชัน",
+        "Revoke"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V039",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 279,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แอ็กเซส เรโวเคชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-114",
+      "term": "Independent Approval",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การอนุมัติอิสระ",
+      "definition_en": "Approval by an authorized person who is separate from the requester and free of the relevant conflict of interest.",
+      "explanation_th": "ผู้อนุมัติไม่ใช่ผู้ร้องขอและไม่มีผลประโยชน์ขัดแย้ง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "A different username controlled by the requester is not an independent approver.",
+      "exam_relevance_th": "ชื่อผู้ใช้อีกชื่อที่ผู้ร้องขอควบคุมอยู่ไม่ใช่ผู้อนุมัติอิสระ",
+      "example_en": "A separate manager approves an access request.",
+      "example_th": "ผู้จัดการอีกคนอนุมัติคำขอสิทธิ์",
+      "confused_with": [],
+      "keywords": [
+        "Independent Approval",
+        "อินดิเพนเดนต์ อะพรูวัล"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V050",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 360,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อินดิเพนเดนต์ อะพรูวัล"
+    },
+    {
+      "id": "VOC-CC26-D3-115",
+      "term": "Rule-Based Access Control",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การควบคุมตามกฎ",
+      "definition_en": "Access control that evaluates predefined rules to decide whether a requested operation is allowed.",
+      "explanation_th": "ตัดสินตามกฎที่กำหนดไว้",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "A time-based rule can also be implemented in ABAC; rule-based and attribute-based descriptions are not always exclusive.",
+      "exam_relevance_th": "กฎตามเวลาอาจนำไปใช้ใน ABAC ได้ การอธิบายว่าควบคุมตามกฎหรือตามคุณลักษณะจึงไม่จำเป็นต้องแยกขาดจากกันเสมอ",
+      "example_en": "A rule blocks access after business hours.",
+      "example_th": "กฎปิดกั้นการเข้าถึงนอกเวลางาน",
+      "confused_with": [],
+      "keywords": [
+        "Rule-Based Access Control",
+        "รูล เบสต์ แอ็กเซส คอนโทรล"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V058",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 418,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "รูล เบสต์ แอ็กเซส คอนโทรล"
+    },
+    {
+      "id": "VOC-CC26-D3-116",
+      "term": "Classification",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การจัดชั้นข้อมูล",
+      "definition_en": "The assignment of sensitivity levels or categories to information under an organization's policy.",
+      "explanation_th": "กำหนดระดับความอ่อนไหวของข้อมูล",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "A document is labeled Confidential.",
+      "example_th": "เอกสารถูกจัดชั้น Confidential",
+      "confused_with": [],
+      "keywords": [
+        "Classification",
+        "แคลสซิฟิเคชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V060",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 432,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แคลสซิฟิเคชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-117",
+      "term": "Group Permissions",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์กลุ่ม",
+      "definition_en": "Permissions assigned through membership in a group rather than directly to an individual account.",
+      "explanation_th": "สิทธิ์ที่ได้รับผ่านสมาชิกกลุ่ม",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "Removing group access affects members relying on it.",
+      "example_th": "การถอนสิทธิ์กลุ่มกระทบสมาชิกที่พึ่งสิทธิ์นั้น",
+      "confused_with": [],
+      "keywords": [
+        "Group Permissions",
+        "กรุ๊ป เพอร์มิชชันส์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V062",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 446,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "กรุ๊ป เพอร์มิชชันส์"
+    },
+    {
+      "id": "VOC-CC26-D3-118",
+      "term": "Inherited Permissions",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์ที่สืบทอด",
+      "definition_en": "Permissions passed from a parent resource to a child resource according to the system's inheritance rules.",
+      "explanation_th": "สิทธิ์ที่ส่งต่อจากทรัพยากรแม่ตามกฎระบบ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "A child folder inherits its parent's permissions.",
+      "example_th": "โฟลเดอร์ลูกสืบทอดสิทธิ์จากโฟลเดอร์แม่",
+      "confused_with": [],
+      "keywords": [
+        "Inherited Permissions",
+        "อินเฮอริทิด เพอร์มิชชันส์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V064",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 460,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อินเฮอริทิด เพอร์มิชชันส์"
+    },
+    {
+      "id": "VOC-CC26-D3-119",
+      "term": "Nested Group",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "กลุ่มซ้อน",
+      "definition_en": "A group that is itself a member of another group, potentially extending permissions through that relationship.",
+      "explanation_th": "กลุ่มที่เป็นสมาชิกอีกกลุ่มหนึ่ง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "A support group belongs to a larger IT group.",
+      "example_th": "กลุ่มสนับสนุนเป็นสมาชิกกลุ่มไอทีใหญ่",
+      "confused_with": [],
+      "keywords": [
+        "Nested Group",
+        "เนสทิด กรุ๊ป"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V065",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 467,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เนสทิด กรุ๊ป"
+    },
+    {
+      "id": "VOC-CC26-D3-120",
+      "term": "Privilege Elevation",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การยกระดับสิทธิ์",
+      "definition_en": "An approved increase in an identity's permissions to perform a task requiring greater authority.",
+      "explanation_th": "เพิ่มสิทธิ์เพื่อทำงานที่ได้รับอนุมัติ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "A user elevates access to install an approved update.",
+      "example_th": "ผู้ใช้ยกระดับสิทธิ์เพื่อติดตั้งอัปเดตที่อนุมัติ",
+      "confused_with": [],
+      "keywords": [
+        "Privilege Elevation",
+        "พริวิเลจ เอเลเวชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V069",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 497,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "พริวิเลจ เอเลเวชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-121",
+      "term": "Permission Expiry",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การหมดอายุสิทธิ์",
+      "definition_en": "The end of a permission's authorized validity period, which must be enforced to end the access.",
+      "explanation_th": "สิทธิ์สิ้นสุดตามเวลาที่กำหนดและควรบังคับใช้จริง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "Temporary admin access expires while normal access remains.",
+      "example_th": "สิทธิ์ผู้ดูแลชั่วคราวหมดอายุแต่สิทธิ์ปกติยังอยู่",
+      "confused_with": [],
+      "keywords": [
+        "Permission Expiry",
+        "เพอร์มิชชัน เอ็กซ์ไพรี"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V070",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 504,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เพอร์มิชชัน เอ็กซ์ไพรี"
+    },
+    {
+      "id": "VOC-CC26-D3-122",
+      "term": "Managed Device",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "อุปกรณ์ที่องค์กรจัดการ",
+      "definition_en": "A device enrolled in or subject to the organization's management controls; management alone does not prove compliance.",
+      "explanation_th": "อุปกรณ์อยู่ภายใต้การบริหารขององค์กร ไม่ได้แปลว่าผ่านข้อกำหนดเสมอ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Managed and compliant are different states: a managed device may still fail the applicable compliance checks.",
+      "exam_relevance_th": "อุปกรณ์ที่อยู่ในการจัดการอาจยังไม่ผ่านข้อกำหนด ต้องแยกสถานะ Managed ออกจาก Compliant",
+      "example_en": "IT manages a company laptop.",
+      "example_th": "ไอทีจัดการแล็ปท็อปบริษัท",
+      "confused_with": [
+        "Compliant Device",
+        "Unmanaged Device"
+      ],
+      "keywords": [
+        "Managed Device",
+        "แมนเนจด์ ดีไวซ์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V073",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 525,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แมนเนจด์ ดีไวซ์"
+    },
+    {
+      "id": "VOC-CC26-D3-123",
+      "term": "Compliant Device",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "อุปกรณ์ผ่านข้อกำหนด",
+      "definition_en": "A device that meets the security requirements evaluated under the applicable compliance policy.",
+      "explanation_th": "อุปกรณ์ตรงตามนโยบายความปลอดภัยที่กำหนด",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Compliance is evaluated against defined policy and may change; being compliant is not a guarantee of zero risk.",
+      "exam_relevance_th": "การผ่านข้อกำหนดพิจารณาตามนโยบายและเปลี่ยนแปลงได้ ไม่ใช่หลักประกันว่าไม่มีความเสี่ยง",
+      "example_en": "A laptop meets the required patch policy.",
+      "example_th": "แล็ปท็อปตรงตามนโยบายแพตช์",
+      "confused_with": [
+        "Managed Device",
+        "Non-compliant Device"
+      ],
+      "keywords": [
+        "Compliant Device",
+        "คอมพลายแอนต์ ดีไวซ์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V074",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 532,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "คอมพลายแอนต์ ดีไวซ์"
+    },
+    {
+      "id": "VOC-CC26-D3-124",
+      "term": "Policy Evaluation",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การประเมินนโยบาย",
+      "definition_en": "The evaluation of relevant information against the conditions and logical operators of an access policy.",
+      "explanation_th": "ตรวจเงื่อนไขทั้งหมดตามตรรกะที่กำหนด",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "Access is denied when one required condition fails.",
+      "example_th": "การเข้าถึงถูกปฏิเสธเมื่อเงื่อนไขบังคับข้อหนึ่งไม่ผ่าน",
+      "confused_with": [],
+      "keywords": [
+        "Policy Evaluation",
+        "พอลิซี อิแวลูเอชัน",
+        "Evaluate"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V075",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 539,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "พอลิซี อิแวลูเอชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-125",
+      "term": "Non-human Identity",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ตัวตนที่ไม่ใช่มนุษย์",
+      "definition_en": "A digital identity representing a service, application, device or automated process rather than a human user.",
+      "explanation_th": "ตัวตนของบริการ แอป หรือระบบอัตโนมัติ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Apply ownership, least privilege and lifecycle controls to automated identities; validate alerts using evidence and context.",
+      "exam_relevance_th": "ใช้เจ้าของที่รับผิดชอบ หลักสิทธิ์เท่าที่จำเป็น และการจัดการวงจรชีวิตกับตัวตนอัตโนมัติ ตรวจแจ้งเตือนจากหลักฐานและบริบท",
+      "example_en": "A backup service has its own identity.",
+      "example_th": "บริการสำรองข้อมูลมีตัวตนของตนเอง",
+      "confused_with": [],
+      "keywords": [
+        "Non-human Identity",
+        "นอนฮิวแมน ไอเดนทิตี",
+        "Automated Identity"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V076",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 548,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "นอนฮิวแมน ไอเดนทิตี"
+    },
+    {
+      "id": "VOC-CC26-D3-126",
+      "term": "Bot",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "โปรแกรมอัตโนมัติ",
+      "definition_en": "Software that performs automated tasks and requires an appropriate identity and task-limited permissions.",
+      "explanation_th": "โปรแกรมทำงานแทนมนุษย์และต้องจำกัดสิทธิ์ตามหน้าที่",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Apply ownership, least privilege and lifecycle controls to automated identities; validate alerts using evidence and context.",
+      "exam_relevance_th": "ใช้เจ้าของที่รับผิดชอบ หลักสิทธิ์เท่าที่จำเป็น และการจัดการวงจรชีวิตกับตัวตนอัตโนมัติ ตรวจแจ้งเตือนจากหลักฐานและบริบท",
+      "example_en": "A bot reads tickets but cannot approve payments.",
+      "example_th": "บอตอ่านทิกเก็ตได้แต่อนุมัติเงินไม่ได้",
+      "confused_with": [],
+      "keywords": [
+        "Bot",
+        "บอต"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V079",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 569,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "บอต"
+    },
+    {
+      "id": "VOC-CC26-D3-127",
+      "term": "Impossible Travel",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การเดินทางที่เป็นไปไม่ได้",
+      "definition_en": "A sign-in risk signal involving locations and timing that appear inconsistent with plausible travel; it is not proof of compromise.",
+      "explanation_th": "สัญญาณเข้าสู่ระบบจากพื้นที่ห่างกันในเวลาที่ไม่น่าเป็นไปได้ ไม่ใช่หลักฐานยืนยันการโจมตี",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Validate VPN use, location accuracy and sign-in evidence before treating the alert as an attack.",
+      "exam_relevance_th": "ตรวจการใช้ VPN ความแม่นยำของตำแหน่ง และหลักฐานเข้าสู่ระบบก่อนสรุปว่าเป็นการโจมตี",
+      "example_en": "Two distant logins occur minutes apart.",
+      "example_th": "เกิดการเข้าสู่ระบบจากสองพื้นที่ห่างกันภายในไม่กี่นาที",
+      "confused_with": [
+        "Atypical Travel",
+        "False Positive"
+      ],
+      "keywords": [
+        "Impossible Travel",
+        "อิมพอสซิเบิล แทรเวล"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V081",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 583,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อิมพอสซิเบิล แทรเวล"
+    },
+    {
+      "id": "VOC-CC26-D3-128",
+      "term": "Human Oversight",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การกำกับดูแลโดยมนุษย์",
+      "definition_en": "Human review, supervision and accountability over automated-system outputs and decisions.",
+      "explanation_th": "มนุษย์ตรวจสอบผลและการตัดสินใจของระบบอัตโนมัติ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Apply ownership, least privilege and lifecycle controls to automated identities; validate alerts using evidence and context.",
+      "exam_relevance_th": "ใช้เจ้าของที่รับผิดชอบ หลักสิทธิ์เท่าที่จำเป็น และการจัดการวงจรชีวิตกับตัวตนอัตโนมัติ ตรวจแจ้งเตือนจากหลักฐานและบริบท",
+      "example_en": "An analyst verifies an AI-generated alert.",
+      "example_th": "นักวิเคราะห์ตรวจสอบการแจ้งเตือนจาก AI",
+      "confused_with": [],
+      "keywords": [
+        "Human Oversight",
+        "ฮิวแมน โอเวอร์ไซต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V083",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 597,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ฮิวแมน โอเวอร์ไซต์"
+    },
+    {
+      "id": "VOC-CC26-D3-129",
+      "term": "MOST effective",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "มีประสิทธิผลที่สุด",
+      "definition_en": "An exam qualifier asking which option best achieves the specific security outcome described.",
+      "explanation_th": "เมื่อโจทย์ IAM ใช้ MOST effective ให้เลือกคำตอบตามเกณฑ์ “มีประสิทธิผลที่สุด” ไม่ใช่เพียงข้อที่เกี่ยวข้องกับหัวข้อ",
+      "category": "exam_language",
+      "domain": 3,
+      "objective": "exam_strategy",
+      "exam_relevance": "Choose the control with the greatest effect on the specified outcome, not automatically the cheapest or first action.",
+      "exam_relevance_th": "เลือกมาตรการที่เกิดผลต่อเป้าหมายที่ระบุมากที่สุด ไม่ใช่เลือกสิ่งที่ถูกที่สุดหรือทำก่อนเสมอ",
+      "example_en": "Which control is MOST effective at limiting standing privileges?",
+      "example_th": "มาตรการใดลดสิทธิ์ถาวรได้มีประสิทธิผลที่สุด",
+      "confused_with": [],
+      "keywords": [
+        "MOST effective",
+        "โมสต์ อิเฟ็กทิฟ"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V086",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 620,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "โมสต์ อิเฟ็กทิฟ"
+    },
+    {
+      "id": "VOC-CC26-D3-130",
+      "term": "NEXT",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ลำดับถัดไป",
+      "definition_en": "An exam qualifier asking for the next appropriate step after the actions already completed in the scenario.",
+      "explanation_th": "เมื่อโจทย์ IAM ใช้ NEXT ให้เลือกคำตอบตามเกณฑ์ “ลำดับถัดไป” ไม่ใช่เพียงข้อที่เกี่ยวข้องกับหัวข้อ",
+      "category": "exam_language",
+      "domain": 3,
+      "objective": "exam_strategy",
+      "exam_relevance": "Account for completed steps; do not repeat approval when the scenario says it is already complete.",
+      "exam_relevance_th": "ดูขั้นตอนที่ทำเสร็จแล้ว ไม่ย้อนขออนุมัติซ้ำเมื่อโจทย์ระบุว่าอนุมัติครบแล้ว",
+      "example_en": "What should IT do NEXT after approval?",
+      "example_th": "ไอทีควรทำอะไรต่อหลังได้รับอนุมัติ",
+      "confused_with": [],
+      "keywords": [
+        "NEXT",
+        "เน็กซ์ต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V090",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 648,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เน็กซ์ต์"
+    },
+    {
+      "id": "VOC-CC26-D3-131",
+      "term": "MUST",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ต้องทำตามข้อบังคับ",
+      "definition_en": "An exam qualifier indicating a mandatory condition or action under the stated requirement.",
+      "explanation_th": "เมื่อโจทย์ IAM ใช้ MUST ให้เลือกคำตอบตามเกณฑ์ “ต้องทำตามข้อบังคับ” ไม่ใช่เพียงข้อที่เกี่ยวข้องกับหัวข้อ",
+      "category": "exam_language",
+      "domain": 3,
+      "objective": "exam_strategy",
+      "exam_relevance": "Every mandatory condition must be met using the logical relationships stated in the policy.",
+      "exam_relevance_th": "ต้องผ่านเงื่อนไขบังคับตามตรรกะของนโยบาย เช่น AND ต้องครบทุกเงื่อนไข",
+      "example_en": "Which condition MUST be met?",
+      "example_th": "เงื่อนไขใดต้องเป็นจริง",
+      "confused_with": [],
+      "keywords": [
+        "MUST",
+        "มัสต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V091",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 655,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "มัสต์"
+    },
+    {
+      "id": "VOC-CC26-D3-132",
+      "term": "REQUIRED",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "จำเป็นตามเงื่อนไข",
+      "definition_en": "An exam qualifier identifying something necessary to meet the condition or policy in the question.",
+      "explanation_th": "เมื่อโจทย์ IAM ใช้ REQUIRED ให้เลือกคำตอบตามเกณฑ์ “จำเป็นตามเงื่อนไข” ไม่ใช่เพียงข้อที่เกี่ยวข้องกับหัวข้อ",
+      "category": "exam_language",
+      "domain": 3,
+      "objective": "exam_strategy",
+      "exam_relevance": "Separate what is required by the stated policy from something merely useful or optional.",
+      "exam_relevance_th": "แยกสิ่งที่นโยบายบังคับออกจากสิ่งที่เพียงช่วยเสริมหรือเลือกทำได้",
+      "example_en": "Which factor is REQUIRED by the policy?",
+      "example_th": "ปัจจัยใดจำเป็นตามนโยบาย",
+      "confused_with": [],
+      "keywords": [
+        "REQUIRED",
+        "รีไควเอิร์ด"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V092",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 662,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "รีไควเอิร์ด"
+    },
+    {
+      "id": "VOC-CC26-D3-133",
+      "term": "SHOULD",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ควรทำ",
+      "definition_en": "An exam qualifier asking what action is appropriate or recommended in the stated circumstances.",
+      "explanation_th": "เมื่อโจทย์ IAM ใช้ SHOULD ให้เลือกคำตอบตามเกณฑ์ “ควรทำ” ไม่ใช่เพียงข้อที่เกี่ยวข้องกับหัวข้อ",
+      "category": "exam_language",
+      "domain": 3,
+      "objective": "exam_strategy",
+      "exam_relevance": "Choose an appropriate action within the scenario and policy rather than inventing an absolute requirement.",
+      "exam_relevance_th": "เลือกการกระทำที่เหมาะกับบริบทและนโยบาย โดยไม่เพิ่มข้อบังคับที่โจทย์ไม่ได้ระบุ",
+      "example_en": "What SHOULD IT do when a role changes?",
+      "example_th": "ไอทีควรทำอะไรเมื่อบทบาทเปลี่ยน",
+      "confused_with": [],
+      "keywords": [
+        "SHOULD",
+        "ชูด"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V093",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 669,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ชูด"
+    },
+    {
+      "id": "VOC-CC26-D3-134",
+      "term": "ONLY",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "เท่านั้น",
+      "definition_en": "A limiting qualifier that excludes actions, permissions or cases beyond the stated boundary.",
+      "explanation_th": "เมื่อโจทย์ IAM ใช้ ONLY ให้เลือกคำตอบตามเกณฑ์ “เท่านั้น” ไม่ใช่เพียงข้อที่เกี่ยวข้องกับหัวข้อ",
+      "category": "exam_language",
+      "domain": 3,
+      "objective": "exam_strategy",
+      "exam_relevance": "Respect the stated limit; read-only does not include update, delete or administrative authority.",
+      "exam_relevance_th": "รักษาขอบเขตที่กำหนด สิทธิ์อ่านอย่างเดียวไม่รวมสิทธิ์แก้ไข ลบ หรือผู้ดูแล",
+      "example_en": "The user needs ONLY read access.",
+      "example_th": "ผู้ใช้ต้องการสิทธิ์อ่านเท่านั้น",
+      "confused_with": [],
+      "keywords": [
+        "ONLY",
+        "โอนลี"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V099",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 711,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "โอนลี"
+    },
+    {
+      "id": "VOC-CC26-D3-135",
+      "term": "MINIMUM",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ขั้นต่ำ",
+      "definition_en": "A qualifier asking for the smallest sufficient amount or scope that still meets every stated requirement.",
+      "explanation_th": "เมื่อโจทย์ IAM ใช้ MINIMUM ให้เลือกคำตอบตามเกณฑ์ “ขั้นต่ำ” ไม่ใช่เพียงข้อที่เกี่ยวข้องกับหัวข้อ",
+      "category": "exam_language",
+      "domain": 3,
+      "objective": "exam_strategy",
+      "exam_relevance": "Minimum means sufficient for every required task, not denying everything or giving a broader convenient role.",
+      "exam_relevance_th": "ขั้นต่ำต้องเพียงพอต่องานที่จำเป็นทั้งหมด ไม่ใช่ปฏิเสธทุกอย่างหรือให้บทบาทกว้างเพียงเพราะสะดวก",
+      "example_en": "What is the MINIMUM access required?",
+      "example_th": "สิทธิ์ขั้นต่ำที่จำเป็นคืออะไร",
+      "confused_with": [],
+      "keywords": [
+        "MINIMUM",
+        "มินิมัม"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V100",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 718,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "มินิมัม"
+    },
+    {
+      "id": "VOC-CC26-D3-136",
+      "term": "CORRECT",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ถูกต้อง",
+      "definition_en": "A qualifier asking for a statement that accurately matches the concept and conditions in the question.",
+      "explanation_th": "เมื่อโจทย์ IAM ใช้ CORRECT ให้เลือกคำตอบตามเกณฑ์ “ถูกต้อง” ไม่ใช่เพียงข้อที่เกี่ยวข้องกับหัวข้อ",
+      "category": "exam_language",
+      "domain": 3,
+      "objective": "exam_strategy",
+      "exam_relevance": "Check the whole statement and its qualifiers; one true phrase does not make an overbroad claim correct.",
+      "exam_relevance_th": "ตรวจข้อความทั้งประโยคและคำจำกัดเงื่อนไข ส่วนหนึ่งที่จริงไม่ได้ทำให้ข้อสรุปที่เหมารวมถูกต้อง",
+      "example_en": "Which statement about RBAC is CORRECT?",
+      "example_th": "ข้อความใดเกี่ยวกับ RBAC ถูกต้อง",
+      "confused_with": [],
+      "keywords": [
+        "CORRECT",
+        "คอเร็กต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V101",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 725,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "คอเร็กต์"
+    },
+    {
+      "id": "VOC-CC26-D3-137",
+      "term": "Claimed Identity",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ตัวตนที่กล่าวอ้าง",
+      "definition_en": "The identity an entity presents or asserts before the claim has been verified.",
+      "explanation_th": "ตัวตนที่ผู้ใช้ระบุก่อนพิสูจน์",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Distinguish identity data and account names from proof that a person or service controls an account.",
+      "exam_relevance_th": "แยกข้อมูลตัวตนและชื่อบัญชีออกจากหลักฐานที่ยืนยันว่าบุคคลหรือบริการควบคุมบัญชีได้",
+      "example_en": "A user claims to be Alex.",
+      "example_th": "ผู้ใช้อ้างว่าตนคือ Alex",
+      "confused_with": [],
+      "keywords": [
+        "Claimed Identity",
+        "เคลมด์ ไอเดนทิตี"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V103",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 743,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เคลมด์ ไอเดนทิตี"
+    },
+    {
+      "id": "VOC-CC26-D3-138",
+      "term": "Username",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ชื่อผู้ใช้",
+      "definition_en": "A name used to identify an account within a naming scope; knowing it does not prove control of that account.",
+      "explanation_th": "ชื่อที่ใช้ระบุบัญชี ไม่ใช่หลักฐานยืนยันตัวตน",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Distinguish identity data and account names from proof that a person or service controls an account.",
+      "exam_relevance_th": "แยกข้อมูลตัวตนและชื่อบัญชีออกจากหลักฐานที่ยืนยันว่าบุคคลหรือบริการควบคุมบัญชีได้",
+      "example_en": "Sam enters his username.",
+      "example_th": "Sam กรอกชื่อผู้ใช้",
+      "confused_with": [],
+      "keywords": [
+        "Username",
+        "ยูเซอร์เนม"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V104",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 750,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ยูเซอร์เนม"
+    },
+    {
+      "id": "VOC-CC26-D3-139",
+      "term": "Entity",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิ่งที่มีตัวตน",
+      "definition_en": "A person, organization, device, application or other subject represented and managed within a system.",
+      "explanation_th": "บุคคลหรือระบบที่ IAM จัดการได้",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Distinguish identity data and account names from proof that a person or service controls an account.",
+      "exam_relevance_th": "แยกข้อมูลตัวตนและชื่อบัญชีออกจากหลักฐานที่ยืนยันว่าบุคคลหรือบริการควบคุมบัญชีได้",
+      "example_en": "A bot is an entity.",
+      "example_th": "บอตเป็นเอนทิตีหนึ่ง",
+      "confused_with": [],
+      "keywords": [
+        "Entity",
+        "เอนทิตี"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V105",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 757,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เอนทิตี"
+    },
+    {
+      "id": "VOC-CC26-D3-140",
+      "term": "Enrollment",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การลงทะเบียน",
+      "definition_en": "The process of registering an identity or binding an authenticator to an account under the applicable procedures.",
+      "explanation_th": "ผูกตัวตนหรือเครื่องมือยืนยันกับบัญชี",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Distinguish identity data and account names from proof that a person or service controls an account.",
+      "exam_relevance_th": "แยกข้อมูลตัวตนและชื่อบัญชีออกจากหลักฐานที่ยืนยันว่าบุคคลหรือบริการควบคุมบัญชีได้",
+      "example_en": "A user enrolls a security key.",
+      "example_th": "ผู้ใช้ลงทะเบียนกุญแจความปลอดภัย",
+      "confused_with": [],
+      "keywords": [
+        "Enrollment",
+        "เอนโรลเมนต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V108",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 778,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เอนโรลเมนต์"
+    },
+    {
+      "id": "VOC-CC26-D3-141",
+      "term": "PIN",
+      "acronym": "PIN",
+      "full_form": "Personal Identification Number",
+      "thai_meaning": "รหัสตัวเลขส่วนบุคคล",
+      "definition_en": "A personal identification number used as a knowledge secret, including as an activation secret for an authenticator.",
+      "explanation_th": "ความลับประเภทปัจจัยความรู้",
+      "category": "acronym",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Identify the factor type and what evidence is verified; multiple inputs do not automatically mean multiple factor types.",
+      "exam_relevance_th": "ดูประเภทปัจจัยและสิ่งที่ตรวจสอบ การกรอกข้อมูลหลายครั้งไม่ได้แปลว่าใช้ปัจจัยต่างประเภทเสมอ",
+      "example_en": "A key requires a PIN.",
+      "example_th": "กุญแจต้องใช้ PIN",
+      "confused_with": [],
+      "keywords": [
+        "PIN",
+        "พิน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V110",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 792,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "พิน"
+    },
+    {
+      "id": "VOC-CC26-D3-142",
+      "term": "Fingerprint",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ลายนิ้วมือ",
+      "definition_en": "A biometric characteristic derived from the ridge pattern of a finger and used in identity verification.",
+      "explanation_th": "ลักษณะชีวภาพสำหรับยืนยันตัวตน",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Identify the factor type and what evidence is verified; multiple inputs do not automatically mean multiple factor types.",
+      "exam_relevance_th": "ดูประเภทปัจจัยและสิ่งที่ตรวจสอบ การกรอกข้อมูลหลายครั้งไม่ได้แปลว่าใช้ปัจจัยต่างประเภทเสมอ",
+      "example_en": "A phone verifies a fingerprint.",
+      "example_th": "โทรศัพท์ตรวจลายนิ้วมือ",
+      "confused_with": [],
+      "keywords": [
+        "Fingerprint",
+        "ฟิงเกอร์พรินต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V112",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 806,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ฟิงเกอร์พรินต์"
+    },
+    {
+      "id": "VOC-CC26-D3-143",
+      "term": "Authentication Assurance",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ความเชื่อมั่นในการยืนยันตัวตน",
+      "definition_en": "The level of confidence that the claimant controls the authenticators associated with the claimed account.",
+      "explanation_th": "ระดับความมั่นใจว่าผู้ขอควบคุมสิ่งที่ใช้ยืนยันตัวตนของบัญชีได้ แยกจากระดับการตรวจหลักฐานตัวตนจริง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Distinguish authentication assurance from identity-proofing assurance; account control and real-world identity evidence answer different questions.",
+      "exam_relevance_th": "แยกระดับความมั่นใจในการยืนยันบัญชีออกจากระดับการพิสูจน์ตัวตนจริง ทั้งสองตรวจคนละเรื่อง",
+      "example_en": "A stronger authenticator increases assurance.",
+      "example_th": "เครื่องมือยืนยันที่แข็งแรงขึ้นเพิ่มความเชื่อมั่น",
+      "confused_with": [],
+      "keywords": [
+        "Authentication Assurance",
+        "ออเธนทิเคชัน อะชัวแรนซ์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V114",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 820,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ออเธนทิเคชัน อะชัวแรนซ์"
+    },
+    {
+      "id": "VOC-CC26-D3-144",
+      "term": "Recovery Code",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "รหัสกู้คืน",
+      "definition_en": "A protected backup code used through an approved process to recover account access.",
+      "explanation_th": "รหัสสำรองสำหรับกู้การเข้าถึงบัญชี",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Protect recovery codes as secrets and follow the service's recovery rules; many are single-use and must be replaced after use.",
+      "exam_relevance_th": "เก็บรหัสกู้คืนเป็นความลับและทำตามกฎของบริการ หลายระบบให้ใช้รหัสแต่ละตัวได้ครั้งเดียวและต้องเปลี่ยนหลังใช้",
+      "example_en": "A user stores recovery codes securely.",
+      "example_th": "ผู้ใช้เก็บรหัสกู้คืนอย่างปลอดภัย",
+      "confused_with": [],
+      "keywords": [
+        "Recovery Code",
+        "รีคัฟเวอรี โค้ด"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V115",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 827,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "รีคัฟเวอรี โค้ด"
+    },
+    {
+      "id": "VOC-CC26-D3-145",
+      "term": "Session",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ช่วงการใช้งาน",
+      "definition_en": "The context maintained for a user or service interacting with a system after authentication.",
+      "explanation_th": "บริบทการใช้งานหลังเข้าสู่ระบบ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Identify the factor type and what evidence is verified; multiple inputs do not automatically mean multiple factor types.",
+      "exam_relevance_th": "ดูประเภทปัจจัยและสิ่งที่ตรวจสอบ การกรอกข้อมูลหลายครั้งไม่ได้แปลว่าใช้ปัจจัยต่างประเภทเสมอ",
+      "example_en": "IT ends an active session.",
+      "example_th": "ไอทียุติเซสชันที่ยังใช้งาน",
+      "confused_with": [],
+      "keywords": [
+        "Session",
+        "เซสชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V116",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 834,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เซสชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-146",
+      "term": "Reauthentication",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การยืนยันตัวตนซ้ำ",
+      "definition_en": "A renewed authentication check required when policy or risk calls for fresh evidence of account control.",
+      "explanation_th": "ขอหลักฐานตัวตนอีกครั้งเมื่อจำเป็น",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Identify the factor type and what evidence is verified; multiple inputs do not automatically mean multiple factor types.",
+      "exam_relevance_th": "ดูประเภทปัจจัยและสิ่งที่ตรวจสอบ การกรอกข้อมูลหลายครั้งไม่ได้แปลว่าใช้ปัจจัยต่างประเภทเสมอ",
+      "example_en": "A sensitive action requires reauthentication.",
+      "example_th": "การดำเนินการสำคัญต้องยืนยันตัวตนซ้ำ",
+      "confused_with": [],
+      "keywords": [
+        "Reauthentication",
+        "รีออเธนทิเคชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V118",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 848,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "รีออเธนทิเคชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-147",
+      "term": "Job Function",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "หน้าที่งาน",
+      "definition_en": "A work responsibility or activity used to determine which permissions an employee needs.",
+      "explanation_th": "งานที่บุคคลรับผิดชอบและใช้กำหนดสิทธิ์",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "Payroll access matches the job function.",
+      "example_th": "สิทธิ์เงินเดือนตรงกับหน้าที่งาน",
+      "confused_with": [],
+      "keywords": [
+        "Job Function",
+        "จ็อบ ฟังก์ชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V120",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 864,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "จ็อบ ฟังก์ชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-148",
+      "term": "Role Permissions",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์ของบทบาท",
+      "definition_en": "The set of operations and resources made available through a particular role.",
+      "explanation_th": "ชุดสิทธิ์ที่กำหนดให้บทบาท",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "The reader role permits viewing.",
+      "example_th": "บทบาทผู้อ่านอนุญาตให้ดูข้อมูล",
+      "confused_with": [],
+      "keywords": [
+        "Role Permissions",
+        "โรล เพอร์มิชชันส์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V121",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 871,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "โรล เพอร์มิชชันส์"
+    },
+    {
+      "id": "VOC-CC26-D3-149",
+      "term": "Multiple Roles",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "หลายบทบาท",
+      "definition_en": "The assignment of more than one role to an identity, requiring review of their combined permissions and conflicts.",
+      "explanation_th": "ผู้ใช้มีบทบาทมากกว่าหนึ่งและต้องประเมินสิทธิ์รวม",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "A user holds two roles.",
+      "example_th": "ผู้ใช้มีสองบทบาท",
+      "confused_with": [],
+      "keywords": [
+        "Multiple Roles",
+        "มัลทิเพิล โรลส์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V122",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 878,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "มัลทิเพิล โรลส์"
+    },
+    {
+      "id": "VOC-CC26-D3-150",
+      "term": "Role Engineering",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การออกแบบบทบาท",
+      "definition_en": "The design and maintenance of roles and their permissions to reflect legitimate work requirements.",
+      "explanation_th": "กำหนดบทบาทและสิทธิ์ตามความต้องการงาน",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "IT designs a limited support role.",
+      "example_th": "ไอทีออกแบบบทบาทสนับสนุนแบบจำกัดสิทธิ์",
+      "confused_with": [],
+      "keywords": [
+        "Role Engineering",
+        "โรล เอนจิเนียริง"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V123",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 885,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "โรล เอนจิเนียริง"
+    },
+    {
+      "id": "VOC-CC26-D3-151",
+      "term": "Account Creation",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การสร้างบัญชี",
+      "definition_en": "The establishment of an account record under the approved identity and access process.",
+      "explanation_th": "สร้างบัญชีให้ตัวตนที่ได้รับอนุมัติ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "IT creates an approved account.",
+      "example_th": "ไอทีสร้างบัญชีที่ได้รับอนุมัติ",
+      "confused_with": [],
+      "keywords": [
+        "Account Creation",
+        "อะเคานต์ ครีเอชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V126",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 906,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อะเคานต์ ครีเอชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-152",
+      "term": "Access Request",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "คำขอสิทธิ์",
+      "definition_en": "A request for access to a resource or permission that must be evaluated under the applicable policy.",
+      "explanation_th": "คำร้องเพื่อขอสิทธิ์ตามความจำเป็น",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "An analyst requests report access.",
+      "example_th": "นักวิเคราะห์ขอสิทธิ์รายงาน",
+      "confused_with": [],
+      "keywords": [
+        "Access Request",
+        "แอกเซส รีเควสต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V128",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 920,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แอกเซส รีเควสต์"
+    },
+    {
+      "id": "VOC-CC26-D3-153",
+      "term": "Approval",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การอนุมัติ",
+      "definition_en": "An authorized decision accepting a request or proposed action within the approver's delegated authority.",
+      "explanation_th": "การรับรองคำขอโดยผู้มีอำนาจ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "A manager approves limited access.",
+      "example_th": "ผู้จัดการอนุมัติสิทธิ์แบบจำกัด",
+      "confused_with": [],
+      "keywords": [
+        "Approval",
+        "อะพรูวัล"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V129",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 927,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อะพรูวัล"
+    },
+    {
+      "id": "VOC-CC26-D3-154",
+      "term": "Approved Access Scope",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ขอบเขตสิทธิ์ที่อนุมัติ",
+      "definition_en": "The specific resources, actions and conditions authorized by an access approval.",
+      "explanation_th": "ทรัพยากร การกระทำ และระยะเวลาที่อนุญาต",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "Approval covers one folder only.",
+      "example_th": "การอนุมัติครอบคลุมเพียงโฟลเดอร์เดียว",
+      "confused_with": [],
+      "keywords": [
+        "Approved Access Scope",
+        "อะพรูฟด์ แอกเซส สโคป"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V130",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 934,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อะพรูฟด์ แอกเซส สโคป"
+    },
+    {
+      "id": "VOC-CC26-D3-155",
+      "term": "Access Modification",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การปรับสิทธิ์",
+      "definition_en": "An approved change to existing access rights, such as adding or removing a role or permission.",
+      "explanation_th": "เปลี่ยนสิทธิ์ตามความจำเป็นใหม่",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "IT changes access after a transfer.",
+      "example_th": "ไอทีปรับสิทธิ์หลังย้ายแผนก",
+      "confused_with": [],
+      "keywords": [
+        "Access Modification",
+        "แอกเซส มอดิฟิเคชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V131",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 941,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แอกเซส มอดิฟิเคชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-156",
+      "term": "Permission Exception",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ข้อยกเว้นสิทธิ์",
+      "definition_en": "An explicitly approved deviation from the usual permission arrangement, subject to defined limits and review.",
+      "explanation_th": "สิทธิ์นอกมาตรฐานที่ต้องมีเหตุผลและการอนุมัติ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "An exception expires on Friday.",
+      "example_th": "ข้อยกเว้นหมดอายุวันศุกร์",
+      "confused_with": [],
+      "keywords": [
+        "Permission Exception",
+        "เพอร์มิชชัน เอ็กเซปชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V132",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 948,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เพอร์มิชชัน เอ็กเซปชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-157",
+      "term": "Risk-based Review",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การทบทวนตามความเสี่ยง",
+      "definition_en": "An access review whose frequency and depth are determined by the risk and impact of the access.",
+      "explanation_th": "กำหนดความถี่และความละเอียดตามความเสี่ยง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "Admin access is reviewed more often.",
+      "example_th": "สิทธิ์ผู้ดูแลถูกทบทวนบ่อยกว่า",
+      "confused_with": [],
+      "keywords": [
+        "Risk-based Review",
+        "ริสก์ เบสต์ รีวิว"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V134",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 962,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ริสก์ เบสต์ รีวิว"
+    },
+    {
+      "id": "VOC-CC26-D3-158",
+      "term": "Event-driven Review",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การทบทวนตามเหตุการณ์",
+      "definition_en": "An access review triggered by a relevant event, such as a transfer, departure or significant risk change.",
+      "explanation_th": "ตรวจสิทธิ์เมื่อเกิดการเปลี่ยนแปลงสำคัญ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "A transfer triggers an access review.",
+      "example_th": "การย้ายงานกระตุ้นการทบทวนสิทธิ์",
+      "confused_with": [],
+      "keywords": [
+        "Event-driven Review",
+        "อีเวนต์ ดริเวน รีวิว"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V135",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 969,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อีเวนต์ ดริเวน รีวิว"
+    },
+    {
+      "id": "VOC-CC26-D3-159",
+      "term": "Excessive Permissions",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์เกินจำเป็น",
+      "definition_en": "Permissions exceeding what an identity needs for its approved duties, whether granted initially or accumulated later.",
+      "explanation_th": "สิทธิ์ที่เกินหน้าที่หรือขอบเขตที่อนุมัติ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "A reader can delete records.",
+      "example_th": "ผู้อ่านสามารถลบข้อมูลได้",
+      "confused_with": [],
+      "keywords": [
+        "Excessive Permissions",
+        "เอ็กเซสซิฟ เพอร์มิชชันส์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V136",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 976,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เอ็กเซสซิฟ เพอร์มิชชันส์"
+    },
+    {
+      "id": "VOC-CC26-D3-160",
+      "term": "Termination",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การสิ้นสุดการจ้าง",
+      "definition_en": "The ending of an employment or other access relationship that triggers applicable offboarding controls.",
+      "explanation_th": "เหตุการณ์ที่ต้องจัดการยกเลิกสิทธิ์ตามนโยบาย",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "HR reports a termination to IT.",
+      "example_th": "ฝ่ายบุคคลแจ้งไอทีเรื่องการสิ้นสุดการจ้าง",
+      "confused_with": [],
+      "keywords": [
+        "Termination",
+        "เทอร์มิเนชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V137",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 983,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เทอร์มิเนชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-161",
+      "term": "Disable",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ปิดใช้งาน",
+      "definition_en": "To prevent an account or capability from being used without necessarily deleting its record or audit history.",
+      "explanation_th": "ทำให้บัญชีหรือสิทธิ์ไม่สามารถใช้งานได้",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "IT disables a former employee's account.",
+      "example_th": "ไอทีปิดบัญชีอดีตพนักงาน",
+      "confused_with": [],
+      "keywords": [
+        "Disable",
+        "ดิสเอเบิล"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V138",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 990,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ดิสเอเบิล"
+    },
+    {
+      "id": "VOC-CC26-D3-162",
+      "term": "Retain",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "คงไว้",
+      "definition_en": "To keep an account, record or permission under the applicable policy rather than removing it.",
+      "explanation_th": "รักษาสิทธิ์ที่ยังจำเป็นหลังปรับสิทธิ์อื่น",
+      "category": "scenario_vocabulary",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "Retain normal access after admin access expires.",
+      "example_th": "คงสิทธิ์ปกติหลังสิทธิ์ผู้ดูแลหมดอายุ",
+      "confused_with": [],
+      "keywords": [
+        "Retain",
+        "รีเทน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V140",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1004,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "รีเทน"
+    },
+    {
+      "id": "VOC-CC26-D3-163",
+      "term": "Grant",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "มอบสิทธิ์",
+      "definition_en": "To confer an authorized permission or right to access a resource.",
+      "explanation_th": "อนุญาตการเข้าถึงตามนโยบาย",
+      "category": "scenario_vocabulary",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "Grant read access to the analyst.",
+      "example_th": "มอบสิทธิ์อ่านให้นักวิเคราะห์",
+      "confused_with": [],
+      "keywords": [
+        "Grant",
+        "แกรนต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V141",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1011,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แกรนต์"
+    },
+    {
+      "id": "VOC-CC26-D3-164",
+      "term": "Assign",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "มอบหมาย",
+      "definition_en": "To associate a role, responsibility or permission with an identity.",
+      "explanation_th": "กำหนดบทบาทหรือสิทธิ์ให้ตัวตน",
+      "category": "scenario_vocabulary",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "Assign the reader role.",
+      "example_th": "มอบหมายบทบาทผู้อ่าน",
+      "confused_with": [],
+      "keywords": [
+        "Assign",
+        "อะไซน์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V142",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1018,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อะไซน์"
+    },
+    {
+      "id": "VOC-CC26-D3-165",
+      "term": "Remove",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "นำออก",
+      "definition_en": "To take away an account, membership or permission as required by the relevant workflow.",
+      "explanation_th": "ลบสิทธิ์หรือสมาชิกภาพที่ไม่จำเป็น",
+      "category": "scenario_vocabulary",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Match approved access to current duties and lifecycle events; remove access that is no longer needed.",
+      "exam_relevance_th": "เทียบสิทธิ์ที่อนุมัติกับหน้าที่และเหตุการณ์ในวงจรชีวิต แล้วถอนสิทธิ์ที่หมดความจำเป็น",
+      "example_en": "Remove the old group membership.",
+      "example_th": "นำสมาชิกภาพกลุ่มเดิมออก",
+      "confused_with": [],
+      "keywords": [
+        "Remove",
+        "รีมูฟ"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V143",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1025,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "รีมูฟ"
+    },
+    {
+      "id": "VOC-CC26-D3-166",
+      "term": "Centralized Identity Management",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การจัดการตัวตนส่วนกลาง",
+      "definition_en": "The coordinated management of identity records and access policies through central organizational services.",
+      "explanation_th": "บริหารตัวตนจากระบบกลางเพื่อความสอดคล้อง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Identify what the IAM component stores, verifies or communicates; do not assume identity information alone grants application permissions.",
+      "exam_relevance_th": "ดูว่าองค์ประกอบ IAM จัดเก็บ ตรวจสอบ หรือส่งข้อมูลอะไร การมีข้อมูลตัวตนไม่ได้ทำให้ได้รับสิทธิ์ในแอปโดยอัตโนมัติ",
+      "example_en": "IT manages accounts from one directory.",
+      "example_th": "ไอทีจัดการบัญชีจากไดเรกทอรีเดียว",
+      "confused_with": [],
+      "keywords": [
+        "Centralized Identity Management",
+        "เซ็นทรัลไลซ์ ไอเดนทิตี แมเนจเมนต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V145",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1041,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เซ็นทรัลไลซ์ ไอเดนทิตี แมเนจเมนต์"
+    },
+    {
+      "id": "VOC-CC26-D3-167",
+      "term": "Identity Store",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "แหล่งเก็บข้อมูลตัวตน",
+      "definition_en": "A repository of identity records and related attributes, which may be accessed through a directory or other service.",
+      "explanation_th": "ที่เก็บระเบียนตัวตนและคุณลักษณะ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Identify what the IAM component stores, verifies or communicates; do not assume identity information alone grants application permissions.",
+      "exam_relevance_th": "ดูว่าองค์ประกอบ IAM จัดเก็บ ตรวจสอบ หรือส่งข้อมูลอะไร การมีข้อมูลตัวตนไม่ได้ทำให้ได้รับสิทธิ์ในแอปโดยอัตโนมัติ",
+      "example_en": "A directory stores employee attributes.",
+      "example_th": "ไดเรกทอรีเก็บคุณลักษณะพนักงาน",
+      "confused_with": [],
+      "keywords": [
+        "Identity Store",
+        "ไอเดนทิตี สโตร์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V149",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1069,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ไอเดนทิตี สโตร์"
+    },
+    {
+      "id": "VOC-CC26-D3-168",
+      "term": "Access Log",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "บันทึกการเข้าถึง",
+      "definition_en": "A record of access attempts and activities used for monitoring, investigation and accountability.",
+      "explanation_th": "ข้อมูลเหตุการณ์การเข้าถึงที่ใช้ตรวจสอบ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Identify what the IAM component stores, verifies or communicates; do not assume identity information alone grants application permissions.",
+      "exam_relevance_th": "ดูว่าองค์ประกอบ IAM จัดเก็บ ตรวจสอบ หรือส่งข้อมูลอะไร การมีข้อมูลตัวตนไม่ได้ทำให้ได้รับสิทธิ์ในแอปโดยอัตโนมัติ",
+      "example_en": "IT reviews failed sign-ins in access logs.",
+      "example_th": "ไอทีตรวจการเข้าสู่ระบบล้มเหลวในบันทึก",
+      "confused_with": [],
+      "keywords": [
+        "Access Log",
+        "แอกเซส ล็อก"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V151",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1083,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แอกเซส ล็อก"
+    },
+    {
+      "id": "VOC-CC26-D3-169",
+      "term": "Logical Access Control",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การควบคุมการเข้าถึงเชิงตรรกะ",
+      "definition_en": "Hardware- or software-enforced restrictions on access to systems, applications and information.",
+      "explanation_th": "กลไกจำกัดการเข้าถึงระบบและข้อมูล",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Use the requested operation, resource and approved scope to identify the necessary access; do not add permissions without a stated need.",
+      "exam_relevance_th": "ดูการกระทำ ทรัพยากร และขอบเขตที่อนุมัติ เพื่อเลือกสิทธิ์ที่จำเป็นโดยไม่เพิ่มสิทธิ์ที่โจทย์ไม่ได้ต้องการ",
+      "example_en": "A file server checks permissions.",
+      "example_th": "เซิร์ฟเวอร์ไฟล์ตรวจสิทธิ์",
+      "confused_with": [],
+      "keywords": [
+        "Logical Access Control",
+        "ลอจิคัล แอกเซส คอนโทรล"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V152",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1092,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ลอจิคัล แอกเซส คอนโทรล"
+    },
+    {
+      "id": "VOC-CC26-D3-170",
+      "term": "Permission",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์",
+      "definition_en": "An allowed operation on a resource, such as reading, changing or deleting information.",
+      "explanation_th": "การกระทำที่อนุญาตต่อทรัพยากร",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Use the requested operation, resource and approved scope to identify the necessary access; do not add permissions without a stated need.",
+      "exam_relevance_th": "ดูการกระทำ ทรัพยากร และขอบเขตที่อนุมัติ เพื่อเลือกสิทธิ์ที่จำเป็นโดยไม่เพิ่มสิทธิ์ที่โจทย์ไม่ได้ต้องการ",
+      "example_en": "A user has read permission.",
+      "example_th": "ผู้ใช้มีสิทธิ์อ่าน",
+      "confused_with": [],
+      "keywords": [
+        "Permission",
+        "เพอร์มิชชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V156",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1120,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เพอร์มิชชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-171",
+      "term": "Read-only Access",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์อ่านอย่างเดียว",
+      "definition_en": "Permission to view information without modifying it.",
+      "explanation_th": "ดูข้อมูลได้แต่แก้ไขไม่ได้",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Use the requested operation, resource and approved scope to identify the necessary access; do not add permissions without a stated need.",
+      "exam_relevance_th": "ดูการกระทำ ทรัพยากร และขอบเขตที่อนุมัติ เพื่อเลือกสิทธิ์ที่จำเป็นโดยไม่เพิ่มสิทธิ์ที่โจทย์ไม่ได้ต้องการ",
+      "example_en": "A reviewer can only view reports.",
+      "example_th": "ผู้ตรวจทานดูรายงานได้เท่านั้น",
+      "confused_with": [],
+      "keywords": [
+        "Read-only Access",
+        "รีดโอนลี แอกเซส"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V157",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1127,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "รีดโอนลี แอกเซส"
+    },
+    {
+      "id": "VOC-CC26-D3-172",
+      "term": "Write Access",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์เขียน",
+      "definition_en": "Permission to create or change information to the extent defined by the particular system.",
+      "explanation_th": "สิทธิ์สร้างหรือแก้ไขตามที่ระบบกำหนด",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Use the requested operation, resource and approved scope to identify the necessary access; do not add permissions without a stated need.",
+      "exam_relevance_th": "ดูการกระทำ ทรัพยากร และขอบเขตที่อนุมัติ เพื่อเลือกสิทธิ์ที่จำเป็นโดยไม่เพิ่มสิทธิ์ที่โจทย์ไม่ได้ต้องการ",
+      "example_en": "An editor can update a report.",
+      "example_th": "ผู้แก้ไขปรับรายงานได้",
+      "confused_with": [],
+      "keywords": [
+        "Write Access",
+        "ไรต์ แอกเซส"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V158",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1134,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ไรต์ แอกเซส"
+    },
+    {
+      "id": "VOC-CC26-D3-173",
+      "term": "Delete Permission",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์ลบ",
+      "definition_en": "Permission to remove a resource or record under the system's access rules.",
+      "explanation_th": "สิทธิ์นำทรัพยากรออกตามนโยบาย",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Use the requested operation, resource and approved scope to identify the necessary access; do not add permissions without a stated need.",
+      "exam_relevance_th": "ดูการกระทำ ทรัพยากร และขอบเขตที่อนุมัติ เพื่อเลือกสิทธิ์ที่จำเป็นโดยไม่เพิ่มสิทธิ์ที่โจทย์ไม่ได้ต้องการ",
+      "example_en": "A reader cannot delete files.",
+      "example_th": "ผู้อ่านลบไฟล์ไม่ได้",
+      "confused_with": [],
+      "keywords": [
+        "Delete Permission",
+        "ดีลีต เพอร์มิชชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V159",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1141,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ดีลีต เพอร์มิชชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-174",
+      "term": "Explicit Deny",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การปฏิเสธอย่างชัดแจ้ง",
+      "definition_en": "An access rule that directly prohibits an operation; its interaction with allow rules depends on the system.",
+      "explanation_th": "กฎที่ระบุให้ปฏิเสธโดยตรง ผลขึ้นกับระบบ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Do not assume an explicit deny has identical precedence in every platform; read the stated evaluation rules.",
+      "exam_relevance_th": "อย่าเหมารวมว่ากฎปฏิเสธมีลำดับความสำคัญเหมือนกันทุกระบบ ต้องดูกฎประเมินสิทธิ์ที่ระบุ",
+      "example_en": "A policy explicitly denies deletion.",
+      "example_th": "นโยบายระบุให้ปฏิเสธการลบ",
+      "confused_with": [],
+      "keywords": [
+        "Explicit Deny",
+        "เอ็กซ์พลิซิต ดิไน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V161",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1155,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เอ็กซ์พลิซิต ดิไน"
+    },
+    {
+      "id": "VOC-CC26-D3-175",
+      "term": "Permission Scope",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ขอบเขตสิทธิ์",
+      "definition_en": "The resources and operations to which a permission applies, including any relevant constraints.",
+      "explanation_th": "ขอบเขตทรัพยากรและการกระทำที่อนุญาต",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Use the requested operation, resource and approved scope to identify the necessary access; do not add permissions without a stated need.",
+      "exam_relevance_th": "ดูการกระทำ ทรัพยากร และขอบเขตที่อนุมัติ เพื่อเลือกสิทธิ์ที่จำเป็นโดยไม่เพิ่มสิทธิ์ที่โจทย์ไม่ได้ต้องการ",
+      "example_en": "Access is limited to one project.",
+      "example_th": "สิทธิ์จำกัดอยู่ที่โครงการเดียว",
+      "confused_with": [],
+      "keywords": [
+        "Permission Scope",
+        "เพอร์มิชชัน สโคป"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V162",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1162,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เพอร์มิชชัน สโคป"
+    },
+    {
+      "id": "VOC-CC26-D3-176",
+      "term": "Duty",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "หน้าที่",
+      "definition_en": "A responsibility or task that can be allocated separately to limit conflicting authority.",
+      "explanation_th": "ความรับผิดชอบที่ใช้แบ่งอำนาจในการทำงาน",
+      "category": "scenario_vocabulary",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Use the requested operation, resource and approved scope to identify the necessary access; do not add permissions without a stated need.",
+      "exam_relevance_th": "ดูการกระทำ ทรัพยากร และขอบเขตที่อนุมัติ เพื่อเลือกสิทธิ์ที่จำเป็นโดยไม่เพิ่มสิทธิ์ที่โจทย์ไม่ได้ต้องการ",
+      "example_en": "Approval and payment are separate duties.",
+      "example_th": "การอนุมัติและจ่ายเงินเป็นคนละหน้าที่",
+      "confused_with": [],
+      "keywords": [
+        "Duty",
+        "ดิวที"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V163",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1169,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ดิวที"
+    },
+    {
+      "id": "VOC-CC26-D3-177",
+      "term": "SoD Bypass",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การหลบเลี่ยงการแบ่งหน้าที่",
+      "definition_en": "A circumvention that makes a separation-of-duties control ineffective, such as self-approval through multiple accounts.",
+      "explanation_th": "การทำให้มาตรการแบ่งอำนาจไม่มีผลจริง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Use the requested operation, resource and approved scope to identify the necessary access; do not add permissions without a stated need.",
+      "exam_relevance_th": "ดูการกระทำ ทรัพยากร และขอบเขตที่อนุมัติ เพื่อเลือกสิทธิ์ที่จำเป็นโดยไม่เพิ่มสิทธิ์ที่โจทย์ไม่ได้ต้องการ",
+      "example_en": "One user controls both approval accounts.",
+      "example_th": "ผู้ใช้คนเดียวควบคุมทั้งสองบัญชีอนุมัติ",
+      "confused_with": [],
+      "keywords": [
+        "SoD Bypass",
+        "เอสโอดี บายพาส"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V164",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1176,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เอสโอดี บายพาส"
+    },
+    {
+      "id": "VOC-CC26-D3-178",
+      "term": "Fraud",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การทุจริต",
+      "definition_en": "Intentional deception for an improper benefit or to cause an improper loss.",
+      "explanation_th": "การหลอกลวงเพื่อผลประโยชน์ที่มิชอบ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Use the requested operation, resource and approved scope to identify the necessary access; do not add permissions without a stated need.",
+      "exam_relevance_th": "ดูการกระทำ ทรัพยากร และขอบเขตที่อนุมัติ เพื่อเลือกสิทธิ์ที่จำเป็นโดยไม่เพิ่มสิทธิ์ที่โจทย์ไม่ได้ต้องการ",
+      "example_en": "Independent approval reduces fraud risk.",
+      "example_th": "การอนุมัติอิสระลดความเสี่ยงทุจริต",
+      "confused_with": [],
+      "keywords": [
+        "Fraud",
+        "ฟรอด"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V165",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1183,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ฟรอด"
+    },
+    {
+      "id": "VOC-CC26-D3-179",
+      "term": "Resource Owner",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "เจ้าของทรัพยากร",
+      "definition_en": "The person or function accountable for a resource and authorized to make relevant access decisions under policy.",
+      "explanation_th": "ผู้รับผิดชอบทรัพยากรและอาจกำหนดสิทธิ์ตามโมเดล",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "A file owner grants access under DAC.",
+      "example_th": "เจ้าของไฟล์มอบสิทธิ์ภายใต้ DAC",
+      "confused_with": [],
+      "keywords": [
+        "Resource Owner",
+        "รีซอร์ส โอนเนอร์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V166",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1192,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "รีซอร์ส โอนเนอร์"
+    },
+    {
+      "id": "VOC-CC26-D3-180",
+      "term": "Central Authority",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ผู้มีอำนาจส่วนกลาง",
+      "definition_en": "The organizational authority that sets and governs centrally enforced access policy.",
+      "explanation_th": "ผู้กำหนดนโยบายบังคับจากส่วนกลาง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "A central authority sets MAC rules.",
+      "example_th": "ผู้มีอำนาจส่วนกลางกำหนดกฎ MAC",
+      "confused_with": [],
+      "keywords": [
+        "Central Authority",
+        "เซ็นทรัล ออธอริตี"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V167",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1199,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เซ็นทรัล ออธอริตี"
+    },
+    {
+      "id": "VOC-CC26-D3-181",
+      "term": "Attribute",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "คุณลักษณะ",
+      "definition_en": "A property of a subject, resource, requested action or context used in a policy decision.",
+      "explanation_th": "ข้อมูลที่ใช้ประเมินนโยบาย ABAC",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "Department is a user attribute.",
+      "example_th": "แผนกเป็นคุณลักษณะผู้ใช้",
+      "confused_with": [],
+      "keywords": [
+        "Attribute",
+        "แอตทริบิวต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V169",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1213,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แอตทริบิวต์"
+    },
+    {
+      "id": "VOC-CC26-D3-182",
+      "term": "Subject Attribute",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "คุณลักษณะผู้ร้องขอ",
+      "definition_en": "A property of the requesting identity, such as department, role or identifier.",
+      "explanation_th": "ข้อมูลเกี่ยวกับตัวตน เช่น แผนก",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "The policy checks employee department.",
+      "example_th": "นโยบายตรวจแผนกพนักงาน",
+      "confused_with": [],
+      "keywords": [
+        "Subject Attribute",
+        "ซับเจกต์ แอตทริบิวต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V170",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1220,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ซับเจกต์ แอตทริบิวต์"
+    },
+    {
+      "id": "VOC-CC26-D3-183",
+      "term": "Resource Attribute",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "คุณลักษณะทรัพยากร",
+      "definition_en": "A property of the target resource, such as classification, ownership or sensitivity.",
+      "explanation_th": "ข้อมูลของทรัพยากร เช่น ระดับความลับ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "The policy checks document sensitivity.",
+      "example_th": "นโยบายตรวจความอ่อนไหวของเอกสาร",
+      "confused_with": [],
+      "keywords": [
+        "Resource Attribute",
+        "รีซอร์ส แอตทริบิวต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V171",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1227,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "รีซอร์ส แอตทริบิวต์"
+    },
+    {
+      "id": "VOC-CC26-D3-184",
+      "term": "Environmental Attribute",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "คุณลักษณะสภาพแวดล้อม",
+      "definition_en": "A contextual property of the access request, such as the current time or location.",
+      "explanation_th": "บริบท เช่น เวลาและสถานที่",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "Access depends on the current time.",
+      "example_th": "การเข้าถึงขึ้นกับเวลาปัจจุบัน",
+      "confused_with": [],
+      "keywords": [
+        "Environmental Attribute",
+        "เอนไวรอนเมนทัล แอตทริบิวต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V172",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1234,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เอนไวรอนเมนทัล แอตทริบิวต์"
+    },
+    {
+      "id": "VOC-CC26-D3-185",
+      "term": "Action Attribute",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "คุณลักษณะการกระทำ",
+      "definition_en": "A property describing the operation requested, such as read, update or delete.",
+      "explanation_th": "ชนิดการกระทำที่ร้องขอ เช่น อ่านหรือเขียน",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "The policy allows reading but not editing.",
+      "example_th": "นโยบายอนุญาตอ่านแต่ไม่อนุญาตแก้ไข",
+      "confused_with": [],
+      "keywords": [
+        "Action Attribute",
+        "แอกชัน แอตทริบิวต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V173",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1241,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แอกชัน แอตทริบิวต์"
+    },
+    {
+      "id": "VOC-CC26-D3-186",
+      "term": "Group Membership",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สมาชิกภาพกลุ่ม",
+      "definition_en": "The association of an identity with a group, potentially supplying permissions under group policy.",
+      "explanation_th": "การเป็นสมาชิกกลุ่มที่อาจทำให้ได้รับสิทธิ์",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "A user joins the reader group.",
+      "example_th": "ผู้ใช้เข้ากลุ่มผู้อ่าน",
+      "confused_with": [],
+      "keywords": [
+        "Group Membership",
+        "กรุ๊ป เมมเบอร์ชิป"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V174",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1248,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "กรุ๊ป เมมเบอร์ชิป"
+    },
+    {
+      "id": "VOC-CC26-D3-187",
+      "term": "Individual Permission",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์รายบุคคล",
+      "definition_en": "A permission assigned directly to an individual account rather than supplied through a group or role.",
+      "explanation_th": "สิทธิ์ที่กำหนดให้บัญชีโดยตรง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "One user receives direct write access.",
+      "example_th": "ผู้ใช้หนึ่งคนได้รับสิทธิ์เขียนโดยตรง",
+      "confused_with": [],
+      "keywords": [
+        "Individual Permission",
+        "อินดิวิดจวล เพอร์มิชชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V175",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1255,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อินดิวิดจวล เพอร์มิชชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-188",
+      "term": "Additive Permissions",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์แบบรวมเพิ่ม",
+      "definition_en": "The combination of allow permissions from multiple sources when the system's policy defines them as cumulative.",
+      "explanation_th": "รวมสิทธิ์อนุญาตจากหลายแหล่งเมื่อระบบกำหนดเช่นนั้น",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Combine allow grants only when the scenario specifies additive permissions and account for any stated deny rules.",
+      "exam_relevance_th": "รวมสิทธิ์อนุญาตเมื่อโจทย์กำหนดว่ารวมเพิ่มได้ และพิจารณากฎปฏิเสธที่ระบุร่วมด้วย",
+      "example_en": "Two allow groups grant read and write.",
+      "example_th": "สองกลุ่มอนุญาตให้สิทธิ์อ่านและเขียน",
+      "confused_with": [],
+      "keywords": [
+        "Additive Permissions",
+        "แอดดิทิฟ เพอร์มิชชันส์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V176",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1262,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แอดดิทิฟ เพอร์มิชชันส์"
+    },
+    {
+      "id": "VOC-CC26-D3-189",
+      "term": "Access Control Entry",
+      "acronym": "ACE",
+      "full_form": "Access Control Entry",
+      "thai_meaning": "รายการสิทธิ์หนึ่งรายการ",
+      "definition_en": "An individual entry within an access control list identifying a subject and specified allowed or denied operations.",
+      "explanation_th": "รายการย่อยใน ACL ที่ระบุตัวตนและสิทธิ์",
+      "category": "acronym",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Apply the permission-combination and enforcement rules actually stated; the presence of an ACL or group does not identify the entire access model.",
+      "exam_relevance_th": "ใช้กฎการรวมและบังคับสิทธิ์ที่ระบุจริง การมี ACL หรือกลุ่มไม่ได้บอกแบบจำลองการควบคุมสิทธิ์ทั้งหมด",
+      "example_en": "An entry grants a group read access.",
+      "example_th": "รายการหนึ่งมอบสิทธิ์อ่านให้กลุ่ม",
+      "confused_with": [],
+      "keywords": [
+        "Access Control Entry",
+        "แอกเซส คอนโทรล เอนทรี"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V177",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1269,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แอกเซส คอนโทรล เอนทรี"
+    },
+    {
+      "id": "VOC-CC26-D3-190",
+      "term": "Privileged Account",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "บัญชีสิทธิ์สูง",
+      "definition_en": "An account authorized to perform high-impact or administrative operations beyond ordinary user access.",
+      "explanation_th": "บัญชีที่มีอำนาจมากกว่าบัญชีปกติ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "An admin account can change settings.",
+      "example_th": "บัญชีผู้ดูแลเปลี่ยนการตั้งค่าได้",
+      "confused_with": [],
+      "keywords": [
+        "Privileged Account",
+        "พริวิเลจด์ อะเคานต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V178",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1278,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "พริวิเลจด์ อะเคานต์"
+    },
+    {
+      "id": "VOC-CC26-D3-191",
+      "term": "Standard Account",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "บัญชีปกติ",
+      "definition_en": "An account with ordinary permissions appropriate for routine work, rather than standing administrative authority.",
+      "explanation_th": "บัญชีสำหรับงานประจำที่ไม่มีสิทธิ์สูงเกินจำเป็น",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "An admin uses a standard account for email.",
+      "example_th": "ผู้ดูแลใช้บัญชีปกติอ่านอีเมล",
+      "confused_with": [],
+      "keywords": [
+        "Standard Account",
+        "สแตนดาร์ด อะเคานต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V179",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1285,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "สแตนดาร์ด อะเคานต์"
+    },
+    {
+      "id": "VOC-CC26-D3-192",
+      "term": "Shared Account",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "บัญชีใช้ร่วมกัน",
+      "definition_en": "An account used by more than one person, which makes individual attribution more difficult.",
+      "explanation_th": "บัญชีที่หลายคนใช้ซึ่งทำให้ระบุผู้กระทำยากขึ้น",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "Two technicians share one login.",
+      "example_th": "ช่างสองคนใช้บัญชีเดียวกัน",
+      "confused_with": [],
+      "keywords": [
+        "Shared Account",
+        "แชร์ด อะเคานต์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V180",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1292,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แชร์ด อะเคานต์"
+    },
+    {
+      "id": "VOC-CC26-D3-193",
+      "term": "Temporary Access",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์ชั่วคราว",
+      "definition_en": "Access authorized for a defined limited period rather than indefinitely.",
+      "explanation_th": "สิทธิ์ที่จำกัดช่วงเวลา",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "A contractor receives access for one day.",
+      "example_th": "ผู้รับเหมาได้รับสิทธิ์หนึ่งวัน",
+      "confused_with": [],
+      "keywords": [
+        "Temporary Access",
+        "เท็มโพรารี แอกเซส"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V181",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1299,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เท็มโพรารี แอกเซส"
+    },
+    {
+      "id": "VOC-CC26-D3-194",
+      "term": "Duration",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "ระยะเวลา",
+      "definition_en": "The length of time for which an access grant, elevation or session is intended to remain valid.",
+      "explanation_th": "ช่วงเวลาที่สิทธิ์หรือเซสชันมีผล",
+      "category": "scenario_vocabulary",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "Admin access has a two-hour duration.",
+      "example_th": "สิทธิ์ผู้ดูแลมีระยะเวลาสองชั่วโมง",
+      "confused_with": [],
+      "keywords": [
+        "Duration",
+        "ดูเรชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V182",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1306,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ดูเรชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-195",
+      "term": "Emergency Access",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "สิทธิ์ฉุกเฉิน",
+      "definition_en": "Controlled access for exceptional urgent circumstances, with appropriate logging and review.",
+      "explanation_th": "สิทธิ์สำหรับเหตุฉุกเฉินที่ควรควบคุมและตรวจสอบ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "IT logs emergency access during an outage.",
+      "example_th": "ไอทีบันทึกสิทธิ์ฉุกเฉินระหว่างระบบล่ม",
+      "confused_with": [],
+      "keywords": [
+        "Emergency Access",
+        "อิเมอร์เจนซี แอกเซส"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V183",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1313,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อิเมอร์เจนซี แอกเซส"
+    },
+    {
+      "id": "VOC-CC26-D3-196",
+      "term": "Unmanaged Device",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "อุปกรณ์ที่ไม่ได้จัดการ",
+      "definition_en": "A device that is not under the organization's defined management controls.",
+      "explanation_th": "อุปกรณ์ที่ไม่อยู่ภายใต้ระบบจัดการขององค์กร",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "An unmanaged laptop is denied access.",
+      "example_th": "แล็ปท็อปที่ไม่ได้จัดการถูกปฏิเสธ",
+      "confused_with": [],
+      "keywords": [
+        "Unmanaged Device",
+        "อันแมเนจด์ ดีไวซ์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V184",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1320,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อันแมเนจด์ ดีไวซ์"
+    },
+    {
+      "id": "VOC-CC26-D3-197",
+      "term": "Non-compliant Device",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "อุปกรณ์ไม่ผ่านข้อกำหนด",
+      "definition_en": "A device that fails one or more applicable security-policy requirements, even if it is managed.",
+      "explanation_th": "อุปกรณ์ที่ไม่ตรงนโยบายแม้อาจถูกจัดการอยู่",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "A managed laptop fails compliance checks.",
+      "example_th": "แล็ปท็อปที่ถูกจัดการไม่ผ่านการตรวจข้อกำหนด",
+      "confused_with": [],
+      "keywords": [
+        "Non-compliant Device",
+        "นอนคอมพลายแอนต์ ดีไวซ์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V185",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1327,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "นอนคอมพลายแอนต์ ดีไวซ์"
+    },
+    {
+      "id": "VOC-CC26-D3-198",
+      "term": "Time-based Access",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การเข้าถึงตามเวลา",
+      "definition_en": "Access governed by policy conditions relating to the time of the request.",
+      "explanation_th": "นโยบายอนุญาตเฉพาะช่วงเวลาที่กำหนด",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "Access is allowed during business hours.",
+      "example_th": "อนุญาตเข้าถึงในเวลาทำการ",
+      "confused_with": [],
+      "keywords": [
+        "Time-based Access",
+        "ไทม์ เบสต์ แอกเซส"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V186",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1334,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ไทม์ เบสต์ แอกเซส"
+    },
+    {
+      "id": "VOC-CC26-D3-199",
+      "term": "Location-based Access",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การเข้าถึงตามสถานที่",
+      "definition_en": "Access governed in part by approved location or network-context conditions.",
+      "explanation_th": "นโยบายใช้ข้อมูลสถานที่หรือเครือข่ายประกอบ",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Check all stated policy conditions and time limits, including whether conditions use AND or OR.",
+      "exam_relevance_th": "ตรวจเงื่อนไขและระยะเวลาที่กำหนดให้ครบ รวมถึงคำเชื่อม AND หรือ OR",
+      "example_en": "A policy restricts access to approved locations.",
+      "example_th": "นโยบายจำกัดสิทธิ์เฉพาะสถานที่ที่อนุมัติ",
+      "confused_with": [],
+      "keywords": [
+        "Location-based Access",
+        "โลเคชัน เบสต์ แอกเซส"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V187",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1341,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "โลเคชัน เบสต์ แอกเซส"
+    },
+    {
+      "id": "VOC-CC26-D3-200",
+      "term": "AND Condition",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "เงื่อนไขและ",
+      "definition_en": "A logical combination in which every joined condition must be true for the combination to pass.",
+      "explanation_th": "ทุกเงื่อนไขที่เชื่อมด้วย AND ต้องเป็นจริง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "Every condition joined by AND must pass; one successful check is insufficient.",
+      "exam_relevance_th": "เงื่อนไขที่เชื่อมด้วย AND ต้องผ่านทุกข้อ ผ่านเพียงข้อเดียวไม่พอ",
+      "example_en": "Both role and device checks must pass.",
+      "example_th": "ทั้งบทบาทและอุปกรณ์ต้องผ่านการตรวจ",
+      "confused_with": [
+        "OR Condition"
+      ],
+      "keywords": [
+        "AND Condition",
+        "แอนด์ คอนดิชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V188",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1348,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "แอนด์ คอนดิชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-201",
+      "term": "OR Condition",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "เงื่อนไขหรือ",
+      "definition_en": "A logical combination in which at least one joined condition must be true for the combination to pass.",
+      "explanation_th": "อย่างน้อยหนึ่งเงื่อนไขที่เชื่อมด้วย OR ต้องเป็นจริง",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.2",
+      "exam_relevance": "At least one OR branch must pass, while any separate mandatory condition still applies.",
+      "exam_relevance_th": "OR ต้องผ่านอย่างน้อยหนึ่งทางเลือก แต่เงื่อนไขบังคับอื่นที่กำหนดร่วมกันยังต้องผ่าน",
+      "example_en": "Either approved group may access the file.",
+      "example_th": "กลุ่มที่ได้รับอนุมัติกลุ่มใดกลุ่มหนึ่งเข้าถึงไฟล์ได้",
+      "confused_with": [
+        "AND Condition"
+      ],
+      "keywords": [
+        "OR Condition",
+        "ออร์ คอนดิชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V189",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1355,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ออร์ คอนดิชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-202",
+      "term": "API Key",
+      "acronym": "API",
+      "full_form": "Application Programming Interface",
+      "thai_meaning": "กุญแจ API",
+      "definition_en": "A secret or identifier used by a calling application to access an API under the provider's authentication and authorization rules.",
+      "explanation_th": "ข้อมูลรับรองที่ใช้เรียกบริการตามสิทธิ์ที่กำหนด",
+      "category": "acronym",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "An API key may identify an application or project rather than a human; restrict its permissions and protect secret key values.",
+      "exam_relevance_th": "API Key อาจระบุแอปหรือโครงการ ไม่ใช่บุคคล ต้องจำกัดสิทธิ์และเก็บค่ากุญแจที่เป็นความลับอย่างปลอดภัย",
+      "example_en": "A service uses a restricted API key.",
+      "example_th": "บริการใช้กุญแจ API แบบจำกัดสิทธิ์",
+      "confused_with": [],
+      "keywords": [
+        "API Key",
+        "เอพีไอ คีย์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V192",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1378,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เอพีไอ คีย์"
+    },
+    {
+      "id": "VOC-CC26-D3-203",
+      "term": "Secret Rotation",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การหมุนเวียนความลับ",
+      "definition_en": "The controlled replacement of secrets and retirement of prior values under the applicable policy.",
+      "explanation_th": "เปลี่ยนข้อมูลลับและจัดการยกเลิกค่าเดิมตามนโยบาย",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Apply ownership, least privilege and lifecycle controls to automated identities; validate alerts using evidence and context.",
+      "exam_relevance_th": "ใช้เจ้าของที่รับผิดชอบ หลักสิทธิ์เท่าที่จำเป็น และการจัดการวงจรชีวิตกับตัวตนอัตโนมัติ ตรวจแจ้งเตือนจากหลักฐานและบริบท",
+      "example_en": "IT rotates a service credential.",
+      "example_th": "ไอทีเปลี่ยนข้อมูลรับรองบริการ",
+      "confused_with": [],
+      "keywords": [
+        "Secret Rotation",
+        "ซีเคร็ต โรเทชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V193",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1385,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "ซีเคร็ต โรเทชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-204",
+      "term": "Alert Validation",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "การตรวจสอบการแจ้งเตือน",
+      "definition_en": "The checking of an alert against evidence and context before drawing an incident conclusion.",
+      "explanation_th": "ตรวจหลักฐานและบริบทก่อนสรุปผลการแจ้งเตือน",
+      "category": "core_term",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Apply ownership, least privilege and lifecycle controls to automated identities; validate alerts using evidence and context.",
+      "exam_relevance_th": "ใช้เจ้าของที่รับผิดชอบ หลักสิทธิ์เท่าที่จำเป็น และการจัดการวงจรชีวิตกับตัวตนอัตโนมัติ ตรวจแจ้งเตือนจากหลักฐานและบริบท",
+      "example_en": "An analyst checks an AI alert against logs.",
+      "example_th": "นักวิเคราะห์ตรวจแจ้งเตือน AI เทียบกับบันทึก",
+      "confused_with": [],
+      "keywords": [
+        "Alert Validation",
+        "อะเลิร์ต แวลิเดชัน"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V196",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1406,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "อะเลิร์ต แวลิเดชัน"
+    },
+    {
+      "id": "VOC-CC26-D3-205",
+      "term": "Evidence",
+      "acronym": null,
+      "full_form": null,
+      "thai_meaning": "หลักฐาน",
+      "definition_en": "Information used to support an investigation, review or decision; its reliability and context must be assessed.",
+      "explanation_th": "ข้อมูลที่ใช้สนับสนุนการตัดสินใจหรือการตรวจสอบ",
+      "category": "scenario_vocabulary",
+      "domain": 3,
+      "objective": "3.1",
+      "exam_relevance": "Apply ownership, least privilege and lifecycle controls to automated identities; validate alerts using evidence and context.",
+      "exam_relevance_th": "ใช้เจ้าของที่รับผิดชอบ หลักสิทธิ์เท่าที่จำเป็น และการจัดการวงจรชีวิตกับตัวตนอัตโนมัติ ตรวจแจ้งเตือนจากหลักฐานและบริบท",
+      "example_en": "Login records provide evidence.",
+      "example_th": "บันทึกการเข้าสู่ระบบเป็นหลักฐาน",
+      "confused_with": [],
+      "keywords": [
+        "Evidence",
+        "เอวิเดนซ์"
+      ],
+      "sources": [
+        {
+          "source_id": "USER-ISC2-CC-2026-D3-VOCAB-200",
+          "locator": "V197",
+          "path": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+          "line": 1413,
+          "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db"
+        }
+      ],
+      "source_status": "supplemental",
+      "review_status": "needs_human_review",
+      "pronunciation_th": "เอวิเดนซ์"
     }
   ]
 }

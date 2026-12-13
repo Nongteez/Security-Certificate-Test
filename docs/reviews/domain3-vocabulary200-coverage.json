@@ -1,0 +1,2484 @@
+{
+  "date": "2026-12-14",
+  "source": "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md",
+  "source_sha256": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db",
+  "input_count": 200,
+  "added_count": 103,
+  "reused_count": 97,
+  "corrected_existing_count": 21,
+  "domain3_total": 205,
+  "all_domains_total": 757,
+  "changed_domains": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "corrections": [
+    {
+      "id": "VOC-CC26-D3-006",
+      "term": "Credential",
+      "before": {
+        "exam_relevance": "Per NIST SP 800-63, a credential binds an identity to an authenticator. Passwords, digital certificates, and smart cards represent credentials or authenticators.",
+        "exam_relevance_th": "ตามมาตรฐาน NIST SP 800-63 ข้อมูลรับรอง (Credential) จะทำหน้าที่ผูกโยงอัตลักษณ์เข้ากับอุปกรณ์หรือกลไกยืนยันตัวตน รหัสผ่าน ใบรับรองดิจิทัล และสมาร์ตการ์ด จัดเป็นข้อมูลรับรองหรือกลไกยืนยันตัวตน"
+      },
+      "after": {
+        "exam_relevance": "In NIST terminology, a credential binds an identity to an authenticator. A password is an authenticator; a username alone is only an identifier. Product terminology can vary.",
+        "exam_relevance_th": "ตามศัพท์ของ NIST ข้อมูลรับรองผูกตัวตนเข้ากับสิ่งที่ใช้ยืนยันตัวตน รหัสผ่านเป็นสิ่งที่ใช้ยืนยันตัวตน ส่วนชื่อผู้ใช้อย่างเดียวเป็นเพียงตัวระบุ ทั้งนี้ชื่อเรียกในแต่ละผลิตภัณฑ์อาจต่างกัน"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-008",
+      "term": "Identity Proofing",
+      "before": {
+        "thai_meaning": "การพิสูจน์อัตลักษณ์ (ก่อนออกบัญชี)",
+        "exam_relevance": "Crucial exam distinction: Identity proofing happens BEFORE an account or credentials are created (e.g., HR vetting/passport check); authentication happens AFTER during login.",
+        "exam_relevance_th": "ข้อแตกต่างสำคัญยิ่งในข้อสอบ: การตรวจพิสูจน์อัตลักษณ์ (Identity Proofing) จะเกิดขึ้น 'ก่อนหน้า' ที่บัญชีหรือข้อมูลรับรองจะถูกสร้างขึ้น (เช่น การตรวจสอบประวัติโดย HR / การตรวจหนังสือเดินทาง) ส่วนการพิสูจน์ตัวตน (Authentication) จะเกิดขึ้น 'ภายหลัง' ในระหว่างการเข้าสู่ระบบ"
+      },
+      "after": {
+        "thai_meaning": "การพิสูจน์อัตลักษณ์จากหลักฐาน",
+        "exam_relevance": "Distinguish proofing a real-world identity from authenticating control of an account. Complete required evidence checks before issuing the credentials or access that depend on them; some services also support unproofed accounts.",
+        "exam_relevance_th": "แยกการตรวจหลักฐานตัวตนจริงออกจากการยืนยันว่าควบคุมบัญชีได้ ต้องตรวจหลักฐานให้ครบก่อนออกข้อมูลรับรองหรือสิทธิ์ที่กำหนดให้ต้องผ่านการตรวจนั้น แต่ไม่ใช่ทุกระบบหรือทุกบัญชีต้องผ่านการพิสูจน์ตัวตนจริงในระดับเดียวกัน"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-031",
+      "term": "Authentication Assertion",
+      "before": {
+        "thai_meaning": "ข้อความยืนยันการยืนยันตัวตน (Token / Assertion)",
+        "explanation_th": "ข้อความที่ลงลายมือชื่อดิจิทัลและสามารถตรวจสอบความถูกต้องทางวิทยาการรหัสลับได้ ซึ่งออกโดยผู้ให้บริการอัตลักษณ์เพื่อยืนยันว่าผู้ใช้ได้ผ่านการพิสูจน์ตัวตนแล้ว",
+        "exam_relevance": "Standardized as SAML assertions or OIDC/JWT tokens. The relying party checks the signature, audience, and expiry before granting session access.",
+        "exam_relevance_th": "มีมาตรฐานในรูปของ SAML Assertions หรือ OIDC/JWT Tokens โดยผู้ให้บริการปลายทางจะตรวจสอบลายมือชื่อ ผู้รับสารเป้าหมาย (Audience) และวันหมดอายุก่อนจะอนุญาตให้เริ่มเซสชันการทำงาน"
+      },
+      "after": {
+        "thai_meaning": "ข้อความรับรองผลการยืนยันตัวตน (Assertion)",
+        "explanation_th": "ข้อความที่ผู้ให้บริการตัวตนส่งให้ระบบปลายทางเพื่อรับรองผลการยืนยันตัวตน ต้องตรวจความถูกต้องและเงื่อนไขของข้อความตามโพรโทคอลก่อนใช้งาน ไม่ใช่โทเค็นทุกชนิดจะเป็นข้อความรับรองตัวตน",
+        "exam_relevance": "SAML assertions and OIDC ID tokens can convey authentication results. Validate issuer, intended audience, integrity protection, validity and applicable protocol conditions; an arbitrary JWT is not automatically a trusted identity assertion.",
+        "exam_relevance_th": "SAML Assertion และ OIDC ID Token ใช้ส่งผลการยืนยันตัวตนได้ ต้องตรวจผู้ออก ผู้รับที่ตั้งใจไว้ การป้องกันความถูกต้อง ช่วงเวลาที่มีผล และเงื่อนไขของโพรโทคอล ไม่ควรเชื่อถือ JWT ใด ๆ ว่าเป็นหลักฐานตัวตนโดยอัตโนมัติ"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-038",
+      "term": "Dual Control",
+      "before": {
+        "exam_relevance": "Often used in cryptographic master key management or physical vault access. Similar to SoD, but typically requires both parties present at the same time for a single action.",
+        "exam_relevance_th": "มักนำมาใช้ในการจัดการกุญแจเข้ารหัสระดับมาสเตอร์หรือการเปิดห้องมั่นคงทางกายภาพ คล้ายกับ SoD แต่โดยทั่วไปจะกำหนดให้บุคคลทั้งสองคนต้องอยู่ร่วมกันในเวลาเดียวกันเพื่อดำเนินการในขั้นตอนนั้น"
+      },
+      "after": {
+        "exam_relevance": "Dual control requires two authorized people to participate as policy specifies, either together or in an enforced sequence. Two accounts controlled by one person do not establish independent participation.",
+        "exam_relevance_th": "Dual Control ต้องมีบุคคลที่ได้รับอนุญาตสองคนร่วมดำเนินการตามนโยบาย อาจทำพร้อมกันหรือเป็นลำดับที่ระบบบังคับ ไม่ได้หมายความว่าต้องอยู่พร้อมกันเสมอ และสองบัญชีของคนเดียวไม่ทำให้เกิดการควบคุมอิสระสองฝ่าย"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-040",
+      "term": "Discretionary Access Control",
+      "before": {
+        "definition_en": "An access control model where the resource owner (or authorized creator) has full discretion to determine which users or groups can access their files and what permissions they hold.",
+        "explanation_th": "แบบจำลองควบคุมการเข้าถึงที่เจ้าของทรัพยากร (หรือผู้สร้าง) มีดุลยพินิจเต็มที่ในการตัดสินใจว่าผู้ใช้หรือกลุ่มใดสามารถเข้าถึงไฟล์ของตนได้และมีสิทธิ์ทำอะไรได้บ้าง"
+      },
+      "after": {
+        "definition_en": "An access control model in which a resource owner or authorized delegate determines sharing permissions within constraints enforced by the system and organizational policy.",
+        "explanation_th": "แบบจำลองที่เจ้าของทรัพยากรหรือผู้ได้รับมอบอำนาจกำหนดสิทธิ์แบ่งปันได้ภายในข้อจำกัดของระบบและนโยบายองค์กร ไม่ได้มีอิสระข้ามข้อบังคับทุกอย่าง"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-041",
+      "term": "Mandatory Access Control",
+      "before": {
+        "definition_en": "A centrally managed access control model where authorization is enforced by the operating system based on fixed security labels (classification) assigned to resources and clearances assigned to subjects.",
+        "explanation_th": "แบบจำลองควบคุมการเข้าถึงที่บริหารจัดการจากส่วนกลาง ซึ่งการอนุญาตสิทธิ์จะถูกบังคับใช้โดยระบบปฏิบัติการตามป้ายกำกับความปลอดภัย (ชั้นความลับ) ของทรัพยากรและระดับอนุญาต (Clearance) ของผู้เข้าถึง"
+      },
+      "after": {
+        "definition_en": "An access control model that enforces centrally governed mandatory policy, commonly using resource classification labels and subject clearances that ordinary owners cannot override.",
+        "explanation_th": "แบบจำลองที่ระบบบังคับใช้นโยบายส่วนกลาง มักใช้ป้ายชั้นความลับของทรัพยากรและระดับอนุญาตของผู้เข้าถึง เจ้าของทั่วไปไม่สามารถข้ามกฎได้ การปรับชั้นความลับต้องเป็นไปตามอำนาจและกระบวนการที่กำหนด"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-042",
+      "term": "Role-Based Access Control",
+      "before": {
+        "exam_relevance": "The most popular enterprise access model. Simplifies administration and enforces consistency across large user populations. However, poorly designed roles can lead to role explosion or over-permissioning.",
+        "exam_relevance_th": "รูปแบบการควบคุมการเข้าถึงที่นิยมใช้มากที่สุดในระดับองค์กร ช่วยลดความซับซ้อนในการบริหารจัดการและสร้างความสม่ำเสมอให้กับผู้ใช้จำนวนมาก อย่างไรก็ตาม หากออกแบบบทบาทหน้าที่ไม่ดีก็อาจทำให้เกิดปัญหามีบทบาทมากเกินไป (Role Explosion) หรือการให้สิทธิ์เกินจำเป็น"
+      },
+      "after": {
+        "exam_relevance": "RBAC simplifies consistent permission assignment by job function. Roles and assignments can change; poorly designed or combined roles can still create excessive access or separation-of-duties conflicts.",
+        "exam_relevance_th": "RBAC ช่วยกำหนดสิทธิ์ตามหน้าที่งานอย่างสม่ำเสมอ บทบาทและการมอบหมายเปลี่ยนแปลงได้ หากออกแบบหรือรวมบทบาทไม่เหมาะสมก็ยังเกิดสิทธิ์เกินจำเป็นหรือขัดหลักแบ่งแยกหน้าที่ได้"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-051",
+      "term": "Just-in-Time Access",
+      "before": {
+        "thai_meaning": "การให้สิทธิ์แบบทันเวลาพอดี (JIT Access)",
+        "exam_relevance": "Drastically limits standing privileges (eliminates 24/7 administrator rights). A key tenet of modern Zero Trust and Least Privilege architectures.",
+        "exam_relevance_th": "จำกัดสิทธิ์การใช้งานที่ค้างอยู่แบบถาวรได้อย่างมาก (ขจัดสิทธิ์ผู้ดูแลระบบที่เปิดทิ้งไว้ 24/7) เป็นหลักการสำคัญของสถาปัตยกรรม Zero Trust และหลักการ Least Privilege ในยุคปัจจุบัน"
+      },
+      "after": {
+        "thai_meaning": "การให้สิทธิ์เมื่อจำเป็นแบบจำกัดเวลา (JIT Access)",
+        "exam_relevance": "JIT reduces standing privileges by limiting when approved elevation is available. The expiry must actually be enforced, and temporary access can still be misused while valid.",
+        "exam_relevance_th": "JIT ลดสิทธิ์ที่เปิดรอไว้ด้วยการจำกัดช่วงเวลาที่ใช้สิทธิ์ระดับสูง ต้องบังคับการหมดอายุจริง และสิทธิ์ชั่วคราวยังอาจถูกใช้ผิดระหว่างที่มีผลได้"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-058",
+      "term": "Cryptographic Authenticator",
+      "before": {
+        "example_en": "Hardware security keys act as cryptographic authenticators that are immune to credential phishing.",
+        "example_th": "กุญแจความปลอดภัยแบบฮาร์ดแวร์ทำหน้าที่เป็นอุปกรณ์พิสูจน์ตัวตนแบบเข้ารหัสลับที่ทนทานต่อการโจมตีแบบฟิชชิ่ง"
+      },
+      "after": {
+        "example_en": "A properly implemented FIDO security key can provide phishing-resistant authentication by binding its response to the legitimate service.",
+        "example_th": "กุญแจความปลอดภัย FIDO ที่ใช้งานอย่างถูกต้องช่วยต้านทานฟิชชิ่งด้วยการผูกคำตอบยืนยันตัวตนกับบริการที่ถูกต้อง"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-061",
+      "term": "Atypical Travel",
+      "before": {
+        "thai_meaning": "การเดินทางที่เป็นไปไม่ได้ในเวลาจริง (Impossible Travel)",
+        "definition_en": "An anomaly detection signal triggered when consecutive sign-ins for the same account occur from geographically distant locations within a timeframe that is physically impossible to travel.",
+        "explanation_th": "สัญญาณตรวจจับสิ่งผิดปกติที่ถูกกระตุ้นเมื่อมีการลงชื่อเข้าใช้บัญชีเดียวกันติดต่อกันจากสองสถานที่ที่อยู่ห่างไกลกัน ในช่วงเวลาที่มนุษย์ไม่สามารถเดินทางไปถึงได้จริงในทางกายภาพ",
+        "example_en": "Logging in from New York at 1:00 PM and from Tokyo at 1:15 PM triggers an atypical travel security alert.",
+        "example_th": "การลงชื่อเข้าใช้จากนิวยอร์กเวลา 13:00 น. และจากโตเกียวเวลา 13:15 น. จะกระตุ้นการแจ้งเตือนความปลอดภัยว่าเป็นการเดินทางที่เป็นไปไม่ได้",
+        "confused_with": [
+          "Brute Force Detection",
+          "Session Hijacking",
+          "Geolocation Tagging"
+        ]
+      },
+      "after": {
+        "thai_meaning": "การเดินทางหรือรูปแบบเข้าสู่ระบบที่ผิดจากปกติ (Atypical Travel)",
+        "definition_en": "A sign-in risk signal based on geographically distant sign-ins and behavior unusual for the user, considering timing and travel context. It is not identical to every product's impossible-travel detection.",
+        "explanation_th": "สัญญาณความเสี่ยงจากการเข้าสู่ระบบในพื้นที่ห่างกันและพฤติกรรมที่ต่างจากรูปแบบเดิม โดยพิจารณาเวลาและบริบทการเดินทาง ไม่ควรใช้แทนคำว่า Impossible Travel โดยถือว่าความหมายและกลไกตรวจเหมือนกันทุกผลิตภัณฑ์",
+        "example_en": "An analyst reviews unusual sign-ins from distant regions and checks VPN use before concluding the account is compromised.",
+        "example_th": "นักวิเคราะห์ตรวจการเข้าสู่ระบบที่ผิดจากปกติจากภูมิภาคห่างกัน และตรวจการใช้ VPN ก่อนสรุปว่าบัญชีถูกยึด",
+        "confused_with": [
+          "Impossible Travel",
+          "False Positive"
+        ]
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-072",
+      "term": "MAC",
+      "before": {
+        "definition_en": "A centrally administered access model where the operating system enforces access decisions by comparing fixed security labels on objects against security clearances of subjects.",
+        "explanation_th": "แบบจำลองการเข้าถึงที่บริหารจัดการจากส่วนกลาง ซึ่งระบบปฏิบัติการจะบังคับใช้การตัดสินใจโดยเทียบป้ายกำกับความปลอดภัยของวัตถุกับระดับอนุญาตของผู้เข้าถึง"
+      },
+      "after": {
+        "definition_en": "A centrally governed access model that enforces mandatory rules using security labels and subject clearances; ordinary resource owners cannot override those rules.",
+        "explanation_th": "แบบจำลองที่บังคับใช้นโยบายส่วนกลางโดยพิจารณาป้ายชั้นความลับและระดับอนุญาต เจ้าของทรัพยากรทั่วไปไม่สามารถข้ามกฎได้ ไม่ได้จำกัดว่าต้องบังคับใช้โดยระบบปฏิบัติการเพียงชั้นเดียว"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-082",
+      "term": "Credential vs. Authenticator",
+      "before": {
+        "explanation_th": "สิ่งที่ใช้พิสูจน์ตัวตน (Authenticator) คืออุปกรณ์หรือความลับที่ผู้ใช้ครอบครอง (เช่น สมาร์ตการ์ด รหัสผ่าน) ส่วนสิ่งรับรอง (Credential) คือสิ่งที่ผูกวัตถุพิสูจน์ตัวตนนั้นเข้ากับอัตลักษณ์ที่ตรวจสอบแล้ว"
+      },
+      "after": {
+        "explanation_th": "สิ่งที่ใช้ยืนยันตัวตน (Authenticator) คือความลับหรือกลไกที่ผู้ใช้ควบคุม เช่น รหัสผ่านหรือกุญแจความปลอดภัย ส่วนข้อมูลรับรอง (Credential) ในความหมายของ NIST ผูกสิ่งนั้นกับตัวตน ชื่อเรียกในผลิตภัณฑ์ทั่วไปอาจใช้ต่างกัน"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-083",
+      "term": "Inactive Account vs. Orphaned Account",
+      "before": {
+        "definition_en": "An inactive account has no recent login activity but retains a documented owner; an orphaned account lacks an accountable owner regardless of whether it is actively running tasks.",
+        "explanation_th": "บัญชีไม่เคลื่อนไหว (Inactive) คือไม่มีการเข้าใช้เมื่อเร็วๆ นี้แต่ยังมีเจ้าของที่ระบุได้ ส่วนบัญชีขาดผู้รับผิดชอบ (Orphaned) คือไม่มีเจ้าของรับผิดชอบ แม้ว่าบัญชีนั้นอาจยังถูกรันงานอยู่ทุกวันก็ตาม"
+      },
+      "after": {
+        "definition_en": "An inactive account has no recent relevant activity; an orphaned account lacks an accountable owner. These are independent dimensions, so an account can be inactive, orphaned, both, or neither.",
+        "explanation_th": "บัญชีที่ไม่ได้ใช้งานพิจารณาจากการไม่มีกิจกรรมตามช่วงเวลาที่กำหนด ส่วนบัญชีไร้ผู้รับผิดชอบพิจารณาจากเจ้าของที่รับผิดชอบ บัญชีหนึ่งอาจเข้าทั้งสองกรณีพร้อมกันได้ จึงไม่ควรสรุปว่าบัญชีที่ไม่ใช้งานต้องมีเจ้าของอยู่เสมอ"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-087",
+      "term": "Role-Based (RBAC) vs. Attribute-Based (ABAC)",
+      "before": {
+        "definition_en": "RBAC grants permissions based on static job role assignments; ABAC grants access dynamically by evaluating multiple attributes of the subject, resource, action, and environment.",
+        "explanation_th": "RBAC ให้สิทธิ์ตามบทบาทหน้าที่งานที่กำหนดไว้คงที่ ส่วน ABAC ให้สิทธิ์แบบไดนามิกโดยประเมินคุณลักษณะหลายด้านของผู้เข้าถึง ทรัพยากร การกระทำ และสภาพแวดล้อม",
+        "exam_relevance": "RBAC is simple and scalable for standard jobs; ABAC is required when access depends on contextual variables like device health, location, or time of day.",
+        "exam_relevance_th": "RBAC ใช้งานง่ายและปรับขนาดได้ดีสำหรับตำแหน่งงานมาตรฐาน ส่วน ABAC จำเป็นเมื่อการเข้าถึงต้องขึ้นอยู่กับตัวแปรตามบริบท เช่น ความสมบูรณ์ของอุปกรณ์ ตำแหน่ง หรือช่วงเวลา"
+      },
+      "after": {
+        "definition_en": "RBAC associates permissions with roles; ABAC evaluates attributes of subjects, resources, actions and context against policy. The approaches may be combined, and RBAC roles or assignments need not be immutable.",
+        "explanation_th": "RBAC ผูกสิทธิ์กับบทบาท ส่วน ABAC ประเมินคุณลักษณะของผู้เข้าถึง ทรัพยากร การกระทำ และบริบทตามนโยบาย ทั้งสองแบบใช้ร่วมกันได้ และไม่ได้แปลว่าบทบาทของ RBAC จะเปลี่ยนแปลงไม่ได้",
+        "exam_relevance": "Choose by the policy described: job-role permissions suggest RBAC; evaluation of multiple contextual attributes suggests ABAC. Time restrictions can also be implemented as rules or constraints, so avoid claiming ABAC is the only possible implementation.",
+        "exam_relevance_th": "ดูเกณฑ์ที่โจทย์ระบุ สิทธิ์ตามหน้าที่งานชี้ไปที่ RBAC ส่วนการประเมินคุณลักษณะหลายด้านชี้ไปที่ ABAC การจำกัดเวลายังทำผ่านกฎหรือข้อจำกัดอื่นได้ จึงไม่ควรสรุปว่าต้องใช้ ABAC ได้เพียงวิธีเดียว"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-094",
+      "term": "Standing Privileges",
+      "before": {
+        "definition_en": "Administrative permissions permanently assigned to user accounts, remaining active 24/7 regardless of whether an active administrative task is being performed.",
+        "explanation_th": "สิทธิ์ระดับผู้ดูแลระบบที่มอบหมายให้กับบัญชีผู้ใช้อย่างถาวร โดยเปิดใช้งานอยู่ตลอด 24 ชั่วโมงไม่ว่าในขณะนั้นจะมีการทำงานดูแลระบบจริงหรือไม่",
+        "example_en": "Eliminating standing privileges protects cloud infrastructure by ensuring admin accounts cannot be abused when idle.",
+        "example_th": "การขจัดสิทธิ์ระดับสูงที่คงค้างตลอดเวลาช่วยปกป้องโครงสร้างพื้นฐานคลาวด์ โดยทำให้มั่นใจว่าบัญชีแอดมินจะไม่ถูกนำไปใช้ในทางที่ผิดขณะว่าง"
+      },
+      "after": {
+        "definition_en": "Elevated permissions available on an ongoing basis without a task-specific activation, rather than granted only for a currently approved task.",
+        "explanation_th": "สิทธิ์ระดับสูงที่พร้อมใช้งานต่อเนื่องโดยไม่ต้องเปิดใช้เฉพาะงาน ไม่ได้หมายความว่าเพิกถอนไม่ได้หรือจะต้องคงอยู่ตลอดไป",
+        "example_en": "Replacing standing administrator access with scoped temporary elevation reduces exposure, but monitoring and authorization are still required.",
+        "example_th": "การแทนสิทธิ์ผู้ดูแลที่เปิดรอไว้ด้วยสิทธิ์ชั่วคราวเฉพาะงานช่วยลดความเสี่ยง แต่ยังต้องมีการอนุมัติและเฝ้าระวัง"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-097",
+      "term": "Federated Trust Relationship",
+      "before": {
+        "definition_en": "A formal technical and legal configuration established between an Identity Provider and a Relying Party using public key cryptography to exchange verifiable authentication tokens.",
+        "explanation_th": "การกำหนดค่าทางเทคนิคและข้อตกลงอย่างเป็นทางการที่สร้างขึ้นระหว่างผู้ให้บริการอัตลักษณ์และผู้พึ่งพาข้อมูล โดยใช้การเข้ารหัสลับแบบกุญแจสาธารณะเพื่อแลกเปลี่ยนโทเค็นที่ตรวจสอบได้",
+        "exam_relevance": "Without establishing a trust relationship (exchanging signing certificates and metadata), single sign-on assertions cannot be validated or accepted.",
+        "exam_relevance_th": "หากปราศจากการสร้างความสัมพันธ์ที่ไว้วางใจกัน (การแลกเปลี่ยนใบรับรองลงนามและข้อมูล Metadata) การยืนยันสิทธิ์ SSO จะไม่สามารถตรวจสอบความถูกต้องหรือยอมรับได้"
+      },
+      "after": {
+        "definition_en": "An agreed and technically configured basis for an identity provider and relying party to exchange and validate identity assertions under defined rules.",
+        "explanation_th": "ข้อตกลงและการตั้งค่าทางเทคนิคที่กำหนดว่าระบบปลายทางจะยอมรับและตรวจข้อมูลตัวตนจากผู้ให้บริการใด ภายใต้เงื่อนไขใด ไม่จำเป็นต้องเป็นสัญญากฎหมายแยกต่างหากหรือแลกใบรับรองด้วยมือเสมอ",
+        "exam_relevance": "Trust involves authorized issuers, validation keys, identifiers and agreed protocol conditions. Discovery or trusted metadata may distribute configuration; receiving any token alone does not establish trust.",
+        "exam_relevance_th": "ต้องกำหนดผู้ออกที่เชื่อถือ กุญแจตรวจสอบ ตัวระบุ และเงื่อนไขของโพรโทคอล อาจรับการตั้งค่าผ่าน Discovery หรือ Metadata ที่เชื่อถือได้ การได้รับโทเค็นเพียงอย่างเดียวไม่ทำให้เชื่อถือได้"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-098",
+      "term": "FIRST (IAM Decision Sequence)",
+      "before": {
+        "exam_relevance": "Exam rule: In access request scenarios, obtaining proper owner approval is always required FIRST before administrators provision access. In departure scenarios, immediate access revocation comes FIRST.",
+        "exam_relevance_th": "กฎข้อสอบ: ในสถานการณ์ขอสิทธิ์เข้าถึง การขออนุมัติจากเจ้าของข้อมูลที่ถูกต้องเป็นสิ่งที่ต้องทำเป็น 'ลำดับแรก' (FIRST) ก่อนที่ผู้ดูแลระบบจะให้สิทธิ์ ส่วนในสถานการณ์การลาออก การระงับสิทธิ์เข้าถึงทันทีต้องทำเป็นลำดับแรก"
+      },
+      "after": {
+        "exam_relevance": "Read which steps are already complete and what policy requires next. If required approval is missing, obtain it before provisioning; if approval is already complete, do not repeat it without reason. Departure actions follow the stated offboarding policy.",
+        "exam_relevance_th": "ดูว่าขั้นตอนใดทำแล้วและนโยบายกำหนดอะไร หากยังขาดการอนุมัติที่จำเป็นต้องขอก่อนให้สิทธิ์ แต่ถ้าอนุมัติครบแล้วไม่ควรย้อนขอซ้ำโดยไม่มีเหตุผล ส่วนการออกจากองค์กรให้ทำตามลำดับที่นโยบายกำหนด"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-099",
+      "term": "BEST (Access Governance Fit)",
+      "before": {
+        "definition_en": "An exam stem qualifier instructing the test-taker to choose the response providing the most academically sound, policy-grounded, and sustainable governance outcome.",
+        "explanation_th": "คำระบุในโจทย์ข้อสอบที่ให้ผู้สอบเลือกคำตอบที่ถูกต้องตามหลักวิชาการ มีนโยบายรองรับ และให้ผลลัพธ์การกำกับดูแลที่ยั่งยืนที่สุดในบรรดาตัวเลือก"
+      },
+      "after": {
+        "definition_en": "An exam qualifier asking for the option that best meets the stated goal, constraints and circumstances among the available answers.",
+        "explanation_th": "คำกำกับโจทย์ที่ให้เลือกตัวเลือกซึ่งตอบเป้าหมาย เงื่อนไข และบริบทที่ระบุได้เหมาะสมที่สุด ไม่ใช่เลือกคำตอบด้านนโยบายหรือด้านเทคนิคแบบตายตัวทุกครั้ง"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-101",
+      "term": "Incompatible Duties",
+      "before": {
+        "thai_meaning": "หน้าที่ที่ขัดแย้งกันในตัวเอง"
+      },
+      "after": {
+        "thai_meaning": "หน้าที่ที่ไม่ควรรวมอำนาจไว้กับผู้ปฏิบัติคนเดียว"
+      }
+    },
+    {
+      "id": "VOC-CC26-D1-121",
+      "term": "Token",
+      "before": {
+        "explanation_th": "อุปกรณ์ทางกายภาพหรือข้อมูลดิจิทัล เช่น ฮาร์ดแวร์คีย์ สมาร์ตการ์ด แอปสร้างรหัส OTP หรือโทเคนเซสชัน ที่ใช้ยืนยันตัวตนหรือยืนยันสิทธิ์การใช้งานต่อเนื่อง จัดเป็นปัจจัยประเภทสิ่งที่มี (Something You Have)",
+        "exam_relevance": "Classic example of 'Something You Have' (possession factor) in MFA questions. Distinguish physical/software authentication tokens from session tokens used after login.",
+        "exam_relevance_th": "เป็นตัวอย่างหลักของปัจจัย 'สิ่งที่มี' (Something You Have / Possession) ในข้อสอบ MFA โดยควรแยกแยะระหว่างโทเคนยืนยันตัวตน (เช่น ฮาร์ดแวร์คีย์/OTP) กับเซสชันโทเคนที่ใช้หลังเข้าสู่ระบบ"
+      },
+      "after": {
+        "explanation_th": "Token อาจหมายถึงอุปกรณ์ยืนยันตัวตนหรือข้อมูลดิจิทัล เช่น โทเค็นเซสชัน ต้องดูบริบท โทเค็นยืนยันตัวตนบางชนิดแสดงการครอบครอง แต่โทเค็นเซสชันที่ได้รับหลังเข้าสู่ระบบไม่ใช่ปัจจัย MFA เพิ่มเติมโดยอัตโนมัติ",
+        "exam_relevance": "Distinguish an authentication token that proves possession from a session token issued after login. Merely holding a session token does not add a new MFA factor.",
+        "exam_relevance_th": "แยกโทเค็นที่ใช้แสดงการครอบครองในขั้นยืนยันตัวตนออกจากโทเค็นเซสชันหลังเข้าสู่ระบบ การมีโทเค็นเซสชันไม่ได้เพิ่มปัจจัย MFA อีกประเภทโดยอัตโนมัติ"
+      }
+    },
+    {
+      "id": "VOC-CC26-D2-101",
+      "term": "LEAST / NOT / EXCEPT (Governance Exclusions)",
+      "before": {
+        "definition_en": "Negative exam stem qualifiers instructing candidates to identify the incorrect action, the invalid claim, or the option that does NOT align with governance, continuity, or compliance principles.",
+        "explanation_th": "คำบ่งชี้เชิงปฏิเสธในโจทย์ข้อสอบ (LEAST, NOT, EXCEPT) ที่กำหนดให้ผู้สอบเลือกคำตอบที่เป็นการกระทำที่ไม่ถูกต้อง ข้อความที่ไม่เป็นความจริง หรือตัวเลือกที่ 'ไม่สอดคล้อง' กับหลักการกำกับดูแล ความต่อเนื่อง หรือการปฏิบัติตามกฎเกณฑ์",
+        "exam_relevance": "Candidates must invert their search and identify the distractor or prohibited behavior (such as transferring accountability to an insurer, or expecting an unequipped cold site to restore systems within hours).",
+        "exam_relevance_th": "ผู้สอบต้องกลับทิศทางการค้นหาคำตอบเพื่อระบุตัวลวงหรือพฤติกรรมที่ห้ามทำ (เช่น การถ่ายโอนภาระความรับผิดชอบไปยังบริษัทประกัน หรือการคาดหวังว่าศูนย์แบบ Cold Site ที่ไม่มีอุปกรณ์จะกู้ระบบได้ภายในไม่กี่ชั่วโมง)"
+      },
+      "after": {
+        "definition_en": "Exam qualifiers that change answer selection: NOT, EXCEPT and INCORRECT ask for an exclusion or false statement; LEAST asks for the smallest degree under the stated criterion and may still describe a valid option.",
+        "explanation_th": "NOT, EXCEPT และ INCORRECT ให้หาข้อยกเว้นหรือข้อความที่ไม่ถูกต้อง ส่วน LEAST ให้เลือกสิ่งที่มีระดับน้อยที่สุดตามเกณฑ์ เช่น มีประสิทธิผลน้อยที่สุด ซึ่งตัวเลือกนั้นอาจยังเป็นมาตรการที่ใช้ได้ ไม่ได้แปลว่าผิดเสมอ",
+        "exam_relevance": "Read the whole qualifier and criterion. LEAST effective is a relative comparison, whereas NOT appropriate or INCORRECT reverses which statement satisfies the question.",
+        "exam_relevance_th": "อ่านคำกำกับและเกณฑ์ให้ครบ LEAST effective เป็นการเทียบประสิทธิผล ส่วน NOT appropriate หรือ INCORRECT เปลี่ยนไปถามตัวเลือกที่ไม่เหมาะสมหรือไม่ถูกต้อง"
+      }
+    }
+  ],
+  "search_aliases": [
+    {
+      "source_id": "V005",
+      "id": "VOC-CC26-D3-004",
+      "alias": "Unique Identifier"
+    },
+    {
+      "source_id": "V037",
+      "id": "VOC-CC26-D3-022",
+      "alias": "Dormant Account"
+    },
+    {
+      "source_id": "V043",
+      "id": "VOC-CC26-D3-027",
+      "alias": "Identity Provider (IdP)"
+    },
+    {
+      "source_id": "V046",
+      "id": "VOC-CC26-D3-035",
+      "alias": "Least Privilege (PoLP)"
+    },
+    {
+      "source_id": "V049",
+      "id": "VOC-CC26-D3-037",
+      "alias": "Separation of Duties (SoD)"
+    },
+    {
+      "source_id": "V080",
+      "id": "VOC-CC26-D4-034",
+      "alias": "Anomaly Detection"
+    },
+    {
+      "source_id": "V085",
+      "id": "VOC-CC26-D3-099",
+      "alias": "MOST appropriate"
+    },
+    {
+      "source_id": "V089",
+      "id": "VOC-CC26-D3-098",
+      "alias": "INITIAL"
+    },
+    {
+      "source_id": "V107",
+      "id": "VOC-CC26-D3-008",
+      "alias": "Identity Verification"
+    },
+    {
+      "source_id": "V119",
+      "id": "VOC-CC26-D3-109",
+      "alias": "Job Role"
+    },
+    {
+      "source_id": "V124",
+      "id": "VOC-CC26-D3-015",
+      "alias": "Role Change"
+    },
+    {
+      "source_id": "V139",
+      "id": "VOC-CC26-D3-113",
+      "alias": "Revoke"
+    },
+    {
+      "source_id": "V160",
+      "id": "VOC-CC26-D4-064",
+      "alias": "Implicit Deny"
+    },
+    {
+      "source_id": "V190",
+      "id": "VOC-CC26-D3-124",
+      "alias": "Evaluate"
+    },
+    {
+      "source_id": "V191",
+      "id": "VOC-CC26-D3-125",
+      "alias": "Automated Identity"
+    },
+    {
+      "source_id": "V194",
+      "id": "VOC-CC26-D4-034",
+      "alias": "Behavioral Analysis"
+    },
+    {
+      "source_id": "V199",
+      "id": "VOC-CC26-D3-035",
+      "alias": "Least Privilege for AI"
+    },
+    {
+      "source_id": "V200",
+      "id": "VOC-CC26-D3-002",
+      "alias": "Non-human Identity Lifecycle"
+    }
+  ],
+  "existing_changes": [
+    {
+      "id": "VOC-CC26-D3-002",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-004",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-006",
+      "fields": [
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-008",
+      "fields": [
+        "thai_meaning",
+        "exam_relevance",
+        "exam_relevance_th",
+        "keywords",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-015",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-022",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-027",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-031",
+      "fields": [
+        "thai_meaning",
+        "explanation_th",
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-035",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-037",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-038",
+      "fields": [
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-040",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-041",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-042",
+      "fields": [
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-051",
+      "fields": [
+        "thai_meaning",
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-058",
+      "fields": [
+        "example_en",
+        "example_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-061",
+      "fields": [
+        "thai_meaning",
+        "definition_en",
+        "explanation_th",
+        "example_en",
+        "example_th",
+        "confused_with",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-072",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-082",
+      "fields": [
+        "explanation_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-083",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-087",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-094",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "example_en",
+        "example_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-097",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-098",
+      "fields": [
+        "exam_relevance",
+        "exam_relevance_th",
+        "keywords",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-099",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "keywords",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-101",
+      "fields": [
+        "thai_meaning",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D4-034",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D4-064",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D1-121",
+      "fields": [
+        "explanation_th",
+        "exam_relevance",
+        "exam_relevance_th",
+        "review_status",
+        "sources"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D2-101",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "exam_relevance",
+        "exam_relevance_th",
+        "review_status",
+        "sources"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "source_id": "V001",
+      "term": "IAM",
+      "target": "VOC-CC26-D3-001",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 9,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V002",
+      "term": "Identity",
+      "target": "VOC-CC26-D3-003",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 16,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V003",
+      "term": "Identification",
+      "target": "VOC-CC26-D3-009",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 23,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V004",
+      "term": "Identity Proofing",
+      "target": "VOC-CC26-D3-008",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 30,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V005",
+      "term": "Unique Identifier",
+      "target": "VOC-CC26-D3-004",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 37,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V006",
+      "term": "Namespace",
+      "target": "VOC-CC26-D3-103",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 44,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V007",
+      "term": "Account Linking",
+      "target": "VOC-CC26-D3-104",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 51,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V008",
+      "term": "Account",
+      "target": "VOC-CC26-D3-005",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 58,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V009",
+      "term": "Authentication",
+      "target": "VOC-CC26-D3-010",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 67,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V010",
+      "term": "Authorization",
+      "target": "VOC-CC26-D3-011",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 74,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V011",
+      "term": "Accounting",
+      "target": "VOC-CC26-D1-007",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 81,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V012",
+      "term": "Accountability",
+      "target": "VOC-CC26-D1-115",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 88,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V013",
+      "term": "Credential",
+      "target": "VOC-CC26-D3-006",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 95,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V014",
+      "term": "Authenticator",
+      "target": "VOC-CC26-D3-007",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 102,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V015",
+      "term": "Knowledge Factor",
+      "target": "VOC-CC26-D3-055",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 109,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V016",
+      "term": "Possession Factor",
+      "target": "VOC-CC26-D3-056",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 116,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V017",
+      "term": "Inherence Factor",
+      "target": "VOC-CC26-D3-057",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 123,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V018",
+      "term": "MFA",
+      "target": "VOC-CC26-D3-053",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 130,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V019",
+      "term": "SFA",
+      "target": "VOC-CC26-D3-105",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 137,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V020",
+      "term": "2FA",
+      "target": "VOC-CC26-D1-010",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 144,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V021",
+      "term": "Passwordless Authentication",
+      "target": "VOC-CC26-D3-106",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 151,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V022",
+      "term": "OTP",
+      "target": "VOC-CC26-D3-107",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 158,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V023",
+      "term": "Security Key",
+      "target": "VOC-CC26-D3-108",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 165,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V024",
+      "term": "Biometrics",
+      "target": "VOC-CC26-D1-120",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 172,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V025",
+      "term": "Role",
+      "target": "VOC-CC26-D3-109",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 181,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V026",
+      "term": "Role Definition",
+      "target": "VOC-CC26-D3-110",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 188,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V027",
+      "term": "Role Assignment",
+      "target": "VOC-CC26-D3-111",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 195,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V028",
+      "term": "Conflicting Roles",
+      "target": "VOC-CC26-D3-112",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 202,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V029",
+      "term": "Identity Lifecycle",
+      "target": "VOC-CC26-D3-002",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 209,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V030",
+      "term": "Joiner",
+      "target": "VOC-CC26-D3-014",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 216,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V031",
+      "term": "Mover",
+      "target": "VOC-CC26-D3-015",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 223,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V032",
+      "term": "Leaver",
+      "target": "VOC-CC26-D3-016",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 230,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V033",
+      "term": "Provisioning",
+      "target": "VOC-CC26-D3-012",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 237,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V034",
+      "term": "Deprovisioning",
+      "target": "VOC-CC26-D3-013",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 244,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V035",
+      "term": "Access Review",
+      "target": "VOC-CC26-D3-018",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 251,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V036",
+      "term": "Privilege Creep",
+      "target": "VOC-CC26-D3-017",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 258,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V037",
+      "term": "Dormant Account",
+      "target": "VOC-CC26-D3-022",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 265,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V038",
+      "term": "Orphaned Account",
+      "target": "VOC-CC26-D3-023",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 272,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V039",
+      "term": "Access Revocation",
+      "target": "VOC-CC26-D3-113",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 279,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V040",
+      "term": "Access Recertification",
+      "target": "VOC-CC26-D3-019",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 286,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V041",
+      "term": "SSO",
+      "target": "VOC-CC26-D3-030",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 295,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V042",
+      "term": "Federation",
+      "target": "VOC-CC26-D3-029",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 302,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V043",
+      "term": "Identity Provider (IdP)",
+      "target": "VOC-CC26-D3-027",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 309,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V044",
+      "term": "Directory Service",
+      "target": "VOC-CC26-D3-026",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 316,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V045",
+      "term": "IGA",
+      "target": "VOC-CC26-D3-033",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 323,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V046",
+      "term": "Least Privilege (PoLP)",
+      "target": "VOC-CC26-D3-035",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 332,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V047",
+      "term": "Need-to-Know",
+      "target": "VOC-CC26-D3-036",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 339,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V048",
+      "term": "Default Deny",
+      "target": "VOC-CC26-D4-064",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 346,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V049",
+      "term": "Separation of Duties (SoD)",
+      "target": "VOC-CC26-D3-037",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 353,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V050",
+      "term": "Independent Approval",
+      "target": "VOC-CC26-D3-114",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 360,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V051",
+      "term": "Dual Control",
+      "target": "VOC-CC26-D3-038",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 367,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V052",
+      "term": "Collusion",
+      "target": "VOC-CC26-D3-039",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 374,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V053",
+      "term": "Residual Risk",
+      "target": "VOC-CC26-D2-017",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 381,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V054",
+      "term": "DAC",
+      "target": "VOC-CC26-D3-040",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 390,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V055",
+      "term": "MAC",
+      "target": "VOC-CC26-D3-041",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 397,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V056",
+      "term": "RBAC",
+      "target": "VOC-CC26-D3-042",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 404,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V057",
+      "term": "ABAC",
+      "target": "VOC-CC26-D3-043",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 411,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V058",
+      "term": "Rule-Based Access Control",
+      "target": "VOC-CC26-D3-115",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 418,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V059",
+      "term": "Clearance",
+      "target": "VOC-CC26-D3-046",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 425,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V060",
+      "term": "Classification",
+      "target": "VOC-CC26-D3-116",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 432,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V061",
+      "term": "ACL",
+      "target": "VOC-CC26-D3-048",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 439,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V062",
+      "term": "Group Permissions",
+      "target": "VOC-CC26-D3-117",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 446,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V063",
+      "term": "Effective Permissions",
+      "target": "VOC-CC26-D3-095",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 453,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V064",
+      "term": "Inherited Permissions",
+      "target": "VOC-CC26-D3-118",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 460,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V065",
+      "term": "Nested Group",
+      "target": "VOC-CC26-D3-119",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 467,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V066",
+      "term": "PAM",
+      "target": "VOC-CC26-D3-050",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 476,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V067",
+      "term": "JIT Access",
+      "target": "VOC-CC26-D3-051",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 483,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V068",
+      "term": "Standing Privilege",
+      "target": "VOC-CC26-D3-094",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 490,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V069",
+      "term": "Privilege Elevation",
+      "target": "VOC-CC26-D3-120",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 497,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V070",
+      "term": "Permission Expiry",
+      "target": "VOC-CC26-D3-121",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 504,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V071",
+      "term": "Break-glass Account",
+      "target": "VOC-CC26-D3-093",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 511,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V072",
+      "term": "Conditional Access",
+      "target": "VOC-CC26-D3-052",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 518,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V073",
+      "term": "Managed Device",
+      "target": "VOC-CC26-D3-122",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 525,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V074",
+      "term": "Compliant Device",
+      "target": "VOC-CC26-D3-123",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 532,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V075",
+      "term": "Policy Evaluation",
+      "target": "VOC-CC26-D3-124",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 539,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V076",
+      "term": "Non-human Identity",
+      "target": "VOC-CC26-D3-125",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 548,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V077",
+      "term": "Service Account",
+      "target": "VOC-CC26-D3-024",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 555,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V078",
+      "term": "Workload Identity",
+      "target": "VOC-CC26-D3-025",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 562,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V079",
+      "term": "Bot",
+      "target": "VOC-CC26-D3-126",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 569,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V080",
+      "term": "Anomaly Detection",
+      "target": "VOC-CC26-D4-034",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 576,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V081",
+      "term": "Impossible Travel",
+      "target": "VOC-CC26-D3-127",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 583,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V082",
+      "term": "False Positive",
+      "target": "VOC-CC26-D4-035",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 590,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V083",
+      "term": "Human Oversight",
+      "target": "VOC-CC26-D3-128",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 597,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V084",
+      "term": "BEST",
+      "target": "VOC-CC26-D3-099",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 606,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V085",
+      "term": "MOST appropriate",
+      "target": "VOC-CC26-D3-099",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 613,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V086",
+      "term": "MOST effective",
+      "target": "VOC-CC26-D3-129",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 620,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V087",
+      "term": "MOST likely",
+      "target": "VOC-CC26-D1-098",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 627,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V088",
+      "term": "FIRST",
+      "target": "VOC-CC26-D3-098",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 634,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V089",
+      "term": "INITIAL",
+      "target": "VOC-CC26-D3-098",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 641,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V090",
+      "term": "NEXT",
+      "target": "VOC-CC26-D3-130",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 648,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V091",
+      "term": "MUST",
+      "target": "VOC-CC26-D3-131",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 655,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V092",
+      "term": "REQUIRED",
+      "target": "VOC-CC26-D3-132",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 662,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V093",
+      "term": "SHOULD",
+      "target": "VOC-CC26-D3-133",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 669,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V094",
+      "term": "NOT",
+      "target": "VOC-CC26-D2-101",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 676,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V095",
+      "term": "EXCEPT",
+      "target": "VOC-CC26-D2-101",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 683,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V096",
+      "term": "LEAST",
+      "target": "VOC-CC26-D1-096",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 690,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V097",
+      "term": "PRIMARY",
+      "target": "VOC-CC26-D1-095",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 697,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V098",
+      "term": "MAIN",
+      "target": "VOC-CC26-D1-095",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 704,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V099",
+      "term": "ONLY",
+      "target": "VOC-CC26-D3-134",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 711,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V100",
+      "term": "MINIMUM",
+      "target": "VOC-CC26-D3-135",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 718,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V101",
+      "term": "CORRECT",
+      "target": "VOC-CC26-D3-136",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 725,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V102",
+      "term": "INCORRECT",
+      "target": "VOC-CC26-D2-101",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 732,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V103",
+      "term": "Claimed Identity",
+      "target": "VOC-CC26-D3-137",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 743,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V104",
+      "term": "Username",
+      "target": "VOC-CC26-D3-138",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 750,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V105",
+      "term": "Entity",
+      "target": "VOC-CC26-D3-139",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 757,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V106",
+      "term": "Digital Identity",
+      "target": "VOC-CC26-D3-003",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 764,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V107",
+      "term": "Identity Verification",
+      "target": "VOC-CC26-D3-008",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 771,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V108",
+      "term": "Enrollment",
+      "target": "VOC-CC26-D3-140",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 778,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V109",
+      "term": "Password",
+      "target": "VOC-CC26-D1-119",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 785,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V110",
+      "term": "PIN",
+      "target": "VOC-CC26-D3-141",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 792,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V111",
+      "term": "Token",
+      "target": "VOC-CC26-D1-121",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 799,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V112",
+      "term": "Fingerprint",
+      "target": "VOC-CC26-D3-142",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 806,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V113",
+      "term": "Factor",
+      "target": "VOC-CC26-D3-054",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 813,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V114",
+      "term": "Authentication Assurance",
+      "target": "VOC-CC26-D3-143",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 820,
+      "corrected_existing": false,
+      "editorial_note": "Clarified authentication assurance versus real-world identity proofing in Thai."
+    },
+    {
+      "source_id": "V115",
+      "term": "Recovery Code",
+      "target": "VOC-CC26-D3-144",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 827,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V116",
+      "term": "Session",
+      "target": "VOC-CC26-D3-145",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 834,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V117",
+      "term": "Session Revocation",
+      "target": "VOC-CC26-D3-032",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 841,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V118",
+      "term": "Reauthentication",
+      "target": "VOC-CC26-D3-146",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 848,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V119",
+      "term": "Job Role",
+      "target": "VOC-CC26-D3-109",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 857,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V120",
+      "term": "Job Function",
+      "target": "VOC-CC26-D3-147",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 864,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V121",
+      "term": "Role Permissions",
+      "target": "VOC-CC26-D3-148",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 871,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V122",
+      "term": "Multiple Roles",
+      "target": "VOC-CC26-D3-149",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 878,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V123",
+      "term": "Role Engineering",
+      "target": "VOC-CC26-D3-150",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 885,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V124",
+      "term": "Role Change",
+      "target": "VOC-CC26-D3-015",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 892,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V125",
+      "term": "JML",
+      "target": "VOC-CC26-D3-002",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 899,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V126",
+      "term": "Account Creation",
+      "target": "VOC-CC26-D3-151",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 906,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V127",
+      "term": "Account Ownership",
+      "target": "VOC-CC26-D3-021",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 913,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V128",
+      "term": "Access Request",
+      "target": "VOC-CC26-D3-152",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 920,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V129",
+      "term": "Approval",
+      "target": "VOC-CC26-D3-153",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 927,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V130",
+      "term": "Approved Access Scope",
+      "target": "VOC-CC26-D3-154",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 934,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V131",
+      "term": "Access Modification",
+      "target": "VOC-CC26-D3-155",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 941,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V132",
+      "term": "Permission Exception",
+      "target": "VOC-CC26-D3-156",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 948,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V133",
+      "term": "Periodic Review",
+      "target": "VOC-CC26-D3-018",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 955,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V134",
+      "term": "Risk-based Review",
+      "target": "VOC-CC26-D3-157",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 962,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V135",
+      "term": "Event-driven Review",
+      "target": "VOC-CC26-D3-158",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 969,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V136",
+      "term": "Excessive Permissions",
+      "target": "VOC-CC26-D3-159",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 976,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V137",
+      "term": "Termination",
+      "target": "VOC-CC26-D3-160",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 983,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V138",
+      "term": "Disable",
+      "target": "VOC-CC26-D3-161",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 990,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V139",
+      "term": "Revoke",
+      "target": "VOC-CC26-D3-113",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 997,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V140",
+      "term": "Retain",
+      "target": "VOC-CC26-D3-162",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1004,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V141",
+      "term": "Grant",
+      "target": "VOC-CC26-D3-163",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1011,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V142",
+      "term": "Assign",
+      "target": "VOC-CC26-D3-164",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1018,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V143",
+      "term": "Remove",
+      "target": "VOC-CC26-D3-165",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1025,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V144",
+      "term": "Enforce",
+      "target": "VOC-CC26-D1-103",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 1032,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V145",
+      "term": "Centralized Identity Management",
+      "target": "VOC-CC26-D3-166",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1041,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V146",
+      "term": "Service Provider",
+      "target": "VOC-CC26-D3-028",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1048,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V147",
+      "term": "Assertion",
+      "target": "VOC-CC26-D3-031",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1055,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V148",
+      "term": "Trust Relationship",
+      "target": "VOC-CC26-D3-097",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1062,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V149",
+      "term": "Identity Store",
+      "target": "VOC-CC26-D3-167",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1069,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V150",
+      "term": "Audit Trail",
+      "target": "VOC-CC26-D1-109",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1076,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V151",
+      "term": "Access Log",
+      "target": "VOC-CC26-D3-168",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1083,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V152",
+      "term": "Logical Access Control",
+      "target": "VOC-CC26-D3-169",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1092,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V153",
+      "term": "Subject",
+      "target": "VOC-CC26-D3-044",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 1099,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V154",
+      "term": "Object",
+      "target": "VOC-CC26-D3-045",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 1106,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V155",
+      "term": "Resource",
+      "target": "VOC-CC26-D3-045",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1113,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V156",
+      "term": "Permission",
+      "target": "VOC-CC26-D3-170",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1120,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V157",
+      "term": "Read-only Access",
+      "target": "VOC-CC26-D3-171",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1127,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V158",
+      "term": "Write Access",
+      "target": "VOC-CC26-D3-172",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1134,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V159",
+      "term": "Delete Permission",
+      "target": "VOC-CC26-D3-173",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1141,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V160",
+      "term": "Implicit Deny",
+      "target": "VOC-CC26-D4-064",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1148,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V161",
+      "term": "Explicit Deny",
+      "target": "VOC-CC26-D3-174",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1155,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V162",
+      "term": "Permission Scope",
+      "target": "VOC-CC26-D3-175",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1162,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V163",
+      "term": "Duty",
+      "target": "VOC-CC26-D3-176",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1169,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V164",
+      "term": "SoD Bypass",
+      "target": "VOC-CC26-D3-177",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1176,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V165",
+      "term": "Fraud",
+      "target": "VOC-CC26-D3-178",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1183,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V166",
+      "term": "Resource Owner",
+      "target": "VOC-CC26-D3-179",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1192,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V167",
+      "term": "Central Authority",
+      "target": "VOC-CC26-D3-180",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1199,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V168",
+      "term": "Security Label",
+      "target": "VOC-CC26-D3-047",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 1206,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V169",
+      "term": "Attribute",
+      "target": "VOC-CC26-D3-181",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1213,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V170",
+      "term": "Subject Attribute",
+      "target": "VOC-CC26-D3-182",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1220,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V171",
+      "term": "Resource Attribute",
+      "target": "VOC-CC26-D3-183",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1227,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V172",
+      "term": "Environmental Attribute",
+      "target": "VOC-CC26-D3-184",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1234,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V173",
+      "term": "Action Attribute",
+      "target": "VOC-CC26-D3-185",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1241,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V174",
+      "term": "Group Membership",
+      "target": "VOC-CC26-D3-186",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1248,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V175",
+      "term": "Individual Permission",
+      "target": "VOC-CC26-D3-187",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1255,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V176",
+      "term": "Additive Permissions",
+      "target": "VOC-CC26-D3-188",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1262,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V177",
+      "term": "Access Control Entry",
+      "target": "VOC-CC26-D3-189",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1269,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V178",
+      "term": "Privileged Account",
+      "target": "VOC-CC26-D3-190",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1278,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V179",
+      "term": "Standard Account",
+      "target": "VOC-CC26-D3-191",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1285,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V180",
+      "term": "Shared Account",
+      "target": "VOC-CC26-D3-192",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1292,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V181",
+      "term": "Temporary Access",
+      "target": "VOC-CC26-D3-193",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1299,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V182",
+      "term": "Duration",
+      "target": "VOC-CC26-D3-194",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1306,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V183",
+      "term": "Emergency Access",
+      "target": "VOC-CC26-D3-195",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1313,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V184",
+      "term": "Unmanaged Device",
+      "target": "VOC-CC26-D3-196",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1320,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V185",
+      "term": "Non-compliant Device",
+      "target": "VOC-CC26-D3-197",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1327,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V186",
+      "term": "Time-based Access",
+      "target": "VOC-CC26-D3-198",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1334,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V187",
+      "term": "Location-based Access",
+      "target": "VOC-CC26-D3-199",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1341,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V188",
+      "term": "AND Condition",
+      "target": "VOC-CC26-D3-200",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1348,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V189",
+      "term": "OR Condition",
+      "target": "VOC-CC26-D3-201",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1355,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V190",
+      "term": "Evaluate",
+      "target": "VOC-CC26-D3-124",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1362,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V191",
+      "term": "Automated Identity",
+      "target": "VOC-CC26-D3-125",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1371,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V192",
+      "term": "API Key",
+      "target": "VOC-CC26-D3-202",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1378,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V193",
+      "term": "Secret Rotation",
+      "target": "VOC-CC26-D3-203",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1385,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V194",
+      "term": "Behavioral Analysis",
+      "target": "VOC-CC26-D4-034",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1392,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V195",
+      "term": "Anomalous Sign-in",
+      "target": "VOC-CC26-D3-060",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1399,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V196",
+      "term": "Alert Validation",
+      "target": "VOC-CC26-D3-204",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1406,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V197",
+      "term": "Evidence",
+      "target": "VOC-CC26-D3-205",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 1413,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V198",
+      "term": "False Negative",
+      "target": "VOC-CC26-D4-036",
+      "action": "reuse",
+      "match_rule": "existing term/acronym/full form",
+      "source_line": 1420,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V199",
+      "term": "Least Privilege for AI",
+      "target": "VOC-CC26-D3-035",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1427,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V200",
+      "term": "Non-human Identity Lifecycle",
+      "target": "VOC-CC26-D3-002",
+      "action": "reuse",
+      "match_rule": "reviewed equivalent",
+      "source_line": 1434,
+      "corrected_existing": false
+    }
+  ],
+  "protected_hashes": {
+    "ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md": "2c7a780d8e3bbc36f482798b4efaae1f3eb626f4784de3bc059746d8b986f6db",
+    "data/certs/isc2/cc/versions/next-bank/question-metadata.json": "4f0ea4c5d9bf011799230c006e52a7286f9204c90ea411656843679f2adce9f5",
+    "js/core/quiz-engine.js": "d532415dab3f1afd471d76fc88b9a6fea7fac4a2ae268e90edc39f324b4781f5",
+    "js/core/question-loader.js": "2775a4e50b0308c92485b4c7df750d2dc009eed79010bdca396a240a2de7290f",
+    "js/core/vocabulary-loader.js": "b1f482cde2c53fc732b4dee4a84d75b1dcd230ba3b6a0a9ec8e8ce78de5cb7a9",
+    "js/ui/screen-vocabulary.js": "4e274bf8cabcc2c2580e0fde9248de98ec0e599202a33862aa74c529ea303631",
+    "data/certs/isc2/cc/versions/2026/questions/domain-1.js": "2c40f8a74161c1c9a8be9137b3cec18523a9a1c4185e7895330acbb759ee5653",
+    "data/certs/isc2/cc/versions/2026/questions/domain-2.js": "2a21ef59c70b9137d86499cb645cee176e3c416bd95e8ffe57d6789af88dbb98",
+    "data/certs/isc2/cc/versions/2026/questions/domain-3.js": "7c6cacefce91396d44de848275b97e92553111d7885b19bbf168c36f1ed7ed83",
+    "data/certs/isc2/cc/versions/2026/questions/domain-4.js": "6517574ad8626d5d272b962cf2f7fc87b6458a0105dad223c9d4ed657c776935",
+    "data/certs/isc2/cc/versions/2026/questions/domain-5.js": "07dfe9df8a78c8c96b7869e25727ab9d70b92f415d2c8b178881d7caccfa2361",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-1.js": "2996dd8d1c043efc09c0b6c3d375900ca8da65b9898dde5419c7b80b047f22dc",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-2.js": "f970e0d836bf91bd6f315a31bdc4e401077184dfe7e8cdbe1e89745b4e4fa0c5",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-3.js": "1bb55024f04b913d190a4db662453c6f805cdcae16c6d969f5897dc1f376a94c",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-4.js": "cc628b287f738e0d6956fbc2c28a2021825061f7a42291c76dd79c9f30df189a",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-5.js": "0b2c1b6e15fece4df4e654c32bb5e8aef09f7b9bcb0f2370c54106db7f2feadd"
+  }
+}

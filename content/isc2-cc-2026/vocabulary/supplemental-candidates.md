@@ -147,3 +147,114 @@ These 16 entries are integrated in [domain-4.json](domain-4.json), not unverifie
 | VOC-CC26-D4-055 | AI-Assisted Network Monitoring | 4.1 | KNOW-D4-022 | R02,R32 |
 | VOC-CC26-D4-064 | Default Deny | 4.2 | KNOW-D4-006,KNOW-D4-012 | R14 |
 | VOC-CC26-D4-069 | Development/Production Isolation | 4.2 | KNOW-D4-023,KNOW-D4-024 | R02,R15,R23 |
+
+
+## Domain 3 user vocabulary expansion — 2026-12-14
+
+The following 103 entries are published as supplemental, not as an official ISC2 term list or human-approved curriculum. Source: `ISC2 Update 2026/Domain 3/ISC2_CC_Domain3_2026_Vocabulary_200.md`. The full 200-row reuse/add mapping is in `docs/reviews/domain3-vocabulary200-coverage.json`.
+
+| Entry | Term | Source item |
+| --- | --- | --- |
+| VOC-CC26-D3-103 | Namespace | V006 |
+| VOC-CC26-D3-104 | Account Linking | V007 |
+| VOC-CC26-D3-105 | SFA | V019 |
+| VOC-CC26-D3-106 | Passwordless Authentication | V021 |
+| VOC-CC26-D3-107 | OTP | V022 |
+| VOC-CC26-D3-108 | Security Key | V023 |
+| VOC-CC26-D3-109 | Role | V025 |
+| VOC-CC26-D3-110 | Role Definition | V026 |
+| VOC-CC26-D3-111 | Role Assignment | V027 |
+| VOC-CC26-D3-112 | Conflicting Roles | V028 |
+| VOC-CC26-D3-113 | Access Revocation | V039 |
+| VOC-CC26-D3-114 | Independent Approval | V050 |
+| VOC-CC26-D3-115 | Rule-Based Access Control | V058 |
+| VOC-CC26-D3-116 | Classification | V060 |
+| VOC-CC26-D3-117 | Group Permissions | V062 |
+| VOC-CC26-D3-118 | Inherited Permissions | V064 |
+| VOC-CC26-D3-119 | Nested Group | V065 |
+| VOC-CC26-D3-120 | Privilege Elevation | V069 |
+| VOC-CC26-D3-121 | Permission Expiry | V070 |
+| VOC-CC26-D3-122 | Managed Device | V073 |
+| VOC-CC26-D3-123 | Compliant Device | V074 |
+| VOC-CC26-D3-124 | Policy Evaluation | V075 |
+| VOC-CC26-D3-125 | Non-human Identity | V076 |
+| VOC-CC26-D3-126 | Bot | V079 |
+| VOC-CC26-D3-127 | Impossible Travel | V081 |
+| VOC-CC26-D3-128 | Human Oversight | V083 |
+| VOC-CC26-D3-129 | MOST effective | V086 |
+| VOC-CC26-D3-130 | NEXT | V090 |
+| VOC-CC26-D3-131 | MUST | V091 |
+| VOC-CC26-D3-132 | REQUIRED | V092 |
+| VOC-CC26-D3-133 | SHOULD | V093 |
+| VOC-CC26-D3-134 | ONLY | V099 |
+| VOC-CC26-D3-135 | MINIMUM | V100 |
+| VOC-CC26-D3-136 | CORRECT | V101 |
+| VOC-CC26-D3-137 | Claimed Identity | V103 |
+| VOC-CC26-D3-138 | Username | V104 |
+| VOC-CC26-D3-139 | Entity | V105 |
+| VOC-CC26-D3-140 | Enrollment | V108 |
+| VOC-CC26-D3-141 | PIN | V110 |
+| VOC-CC26-D3-142 | Fingerprint | V112 |
+| VOC-CC26-D3-143 | Authentication Assurance | V114 |
+| VOC-CC26-D3-144 | Recovery Code | V115 |
+| VOC-CC26-D3-145 | Session | V116 |
+| VOC-CC26-D3-146 | Reauthentication | V118 |
+| VOC-CC26-D3-147 | Job Function | V120 |
+| VOC-CC26-D3-148 | Role Permissions | V121 |
+| VOC-CC26-D3-149 | Multiple Roles | V122 |
+| VOC-CC26-D3-150 | Role Engineering | V123 |
+| VOC-CC26-D3-151 | Account Creation | V126 |
+| VOC-CC26-D3-152 | Access Request | V128 |
+| VOC-CC26-D3-153 | Approval | V129 |
+| VOC-CC26-D3-154 | Approved Access Scope | V130 |
+| VOC-CC26-D3-155 | Access Modification | V131 |
+| VOC-CC26-D3-156 | Permission Exception | V132 |
+| VOC-CC26-D3-157 | Risk-based Review | V134 |
+| VOC-CC26-D3-158 | Event-driven Review | V135 |
+| VOC-CC26-D3-159 | Excessive Permissions | V136 |
+| VOC-CC26-D3-160 | Termination | V137 |
+| VOC-CC26-D3-161 | Disable | V138 |
+| VOC-CC26-D3-162 | Retain | V140 |
+| VOC-CC26-D3-163 | Grant | V141 |
+| VOC-CC26-D3-164 | Assign | V142 |
+| VOC-CC26-D3-165 | Remove | V143 |
+| VOC-CC26-D3-166 | Centralized Identity Management | V145 |
+| VOC-CC26-D3-167 | Identity Store | V149 |
+| VOC-CC26-D3-168 | Access Log | V151 |
+| VOC-CC26-D3-169 | Logical Access Control | V152 |
+| VOC-CC26-D3-170 | Permission | V156 |
+| VOC-CC26-D3-171 | Read-only Access | V157 |
+| VOC-CC26-D3-172 | Write Access | V158 |
+| VOC-CC26-D3-173 | Delete Permission | V159 |
+| VOC-CC26-D3-174 | Explicit Deny | V161 |
+| VOC-CC26-D3-175 | Permission Scope | V162 |
+| VOC-CC26-D3-176 | Duty | V163 |
+| VOC-CC26-D3-177 | SoD Bypass | V164 |
+| VOC-CC26-D3-178 | Fraud | V165 |
+| VOC-CC26-D3-179 | Resource Owner | V166 |
+| VOC-CC26-D3-180 | Central Authority | V167 |
+| VOC-CC26-D3-181 | Attribute | V169 |
+| VOC-CC26-D3-182 | Subject Attribute | V170 |
+| VOC-CC26-D3-183 | Resource Attribute | V171 |
+| VOC-CC26-D3-184 | Environmental Attribute | V172 |
+| VOC-CC26-D3-185 | Action Attribute | V173 |
+| VOC-CC26-D3-186 | Group Membership | V174 |
+| VOC-CC26-D3-187 | Individual Permission | V175 |
+| VOC-CC26-D3-188 | Additive Permissions | V176 |
+| VOC-CC26-D3-189 | Access Control Entry | V177 |
+| VOC-CC26-D3-190 | Privileged Account | V178 |
+| VOC-CC26-D3-191 | Standard Account | V179 |
+| VOC-CC26-D3-192 | Shared Account | V180 |
+| VOC-CC26-D3-193 | Temporary Access | V181 |
+| VOC-CC26-D3-194 | Duration | V182 |
+| VOC-CC26-D3-195 | Emergency Access | V183 |
+| VOC-CC26-D3-196 | Unmanaged Device | V184 |
+| VOC-CC26-D3-197 | Non-compliant Device | V185 |
+| VOC-CC26-D3-198 | Time-based Access | V186 |
+| VOC-CC26-D3-199 | Location-based Access | V187 |
+| VOC-CC26-D3-200 | AND Condition | V188 |
+| VOC-CC26-D3-201 | OR Condition | V189 |
+| VOC-CC26-D3-202 | API Key | V192 |
+| VOC-CC26-D3-203 | Secret Rotation | V193 |
+| VOC-CC26-D3-204 | Alert Validation | V196 |
+| VOC-CC26-D3-205 | Evidence | V197 |

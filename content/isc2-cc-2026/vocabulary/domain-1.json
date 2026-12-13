@@ -3,7 +3,7 @@
   "domain_name": "Security Principles",
   "version": "2026",
   "total_entries": 150,
-  "last_updated": "2026-11-24",
+  "last_updated": "2026-12-14",
   "categories_summary": {
     "core_term": 113,
     "acronym": 18,
@@ -4348,12 +4348,12 @@
       "full_form": null,
       "thai_meaning": "โทเคน",
       "definition_en": "A physical device or digital object (such as a hardware key, smart card, or cryptographic session token) used to verify identity or maintain an authenticated session.",
-      "explanation_th": "อุปกรณ์ทางกายภาพหรือข้อมูลดิจิทัล เช่น ฮาร์ดแวร์คีย์ สมาร์ตการ์ด แอปสร้างรหัส OTP หรือโทเคนเซสชัน ที่ใช้ยืนยันตัวตนหรือยืนยันสิทธิ์การใช้งานต่อเนื่อง จัดเป็นปัจจัยประเภทสิ่งที่มี (Something You Have)",
+      "explanation_th": "Token อาจหมายถึงอุปกรณ์ยืนยันตัวตนหรือข้อมูลดิจิทัล เช่น โทเค็นเซสชัน ต้องดูบริบท โทเค็นยืนยันตัวตนบางชนิดแสดงการครอบครอง แต่โทเค็นเซสชันที่ได้รับหลังเข้าสู่ระบบไม่ใช่ปัจจัย MFA เพิ่มเติมโดยอัตโนมัติ",
       "category": "core_term",
       "domain": 1,
       "objective": "1.1",
-      "exam_relevance": "Classic example of 'Something You Have' (possession factor) in MFA questions. Distinguish physical/software authentication tokens from session tokens used after login.",
-      "exam_relevance_th": "เป็นตัวอย่างหลักของปัจจัย 'สิ่งที่มี' (Something You Have / Possession) ในข้อสอบ MFA โดยควรแยกแยะระหว่างโทเคนยืนยันตัวตน (เช่น ฮาร์ดแวร์คีย์/OTP) กับเซสชันโทเคนที่ใช้หลังเข้าสู่ระบบ",
+      "exam_relevance": "Distinguish an authentication token that proves possession from a session token issued after login. Merely holding a session token does not add a new MFA factor.",
+      "exam_relevance_th": "แยกโทเค็นที่ใช้แสดงการครอบครองในขั้นยืนยันตัวตนออกจากโทเค็นเซสชันหลังเข้าสู่ระบบ การมีโทเค็นเซสชันไม่ได้เพิ่มปัจจัย MFA อีกประเภทโดยอัตโนมัติ",
       "example_en": "Administrators tap a FIDO2 hardware token to complete multi-factor authentication on the cloud console.",
       "example_th": "ผู้ดูแลระบบแตะฮาร์ดแวร์โทเคน FIDO2 เพื่อยืนยันตัวตนหลายปัจจัยให้ครบถ้วนก่อนเข้าคอนโซลคลาวด์",
       "confused_with": [
@@ -4373,10 +4373,14 @@
           "locator": "ISC2_CC_2026_Domain1_100_Vocabulary_TH.md#025",
           "timestamp": null,
           "concept_id": null
+        },
+        {
+          "source_id": "D3-VOCAB-200-DESK-REVIEW",
+          "locator": "docs/reviews/domain3-vocabulary200-import.md"
         }
       ],
       "source_status": "supplemental",
-      "review_status": "draft"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D1-122",
