@@ -28,7 +28,8 @@ test('all previous 121 Domain 3 raw records and their relative order reconstruct
   const restored=(text.slice(0,start+1)+'\n'+records.map(m=>m[0]).join(',\n')+'\n'+text.slice(end))
     .replace('150 practice items: 31 original plus 60 mixed-level, 30 keyword and 29 Easy items.','121 practice items: 31 original plus 60 mixed-difficulty and 30 keyword items.');
   assert.equal(sha(restored),'14118ad8fb2f7b236687e1327150f404a326b1a6b4f8bc997a40c532d8856420');
-  assert.equal(sha(JSON.stringify(metadata.slice(0,551))),'035ba70014cd4b8a7d8ff9230acd6f576fc7d9a9fd08ca21502b7efc18cd3de4');
+  // Domain 2 refinement preserves its prior mapping for historical cohort checks.
+  assert.equal(sha(JSON.stringify(metadata.slice(0,551).map(m=>m.domain===2?(m.previous_mapping??m):m))),'035ba70014cd4b8a7d8ff9230acd6f576fc7d9a9fd08ca21502b7efc18cd3de4');
 });
 
 test('the first 25 items are retained and Easy 3 / prior 1 / Easy 2 / prior 1 extends the opening',()=>{
@@ -80,11 +81,11 @@ test('English reasons cover all choices and the NOT question; all choices render
   }
 });
 
-test('Current count is 580; sequential Practice/Study load all 150 Domain 3 items; Random/Exam remain normal',async()=>{
-  assert.deepEqual(config.domains.map(d=>d.questionCount),[150,40,150,200,40]);assert.equal(config.totalQuestions,580);assert.equal(config.domains[2].questionThCount,150);
-  assert.equal(versions.find(v=>v.id==='next-bank').questionCount,580);
-  const all=Object.values(bank).flat();assert.equal(all.length,580);assert.equal(metadata.length,580);assert.equal(new Set(all.map(q=>q.id)).size,580);assert.equal(new Set(metadata.map(m=>m.id)).size,580);
-  for(const f of ['question','question_th'])assert.equal(new Set(all.map(q=>q[f].toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim())).size,580);
+test('Current count is 590; sequential Practice/Study load all 150 Domain 3 items; Random/Exam remain normal',async()=>{
+  assert.deepEqual(config.domains.map(d=>d.questionCount),[150,50,150,200,40]);assert.equal(config.totalQuestions,590);assert.equal(config.domains[2].questionThCount,150);
+  assert.equal(versions.find(v=>v.id==='next-bank').questionCount,590);
+  const all=Object.values(bank).flat();assert.equal(all.length,590);assert.equal(metadata.length,590);assert.equal(new Set(all.map(q=>q.id)).size,590);assert.equal(new Set(metadata.map(m=>m.id)).size,590);
+  for(const f of ['question','question_th'])assert.equal(new Set(all.map(q=>q[f].toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim())).size,590);
   assert.deepEqual(createPracticeSession({questionsByDomain:bank,selectedDomainIds:[3],order:'all',questionCount:999}),bank[3]);
   assert.deepEqual(await createStudySelection(certifications.find(c=>c.id==='isc2-cc'),'next-bank',{selectedDomains:new Set([3]),order:'all',questionCount:999}),bank[3]);
   const saved=Math.random;let random;try{Math.random=()=>0;random=createPracticeSession({questionsByDomain:bank,selectedDomainIds:[3],order:'random',questionCount:999});}finally{Math.random=saved;}

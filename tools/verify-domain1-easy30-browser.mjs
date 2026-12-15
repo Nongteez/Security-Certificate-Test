@@ -7,8 +7,9 @@ import assert from 'node:assert/strict';
 
 // Shared browser harness for the imported Domain 1/3/4 cohorts.
 const domain=Number(process.env.QA_DOMAIN || 1);
-assert.ok([1,3,4].includes(domain));
-const cohort=domain===3&&process.env.QA_BATCH==='easy29'?{first:1435,last:1463,count:29,bankCount:150,slug:'easy29'}:
+assert.ok([1,2,3,4].includes(domain));
+const cohort=domain===2?{first:608,last:1473,count:50,bankCount:50,slug:'refined50'}:
+  domain===3&&process.env.QA_BATCH==='easy29'?{first:1435,last:1463,count:29,bankCount:150,slug:'easy29'}:
   domain===3&&process.env.QA_BATCH==='keyword30'?{first:1405,last:1434,count:30,bankCount:150,slug:'keyword30'}:
   {1:{first:1286,last:1315,count:30,bankCount:150,slug:'easy30'},3:{first:1345,last:1404,count:60,bankCount:150,slug:'update60'},4:{first:1316,last:1344,count:29,bankCount:200,slug:'easy29'}}[domain];
 const root = path.resolve(process.env.QA_ROOT || '.'), out = path.join(root, `artifacts/qa/domain${domain}-${cohort.slug}`);
@@ -68,10 +69,14 @@ try {
   };
   const click = async selector => { await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`); };
   const capture = async name => {
-    const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+    await evaluate('document.fonts.ready.then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))');
+    const size=await evaluate('({width:Math.max(innerWidth,document.documentElement.scrollWidth),height:Math.max(innerHeight,document.documentElement.scrollHeight)})');
+    assert.ok(size.width>0&&size.height>0,'Nonzero capture viewport');
+    const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip:{x:0,y:0,...size,scale:1} });
     fs.writeFileSync(path.join(out, name + '.png'), Buffer.from(shot.data, 'base64'));
   };
   await send('Page.enable');await send('Runtime.enable');
+  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
   await send('Page.navigate',{url:`http://127.0.0.1:${port}/`});
   await waitFor("!!document.querySelector('.cert-card')");
   await evaluate(`(async()=>{
@@ -105,12 +110,12 @@ try {
     };
   })()`);
   await evaluate(`(async()=>{state.selectedCertification=cert;state.selectedExamVersion='next-bank';state.screen='exam-versions';await render();})()`);
-  check('Current version card shows 580 Questions',await evaluate(`document.querySelector('.version-card-current .meta-badge-count').textContent.trim()==='580 Questions'`));
-  await capture('current-card-580');
+  check('Current version card shows the derived question count',await evaluate(`document.querySelector('.version-card-current .meta-badge-count').textContent.trim()===config.totalQuestions+' Questions'`));
+  await capture('current-card');
   await click('[data-version-id="next-bank"]');
   await waitFor("!!document.querySelector('#btn-study-answers')");
   check(`configuration loads Domain ${domain} with ${cohort.bankCount} questions`,await evaluate(`config.domains[${domain-1}].questionCount===${cohort.bankCount}&&[...document.querySelectorAll('.dcount-badge')].some(e=>e.textContent.trim()==='${cohort.bankCount}')`));
-  check('sequential opening is read from the published bank',await evaluate(`(()=>{const qs=engine.createPracticeSession({questionsByDomain:bank,selectedDomainIds:[${domain}],order:'all',questionCount:7});return JSON.stringify(qs.map(q=>q.difficulty==='easy'))===JSON.stringify([true,true,true,false,true,true,false]);})()`));
+  check('sequential opening is read from the published bank',await evaluate(`(()=>{const qs=engine.createPracticeSession({questionsByDomain:bank,selectedDomainIds:[${domain}],order:'all',questionCount:7});return ${domain===2?"JSON.stringify(qs.map(q=>q.id))===JSON.stringify([608,609,610,611,612,613,614])":"JSON.stringify(qs.map(q=>q.difficulty==='easy'))===JSON.stringify([true,true,true,false,true,true,false])"};})()`));
   async function openView(view,fallback=false) {
     await evaluate(`mount('${view}',${fallback})`);
     if(view!=='study') {
