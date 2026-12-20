@@ -1,6 +1,6 @@
 /**
  * ISC2 CC 2026 Outline - Domain 3: Identity and Access Management Concepts.
- * 150 practice items: 31 original plus 60 mixed-level, 30 keyword and 29 Easy items.
+ * 200 practice items: 150 prior items plus 50 Mixed Practice V2 items.
  * Independent human academic and bilingual approval: pending.
  * Provenance: content/isc2-cc-2026/questions/domain-3-draft.mjs
  * Review: ISC2 Update 2026/Domain 3/question-bank-review.md
@@ -3871,6 +3871,64 @@ const questions = [
     }
   },
   {
+    "id": 1524,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "An enabled account has not been used for a year. What should a reviewer do FIRST?",
+    "options": [
+      "Assume it is safe because it is unused",
+      "Increase its permissions",
+      "Verify whether a legitimate business need remains",
+      "Reset every user's password"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: An unused enabled account can still be misused; inactivity does not establish that keeping access is safe.\nB. Incorrect: Increasing permissions before confirming a need would increase unnecessary exposure.\nC. Correct: First verify whether a legitimate need remains, such as an approved recovery account, before deciding what access should be retained or removed.\nD. Incorrect: Resetting every user's password is disproportionate and does not establish whether this account is still needed.",
+    "short_explanation_en": "First verify whether a legitimate need remains, such as an approved recovery account, before deciding what access should be retained or removed.",
+    "question_th": "บัญชีที่ยังเปิดอยู่ไม่ได้ใช้งานหนึ่งปี ผู้ทบทวนควรทำอะไรก่อน?",
+    "options_th": [
+      "ถือว่าปลอดภัยเพราะไม่ได้ใช้",
+      "เพิ่มสิทธิ์บัญชี",
+      "ตรวจว่ายังมีความจำเป็นทางธุรกิจหรือไม่",
+      "รีเซ็ตรหัสผ่านทุกคน"
+    ],
+    "explanation_th": "A. ผิด: บัญชีอาจถูกนำไปใช้โดยมิชอบ\nB. ผิด: เพิ่มความเสี่ยง\nC. ถูก: บัญชีอาจไม่จำเป็นหรือเป็นบัญชีสำรองที่ได้รับอนุมัติ\nD. ผิด: ไม่ตรงกับปัญหา",
+    "explanation_detail": {
+      "correct": {
+        "en": "First verify whether a legitimate need remains, such as an approved recovery account, before deciding what access should be retained or removed.",
+        "th": "บัญชีอาจไม่จำเป็นหรือเป็นบัญชีสำรองที่ได้รับอนุมัติ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "An unused enabled account can still be misused; inactivity does not establish that keeping access is safe.",
+          "text_th": "บัญชีอาจถูกนำไปใช้โดยมิชอบ"
+        },
+        {
+          "letter": "B",
+          "text_en": "Increasing permissions before confirming a need would increase unnecessary exposure.",
+          "text_th": "เพิ่มความเสี่ยง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Resetting every user's password is disproportionate and does not establish whether this account is still needed.",
+          "text_th": "ไม่ตรงกับปัญหา"
+        }
+      ],
+      "exam_tip": {
+        "en": "First verify whether a legitimate need remains, such as an approved recovery account, before deciding what access should be retained or removed.",
+        "th": "บัญชีอาจไม่จำเป็นหรือเป็นบัญชีสำรองที่ได้รับอนุมัติ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Dormant",
+        "pronunciation_th": "ดอร์แมนต์",
+        "th": "ไม่ได้ใช้งาน"
+      }
+    ],
+    "thinking_guide_th": "การไม่ใช้งานเป็นสัญญาณให้ตรวจสอบ"
+  },
+  {
     "id": 663,
     "dom": 3,
     "question": "A service company has hundreds of dispatchers. Management wants one approved set of permissions for the dispatcher job, with employees assigned to that set when they join the function. Changes to the job's permissions should be managed through the defined role rather than individual grants. Which model MOST directly supports this design?",
@@ -3984,6 +4042,64 @@ const questions = [
     "thinking_guide_th": "LEAST = น้อยที่สุด — โจทย์ให้เลือกโมเดลที่ไม่เหมาะที่สุด"
   },
   {
+    "id": 1525,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A policy requires a verified department attribute. The attribute is missing and policy denies incomplete requests. What happens?",
+    "options": [
+      "Access is granted by default",
+      "The resource becomes public",
+      "Access is denied",
+      "The user becomes an administrator"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Default access would contradict the policy that rejects incomplete requests.\nB. Incorrect: A missing attribute does not change the resource into a public resource.\nC. Correct: Deny access because the required verified department attribute is absent and the stated policy rejects incomplete requests.\nD. Incorrect: Missing policy evidence does not justify granting administrative authority.",
+    "short_explanation_en": "Deny access because the required verified department attribute is absent and the stated policy rejects incomplete requests.",
+    "question_th": "นโยบายต้องการคุณลักษณะแผนกที่ตรวจสอบแล้ว แต่ข้อมูลขาดและนโยบายปฏิเสธคำขอไม่ครบ ผลคืออะไร?",
+    "options_th": [
+      "อนุญาตโดยปริยาย",
+      "ทรัพยากรกลายเป็นสาธารณะ",
+      "ปฏิเสธการเข้าถึง",
+      "ผู้ใช้กลายเป็นผู้ดูแล"
+    ],
+    "explanation_th": "A. ผิด: ขัดนโยบายที่ระบุ\nB. ผิด: ไม่ใช่ผลของข้อมูลขาด\nC. ถูก: ไม่สามารถยืนยันเงื่อนไขบังคับได้\nD. ผิด: ไม่มีเหตุให้เพิ่มสิทธิ์",
+    "explanation_detail": {
+      "correct": {
+        "en": "Deny access because the required verified department attribute is absent and the stated policy rejects incomplete requests.",
+        "th": "ไม่สามารถยืนยันเงื่อนไขบังคับได้"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Default access would contradict the policy that rejects incomplete requests.",
+          "text_th": "ขัดนโยบายที่ระบุ"
+        },
+        {
+          "letter": "B",
+          "text_en": "A missing attribute does not change the resource into a public resource.",
+          "text_th": "ไม่ใช่ผลของข้อมูลขาด"
+        },
+        {
+          "letter": "D",
+          "text_en": "Missing policy evidence does not justify granting administrative authority.",
+          "text_th": "ไม่มีเหตุให้เพิ่มสิทธิ์"
+        }
+      ],
+      "exam_tip": {
+        "en": "Deny access because the required verified department attribute is absent and the stated policy rejects incomplete requests.",
+        "th": "ไม่สามารถยืนยันเงื่อนไขบังคับได้"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Missing",
+        "pronunciation_th": "มิสซิง",
+        "th": "ขาดหาย"
+      }
+    ],
+    "thinking_guide_th": "ใช้เงื่อนไขที่โจทย์ระบุโดยไม่สมมติข้อมูลเพิ่ม"
+  },
+  {
     "id": 664,
     "dom": 3,
     "question": "A document service evaluates each read request using the employee's project assignment, the document's project tag, the device's approval status and the permitted access hours. Access is allowed only when the required attribute conditions match policy. Which model BEST describes this decision process?",
@@ -4074,6 +4190,64 @@ const questions = [
     }
   },
   {
+    "id": 1526,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A policy prohibits assigning both auditor and system administrator roles to one identity. What type of SoD is this?",
+    "options": [
+      "Dynamic separation of duties",
+      "Identity federation",
+      "Static separation of duties",
+      "Password rotation"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Dynamic separation of duties constrains role activation or use, whereas this policy prohibits the role assignments themselves.\nB. Incorrect: Federation transfers trusted identity assertions and does not describe conflicting-role assignment restrictions.\nC. Correct: Static separation of duties restricts the assignment of incompatible roles to the same identity.\nD. Incorrect: Password rotation changes authentication secrets rather than controlling incompatible role assignments.",
+    "short_explanation_en": "Static separation of duties restricts the assignment of incompatible roles to the same identity.",
+    "question_th": "นโยบายห้ามมอบบทบาทผู้ตรวจสอบและผู้ดูแลระบบให้ตัวตนเดียวกัน เป็น SoD ประเภทใด?",
+    "options_th": [
+      "การแบ่งหน้าที่แบบไดนามิก",
+      "การเชื่อมโยงตัวตน",
+      "การแบ่งหน้าที่แบบคงที่",
+      "การเปลี่ยนรหัสผ่าน"
+    ],
+    "explanation_th": "A. ผิด: จำกัดการเปิดใช้บทบาทหรือการกระทำในบริบท\nB. ผิด: เกี่ยวกับความเชื่อถือข้ามระบบ\nC. ถูก: ห้ามถือบทบาทขัดแย้งพร้อมกันตั้งแต่การมอบหมาย\nD. ผิด: จัดการข้อมูลรับรอง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Static separation of duties restricts the assignment of incompatible roles to the same identity.",
+        "th": "ห้ามถือบทบาทขัดแย้งพร้อมกันตั้งแต่การมอบหมาย"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Dynamic separation of duties constrains role activation or use, whereas this policy prohibits the role assignments themselves.",
+          "text_th": "จำกัดการเปิดใช้บทบาทหรือการกระทำในบริบท"
+        },
+        {
+          "letter": "B",
+          "text_en": "Federation transfers trusted identity assertions and does not describe conflicting-role assignment restrictions.",
+          "text_th": "เกี่ยวกับความเชื่อถือข้ามระบบ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Password rotation changes authentication secrets rather than controlling incompatible role assignments.",
+          "text_th": "จัดการข้อมูลรับรอง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Static separation of duties restricts the assignment of incompatible roles to the same identity.",
+        "th": "ห้ามถือบทบาทขัดแย้งพร้อมกันตั้งแต่การมอบหมาย"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Static",
+        "pronunciation_th": "สแตติก",
+        "th": "คงที่"
+      }
+    ],
+    "thinking_guide_th": "ดูว่าข้อห้ามเกิดตอนมอบบทบาทหรือตอนใช้งาน"
+  },
+  {
     "id": 1410,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -4140,6 +4314,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "MOST = มากที่สุด — เปรียบเทียบผลกระทบหากสิทธิ์ถูกใช้ผิด"
+  },
+  {
+    "id": 1527,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "Which access is an example of birthright access for a new employee?",
+    "options": [
+      "Access to every payroll record",
+      "Emergency recovery credentials",
+      "Database administrator rights",
+      "Standard employee email under an approved baseline"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: All payroll records exceed the basic access normally justified by merely joining the organization.\nB. Incorrect: Emergency recovery credentials are exceptional privileges, not a normal new-hire entitlement.\nC. Incorrect: Database administration is a privileged duty requiring its own business need and approval.\nD. Correct: An approved standard employee email entitlement is an example of birthright access based on employee status; the baseline must still be governed by policy.",
+    "short_explanation_en": "An approved standard employee email entitlement is an example of birthright access based on employee status; the baseline must still be governed by policy.",
+    "question_th": "สิทธิ์ใดเป็นตัวอย่างสิทธิ์พื้นฐานที่ได้รับตามสถานะพนักงานใหม่?",
+    "options_th": [
+      "สิทธิ์ดูเงินเดือนทุกคน",
+      "ข้อมูลรับรองกู้คืนฉุกเฉิน",
+      "สิทธิ์ผู้ดูแลฐานข้อมูล",
+      "อีเมลพนักงานมาตรฐานตามชุดสิทธิ์ที่อนุมัติ"
+    ],
+    "explanation_th": "A. ผิด: ไม่ใช่สิทธิ์พื้นฐานทั่วไป\nB. ผิด: เป็นสิทธิ์พิเศษ\nC. ผิด: เป็นสิทธิ์เฉพาะหน้าที่\nD. ถูก: เป็นสิทธิ์พื้นฐานตามสถานะ",
+    "explanation_detail": {
+      "correct": {
+        "en": "An approved standard employee email entitlement is an example of birthright access based on employee status; the baseline must still be governed by policy.",
+        "th": "เป็นสิทธิ์พื้นฐานตามสถานะ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "All payroll records exceed the basic access normally justified by merely joining the organization.",
+          "text_th": "ไม่ใช่สิทธิ์พื้นฐานทั่วไป"
+        },
+        {
+          "letter": "B",
+          "text_en": "Emergency recovery credentials are exceptional privileges, not a normal new-hire entitlement.",
+          "text_th": "เป็นสิทธิ์พิเศษ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Database administration is a privileged duty requiring its own business need and approval.",
+          "text_th": "เป็นสิทธิ์เฉพาะหน้าที่"
+        }
+      ],
+      "exam_tip": {
+        "en": "An approved standard employee email entitlement is an example of birthright access based on employee status; the baseline must still be governed by policy.",
+        "th": "เป็นสิทธิ์พื้นฐานตามสถานะ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Baseline",
+        "pronunciation_th": "เบสไลน์",
+        "th": "ค่าหรือชุดมาตรฐาน"
+      }
+    ],
+    "thinking_guide_th": "แยกสิทธิ์พื้นฐานจากสิทธิ์พิเศษ"
   },
   {
     "id": 666,
@@ -4230,6 +4462,64 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1528,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "Which is an example of a resource attribute in ABAC?",
+    "options": [
+      "The sensitivity of a requested document",
+      "The current time",
+      "The user's department",
+      "The user's employee status"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Document sensitivity describes the target resource and is therefore a resource attribute.\nB. Incorrect: The current time is an environmental attribute.\nC. Incorrect: The user's department is a subject attribute rather than a property of the document.\nD. Incorrect: Employee status is a subject attribute rather than a property of the requested resource.",
+    "short_explanation_en": "Document sensitivity describes the target resource and is therefore a resource attribute.",
+    "question_th": "ข้อใดเป็นตัวอย่างคุณลักษณะของทรัพยากรใน ABAC?",
+    "options_th": [
+      "ระดับความอ่อนไหวของเอกสารที่ร้องขอ",
+      "เวลาปัจจุบัน",
+      "แผนกผู้ใช้",
+      "สถานะพนักงานของผู้ใช้"
+    ],
+    "explanation_th": "A. ถูก: เป็นคุณสมบัติของทรัพยากร\nB. ผิด: เป็นคุณลักษณะสภาพแวดล้อม\nC. ผิด: เป็นคุณลักษณะผู้ร้องขอ\nD. ผิด: เป็นคุณลักษณะผู้ร้องขอ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Document sensitivity describes the target resource and is therefore a resource attribute.",
+        "th": "เป็นคุณสมบัติของทรัพยากร"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "The current time is an environmental attribute.",
+          "text_th": "เป็นคุณลักษณะสภาพแวดล้อม"
+        },
+        {
+          "letter": "C",
+          "text_en": "The user's department is a subject attribute rather than a property of the document.",
+          "text_th": "เป็นคุณลักษณะผู้ร้องขอ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Employee status is a subject attribute rather than a property of the requested resource.",
+          "text_th": "เป็นคุณลักษณะผู้ร้องขอ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Document sensitivity describes the target resource and is therefore a resource attribute.",
+        "th": "เป็นคุณสมบัติของทรัพยากร"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Sensitivity",
+        "pronunciation_th": "เซนซิทิวิตี",
+        "th": "ความอ่อนไหว"
+      }
+    ],
+    "thinking_guide_th": "แยกผู้ร้องขอ ทรัพยากร และสภาพแวดล้อม"
   },
   {
     "id": 1411,
@@ -4345,6 +4635,64 @@ const questions = [
     }
   },
   {
+    "id": 1529,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "An employee starts next Monday. An account is prepared today. Which control BEST prevents early access?",
+    "options": [
+      "Delete the approved role",
+      "Grant administrator access temporarily",
+      "Keep the account disabled until the approved start date",
+      "Send the password today and enable access"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Deleting the approved role does not provide the required delayed account activation and may remove legitimate future access.\nB. Incorrect: Temporary administrative access before the start date would increase early access risk.\nC. Correct: Prepare the account but keep access disabled until the approved start date so it cannot be used early.\nD. Incorrect: Sending credentials and enabling access today permits the early access the control must prevent.",
+    "short_explanation_en": "Prepare the account but keep access disabled until the approved start date so it cannot be used early.",
+    "question_th": "พนักงานเริ่มงานวันจันทร์หน้า บัญชีถูกเตรียมวันนี้ การควบคุมใดป้องกันการเข้าถึงก่อนเวลาได้ดีที่สุด?",
+    "options_th": [
+      "ลบบทบาทที่อนุมัติ",
+      "ให้สิทธิ์ผู้ดูแลชั่วคราว",
+      "ปิดบัญชีไว้จนถึงวันเริ่มงานที่อนุมัติ",
+      "ส่งรหัสผ่านและเปิดสิทธิ์วันนี้"
+    ],
+    "explanation_th": "A. ผิด: ไม่จำเป็นต่อการควบคุมเวลา\nB. ผิด: เพิ่มความเสี่ยงโดยไม่จำเป็น\nC. ถูก: ป้องกันการใช้ก่อนกำหนด\nD. ผิด: เปิดช่องให้เข้าถึงก่อนเวลา",
+    "explanation_detail": {
+      "correct": {
+        "en": "Prepare the account but keep access disabled until the approved start date so it cannot be used early.",
+        "th": "ป้องกันการใช้ก่อนกำหนด"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Deleting the approved role does not provide the required delayed account activation and may remove legitimate future access.",
+          "text_th": "ไม่จำเป็นต่อการควบคุมเวลา"
+        },
+        {
+          "letter": "B",
+          "text_en": "Temporary administrative access before the start date would increase early access risk.",
+          "text_th": "เพิ่มความเสี่ยงโดยไม่จำเป็น"
+        },
+        {
+          "letter": "D",
+          "text_en": "Sending credentials and enabling access today permits the early access the control must prevent.",
+          "text_th": "เปิดช่องให้เข้าถึงก่อนเวลา"
+        }
+      ],
+      "exam_tip": {
+        "en": "Prepare the account but keep access disabled until the approved start date so it cannot be used early.",
+        "th": "ป้องกันการใช้ก่อนกำหนด"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Start date",
+        "pronunciation_th": "สตาร์ต เดต",
+        "th": "วันเริ่มงาน"
+      }
+    ],
+    "thinking_guide_th": "แยกการเตรียมบัญชีจากการเปิดใช้งาน"
+  },
+  {
     "id": 669,
     "dom": 3,
     "question": "An administrator has approved ordinary-user and privileged accounts in the same management system. The IAM team needs to keep the accounts distinct while showing that both belong to the same employee. Which record design BEST supports this requirement?",
@@ -4388,6 +4736,64 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1530,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "Which standard is designed to automate user account provisioning between systems?",
+    "options": [
+      "SCIM",
+      "DNS",
+      "SAML",
+      "SMTP"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: SCIM standardizes provisioning and management of identity resources such as users and groups across systems.\nB. Incorrect: DNS provides name resolution rather than user-account lifecycle provisioning.\nC. Incorrect: SAML communicates security assertions; account creation may be integrated by a product, but SCIM is the listed standard specifically designed for provisioning and identity-resource management.\nD. Incorrect: SMTP transports email rather than standardizing user and group provisioning.",
+    "short_explanation_en": "SCIM standardizes provisioning and management of identity resources such as users and groups across systems.",
+    "question_th": "มาตรฐานใดออกแบบเพื่อสร้างและจัดการบัญชีระหว่างระบบโดยอัตโนมัติ?",
+    "options_th": [
+      "มาตรฐาน SCIM",
+      "ระบบ DNS",
+      "มาตรฐาน SAML",
+      "โปรโตคอล SMTP"
+    ],
+    "explanation_th": "A. ถูก: ใช้แลกเปลี่ยนและจัดการข้อมูลผู้ใช้และกลุ่ม\nB. ผิด: แปลงชื่อโดเมน\nC. ผิด: เน้นแลกเปลี่ยน assertion ด้านตัวตน\nD. ผิด: ส่งอีเมล",
+    "explanation_detail": {
+      "correct": {
+        "en": "SCIM standardizes provisioning and management of identity resources such as users and groups across systems.",
+        "th": "ใช้แลกเปลี่ยนและจัดการข้อมูลผู้ใช้และกลุ่ม"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "DNS provides name resolution rather than user-account lifecycle provisioning.",
+          "text_th": "แปลงชื่อโดเมน"
+        },
+        {
+          "letter": "C",
+          "text_en": "SAML communicates security assertions; account creation may be integrated by a product, but SCIM is the listed standard specifically designed for provisioning and identity-resource management.",
+          "text_th": "เน้นแลกเปลี่ยน assertion ด้านตัวตน"
+        },
+        {
+          "letter": "D",
+          "text_en": "SMTP transports email rather than standardizing user and group provisioning.",
+          "text_th": "ส่งอีเมล"
+        }
+      ],
+      "exam_tip": {
+        "en": "SCIM standardizes provisioning and management of identity resources such as users and groups across systems.",
+        "th": "ใช้แลกเปลี่ยนและจัดการข้อมูลผู้ใช้และกลุ่ม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Provisioning",
+        "pronunciation_th": "โพรวิชันนิง",
+        "th": "การจัดเตรียมบัญชีและสิทธิ์"
+      }
+    ],
+    "thinking_guide_th": "แยกการจัดการบัญชีจากการเข้าสู่ระบบ"
   },
   {
     "id": 1412,
@@ -4503,6 +4909,64 @@ const questions = [
     }
   },
   {
+    "id": 1531,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "What should an access reviewer compare with actual permissions?",
+    "options": [
+      "The oldest password only",
+      "The user's preferred wallpaper",
+      "The number of monitors",
+      "Current approved business requirements"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Password age alone does not establish whether assigned permissions remain appropriate.\nB. Incorrect: A wallpaper preference has no bearing on approved business access needs.\nC. Incorrect: Monitor count does not determine the user's authorized permissions.\nD. Correct: Compare actual permissions with current approved business requirements to identify access that is missing or no longer justified.",
+    "short_explanation_en": "Compare actual permissions with current approved business requirements to identify access that is missing or no longer justified.",
+    "question_th": "ผู้ทบทวนสิทธิ์ควรเปรียบเทียบสิทธิ์จริงกับอะไร?",
+    "options_th": [
+      "เฉพาะรหัสผ่านที่เก่าที่สุด",
+      "ภาพพื้นหลังที่ผู้ใช้ชอบ",
+      "จำนวนจอภาพ",
+      "ความต้องการทางธุรกิจปัจจุบันที่อนุมัติ"
+    ],
+    "explanation_th": "A. ผิด: ไม่แสดงความเหมาะสมของสิทธิ์\nB. ผิด: ไม่เกี่ยวกับสิทธิ์\nC. ผิด: ไม่แสดงความจำเป็น\nD. ถูก: ใช้ตัดสินว่าสิทธิ์ยังจำเป็นหรือไม่",
+    "explanation_detail": {
+      "correct": {
+        "en": "Compare actual permissions with current approved business requirements to identify access that is missing or no longer justified.",
+        "th": "ใช้ตัดสินว่าสิทธิ์ยังจำเป็นหรือไม่"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Password age alone does not establish whether assigned permissions remain appropriate.",
+          "text_th": "ไม่แสดงความเหมาะสมของสิทธิ์"
+        },
+        {
+          "letter": "B",
+          "text_en": "A wallpaper preference has no bearing on approved business access needs.",
+          "text_th": "ไม่เกี่ยวกับสิทธิ์"
+        },
+        {
+          "letter": "C",
+          "text_en": "Monitor count does not determine the user's authorized permissions.",
+          "text_th": "ไม่แสดงความจำเป็น"
+        }
+      ],
+      "exam_tip": {
+        "en": "Compare actual permissions with current approved business requirements to identify access that is missing or no longer justified.",
+        "th": "ใช้ตัดสินว่าสิทธิ์ยังจำเป็นหรือไม่"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Actual",
+        "pronunciation_th": "แอ็กชวล",
+        "th": "ที่มีอยู่จริง"
+      }
+    ],
+    "thinking_guide_th": "ตรวจความสอดคล้องกับหน้าที่ปัจจุบัน"
+  },
+  {
     "id": 1067,
     "dom": 3,
     "question": "In NIST digital-identity terminology, a service records a binding between a subscriber's identity, an identifier and an issued authenticator. The subscriber controls the authenticator to demonstrate authentication. What is the recorded binding called?",
@@ -4616,6 +5080,64 @@ const questions = [
     "thinking_guide_th": "FIRST = อันดับแรก — ยึดเงื่อนไขเวลาในนโยบาย"
   },
   {
+    "id": 1532,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "Which information is MOST useful when provisioning a temporary contractor account?",
+    "options": [
+      "Office wall color",
+      "Favorite browser",
+      "Personal social media followers",
+      "Approved sponsor and contract end date"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Wall color does not identify the accountable sponsor or permitted duration of access.\nB. Incorrect: A preferred browser does not establish who authorizes the account or when it should expire.\nC. Incorrect: Social-media follower counts do not justify contractor access.\nD. Correct: An approved sponsor establishes accountability, and the contract end date supports appropriate time limits and offboarding.",
+    "short_explanation_en": "An approved sponsor establishes accountability, and the contract end date supports appropriate time limits and offboarding.",
+    "question_th": "ข้อมูลใดมีประโยชน์ที่สุดเมื่อสร้างบัญชีผู้รับเหมาชั่วคราว?",
+    "options_th": [
+      "สีผนังสำนักงาน",
+      "เบราว์เซอร์ที่ชอบ",
+      "ผู้ติดตามโซเชียลส่วนตัว",
+      "ผู้รับผิดชอบที่อนุมัติและวันสิ้นสุดสัญญา"
+    ],
+    "explanation_th": "A. ผิด: ไม่เกี่ยวข้อง\nB. ผิด: ไม่กำหนดสิทธิ์\nC. ผิด: ไม่ใช่ข้อมูลอนุมัติสิทธิ์\nD. ถูก: ช่วยกำหนดความรับผิดชอบและอายุสิทธิ์",
+    "explanation_detail": {
+      "correct": {
+        "en": "An approved sponsor establishes accountability, and the contract end date supports appropriate time limits and offboarding.",
+        "th": "ช่วยกำหนดความรับผิดชอบและอายุสิทธิ์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Wall color does not identify the accountable sponsor or permitted duration of access.",
+          "text_th": "ไม่เกี่ยวข้อง"
+        },
+        {
+          "letter": "B",
+          "text_en": "A preferred browser does not establish who authorizes the account or when it should expire.",
+          "text_th": "ไม่กำหนดสิทธิ์"
+        },
+        {
+          "letter": "C",
+          "text_en": "Social-media follower counts do not justify contractor access.",
+          "text_th": "ไม่ใช่ข้อมูลอนุมัติสิทธิ์"
+        }
+      ],
+      "exam_tip": {
+        "en": "An approved sponsor establishes accountability, and the contract end date supports appropriate time limits and offboarding.",
+        "th": "ช่วยกำหนดความรับผิดชอบและอายุสิทธิ์"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Sponsor",
+        "pronunciation_th": "สปอนเซอร์",
+        "th": "ผู้รับผิดชอบสนับสนุน"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงผู้รับผิดชอบและระยะเวลาการเข้าถึง"
+  },
+  {
     "id": 1068,
     "dom": 3,
     "question": "A new analyst's approved access consists of the standard reporting role. A peer has that role plus a separately approved payment-release exception for another duty. The new analyst does not perform that duty. Which initial provisioning choice best follows the approved scope?",
@@ -4659,6 +5181,64 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1533,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "Which technology adds an identity authentication layer on top of OAuth 2.0?",
+    "options": [
+      "SMTP",
+      "OpenID Connect",
+      "SCIM",
+      "SSH"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: SMTP is an email transport protocol rather than an authentication layer over OAuth.\nB. Correct: OpenID Connect adds an identity and authentication layer to OAuth 2.0, including ID tokens for the relying application.\nC. Incorrect: SCIM manages identity resources and provisioning rather than defining this authentication layer.\nD. Incorrect: SSH secures remote access and related functions; it is not the identity layer specified on top of OAuth 2.0.",
+    "short_explanation_en": "OpenID Connect adds an identity and authentication layer to OAuth 2.0, including ID tokens for the relying application.",
+    "question_th": "เทคโนโลยีใดเพิ่มชั้นการยืนยันตัวตนบน OAuth 2.0?",
+    "options_th": [
+      "โปรโตคอล SMTP",
+      "โอเพนไอดี คอนเน็กต์",
+      "มาตรฐาน SCIM",
+      "โปรโตคอล SSH"
+    ],
+    "explanation_th": "A. ผิด: ส่งอีเมล\nB. ถูก: เพิ่มข้อมูลยืนยันตัวตนบน OAuth 2.0\nC. ผิด: จัดการบัญชี\nD. ผิด: เชื่อมต่อระยะไกลอย่างปลอดภัย",
+    "explanation_detail": {
+      "correct": {
+        "en": "OpenID Connect adds an identity and authentication layer to OAuth 2.0, including ID tokens for the relying application.",
+        "th": "เพิ่มข้อมูลยืนยันตัวตนบน OAuth 2.0"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "SMTP is an email transport protocol rather than an authentication layer over OAuth.",
+          "text_th": "ส่งอีเมล"
+        },
+        {
+          "letter": "C",
+          "text_en": "SCIM manages identity resources and provisioning rather than defining this authentication layer.",
+          "text_th": "จัดการบัญชี"
+        },
+        {
+          "letter": "D",
+          "text_en": "SSH secures remote access and related functions; it is not the identity layer specified on top of OAuth 2.0.",
+          "text_th": "เชื่อมต่อระยะไกลอย่างปลอดภัย"
+        }
+      ],
+      "exam_tip": {
+        "en": "OpenID Connect adds an identity and authentication layer to OAuth 2.0, including ID tokens for the relying application.",
+        "th": "เพิ่มข้อมูลยืนยันตัวตนบน OAuth 2.0"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Layer",
+        "pronunciation_th": "เลเยอร์",
+        "th": "ชั้น"
+      }
+    ],
+    "thinking_guide_th": "แยกมาตรฐานยืนยันตัวตนจากการมอบอำนาจ"
   },
   {
     "id": 1069,
@@ -4774,6 +5354,64 @@ const questions = [
     "thinking_guide_th": "MUST = ต้อง — อ่านตัวเชื่อมตรรกะให้ชัด"
   },
   {
+    "id": 1534,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "A help desk receives a request to reset an MFA device. What should it do FIRST?",
+    "options": [
+      "Disable MFA permanently",
+      "Trust the caller's name alone",
+      "Send recovery codes to an unverified address",
+      "Verify the requester using the approved recovery procedure"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Permanently disabling MFA weakens the account and bypasses controlled recovery.\nB. Incorrect: A caller's name is an identity claim, not sufficient proof that they control the account.\nC. Incorrect: Sending recovery codes to an unverified destination risks giving access to an attacker.\nD. Correct: Verify the requester using the approved recovery procedure before changing MFA enrollment or supplying recovery access.",
+    "short_explanation_en": "Verify the requester using the approved recovery procedure before changing MFA enrollment or supplying recovery access.",
+    "question_th": "ฝ่ายช่วยเหลือได้รับคำขอรีเซ็ตอุปกรณ์ MFA ควรทำอะไรก่อน?",
+    "options_th": [
+      "ปิด MFA ถาวร",
+      "เชื่อชื่อผู้โทรอย่างเดียว",
+      "ส่งรหัสกู้คืนไปที่อยู่ที่ไม่ตรวจสอบ",
+      "ตรวจสอบผู้ร้องขอตามขั้นตอนกู้คืนที่อนุมัติ"
+    ],
+    "explanation_th": "A. ผิด: ลดการป้องกัน\nB. ผิด: ชื่อไม่ใช่หลักฐานเพียงพอ\nC. ผิด: เสี่ยงเปิดเผยข้อมูลรับรอง\nD. ถูก: ป้องกันการยึดบัญชีผ่านช่องทางกู้คืน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Verify the requester using the approved recovery procedure before changing MFA enrollment or supplying recovery access.",
+        "th": "ป้องกันการยึดบัญชีผ่านช่องทางกู้คืน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Permanently disabling MFA weakens the account and bypasses controlled recovery.",
+          "text_th": "ลดการป้องกัน"
+        },
+        {
+          "letter": "B",
+          "text_en": "A caller's name is an identity claim, not sufficient proof that they control the account.",
+          "text_th": "ชื่อไม่ใช่หลักฐานเพียงพอ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Sending recovery codes to an unverified destination risks giving access to an attacker.",
+          "text_th": "เสี่ยงเปิดเผยข้อมูลรับรอง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Verify the requester using the approved recovery procedure before changing MFA enrollment or supplying recovery access.",
+        "th": "ป้องกันการยึดบัญชีผ่านช่องทางกู้คืน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Recovery",
+        "pronunciation_th": "รีคัฟเวอรี",
+        "th": "การกู้คืน"
+      }
+    ],
+    "thinking_guide_th": "ช่องทางกู้คืนต้องมีการตรวจสอบผู้ร้องขอ"
+  },
+  {
     "id": 1070,
     "dom": 3,
     "question": "A file service uses a list of subjects, files and permitted operations to enforce centrally approved access decisions. An assessor sees this list but has no evidence that file owners may change permissions. Which conclusion is best supported?",
@@ -4864,6 +5502,64 @@ const questions = [
     }
   },
   {
+    "id": 1535,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "In a MAC system, who should be allowed to change a document's security classification?",
+    "options": [
+      "Any guest user",
+      "Any user who can read it",
+      "Any file owner automatically",
+      "An authority designated by the central security policy"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Guests have no inherent authority to alter mandatory classifications.\nB. Incorrect: Read access does not itself confer classification-change authority.\nC. Incorrect: In MAC, ownership alone does not override centrally governed classification rules.\nD. Correct: Only an authority designated by the central policy should change classification under the approved process.",
+    "short_explanation_en": "Only an authority designated by the central policy should change classification under the approved process.",
+    "question_th": "ในระบบ MAC ใครควรได้รับอนุญาตให้เปลี่ยนชั้นความลับของเอกสาร?",
+    "options_th": [
+      "ผู้ใช้แขกทุกคน",
+      "ผู้ใช้ทุกคนที่อ่านได้",
+      "เจ้าของไฟล์ทุกคนโดยอัตโนมัติ",
+      "ผู้มีอำนาจที่นโยบายความปลอดภัยส่วนกลางกำหนด"
+    ],
+    "explanation_th": "A. ผิด: ไม่มีอำนาจตามนโยบาย\nB. ผิด: สิทธิ์อ่านไม่ใช่อำนาจเปลี่ยนชั้น\nC. ผิด: เจ้าของไม่สามารถข้ามนโยบายบังคับ\nD. ถูก: การเปลี่ยนป้ายกำกับต้องอยู่ภายใต้นโยบายบังคับ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Only an authority designated by the central policy should change classification under the approved process.",
+        "th": "การเปลี่ยนป้ายกำกับต้องอยู่ภายใต้นโยบายบังคับ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Guests have no inherent authority to alter mandatory classifications.",
+          "text_th": "ไม่มีอำนาจตามนโยบาย"
+        },
+        {
+          "letter": "B",
+          "text_en": "Read access does not itself confer classification-change authority.",
+          "text_th": "สิทธิ์อ่านไม่ใช่อำนาจเปลี่ยนชั้น"
+        },
+        {
+          "letter": "C",
+          "text_en": "In MAC, ownership alone does not override centrally governed classification rules.",
+          "text_th": "เจ้าของไม่สามารถข้ามนโยบายบังคับ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Only an authority designated by the central policy should change classification under the approved process.",
+        "th": "การเปลี่ยนป้ายกำกับต้องอยู่ภายใต้นโยบายบังคับ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Classification",
+        "pronunciation_th": "แคลสซิฟิเคชัน",
+        "th": "การจัดชั้น"
+      }
+    ],
+    "thinking_guide_th": "แยกสิทธิ์อ่านจากอำนาจกำหนดป้าย"
+  },
+  {
     "id": 1415,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -4930,6 +5626,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "FIRST = อันดับแรก — มองหาขั้นตอนที่ต้องเสร็จก่อนเปลี่ยนสิทธิ์"
+  },
+  {
+    "id": 1536,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A small team cannot fully separate deployment and approval duties. Which compensating control BEST reduces risk?",
+    "options": [
+      "Independent review of protected deployment logs",
+      "Allow staff to erase their logs",
+      "Share one administrator identity",
+      "Remove all approval records"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Independent review of protected deployment logs provides a compensating detective control when full separation is infeasible; it reduces risk but is not equivalent to preventing unauthorized deployment.\nB. Incorrect: Allowing staff to erase their own logs destroys the evidence needed for independent oversight.\nC. Incorrect: A shared administrator identity weakens attribution and does not compensate for the duty conflict.\nD. Incorrect: Deleting approval records removes accountability rather than reducing the conflict.",
+    "short_explanation_en": "Independent review of protected deployment logs provides a compensating detective control when full separation is infeasible; it reduces risk but is not equivalent to preventing unauthorized deployment.",
+    "question_th": "ทีมเล็กไม่สามารถแยกหน้าที่นำระบบขึ้นใช้งานกับอนุมัติได้เต็มที่ มาตรการชดเชยใดลดความเสี่ยงได้ดีที่สุด?",
+    "options_th": [
+      "ให้ผู้ตรวจอิสระตรวจบันทึกการนำระบบขึ้นใช้งานที่ได้รับการปกป้อง",
+      "ให้พนักงานลบบันทึกตนเอง",
+      "ใช้ตัวตนผู้ดูแลร่วมกัน",
+      "ลบระเบียนอนุมัติทั้งหมด"
+    ],
+    "explanation_th": "A. ถูก: ช่วยตรวจจับการใช้หน้าที่โดยมิชอบแม้ไม่เทียบเท่าการป้องกันล่วงหน้า\nB. ผิด: ลดความสามารถตรวจสอบ\nC. ผิด: ลดความรับผิดชอบรายบุคคล\nD. ผิด: ทำลายหลักฐาน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Independent review of protected deployment logs provides a compensating detective control when full separation is infeasible; it reduces risk but is not equivalent to preventing unauthorized deployment.",
+        "th": "ช่วยตรวจจับการใช้หน้าที่โดยมิชอบแม้ไม่เทียบเท่าการป้องกันล่วงหน้า"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Allowing staff to erase their own logs destroys the evidence needed for independent oversight.",
+          "text_th": "ลดความสามารถตรวจสอบ"
+        },
+        {
+          "letter": "C",
+          "text_en": "A shared administrator identity weakens attribution and does not compensate for the duty conflict.",
+          "text_th": "ลดความรับผิดชอบรายบุคคล"
+        },
+        {
+          "letter": "D",
+          "text_en": "Deleting approval records removes accountability rather than reducing the conflict.",
+          "text_th": "ทำลายหลักฐาน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Independent review of protected deployment logs provides a compensating detective control when full separation is infeasible; it reduces risk but is not equivalent to preventing unauthorized deployment.",
+        "th": "ช่วยตรวจจับการใช้หน้าที่โดยมิชอบแม้ไม่เทียบเท่าการป้องกันล่วงหน้า"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Compensating",
+        "pronunciation_th": "คอมเพนเซทิง",
+        "th": "ที่ชดเชย"
+      }
+    ],
+    "thinking_guide_th": "หาวิธีลดความเสี่ยงเมื่อมาตรการหลักทำไม่ได้เต็มที่"
   },
   {
     "id": 1072,
@@ -5020,6 +5774,64 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1537,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A company relies on one IdP for many applications. What is a PRIMARY availability concern?",
+    "options": [
+      "Every file becomes public",
+      "Passwords become longer automatically",
+      "An IdP outage may prevent new sign-ins to multiple applications",
+      "All role definitions are deleted"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: An IdP outage does not automatically change file permissions to public.\nB. Incorrect: An outage does not automatically modify password length.\nC. Correct: A common IdP can be an availability dependency: its outage may prevent new sign-ins to several applications. Existing session behavior depends on their design and policy.\nD. Incorrect: An IdP outage does not necessarily delete application role definitions.",
+    "short_explanation_en": "A common IdP can be an availability dependency: its outage may prevent new sign-ins to several applications. Existing session behavior depends on their design and policy.",
+    "question_th": "บริษัทพึ่ง IdP เดียวสำหรับหลายแอป ความกังวลหลักด้านความพร้อมใช้คืออะไร?",
+    "options_th": [
+      "ทุกไฟล์กลายเป็นสาธารณะ",
+      "รหัสผ่านยาวขึ้นอัตโนมัติ",
+      "IdP ขัดข้องอาจทำให้เข้าสู่หลายแอปใหม่ไม่ได้",
+      "นิยามบทบาททั้งหมดถูกลบ"
+    ],
+    "explanation_th": "A. ผิด: ไม่ใช่ผลจำเป็นของการขัดข้อง\nB. ผิด: ไม่เกี่ยวกับความพร้อมใช้\nC. ถูก: บริการหลายระบบพึ่งจุดเดียว\nD. ผิด: ไม่ใช่ผลโดยตรง",
+    "explanation_detail": {
+      "correct": {
+        "en": "A common IdP can be an availability dependency: its outage may prevent new sign-ins to several applications. Existing session behavior depends on their design and policy.",
+        "th": "บริการหลายระบบพึ่งจุดเดียว"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "An IdP outage does not automatically change file permissions to public.",
+          "text_th": "ไม่ใช่ผลจำเป็นของการขัดข้อง"
+        },
+        {
+          "letter": "B",
+          "text_en": "An outage does not automatically modify password length.",
+          "text_th": "ไม่เกี่ยวกับความพร้อมใช้"
+        },
+        {
+          "letter": "D",
+          "text_en": "An IdP outage does not necessarily delete application role definitions.",
+          "text_th": "ไม่ใช่ผลโดยตรง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A common IdP can be an availability dependency: its outage may prevent new sign-ins to several applications. Existing session behavior depends on their design and policy.",
+        "th": "บริการหลายระบบพึ่งจุดเดียว"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Outage",
+        "pronunciation_th": "เอาติจ",
+        "th": "การหยุดให้บริการ"
+      }
+    ],
+    "thinking_guide_th": "พิจารณาการพึ่งพาบริการส่วนกลาง"
   },
   {
     "id": 1416,
@@ -5148,6 +5960,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Identity Fundamentals โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1538,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "Which PAM feature protects privileged passwords from being stored in personal notes?",
+    "options": [
+      "Central credential vault",
+      "Unrestricted account export",
+      "Public document sharing",
+      "Permanent guest access"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: A controlled central credential vault protects storage and access to privileged credentials, reducing the need for personal notes; appropriate access controls and processes are still required.\nB. Incorrect: Unrestricted export increases exposure of accounts or credentials.\nC. Incorrect: Public document sharing would disclose sensitive credentials.\nD. Incorrect: Permanent guest access does not protect administrator passwords.",
+    "short_explanation_en": "A controlled central credential vault protects storage and access to privileged credentials, reducing the need for personal notes; appropriate access controls and processes are still required.",
+    "question_th": "คุณสมบัติ PAM ใดป้องกันการเก็บรหัสผ่านสิทธิ์สูงในบันทึกส่วนตัว?",
+    "options_th": [
+      "คลังข้อมูลรับรองส่วนกลาง",
+      "ส่งออกบัญชีไม่จำกัด",
+      "แชร์เอกสารสาธารณะ",
+      "สิทธิ์แขกถาวร"
+    ],
+    "explanation_th": "A. ถูก: เก็บข้อมูลรับรองภายใต้การควบคุม\nB. ผิด: เพิ่มการเปิดเผย\nC. ผิด: เปิดเผยข้อมูลลับ\nD. ผิด: ไม่ปกป้องรหัสผ่าน",
+    "explanation_detail": {
+      "correct": {
+        "en": "A controlled central credential vault protects storage and access to privileged credentials, reducing the need for personal notes; appropriate access controls and processes are still required.",
+        "th": "เก็บข้อมูลรับรองภายใต้การควบคุม"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Unrestricted export increases exposure of accounts or credentials.",
+          "text_th": "เพิ่มการเปิดเผย"
+        },
+        {
+          "letter": "C",
+          "text_en": "Public document sharing would disclose sensitive credentials.",
+          "text_th": "เปิดเผยข้อมูลลับ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Permanent guest access does not protect administrator passwords.",
+          "text_th": "ไม่ปกป้องรหัสผ่าน"
+        }
+      ],
+      "exam_tip": {
+        "en": "A controlled central credential vault protects storage and access to privileged credentials, reducing the need for personal notes; appropriate access controls and processes are still required.",
+        "th": "เก็บข้อมูลรับรองภายใต้การควบคุม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Vault",
+        "pronunciation_th": "วอลต์",
+        "th": "คลังนิรภัย"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงการเก็บข้อมูลลับอย่างควบคุม"
+  },
+  {
     "id": 1350,
     "dom": 3,
     "difficulty": "medium",
@@ -5204,6 +6074,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Authentication & Credentials โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1539,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A senior support role inherits the permissions of a junior support role. What concept is illustrated?",
+    "options": [
+      "Identity proofing",
+      "Identity federation",
+      "Account lockout",
+      "Role hierarchy"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Identity proofing checks evidence of a real-world identity rather than permission inheritance between roles.\nB. Incorrect: Federation establishes trust in identity assertions across systems rather than inheriting permissions from a junior role.\nC. Incorrect: Account lockout restricts authentication attempts and is unrelated to role inheritance.\nD. Correct: A role hierarchy allows a senior role to inherit permissions from a junior role under the defined role model.",
+    "short_explanation_en": "A role hierarchy allows a senior role to inherit permissions from a junior role under the defined role model.",
+    "question_th": "บทบาทฝ่ายสนับสนุนอาวุโสได้รับสิทธิ์สืบทอดจากบทบาทระดับต้น เป็นแนวคิดใด?",
+    "options_th": [
+      "การพิสูจน์ตัวตน",
+      "การเชื่อมโยงตัวตน",
+      "การล็อกบัญชี",
+      "ลำดับชั้นบทบาท"
+    ],
+    "explanation_th": "A. ผิด: ตรวจสอบตัวตนจริง\nB. ผิด: เกี่ยวกับความเชื่อถือข้ามระบบ\nC. ผิด: จำกัดการเข้าสู่ระบบ\nD. ถูก: บทบาทระดับสูงสืบทอดสิทธิ์จากระดับล่าง",
+    "explanation_detail": {
+      "correct": {
+        "en": "A role hierarchy allows a senior role to inherit permissions from a junior role under the defined role model.",
+        "th": "บทบาทระดับสูงสืบทอดสิทธิ์จากระดับล่าง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Identity proofing checks evidence of a real-world identity rather than permission inheritance between roles.",
+          "text_th": "ตรวจสอบตัวตนจริง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Federation establishes trust in identity assertions across systems rather than inheriting permissions from a junior role.",
+          "text_th": "เกี่ยวกับความเชื่อถือข้ามระบบ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Account lockout restricts authentication attempts and is unrelated to role inheritance.",
+          "text_th": "จำกัดการเข้าสู่ระบบ"
+        }
+      ],
+      "exam_tip": {
+        "en": "A role hierarchy allows a senior role to inherit permissions from a junior role under the defined role model.",
+        "th": "บทบาทระดับสูงสืบทอดสิทธิ์จากระดับล่าง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Inherit",
+        "pronunciation_th": "อินเฮอริต",
+        "th": "สืบทอด"
+      }
+    ],
+    "thinking_guide_th": "พิจารณาความสัมพันธ์ระหว่างบทบาท"
   },
   {
     "id": 1417,
@@ -5332,6 +6260,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Roles Definition โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1540,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A reviewer rejects an entitlement. Which evidence BEST confirms the review was effective?",
+    "options": [
+      "A meeting invitation",
+      "Verified removal in the target system",
+      "A new login screen",
+      "An unsigned draft"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: A meeting invitation does not show that the rejected access was actually removed.\nB. Correct: Verified removal in the target system demonstrates that the review decision was implemented rather than remaining a paper decision.\nC. Incorrect: A new login screen does not establish that the entitlement was revoked.\nD. Incorrect: An unsigned draft does not demonstrate a completed and enforced permission change.",
+    "short_explanation_en": "Verified removal in the target system demonstrates that the review decision was implemented rather than remaining a paper decision.",
+    "question_th": "ผู้ทบทวนปฏิเสธสิทธิ์หนึ่ง หลักฐานใดยืนยันผลการทบทวนได้ดีที่สุด?",
+    "options_th": [
+      "คำเชิญประชุม",
+      "ผลตรวจยืนยันว่าสิทธิ์ถูกลบในระบบปลายทาง",
+      "หน้าจอเข้าสู่ระบบใหม่",
+      "ร่างที่ไม่ลงนาม"
+    ],
+    "explanation_th": "A. ผิด: ไม่ยืนยันการแก้ไข\nB. ถูก: ยืนยันว่าการตัดสินถูกบังคับใช้จริง\nC. ผิด: ไม่แสดงการถอนสิทธิ์\nD. ผิด: ไม่ยืนยันผล",
+    "explanation_detail": {
+      "correct": {
+        "en": "Verified removal in the target system demonstrates that the review decision was implemented rather than remaining a paper decision.",
+        "th": "ยืนยันว่าการตัดสินถูกบังคับใช้จริง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A meeting invitation does not show that the rejected access was actually removed.",
+          "text_th": "ไม่ยืนยันการแก้ไข"
+        },
+        {
+          "letter": "C",
+          "text_en": "A new login screen does not establish that the entitlement was revoked.",
+          "text_th": "ไม่แสดงการถอนสิทธิ์"
+        },
+        {
+          "letter": "D",
+          "text_en": "An unsigned draft does not demonstrate a completed and enforced permission change.",
+          "text_th": "ไม่ยืนยันผล"
+        }
+      ],
+      "exam_tip": {
+        "en": "Verified removal in the target system demonstrates that the review decision was implemented rather than remaining a paper decision.",
+        "th": "ยืนยันว่าการตัดสินถูกบังคับใช้จริง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Verified",
+        "pronunciation_th": "เวริไฟด์",
+        "th": "ตรวจยืนยันแล้ว"
+      }
+    ],
+    "thinking_guide_th": "แยกการตัดสินออกจากผลการดำเนินการ"
+  },
+  {
     "id": 1358,
     "dom": 3,
     "difficulty": "medium",
@@ -5458,6 +6444,64 @@ const questions = [
     "thinking_guide_th": "EXCEPT = ยกเว้น — เลือกข้อที่เพิ่มสิทธิ์โดยไม่มีเหตุผลทางงาน"
   },
   {
+    "id": 1541,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "Why should ordinary applications avoid running with administrator privileges?",
+    "options": [
+      "To guarantee faster internet",
+      "To remove the need for authentication",
+      "To limit damage if the application is compromised",
+      "To eliminate all software bugs"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Reducing application privilege does not guarantee faster internet service.\nB. Incorrect: Least privilege does not remove the need for authentication.\nC. Correct: Running with only required privileges limits what a compromised application can affect; it reduces potential damage without eliminating all risk.\nD. Incorrect: Lower privilege does not eliminate the application's software defects.",
+    "short_explanation_en": "Running with only required privileges limits what a compromised application can affect; it reduces potential damage without eliminating all risk.",
+    "question_th": "เหตุใดแอปทั่วไปจึงควรหลีกเลี่ยงการทำงานด้วยสิทธิ์ผู้ดูแล?",
+    "options_th": [
+      "เพื่อรับประกันอินเทอร์เน็ตเร็วขึ้น",
+      "เพื่อไม่ต้องยืนยันตัวตน",
+      "เพื่อจำกัดความเสียหายหากแอปถูกเจาะ",
+      "เพื่อกำจัดบั๊กทั้งหมด"
+    ],
+    "explanation_th": "A. ผิด: ไม่เกี่ยวข้อง\nB. ผิด: ยังต้องตรวจตัวตนตามนโยบาย\nC. ถูก: สิทธิ์ต่ำจำกัดผลกระทบที่ผู้โจมตีทำได้\nD. ผิด: สิทธิ์ต่ำไม่กำจัดบั๊ก",
+    "explanation_detail": {
+      "correct": {
+        "en": "Running with only required privileges limits what a compromised application can affect; it reduces potential damage without eliminating all risk.",
+        "th": "สิทธิ์ต่ำจำกัดผลกระทบที่ผู้โจมตีทำได้"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Reducing application privilege does not guarantee faster internet service.",
+          "text_th": "ไม่เกี่ยวข้อง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Least privilege does not remove the need for authentication.",
+          "text_th": "ยังต้องตรวจตัวตนตามนโยบาย"
+        },
+        {
+          "letter": "D",
+          "text_en": "Lower privilege does not eliminate the application's software defects.",
+          "text_th": "สิทธิ์ต่ำไม่กำจัดบั๊ก"
+        }
+      ],
+      "exam_tip": {
+        "en": "Running with only required privileges limits what a compromised application can affect; it reduces potential damage without eliminating all risk.",
+        "th": "สิทธิ์ต่ำจำกัดผลกระทบที่ผู้โจมตีทำได้"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Compromised",
+        "pronunciation_th": "คอมโพรไมซ์ด",
+        "th": "ถูกเจาะหรือควบคุม"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงผลกระทบเมื่อโปรแกรมถูกใช้ผิดวัตถุประสงค์"
+  },
+  {
     "id": 1359,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -5514,6 +6558,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Lifecycle & Provisioning โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1542,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A policy permits reading a document but denies exporting it for the same user and device. Which attribute differs?",
+    "options": [
+      "Resource identity",
+      "Device identity",
+      "User identity",
+      "Requested action"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: The same document is requested, so its identity is not the stated difference.\nB. Incorrect: The device is explicitly unchanged.\nC. Incorrect: The user is explicitly unchanged.\nD. Correct: Reading and exporting are different requested actions, which the policy can authorize differently.",
+    "short_explanation_en": "Reading and exporting are different requested actions, which the policy can authorize differently.",
+    "question_th": "นโยบายอนุญาตอ่านเอกสารแต่ปฏิเสธการส่งออกสำหรับผู้ใช้และอุปกรณ์เดิม คุณลักษณะใดแตกต่าง?",
+    "options_th": [
+      "ตัวตนทรัพยากร",
+      "ตัวตนอุปกรณ์",
+      "ตัวตนผู้ใช้",
+      "การกระทำที่ร้องขอ"
+    ],
+    "explanation_th": "A. ผิด: เป็นเอกสารเดิม\nB. ผิด: โจทย์ระบุอุปกรณ์เดิม\nC. ผิด: โจทย์ระบุผู้ใช้เดิม\nD. ถูก: อ่านกับส่งออกเป็นการกระทำต่างกัน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Reading and exporting are different requested actions, which the policy can authorize differently.",
+        "th": "อ่านกับส่งออกเป็นการกระทำต่างกัน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "The same document is requested, so its identity is not the stated difference.",
+          "text_th": "เป็นเอกสารเดิม"
+        },
+        {
+          "letter": "B",
+          "text_en": "The device is explicitly unchanged.",
+          "text_th": "โจทย์ระบุอุปกรณ์เดิม"
+        },
+        {
+          "letter": "C",
+          "text_en": "The user is explicitly unchanged.",
+          "text_th": "โจทย์ระบุผู้ใช้เดิม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Reading and exporting are different requested actions, which the policy can authorize differently.",
+        "th": "อ่านกับส่งออกเป็นการกระทำต่างกัน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Action",
+        "pronunciation_th": "แอ็กชัน",
+        "th": "การกระทำ"
+      }
+    ],
+    "thinking_guide_th": "หาสิ่งเดียวที่เปลี่ยนในคำขอ"
   },
   {
     "id": 1360,
@@ -5642,6 +6744,64 @@ const questions = [
     "thinking_guide_th": "REQUIRED = จำเป็น — พิจารณาตัวบุคคลจริง ไม่ใช่จำนวนบัญชี"
   },
   {
+    "id": 1543,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A former employee's central account is disabled, but a SaaS application allows local login. What else is required?",
+    "options": [
+      "Keep local access for convenience",
+      "Disable the local SaaS account",
+      "Remove only the desktop shortcut",
+      "Change the office Wi-Fi name"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Keeping a local login active leaves an access path available after departure.\nB. Correct: Disable the local SaaS account and any applicable active access paths because central disablement does not control this independent local login.\nC. Incorrect: Removing a shortcut does not revoke the account or application permissions.\nD. Incorrect: Renaming Wi-Fi does not disable independent SaaS credentials.",
+    "short_explanation_en": "Disable the local SaaS account and any applicable active access paths because central disablement does not control this independent local login.",
+    "question_th": "บัญชีกลางอดีตพนักงานถูกปิด แต่แอป SaaS เข้าสู่ระบบแบบบัญชีท้องถิ่นได้ ต้องทำอะไรเพิ่ม?",
+    "options_th": [
+      "คงสิทธิ์ท้องถิ่นเพื่อความสะดวก",
+      "ปิดบัญชีท้องถิ่นใน SaaS",
+      "ลบเฉพาะทางลัดบนเดสก์ท็อป",
+      "เปลี่ยนชื่อไวไฟสำนักงาน"
+    ],
+    "explanation_th": "A. ผิด: อดีตพนักงานยังเข้าถึงได้\nB. ถูก: ตัดช่องทางเข้าสู่ระบบที่ไม่พึ่งบัญชีกลาง\nC. ผิด: ไม่ถอนสิทธิ์จริง\nD. ผิด: ไม่ปิดบัญชี SaaS",
+    "explanation_detail": {
+      "correct": {
+        "en": "Disable the local SaaS account and any applicable active access paths because central disablement does not control this independent local login.",
+        "th": "ตัดช่องทางเข้าสู่ระบบที่ไม่พึ่งบัญชีกลาง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Keeping a local login active leaves an access path available after departure.",
+          "text_th": "อดีตพนักงานยังเข้าถึงได้"
+        },
+        {
+          "letter": "C",
+          "text_en": "Removing a shortcut does not revoke the account or application permissions.",
+          "text_th": "ไม่ถอนสิทธิ์จริง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Renaming Wi-Fi does not disable independent SaaS credentials.",
+          "text_th": "ไม่ปิดบัญชี SaaS"
+        }
+      ],
+      "exam_tip": {
+        "en": "Disable the local SaaS account and any applicable active access paths because central disablement does not control this independent local login.",
+        "th": "ตัดช่องทางเข้าสู่ระบบที่ไม่พึ่งบัญชีกลาง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Local account",
+        "pronunciation_th": "โลคัล แอ็กเคานต์",
+        "th": "บัญชีเฉพาะระบบ"
+      }
+    ],
+    "thinking_guide_th": "ตรวจทุกเส้นทางการเข้าสู่ระบบ"
+  },
+  {
     "id": 1362,
     "dom": 3,
     "difficulty": "medium",
@@ -5758,6 +6918,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Deprovisioning โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1544,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A child folder inherits read permission from its parent. There are no other permissions. What happens when that inherited permission is removed at the parent?",
+    "options": [
+      "Write access is granted",
+      "The user's password expires",
+      "The child folder is deleted",
+      "The inherited read access is lost"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Removing a read grant does not create a new write grant.\nB. Incorrect: Permission inheritance does not determine password expiry.\nC. Incorrect: Revoking access does not delete the child folder itself.\nD. Correct: Under the stated inheritance and absence of other grants, removing the parent read permission removes the child's inherited read access.",
+    "short_explanation_en": "Under the stated inheritance and absence of other grants, removing the parent read permission removes the child's inherited read access.",
+    "question_th": "โฟลเดอร์ลูกสืบทอดสิทธิ์อ่านจากโฟลเดอร์แม่ ไม่มีสิทธิ์อื่น เมื่อถอนสิทธิ์ต้นทางที่โฟลเดอร์แม่จะเกิดอะไร?",
+    "options_th": [
+      "ได้รับสิทธิ์เขียน",
+      "รหัสผ่านผู้ใช้หมดอายุ",
+      "โฟลเดอร์ลูกถูกลบ",
+      "สิทธิ์อ่านที่สืบทอดหายไป"
+    ],
+    "explanation_th": "A. ผิด: การถอนอ่านไม่สร้างสิทธิ์เขียน\nB. ผิด: ไม่เกี่ยวกับการสืบทอดสิทธิ์\nC. ผิด: การถอนสิทธิ์ไม่ลบทรัพยากร\nD. ถูก: ไม่มีแหล่งสิทธิ์อื่นเหลือ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Under the stated inheritance and absence of other grants, removing the parent read permission removes the child's inherited read access.",
+        "th": "ไม่มีแหล่งสิทธิ์อื่นเหลือ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Removing a read grant does not create a new write grant.",
+          "text_th": "การถอนอ่านไม่สร้างสิทธิ์เขียน"
+        },
+        {
+          "letter": "B",
+          "text_en": "Permission inheritance does not determine password expiry.",
+          "text_th": "ไม่เกี่ยวกับการสืบทอดสิทธิ์"
+        },
+        {
+          "letter": "C",
+          "text_en": "Revoking access does not delete the child folder itself.",
+          "text_th": "การถอนสิทธิ์ไม่ลบทรัพยากร"
+        }
+      ],
+      "exam_tip": {
+        "en": "Under the stated inheritance and absence of other grants, removing the parent read permission removes the child's inherited read access.",
+        "th": "ไม่มีแหล่งสิทธิ์อื่นเหลือ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Inheritance",
+        "pronunciation_th": "อินเฮอริแทนซ์",
+        "th": "การสืบทอด"
+      }
+    ],
+    "thinking_guide_th": "ติดตามแหล่งที่มาของสิทธิ์"
+  },
+  {
     "id": 1420,
     "dom": 3,
     "difficulty": "medium",
@@ -5824,6 +7042,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "SHOULD = ควร — พิจารณาผลกระทบต่อผู้ใช้รายอื่น"
+  },
+  {
+    "id": 1545,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A document owner shares a file with a colleague, who is allowed to share it further under the system policy. Which model is MOST consistent?",
+    "options": [
+      "RBAC",
+      "DAC",
+      "ABAC",
+      "MAC"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: RBAC bases grants on roles, whereas this scenario emphasizes owner-authorized discretionary sharing.\nB. Correct: DAC is the most consistent model because an owner or authorized recipient can share within the permissions and delegation allowed by system policy.\nC. Incorrect: ABAC can enforce attributes, but owner-discretionary sharing is the more direct description given.\nD. Incorrect: Mandatory central policy in MAC does not normally permit owners to override classification controls through discretionary onward sharing.",
+    "short_explanation_en": "DAC is the most consistent model because an owner or authorized recipient can share within the permissions and delegation allowed by system policy.",
+    "question_th": "เจ้าของเอกสารแชร์ไฟล์ให้เพื่อนร่วมงานที่ได้รับอนุญาตให้แชร์ต่อได้ตามนโยบาย โมเดลใดสอดคล้องที่สุด?",
+    "options_th": [
+      "การควบคุมสิทธิ์ตามบทบาท",
+      "การควบคุมสิทธิ์ตามดุลยพินิจ",
+      "การควบคุมสิทธิ์ตามคุณลักษณะ",
+      "การควบคุมสิทธิ์แบบบังคับ"
+    ],
+    "explanation_th": "A. ผิด: เน้นสิทธิ์ที่สัมพันธ์กับบทบาท\nB. ถูก: การมอบสิทธิ์ตามดุลยพินิจของผู้มีอำนาจเหนือทรัพยากร\nC. ผิด: เน้นการประเมินคุณลักษณะตามนโยบาย\nD. ผิด: การตัดสินใจขึ้นกับนโยบายบังคับส่วนกลาง",
+    "explanation_detail": {
+      "correct": {
+        "en": "DAC is the most consistent model because an owner or authorized recipient can share within the permissions and delegation allowed by system policy.",
+        "th": "การมอบสิทธิ์ตามดุลยพินิจของผู้มีอำนาจเหนือทรัพยากร"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "RBAC bases grants on roles, whereas this scenario emphasizes owner-authorized discretionary sharing.",
+          "text_th": "เน้นสิทธิ์ที่สัมพันธ์กับบทบาท"
+        },
+        {
+          "letter": "C",
+          "text_en": "ABAC can enforce attributes, but owner-discretionary sharing is the more direct description given.",
+          "text_th": "เน้นการประเมินคุณลักษณะตามนโยบาย"
+        },
+        {
+          "letter": "D",
+          "text_en": "Mandatory central policy in MAC does not normally permit owners to override classification controls through discretionary onward sharing.",
+          "text_th": "การตัดสินใจขึ้นกับนโยบายบังคับส่วนกลาง"
+        }
+      ],
+      "exam_tip": {
+        "en": "DAC is the most consistent model because an owner or authorized recipient can share within the permissions and delegation allowed by system policy.",
+        "th": "การมอบสิทธิ์ตามดุลยพินิจของผู้มีอำนาจเหนือทรัพยากร"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Discretion",
+        "pronunciation_th": "ดิสเครชัน",
+        "th": "ดุลยพินิจ"
+      }
+    ],
+    "thinking_guide_th": "ดูว่าใครมีอำนาจมอบสิทธิ์ต่อ"
   },
   {
     "id": 1366,
@@ -5940,6 +7216,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ IAM Frameworks & Tools โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1546,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "Which tool centrally stores user and group information for applications to query?",
+    "options": [
+      "Directory service",
+      "File compressor",
+      "Packet sniffer",
+      "Load balancer"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: A directory service centrally stores structured identity and group records and supports queries by applications.\nB. Incorrect: A file compressor changes file representation or size rather than providing an identity directory.\nC. Incorrect: A packet sniffer captures network traffic rather than serving user and group records.\nD. Incorrect: A load balancer distributes traffic rather than acting as the identity record store.",
+    "short_explanation_en": "A directory service centrally stores structured identity and group records and supports queries by applications.",
+    "question_th": "เครื่องมือใดเก็บข้อมูลผู้ใช้และกลุ่มจากส่วนกลางเพื่อให้แอปค้นหา?",
+    "options_th": [
+      "บริการไดเรกทอรี",
+      "เครื่องมือบีบอัดไฟล์",
+      "เครื่องมือดักจับแพ็กเก็ต",
+      "ตัวกระจายโหลด"
+    ],
+    "explanation_th": "A. ถูก: จัดเก็บและให้ค้นข้อมูลตัวตน\nB. ผิด: ลดขนาดไฟล์\nC. ผิด: ตรวจทราฟฟิก\nD. ผิด: กระจายคำขอ",
+    "explanation_detail": {
+      "correct": {
+        "en": "A directory service centrally stores structured identity and group records and supports queries by applications.",
+        "th": "จัดเก็บและให้ค้นข้อมูลตัวตน"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A file compressor changes file representation or size rather than providing an identity directory.",
+          "text_th": "ลดขนาดไฟล์"
+        },
+        {
+          "letter": "C",
+          "text_en": "A packet sniffer captures network traffic rather than serving user and group records.",
+          "text_th": "ตรวจทราฟฟิก"
+        },
+        {
+          "letter": "D",
+          "text_en": "A load balancer distributes traffic rather than acting as the identity record store.",
+          "text_th": "กระจายคำขอ"
+        }
+      ],
+      "exam_tip": {
+        "en": "A directory service centrally stores structured identity and group records and supports queries by applications.",
+        "th": "จัดเก็บและให้ค้นข้อมูลตัวตน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Directory",
+        "pronunciation_th": "ไดเรกทอรี",
+        "th": "สารบบ"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงแหล่งข้อมูลผู้ใช้และกลุ่ม"
   },
   {
     "id": 1421,
@@ -6068,6 +7402,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ IAM Frameworks & Tools โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1547,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "Which action BEST verifies that offboarding is complete?",
+    "options": [
+      "Check all in-scope systems for remaining access",
+      "Check only the HR departure notice",
+      "Assume automation always succeeds",
+      "Count the user's old emails"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Check all in-scope systems for residual access to verify that offboarding actions actually took effect.\nB. Incorrect: An HR notice establishes departure information but does not prove technical revocation across applications.\nC. Incorrect: Automation can fail or omit systems; assuming success is not verification.\nD. Incorrect: Counting old email messages does not establish whether the user can still access systems.",
+    "short_explanation_en": "Check all in-scope systems for residual access to verify that offboarding actions actually took effect.",
+    "question_th": "การกระทำใดยืนยันได้ดีที่สุดว่าการยุติสิทธิ์เสร็จสมบูรณ์?",
+    "options_th": [
+      "ตรวจทุกระบบในขอบเขตว่ามีสิทธิ์ค้างหรือไม่",
+      "ตรวจเพียงประกาศลาออกจาก HR",
+      "สมมติว่าระบบอัตโนมัติสำเร็จเสมอ",
+      "นับอีเมลเก่า"
+    ],
+    "explanation_th": "A. ถูก: ยืนยันผลจริงข้ามระบบ\nB. ผิด: ไม่ยืนยันการถอนสิทธิ์\nC. ผิด: อาจมีการดำเนินการล้มเหลว\nD. ผิด: ไม่แสดงสิทธิ์คงเหลือ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Check all in-scope systems for residual access to verify that offboarding actions actually took effect.",
+        "th": "ยืนยันผลจริงข้ามระบบ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "An HR notice establishes departure information but does not prove technical revocation across applications.",
+          "text_th": "ไม่ยืนยันการถอนสิทธิ์"
+        },
+        {
+          "letter": "C",
+          "text_en": "Automation can fail or omit systems; assuming success is not verification.",
+          "text_th": "อาจมีการดำเนินการล้มเหลว"
+        },
+        {
+          "letter": "D",
+          "text_en": "Counting old email messages does not establish whether the user can still access systems.",
+          "text_th": "ไม่แสดงสิทธิ์คงเหลือ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Check all in-scope systems for residual access to verify that offboarding actions actually took effect.",
+        "th": "ยืนยันผลจริงข้ามระบบ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Remaining",
+        "pronunciation_th": "รีเมนนิง",
+        "th": "ที่เหลืออยู่"
+      }
+    ],
+    "thinking_guide_th": "ตรวจผลปลายทางไม่ใช่แค่คำสั่ง"
+  },
+  {
     "id": 1372,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -6194,6 +7586,64 @@ const questions = [
     "thinking_guide_th": "NEXT = ถัดไป — แยกขั้นตอนอนุมัติที่เสร็จแล้วจากขั้นตอนดำเนินการ"
   },
   {
+    "id": 1548,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A rule engine evaluates rules from top to bottom and stops at the first match. A general allow rule appears before a specific deny rule. Both match. What happens?",
+    "options": [
+      "The user must change roles",
+      "Access is allowed",
+      "Both rules are deleted",
+      "Access is denied"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Rule matching does not itself change the user's role assignment.\nB. Correct: The general allow is the first matching rule, so this explicitly stated first-match engine allows the request; deny rules do not universally override allow rules on every system.\nC. Incorrect: Matching rules are not automatically deleted during evaluation.\nD. Incorrect: The later deny is not reached because this engine stops at the earlier matching allow rule.",
+    "short_explanation_en": "The general allow is the first matching rule, so this explicitly stated first-match engine allows the request; deny rules do not universally override allow rules on every system.",
+    "question_th": "ระบบประเมินกฎจากบนลงล่างและหยุดที่กฎแรกที่ตรง กฎอนุญาตทั่วไปอยู่ก่อนกฎปฏิเสธเฉพาะ ทั้งคู่ตรง ผลคืออะไร?",
+    "options_th": [
+      "ผู้ใช้ต้องเปลี่ยนบทบาท",
+      "อนุญาตการเข้าถึง",
+      "ลบทั้งสองกฎ",
+      "ปฏิเสธการเข้าถึง"
+    ],
+    "explanation_th": "A. ผิด: ไม่เกี่ยวกับลำดับกฎ\nB. ถูก: กฎแรกที่ตรงเป็นกฎอนุญาตตามวิธีประเมินที่กำหนด\nC. ผิด: ไม่ใช่ผลการประเมิน\nD. ผิด: กฎปฏิเสธไม่ได้ถูกประเมินต่อ",
+    "explanation_detail": {
+      "correct": {
+        "en": "The general allow is the first matching rule, so this explicitly stated first-match engine allows the request; deny rules do not universally override allow rules on every system.",
+        "th": "กฎแรกที่ตรงเป็นกฎอนุญาตตามวิธีประเมินที่กำหนด"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Rule matching does not itself change the user's role assignment.",
+          "text_th": "ไม่เกี่ยวกับลำดับกฎ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Matching rules are not automatically deleted during evaluation.",
+          "text_th": "ไม่ใช่ผลการประเมิน"
+        },
+        {
+          "letter": "D",
+          "text_en": "The later deny is not reached because this engine stops at the earlier matching allow rule.",
+          "text_th": "กฎปฏิเสธไม่ได้ถูกประเมินต่อ"
+        }
+      ],
+      "exam_tip": {
+        "en": "The general allow is the first matching rule, so this explicitly stated first-match engine allows the request; deny rules do not universally override allow rules on every system.",
+        "th": "กฎแรกที่ตรงเป็นกฎอนุญาตตามวิธีประเมินที่กำหนด"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "First match",
+        "pronunciation_th": "เฟิร์สต์ แมตช์",
+        "th": "กฎแรกที่ตรง"
+      }
+    ],
+    "thinking_guide_th": "ยึดวิธีประเมินที่ระบุ ไม่ใช้กฎทั่วไปแทน"
+  },
+  {
     "id": 1373,
     "dom": 3,
     "difficulty": "medium",
@@ -6250,6 +7700,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Least Privilege โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1549,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "An integration only needs to read calendar events. Which token scope is BEST?",
+    "options": [
+      "No calendar access",
+      "Calendar read scope",
+      "Email and contacts write",
+      "Calendar full control"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: No calendar scope would prevent the required reading task.\nB. Correct: Calendar read scope supplies the required read operation without unrelated or broader access.\nC. Incorrect: Writing email and contacts grants unrelated authority and does not match the calendar-reading requirement.\nD. Incorrect: Full calendar control exceeds the integration's read-only need.",
+    "short_explanation_en": "Calendar read scope supplies the required read operation without unrelated or broader access.",
+    "question_th": "ระบบเชื่อมต่อจำเป็นต้องอ่านกิจกรรมปฏิทินเท่านั้น ขอบเขตโทเคนใดดีที่สุด?",
+    "options_th": [
+      "ไม่มีสิทธิ์ปฏิทิน",
+      "ขอบเขตอ่านปฏิทิน",
+      "เขียนอีเมลและรายชื่อ",
+      "ควบคุมปฏิทินทั้งหมด"
+    ],
+    "explanation_th": "A. ผิด: ทำงานไม่ได้\nB. ถูก: เพียงพอต่อภารกิจ\nC. ผิด: ไม่ตรงงาน\nD. ผิด: เพิ่มสิทธิ์แก้ไขโดยไม่จำเป็น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Calendar read scope supplies the required read operation without unrelated or broader access.",
+        "th": "เพียงพอต่อภารกิจ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "No calendar scope would prevent the required reading task.",
+          "text_th": "ทำงานไม่ได้"
+        },
+        {
+          "letter": "C",
+          "text_en": "Writing email and contacts grants unrelated authority and does not match the calendar-reading requirement.",
+          "text_th": "ไม่ตรงงาน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Full calendar control exceeds the integration's read-only need.",
+          "text_th": "เพิ่มสิทธิ์แก้ไขโดยไม่จำเป็น"
+        }
+      ],
+      "exam_tip": {
+        "en": "Calendar read scope supplies the required read operation without unrelated or broader access.",
+        "th": "เพียงพอต่อภารกิจ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Token",
+        "pronunciation_th": "โทเคน",
+        "th": "ข้อมูลแทนสิทธิ์หรือการยืนยัน"
+      }
+    ],
+    "thinking_guide_th": "เลือกขอบเขตที่ทำงานได้โดยไม่เกินจำเป็น"
   },
   {
     "id": 1375,
@@ -6378,6 +7886,64 @@ const questions = [
     "thinking_guide_th": "NOT = ไม่ — ระวังคำว่า always และแยกกลไกจากโมเดล"
   },
   {
+    "id": 1550,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A provisioning request arrives for a worker who already has an account. What should happen FIRST?",
+    "options": [
+      "Check the existing identity record and account linkage",
+      "Share another worker's account",
+      "Delete both records",
+      "Create a second account immediately"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Check the existing identity and account linkage first to avoid duplicate provisioning or linking the request to the wrong person.\nB. Incorrect: Sharing another worker's account undermines individual attribution and does not resolve the existing identity record.\nC. Incorrect: Deleting records before investigation can remove legitimate access and evidence.\nD. Incorrect: Creating a second account immediately can introduce duplication and inconsistent lifecycle control.",
+    "short_explanation_en": "Check the existing identity and account linkage first to avoid duplicate provisioning or linking the request to the wrong person.",
+    "question_th": "มีคำขอสร้างบัญชีสำหรับพนักงานที่มีบัญชีอยู่แล้ว ควรทำอะไรก่อน?",
+    "options_th": [
+      "ตรวจระเบียนตัวตนเดิมและการเชื่อมบัญชี",
+      "ใช้บัญชีพนักงานคนอื่นร่วมกัน",
+      "ลบทั้งสองระเบียน",
+      "สร้างบัญชีที่สองทันที"
+    ],
+    "explanation_th": "A. ถูก: ป้องกันบัญชีซ้ำและเชื่อมผิดคน\nB. ผิด: ทำลายความรับผิดชอบรายบุคคล\nC. ผิด: อาจทำลายบัญชีที่ถูกต้อง\nD. ผิด: อาจสร้างบัญชีซ้ำ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Check the existing identity and account linkage first to avoid duplicate provisioning or linking the request to the wrong person.",
+        "th": "ป้องกันบัญชีซ้ำและเชื่อมผิดคน"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Sharing another worker's account undermines individual attribution and does not resolve the existing identity record.",
+          "text_th": "ทำลายความรับผิดชอบรายบุคคล"
+        },
+        {
+          "letter": "C",
+          "text_en": "Deleting records before investigation can remove legitimate access and evidence.",
+          "text_th": "อาจทำลายบัญชีที่ถูกต้อง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Creating a second account immediately can introduce duplication and inconsistent lifecycle control.",
+          "text_th": "อาจสร้างบัญชีซ้ำ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Check the existing identity and account linkage first to avoid duplicate provisioning or linking the request to the wrong person.",
+        "th": "ป้องกันบัญชีซ้ำและเชื่อมผิดคน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Duplicate",
+        "pronunciation_th": "ดูพลิเคต",
+        "th": "ซ้ำ"
+      }
+    ],
+    "thinking_guide_th": "ตรวจข้อมูลที่มีอยู่ก่อนสร้างใหม่"
+  },
+  {
     "id": 1376,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -6494,6 +8060,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Separation of Duties โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1551,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A support agent needs to verify the last four digits of a customer ID. Which interface BEST follows least privilege?",
+    "options": [
+      "Display only the required four digits",
+      "Hide all digits",
+      "Allow export of all customer IDs",
+      "Display the full ID and all financial records"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Displaying only the required four digits limits accessible information to what the support task needs.\nB. Incorrect: Hiding every digit prevents the authorized verification task.\nC. Incorrect: Exporting every customer ID exceeds the limited verification need.\nD. Incorrect: The full identifier and financial records expose information unrelated to the stated task.",
+    "short_explanation_en": "Displaying only the required four digits limits accessible information to what the support task needs.",
+    "question_th": "เจ้าหน้าที่ต้องตรวจเลขท้ายสี่หลักของรหัสลูกค้า หน้าจอใดสอดคล้องกับสิทธิ์ขั้นต่ำที่สุด?",
+    "options_th": [
+      "แสดงเฉพาะสี่หลักที่จำเป็น",
+      "ซ่อนทุกหลัก",
+      "อนุญาตส่งออกรหัสลูกค้าทั้งหมด",
+      "แสดงรหัสเต็มและข้อมูลการเงินทั้งหมด"
+    ],
+    "explanation_th": "A. ถูก: จำกัดข้อมูลที่เข้าถึงได้\nB. ผิด: ทำหน้าที่ไม่ได้\nC. ผิด: เกินความจำเป็น\nD. ผิด: เปิดเผยเกินงาน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Displaying only the required four digits limits accessible information to what the support task needs.",
+        "th": "จำกัดข้อมูลที่เข้าถึงได้"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Hiding every digit prevents the authorized verification task.",
+          "text_th": "ทำหน้าที่ไม่ได้"
+        },
+        {
+          "letter": "C",
+          "text_en": "Exporting every customer ID exceeds the limited verification need.",
+          "text_th": "เกินความจำเป็น"
+        },
+        {
+          "letter": "D",
+          "text_en": "The full identifier and financial records expose information unrelated to the stated task.",
+          "text_th": "เปิดเผยเกินงาน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Displaying only the required four digits limits accessible information to what the support task needs.",
+        "th": "จำกัดข้อมูลที่เข้าถึงได้"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Display",
+        "pronunciation_th": "ดิสเพลย์",
+        "th": "แสดง"
+      }
+    ],
+    "thinking_guide_th": "สิทธิ์ขั้นต่ำรวมถึงขอบเขตข้อมูลที่มองเห็น"
+  },
+  {
     "id": 1424,
     "dom": 3,
     "difficulty": "medium",
@@ -6560,6 +8184,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "BEST = ดีที่สุด — มองหาการควบคุมอำนาจก่อนจ่ายเงิน"
+  },
+  {
+    "id": 1552,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "An IAM team analyzes existing permissions to identify common job-based permission sets. What is this called?",
+    "options": [
+      "Identity proofing",
+      "Role mining",
+      "Session revocation",
+      "Password hashing"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Identity proofing validates who a person is rather than analyzing entitlement patterns.\nB. Correct: Role mining analyzes existing permissions to suggest common role patterns; proposed roles still require business validation and approval.\nC. Incorrect: Session revocation invalidates active sessions rather than discovering role patterns.\nD. Incorrect: Password hashing protects password representations rather than deriving roles from permissions.",
+    "short_explanation_en": "Role mining analyzes existing permissions to suggest common role patterns; proposed roles still require business validation and approval.",
+    "question_th": "ทีม IAM วิเคราะห์สิทธิ์ที่มีอยู่เพื่อค้นหาชุดสิทธิ์ร่วมตามงาน เรียกว่าอะไร?",
+    "options_th": [
+      "การพิสูจน์ตัวตน",
+      "การค้นหารูปแบบบทบาท",
+      "การเพิกถอนเซสชัน",
+      "การแฮชรหัสผ่าน"
+    ],
+    "explanation_th": "A. ผิด: ตรวจสอบตัวตนบุคคล\nB. ถูก: วิเคราะห์สิทธิ์เพื่อเสนอรูปแบบบทบาทที่ต้องตรวจสอบต่อ\nC. ผิด: ยุติการเข้าถึงที่กำลังใช้งาน\nD. ผิด: ปกป้องข้อมูลรับรอง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Role mining analyzes existing permissions to suggest common role patterns; proposed roles still require business validation and approval.",
+        "th": "วิเคราะห์สิทธิ์เพื่อเสนอรูปแบบบทบาทที่ต้องตรวจสอบต่อ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Identity proofing validates who a person is rather than analyzing entitlement patterns.",
+          "text_th": "ตรวจสอบตัวตนบุคคล"
+        },
+        {
+          "letter": "C",
+          "text_en": "Session revocation invalidates active sessions rather than discovering role patterns.",
+          "text_th": "ยุติการเข้าถึงที่กำลังใช้งาน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Password hashing protects password representations rather than deriving roles from permissions.",
+          "text_th": "ปกป้องข้อมูลรับรอง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Role mining analyzes existing permissions to suggest common role patterns; proposed roles still require business validation and approval.",
+        "th": "วิเคราะห์สิทธิ์เพื่อเสนอรูปแบบบทบาทที่ต้องตรวจสอบต่อ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Mining",
+        "pronunciation_th": "ไมนิง",
+        "th": "การค้นหารูปแบบ"
+      }
+    ],
+    "thinking_guide_th": "แยกการออกแบบบทบาทจากการยืนยันตัวตน"
   },
   {
     "id": 1378,
@@ -6676,6 +8358,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Access Control Models โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1553,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A role definition is changed to include export access. What should be assessed before publishing it?",
+    "options": [
+      "Only the newest member",
+      "Only password length",
+      "Only application uptime",
+      "Impact on all existing role members"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Checking only the newest member ignores other identities that inherit the changed role.\nB. Incorrect: Password length does not determine the scope of a role-permission change.\nC. Incorrect: Application uptime does not show which existing members will gain export authority.\nD. Correct: Assess the impact on all existing role members because publishing the new role definition may extend export access to each of them.",
+    "short_explanation_en": "Assess the impact on all existing role members because publishing the new role definition may extend export access to each of them.",
+    "question_th": "นิยามบทบาทถูกแก้ให้ส่งออกข้อมูลได้ ควรประเมินอะไรก่อนเผยแพร่?",
+    "options_th": [
+      "เฉพาะสมาชิกใหม่ล่าสุด",
+      "เฉพาะความยาวรหัสผ่าน",
+      "เฉพาะเวลาที่ระบบพร้อมใช้",
+      "ผลกระทบต่อสมาชิกบทบาทเดิมทั้งหมด"
+    ],
+    "explanation_th": "A. ผิด: ละเลยสมาชิกเดิม\nB. ผิด: ไม่ประเมินสิทธิ์ที่เพิ่ม\nC. ผิด: ไม่ครอบคลุมผลต่อสิทธิ์\nD. ถูก: การเปลี่ยนบทบาทอาจเพิ่มสิทธิ์ให้สมาชิกทุกคน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Assess the impact on all existing role members because publishing the new role definition may extend export access to each of them.",
+        "th": "การเปลี่ยนบทบาทอาจเพิ่มสิทธิ์ให้สมาชิกทุกคน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Checking only the newest member ignores other identities that inherit the changed role.",
+          "text_th": "ละเลยสมาชิกเดิม"
+        },
+        {
+          "letter": "B",
+          "text_en": "Password length does not determine the scope of a role-permission change.",
+          "text_th": "ไม่ประเมินสิทธิ์ที่เพิ่ม"
+        },
+        {
+          "letter": "C",
+          "text_en": "Application uptime does not show which existing members will gain export authority.",
+          "text_th": "ไม่ครอบคลุมผลต่อสิทธิ์"
+        }
+      ],
+      "exam_tip": {
+        "en": "Assess the impact on all existing role members because publishing the new role definition may extend export access to each of them.",
+        "th": "การเปลี่ยนบทบาทอาจเพิ่มสิทธิ์ให้สมาชิกทุกคน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Impact",
+        "pronunciation_th": "อิมแพ็กต์",
+        "th": "ผลกระทบ"
+      }
+    ],
+    "thinking_guide_th": "พิจารณาขอบเขตผู้ได้รับผลจากการแก้บทบาท"
   },
   {
     "id": 1425,
@@ -6804,6 +8544,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Access Control Models โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1554,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A service account has an unusual permission that is required for a documented critical task. What should the reviewer do?",
+    "options": [
+      "Document and approve a justified exception with a review date",
+      "Make the exception permanent without review",
+      "Grant the same permission to all accounts",
+      "Remove it without checking dependencies"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Document the necessary exception, obtain approval through the authorized process and set a review date; the reviewer should not bypass their delegated authority.\nB. Incorrect: A permanent unreviewed exception can retain excessive access after the need changes.\nC. Incorrect: A task-specific exception does not justify giving the permission to every account.\nD. Incorrect: Removing access without checking critical dependencies can disrupt the documented necessary task.",
+    "short_explanation_en": "Document the necessary exception, obtain approval through the authorized process and set a review date; the reviewer should not bypass their delegated authority.",
+    "question_th": "บัญชีบริการมีสิทธิ์ผิดจากมาตรฐานแต่จำเป็นต่อภารกิจสำคัญที่มีเอกสาร ผู้ทบทวนควรทำอย่างไร?",
+    "options_th": [
+      "บันทึกและอนุมัติข้อยกเว้นที่มีเหตุผลพร้อมวันทบทวน",
+      "ให้ข้อยกเว้นถาวรโดยไม่ทบทวน",
+      "ให้สิทธิ์เดียวกันทุกบัญชี",
+      "ลบโดยไม่ตรวจการพึ่งพา"
+    ],
+    "explanation_th": "A. ถูก: รักษางานที่จำเป็นและควบคุมข้อยกเว้น\nB. ผิด: ความจำเป็นอาจเปลี่ยน\nC. ผิด: ขยายสิทธิ์เกินจำเป็น\nD. ผิด: อาจกระทบงานสำคัญ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Document the necessary exception, obtain approval through the authorized process and set a review date; the reviewer should not bypass their delegated authority.",
+        "th": "รักษางานที่จำเป็นและควบคุมข้อยกเว้น"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A permanent unreviewed exception can retain excessive access after the need changes.",
+          "text_th": "ความจำเป็นอาจเปลี่ยน"
+        },
+        {
+          "letter": "C",
+          "text_en": "A task-specific exception does not justify giving the permission to every account.",
+          "text_th": "ขยายสิทธิ์เกินจำเป็น"
+        },
+        {
+          "letter": "D",
+          "text_en": "Removing access without checking critical dependencies can disrupt the documented necessary task.",
+          "text_th": "อาจกระทบงานสำคัญ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Document the necessary exception, obtain approval through the authorized process and set a review date; the reviewer should not bypass their delegated authority.",
+        "th": "รักษางานที่จำเป็นและควบคุมข้อยกเว้น"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Exception",
+        "pronunciation_th": "เอ็กเซปชัน",
+        "th": "ข้อยกเว้น"
+      }
+    ],
+    "thinking_guide_th": "พิจารณาความจำเป็นและการกำกับข้อยกเว้น"
+  },
+  {
     "id": 1382,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -6860,6 +8658,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Access Control Models โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1555,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A company creates a separate role for every minor variation of a job. What problem is MOST likely?",
+    "options": [
+      "Password reuse",
+      "Account lockout",
+      "Session timeout",
+      "Role explosion"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Password reuse concerns credentials rather than an excessive number of role variants.\nB. Incorrect: Account lockout concerns authentication restrictions rather than role design complexity.\nC. Incorrect: Session timeout concerns session duration rather than role proliferation.\nD. Correct: Role explosion is the proliferation of narrowly varied roles that makes permission administration and review harder.",
+    "short_explanation_en": "Role explosion is the proliferation of narrowly varied roles that makes permission administration and review harder.",
+    "question_th": "บริษัทสร้างบทบาทแยกสำหรับความแตกต่างเล็กน้อยของทุกงาน ปัญหาใดมีแนวโน้มมากที่สุด?",
+    "options_th": [
+      "การใช้รหัสผ่านซ้ำ",
+      "การล็อกบัญชี",
+      "เซสชันหมดเวลา",
+      "จำนวนบทบาทเพิ่มมากเกินไป"
+    ],
+    "explanation_th": "A. ผิด: ไม่เกี่ยวกับการออกแบบบทบาท\nB. ผิด: ไม่ใช่ผลโดยตรงของจำนวนบทบาท\nC. ผิด: เป็นการควบคุมเซสชัน\nD. ถูก: บทบาทจำนวนมากทำให้บริหารยาก",
+    "explanation_detail": {
+      "correct": {
+        "en": "Role explosion is the proliferation of narrowly varied roles that makes permission administration and review harder.",
+        "th": "บทบาทจำนวนมากทำให้บริหารยาก"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Password reuse concerns credentials rather than an excessive number of role variants.",
+          "text_th": "ไม่เกี่ยวกับการออกแบบบทบาท"
+        },
+        {
+          "letter": "B",
+          "text_en": "Account lockout concerns authentication restrictions rather than role design complexity.",
+          "text_th": "ไม่ใช่ผลโดยตรงของจำนวนบทบาท"
+        },
+        {
+          "letter": "C",
+          "text_en": "Session timeout concerns session duration rather than role proliferation.",
+          "text_th": "เป็นการควบคุมเซสชัน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Role explosion is the proliferation of narrowly varied roles that makes permission administration and review harder.",
+        "th": "บทบาทจำนวนมากทำให้บริหารยาก"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Variation",
+        "pronunciation_th": "แวริเอชัน",
+        "th": "ความแตกต่าง"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงภาระการจัดการเมื่อจำนวนบทบาทเพิ่ม"
   },
   {
     "id": 1426,
@@ -6988,6 +8844,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Access Control Models โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1556,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A manager is asked to certify their own privileged access. Which approach is BEST?",
+    "options": [
+      "Ask an unrelated customer",
+      "Use an independent authorized reviewer",
+      "Allow self-certification without oversight",
+      "Skip privileged accounts"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: An unrelated customer has no established authority or context to certify these privileges.\nB. Correct: An independent authorized reviewer can evaluate the manager's privileges without the conflict inherent in unchecked self-certification.\nC. Incorrect: Unsupervised self-certification does not address the conflict of interest.\nD. Incorrect: Privileged accounts require oversight rather than exclusion from reviews.",
+    "short_explanation_en": "An independent authorized reviewer can evaluate the manager's privileges without the conflict inherent in unchecked self-certification.",
+    "question_th": "ผู้จัดการถูกขอให้รับรองสิทธิ์ระดับสูงของตนเอง วิธีใดดีที่สุด?",
+    "options_th": [
+      "ถามลูกค้าที่ไม่เกี่ยวข้อง",
+      "ใช้ผู้ทบทวนอิสระที่มีอำนาจ",
+      "ให้รับรองตนเองโดยไม่มีการกำกับ",
+      "ข้ามบัญชีสิทธิ์สูง"
+    ],
+    "explanation_th": "A. ผิด: ไม่มีอำนาจหรือบริบท\nB. ถูก: ลดผลประโยชน์ทับซ้อน\nC. ผิด: ขาดความเป็นอิสระ\nD. ผิด: ละเลยความเสี่ยงสำคัญ",
+    "explanation_detail": {
+      "correct": {
+        "en": "An independent authorized reviewer can evaluate the manager's privileges without the conflict inherent in unchecked self-certification.",
+        "th": "ลดผลประโยชน์ทับซ้อน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "An unrelated customer has no established authority or context to certify these privileges.",
+          "text_th": "ไม่มีอำนาจหรือบริบท"
+        },
+        {
+          "letter": "C",
+          "text_en": "Unsupervised self-certification does not address the conflict of interest.",
+          "text_th": "ขาดความเป็นอิสระ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Privileged accounts require oversight rather than exclusion from reviews.",
+          "text_th": "ละเลยความเสี่ยงสำคัญ"
+        }
+      ],
+      "exam_tip": {
+        "en": "An independent authorized reviewer can evaluate the manager's privileges without the conflict inherent in unchecked self-certification.",
+        "th": "ลดผลประโยชน์ทับซ้อน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Certify",
+        "pronunciation_th": "เซอร์ทิไฟ",
+        "th": "รับรอง"
+      }
+    ],
+    "thinking_guide_th": "พิจารณาความเป็นอิสระของผู้ตัดสิน"
+  },
+  {
     "id": 1384,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -7114,6 +9028,64 @@ const questions = [
     "thinking_guide_th": "BEST = ดีที่สุด — แยกสัญญาณแจ้งเตือนออกจากหลักฐานยืนยัน"
   },
   {
+    "id": 1557,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "An enterprise application accepts a signed authentication assertion from a trusted IdP. Which standard commonly supports this?",
+    "options": [
+      "SAML",
+      "SCIM",
+      "DHCP",
+      "FTP"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: SAML commonly carries authentication assertions from an IdP to a relying application; the application must validate the issuer, protection and protocol conditions.\nB. Incorrect: SCIM is designed for identity-resource provisioning rather than serving as the listed authentication assertion standard.\nC. Incorrect: DHCP provides network configuration, not federated authentication assertions.\nD. Incorrect: FTP transfers files rather than defining federation authentication assertions.",
+    "short_explanation_en": "SAML commonly carries authentication assertions from an IdP to a relying application; the application must validate the issuer, protection and protocol conditions.",
+    "question_th": "แอปองค์กรยอมรับ assertion การยืนยันตัวตนที่ลงลายมือชื่อจาก IdP ที่เชื่อถือ มาตรฐานใดมักรองรับ?",
+    "options_th": [
+      "มาตรฐาน SAML",
+      "มาตรฐาน SCIM",
+      "โปรโตคอล DHCP",
+      "โปรโตคอล FTP"
+    ],
+    "explanation_th": "A. ถูก: แลกเปลี่ยน assertion สำหรับการเชื่อมโยงตัวตน\nB. ผิด: เน้นจัดการบัญชี\nC. ผิด: แจกค่าการตั้งค่าเครือข่าย\nD. ผิด: ถ่ายโอนไฟล์",
+    "explanation_detail": {
+      "correct": {
+        "en": "SAML commonly carries authentication assertions from an IdP to a relying application; the application must validate the issuer, protection and protocol conditions.",
+        "th": "แลกเปลี่ยน assertion สำหรับการเชื่อมโยงตัวตน"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "SCIM is designed for identity-resource provisioning rather than serving as the listed authentication assertion standard.",
+          "text_th": "เน้นจัดการบัญชี"
+        },
+        {
+          "letter": "C",
+          "text_en": "DHCP provides network configuration, not federated authentication assertions.",
+          "text_th": "แจกค่าการตั้งค่าเครือข่าย"
+        },
+        {
+          "letter": "D",
+          "text_en": "FTP transfers files rather than defining federation authentication assertions.",
+          "text_th": "ถ่ายโอนไฟล์"
+        }
+      ],
+      "exam_tip": {
+        "en": "SAML commonly carries authentication assertions from an IdP to a relying application; the application must validate the issuer, protection and protocol conditions.",
+        "th": "แลกเปลี่ยน assertion สำหรับการเชื่อมโยงตัวตน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Assertion",
+        "pronunciation_th": "อะเซอร์ชัน",
+        "th": "ข้อความยืนยันข้อมูล"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงการส่งข้อความยืนยันตัวตนข้ามระบบ"
+  },
+  {
     "id": 1385,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -7170,6 +9142,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Access Control Models โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1558,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "An approved request creates an account in one application but fails in another. What should IAM do?",
+    "options": [
+      "Grant access to every application",
+      "Ignore the successful account",
+      "Reconcile the actual state and retry the failed approved action",
+      "Mark the entire request complete"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Granting every application exceeds the approved request and does not reconcile the partial failure.\nB. Incorrect: Ignoring the successful account leaves the overall state unexamined.\nC. Correct: Reconcile actual versus approved state, then retry or remediate the failed approved step without duplicating successful actions or granting unapproved access.\nD. Incorrect: Marking the entire request complete hides the known provisioning failure.",
+    "short_explanation_en": "Reconcile actual versus approved state, then retry or remediate the failed approved step without duplicating successful actions or granting unapproved access.",
+    "question_th": "คำขอที่อนุมัติสร้างบัญชีในแอปหนึ่งสำเร็จแต่อีกแอปล้มเหลว IAM ควรทำอย่างไร?",
+    "options_th": [
+      "ให้สิทธิ์ทุกแอป",
+      "ละเลยบัญชีที่สร้างสำเร็จ",
+      "ตรวจเทียบสถานะจริงและลองดำเนินการที่อนุมัติแต่ล้มเหลวอีกครั้ง",
+      "ระบุว่าคำขอเสร็จทั้งหมด"
+    ],
+    "explanation_th": "A. ผิด: เกินขอบเขตอนุมัติ\nB. ผิด: ไม่ตรวจสถานะรวม\nC. ถูก: แก้ความไม่สอดคล้องโดยไม่เพิ่มสิทธิ์นอกขอบเขต\nD. ผิด: ซ่อนความล้มเหลว",
+    "explanation_detail": {
+      "correct": {
+        "en": "Reconcile actual versus approved state, then retry or remediate the failed approved step without duplicating successful actions or granting unapproved access.",
+        "th": "แก้ความไม่สอดคล้องโดยไม่เพิ่มสิทธิ์นอกขอบเขต"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Granting every application exceeds the approved request and does not reconcile the partial failure.",
+          "text_th": "เกินขอบเขตอนุมัติ"
+        },
+        {
+          "letter": "B",
+          "text_en": "Ignoring the successful account leaves the overall state unexamined.",
+          "text_th": "ไม่ตรวจสถานะรวม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Marking the entire request complete hides the known provisioning failure.",
+          "text_th": "ซ่อนความล้มเหลว"
+        }
+      ],
+      "exam_tip": {
+        "en": "Reconcile actual versus approved state, then retry or remediate the failed approved step without duplicating successful actions or granting unapproved access.",
+        "th": "แก้ความไม่สอดคล้องโดยไม่เพิ่มสิทธิ์นอกขอบเขต"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Reconcile",
+        "pronunciation_th": "เรคคอนไซล์",
+        "th": "ตรวจเทียบให้ตรงกัน"
+      }
+    ],
+    "thinking_guide_th": "ตรวจผลจริงเทียบกับคำขอ"
   },
   {
     "id": 1386,
@@ -7298,6 +9328,64 @@ const questions = [
     "thinking_guide_th": "PRIMARY = หลัก — มองหาหน้าที่หลัก ไม่ใช่ผลที่กล่าวเกินจริง"
   },
   {
+    "id": 1559,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "A user needs to create draft records but not publish them. What is the BEST design?",
+    "options": [
+      "Separate draft creation and publishing permissions",
+      "Deny all record creation",
+      "Use one full-control permission",
+      "Allow publishing and rely on reminders"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Separate draft creation from publication so the user receives the required creation capability without publishing authority.\nB. Incorrect: Denying all creation prevents the legitimate drafting task.\nC. Incorrect: A combined full-control permission grants publication and other unnecessary powers.\nD. Incorrect: Reminders do not enforce the required restriction when publishing remains allowed.",
+    "short_explanation_en": "Separate draft creation from publication so the user receives the required creation capability without publishing authority.",
+    "question_th": "ผู้ใช้ต้องสร้างระเบียนฉบับร่างแต่ไม่ต้องเผยแพร่ การออกแบบใดดีที่สุด?",
+    "options_th": [
+      "แยกสิทธิ์สร้างร่างกับเผยแพร่",
+      "ปฏิเสธการสร้างระเบียนทั้งหมด",
+      "ใช้สิทธิ์ควบคุมทั้งหมดแบบเดียว",
+      "อนุญาตเผยแพร่แล้วใช้การเตือน"
+    ],
+    "explanation_th": "A. ถูก: ให้สิทธิ์ตรงกับหน้าที่โดยไม่รวมการเผยแพร่\nB. ผิด: ขัดความต้องการงาน\nC. ผิด: ไม่สามารถจำกัดงานได้\nD. ผิด: ไม่บังคับข้อจำกัด",
+    "explanation_detail": {
+      "correct": {
+        "en": "Separate draft creation from publication so the user receives the required creation capability without publishing authority.",
+        "th": "ให้สิทธิ์ตรงกับหน้าที่โดยไม่รวมการเผยแพร่"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Denying all creation prevents the legitimate drafting task.",
+          "text_th": "ขัดความต้องการงาน"
+        },
+        {
+          "letter": "C",
+          "text_en": "A combined full-control permission grants publication and other unnecessary powers.",
+          "text_th": "ไม่สามารถจำกัดงานได้"
+        },
+        {
+          "letter": "D",
+          "text_en": "Reminders do not enforce the required restriction when publishing remains allowed.",
+          "text_th": "ไม่บังคับข้อจำกัด"
+        }
+      ],
+      "exam_tip": {
+        "en": "Separate draft creation from publication so the user receives the required creation capability without publishing authority.",
+        "th": "ให้สิทธิ์ตรงกับหน้าที่โดยไม่รวมการเผยแพร่"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Granularity",
+        "pronunciation_th": "แกรนูลาริตี",
+        "th": "ความละเอียดในการแบ่งสิทธิ์"
+      }
+    ],
+    "thinking_guide_th": "พิจารณาว่าสามารถแยกการกระทำออกจากกันได้หรือไม่"
+  },
+  {
     "id": 1387,
     "dom": 3,
     "difficulty": "medium-plus",
@@ -7414,6 +9502,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ ACL & Effective Permissions โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1560,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "Who should maintain the business definition of a payroll role?",
+    "options": [
+      "Role owner",
+      "External customer",
+      "All employees",
+      "Network vendor"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: The designated role owner maintains the business purpose and permission definition under the organization's role-governance process.\nB. Incorrect: An external customer has no established ownership of the internal payroll role.\nC. Incorrect: Every employee is not automatically authorized to maintain the payroll role definition.\nD. Incorrect: A network vendor does not normally own the business definition of the customer's payroll role.",
+    "short_explanation_en": "The designated role owner maintains the business purpose and permission definition under the organization's role-governance process.",
+    "question_th": "ใครควรดูแลนิยามทางธุรกิจของบทบาทงานเงินเดือน?",
+    "options_th": [
+      "เจ้าของบทบาท",
+      "ลูกค้าภายนอก",
+      "พนักงานทุกคน",
+      "ผู้ขายอุปกรณ์เครือข่าย"
+    ],
+    "explanation_th": "A. ถูก: รับผิดชอบความเหมาะสมของบทบาท\nB. ผิด: ไม่ใช่ผู้กำหนดหน้าที่ภายใน\nC. ผิด: ไม่มีเจ้าของที่รับผิดชอบชัดเจน\nD. ผิด: ไม่ได้รับผิดชอบหน้าที่งานเงินเดือน",
+    "explanation_detail": {
+      "correct": {
+        "en": "The designated role owner maintains the business purpose and permission definition under the organization's role-governance process.",
+        "th": "รับผิดชอบความเหมาะสมของบทบาท"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "An external customer has no established ownership of the internal payroll role.",
+          "text_th": "ไม่ใช่ผู้กำหนดหน้าที่ภายใน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Every employee is not automatically authorized to maintain the payroll role definition.",
+          "text_th": "ไม่มีเจ้าของที่รับผิดชอบชัดเจน"
+        },
+        {
+          "letter": "D",
+          "text_en": "A network vendor does not normally own the business definition of the customer's payroll role.",
+          "text_th": "ไม่ได้รับผิดชอบหน้าที่งานเงินเดือน"
+        }
+      ],
+      "exam_tip": {
+        "en": "The designated role owner maintains the business purpose and permission definition under the organization's role-governance process.",
+        "th": "รับผิดชอบความเหมาะสมของบทบาท"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Owner",
+        "pronunciation_th": "โอนเนอร์",
+        "th": "เจ้าของ"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงผู้รับผิดชอบความหมายทางธุรกิจ"
+  },
+  {
     "id": 1429,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -7480,6 +9626,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "MOST = มากที่สุด — นับประเภทปัจจัย ไม่ใช่จำนวนขั้นตอน"
+  },
+  {
+    "id": 1561,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "In RBAC, what is normally assigned to a user to obtain a defined set of permissions?",
+    "options": [
+      "A random session identifier",
+      "A security classification label on a file",
+      "A role",
+      "A network cable"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A random session identifier tracks a session rather than assigning job-related permissions.\nB. Incorrect: A resource classification label does not itself assign the user an RBAC permission set.\nC. Correct: In RBAC, the user is assigned a role associated with the approved permission set.\nD. Incorrect: A network cable provides connectivity rather than an authorization-role assignment.",
+    "short_explanation_en": "In RBAC, the user is assigned a role associated with the approved permission set.",
+    "question_th": "ใน RBAC ปกติมอบอะไรให้ผู้ใช้เพื่อให้ได้รับชุดสิทธิ์ที่กำหนด?",
+    "options_th": [
+      "รหัสเซสชันแบบสุ่ม",
+      "ป้ายชั้นความลับบนไฟล์",
+      "บทบาท",
+      "สายเครือข่าย"
+    ],
+    "explanation_th": "A. ผิด: ระบุเซสชันไม่ใช่ชุดสิทธิ์\nB. ผิด: เกี่ยวกับทรัพยากรและการจัดชั้น\nC. ถูก: บทบาทเชื่อมผู้ใช้กับชุดสิทธิ์\nD. ผิด: ไม่กำหนดสิทธิ์งาน",
+    "explanation_detail": {
+      "correct": {
+        "en": "In RBAC, the user is assigned a role associated with the approved permission set.",
+        "th": "บทบาทเชื่อมผู้ใช้กับชุดสิทธิ์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A random session identifier tracks a session rather than assigning job-related permissions.",
+          "text_th": "ระบุเซสชันไม่ใช่ชุดสิทธิ์"
+        },
+        {
+          "letter": "B",
+          "text_en": "A resource classification label does not itself assign the user an RBAC permission set.",
+          "text_th": "เกี่ยวกับทรัพยากรและการจัดชั้น"
+        },
+        {
+          "letter": "D",
+          "text_en": "A network cable provides connectivity rather than an authorization-role assignment.",
+          "text_th": "ไม่กำหนดสิทธิ์งาน"
+        }
+      ],
+      "exam_tip": {
+        "en": "In RBAC, the user is assigned a role associated with the approved permission set.",
+        "th": "บทบาทเชื่อมผู้ใช้กับชุดสิทธิ์"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Assignment",
+        "pronunciation_th": "อะไซน์เมนต์",
+        "th": "การมอบหมาย"
+      }
+    ],
+    "thinking_guide_th": "ดูความสัมพันธ์ระหว่างผู้ใช้กับชุดสิทธิ์"
   },
   {
     "id": 1389,
@@ -7596,6 +9800,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ ACL & Effective Permissions โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1562,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "Which duty is LEAST appropriate for an auditor reviewing access controls?",
+    "options": [
+      "Reporting control weaknesses",
+      "Checking approved access records",
+      "Collecting access evidence",
+      "Changing the permissions that they independently audit"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Reporting weaknesses is an appropriate independent audit activity.\nB. Incorrect: Checking approved access records is an appropriate audit evidence activity.\nC. Incorrect: Collecting evidence supports an access-control audit.\nD. Correct: Changing the permissions the auditor must independently assess creates a self-review conflict, making it the least appropriate duty in this scenario.",
+    "short_explanation_en": "Changing the permissions the auditor must independently assess creates a self-review conflict, making it the least appropriate duty in this scenario.",
+    "question_th": "หน้าที่ใดเหมาะสมน้อยที่สุดสำหรับผู้ตรวจสอบการควบคุมสิทธิ์?",
+    "options_th": [
+      "รายงานจุดอ่อนการควบคุม",
+      "ตรวจระเบียนสิทธิ์ที่อนุมัติ",
+      "รวบรวมหลักฐานสิทธิ์",
+      "แก้สิทธิ์ที่ตนต้องตรวจสอบอย่างอิสระ"
+    ],
+    "explanation_th": "A. ผิด: เป็นหน้าที่ตรวจสอบ\nB. ผิด: เป็นหน้าที่ตรวจสอบ\nC. ผิด: เป็นหน้าที่ตรวจสอบ\nD. ถูก: ทำให้ตรวจงานของตนเองและเกิดผลประโยชน์ทับซ้อน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Changing the permissions the auditor must independently assess creates a self-review conflict, making it the least appropriate duty in this scenario.",
+        "th": "ทำให้ตรวจงานของตนเองและเกิดผลประโยชน์ทับซ้อน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Reporting weaknesses is an appropriate independent audit activity.",
+          "text_th": "เป็นหน้าที่ตรวจสอบ"
+        },
+        {
+          "letter": "B",
+          "text_en": "Checking approved access records is an appropriate audit evidence activity.",
+          "text_th": "เป็นหน้าที่ตรวจสอบ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Collecting evidence supports an access-control audit.",
+          "text_th": "เป็นหน้าที่ตรวจสอบ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Changing the permissions the auditor must independently assess creates a self-review conflict, making it the least appropriate duty in this scenario.",
+        "th": "ทำให้ตรวจงานของตนเองและเกิดผลประโยชน์ทับซ้อน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Auditor",
+        "pronunciation_th": "ออดิเตอร์",
+        "th": "ผู้ตรวจสอบ"
+      }
+    ],
+    "thinking_guide_th": "มองหาหน้าที่ที่ขัดกับความเป็นอิสระ"
   },
   {
     "id": 1430,
@@ -7724,6 +9986,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ ACL & Effective Permissions โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1563,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "An employee leaves and policy requires account records for an investigation. What is BEST?",
+    "options": [
+      "Delete all records immediately",
+      "Disable access and preserve required records",
+      "Keep login enabled",
+      "Transfer the password to a colleague"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Immediate record deletion conflicts with the stated investigation retention requirement.\nB. Correct: Disable the employee's access while preserving the required account and audit records for the investigation.\nC. Incorrect: Record retention does not require leaving login access enabled.\nD. Incorrect: Sharing the password preserves an access path and undermines accountability.",
+    "short_explanation_en": "Disable the employee's access while preserving the required account and audit records for the investigation.",
+    "question_th": "พนักงานลาออกและนโยบายกำหนดให้เก็บระเบียนบัญชีเพื่อสอบสวน ควรทำอย่างไรดีที่สุด?",
+    "options_th": [
+      "ลบระเบียนทั้งหมดทันที",
+      "ปิดการเข้าถึงและเก็บระเบียนที่กำหนด",
+      "เปิดการเข้าสู่ระบบไว้",
+      "ส่งรหัสผ่านให้เพื่อนร่วมงาน"
+    ],
+    "explanation_th": "A. ผิด: ขัดข้อกำหนดเก็บหลักฐาน\nB. ถูก: หยุดการใช้งานโดยรักษาหลักฐาน\nC. ผิด: เสี่ยงต่อการเข้าถึงหลังออกงาน\nD. ผิด: ทำลายความรับผิดชอบ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Disable the employee's access while preserving the required account and audit records for the investigation.",
+        "th": "หยุดการใช้งานโดยรักษาหลักฐาน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Immediate record deletion conflicts with the stated investigation retention requirement.",
+          "text_th": "ขัดข้อกำหนดเก็บหลักฐาน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Record retention does not require leaving login access enabled.",
+          "text_th": "เสี่ยงต่อการเข้าถึงหลังออกงาน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Sharing the password preserves an access path and undermines accountability.",
+          "text_th": "ทำลายความรับผิดชอบ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Disable the employee's access while preserving the required account and audit records for the investigation.",
+        "th": "หยุดการใช้งานโดยรักษาหลักฐาน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Preserve",
+        "pronunciation_th": "พรีเซิร์ฟ",
+        "th": "เก็บรักษา"
+      }
+    ],
+    "thinking_guide_th": "แยกการหยุดสิทธิ์จากการเก็บข้อมูล"
+  },
+  {
     "id": 1392,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -7780,6 +10100,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ PAM & JIT โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1564,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "Group A allows write and Group B explicitly denies write. The system gives explicit deny precedence. A user belongs to both. What is the result?",
+    "options": [
+      "The account is deleted",
+      "Write is denied",
+      "The user is removed from both groups",
+      "Write is allowed"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: A permission conflict does not by itself delete the account.\nB. Correct: Write is denied because this system explicitly gives the matching deny precedence over the allow.\nC. Incorrect: The policy decision does not automatically remove group memberships.\nD. Incorrect: Allowing write would contradict the deny precedence expressly specified in the question.",
+    "short_explanation_en": "Write is denied because this system explicitly gives the matching deny precedence over the allow.",
+    "question_th": "กลุ่ม A อนุญาตเขียน กลุ่ม B ปฏิเสธเขียนอย่างชัดเจน ระบบให้การปฏิเสธมีลำดับเหนือกว่า ผู้ใช้อยู่ทั้งสองกลุ่ม ผลคืออะไร?",
+    "options_th": [
+      "บัญชีถูกลบ",
+      "ปฏิเสธการเขียน",
+      "ผู้ใช้ถูกนำออกจากทั้งสองกลุ่ม",
+      "อนุญาตการเขียน"
+    ],
+    "explanation_th": "A. ผิด: ไม่ใช่ผลของการปฏิเสธสิทธิ์\nB. ถูก: การปฏิเสธมีลำดับเหนือกว่าตามโจทย์\nC. ผิด: การประเมินสิทธิ์ไม่เปลี่ยนสมาชิก\nD. ผิด: ละเลยลำดับที่กำหนด",
+    "explanation_detail": {
+      "correct": {
+        "en": "Write is denied because this system explicitly gives the matching deny precedence over the allow.",
+        "th": "การปฏิเสธมีลำดับเหนือกว่าตามโจทย์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A permission conflict does not by itself delete the account.",
+          "text_th": "ไม่ใช่ผลของการปฏิเสธสิทธิ์"
+        },
+        {
+          "letter": "C",
+          "text_en": "The policy decision does not automatically remove group memberships.",
+          "text_th": "การประเมินสิทธิ์ไม่เปลี่ยนสมาชิก"
+        },
+        {
+          "letter": "D",
+          "text_en": "Allowing write would contradict the deny precedence expressly specified in the question.",
+          "text_th": "ละเลยลำดับที่กำหนด"
+        }
+      ],
+      "exam_tip": {
+        "en": "Write is denied because this system explicitly gives the matching deny precedence over the allow.",
+        "th": "การปฏิเสธมีลำดับเหนือกว่าตามโจทย์"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Precedence",
+        "pronunciation_th": "เพรสซิเดนซ์",
+        "th": "ลำดับความสำคัญเหนือกว่า"
+      }
+    ],
+    "thinking_guide_th": "ตรวจวิธีแก้ข้อขัดแย้งที่โจทย์กำหนด"
   },
   {
     "id": 1431,
@@ -7908,6 +10286,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ PAM & JIT โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1565,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A technician must restart one application but does not need to change its configuration. Which access is BEST?",
+    "options": [
+      "Permission to delete the application",
+      "Permission to restart only that application",
+      "Read-only logs",
+      "Full server administration"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Deletion authority is unrelated to restarting the application and introduces unnecessary risk.\nB. Correct: Permission to restart only the specified application limits both the action and resource to the approved task.\nC. Incorrect: Read-only log access does not permit the required restart operation.\nD. Incorrect: Full server administration grants substantially more authority than this single restart requires.",
+    "short_explanation_en": "Permission to restart only the specified application limits both the action and resource to the approved task.",
+    "question_th": "ช่างต้องเริ่มแอปหนึ่งใหม่แต่ไม่ต้องแก้การตั้งค่า สิทธิ์ใดดีที่สุด?",
+    "options_th": [
+      "สิทธิ์ลบแอป",
+      "สิทธิ์เริ่มใหม่เฉพาะแอปนั้น",
+      "อ่านบันทึกอย่างเดียว",
+      "สิทธิ์ดูแลเซิร์ฟเวอร์ทั้งหมด"
+    ],
+    "explanation_th": "A. ผิด: ไม่ตรงหน้าที่\nB. ถูก: จำกัดทั้งการกระทำและทรัพยากร\nC. ผิด: ไม่สามารถเริ่มแอปใหม่\nD. ผิด: เกินความจำเป็น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Permission to restart only the specified application limits both the action and resource to the approved task.",
+        "th": "จำกัดทั้งการกระทำและทรัพยากร"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Deletion authority is unrelated to restarting the application and introduces unnecessary risk.",
+          "text_th": "ไม่ตรงหน้าที่"
+        },
+        {
+          "letter": "C",
+          "text_en": "Read-only log access does not permit the required restart operation.",
+          "text_th": "ไม่สามารถเริ่มแอปใหม่"
+        },
+        {
+          "letter": "D",
+          "text_en": "Full server administration grants substantially more authority than this single restart requires.",
+          "text_th": "เกินความจำเป็น"
+        }
+      ],
+      "exam_tip": {
+        "en": "Permission to restart only the specified application limits both the action and resource to the approved task.",
+        "th": "จำกัดทั้งการกระทำและทรัพยากร"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Scope",
+        "pronunciation_th": "สโคป",
+        "th": "ขอบเขต"
+      }
+    ],
+    "thinking_guide_th": "ตรวจทั้งสิ่งที่ทำได้และทรัพยากรที่เกี่ยวข้อง"
+  },
+  {
     "id": 1394,
     "dom": 3,
     "difficulty": "medium",
@@ -8034,6 +10470,64 @@ const questions = [
     "thinking_guide_th": "BEST = ดีที่สุด — แยกสิ่งที่ต้องทำออกจากสิ่งที่ห้ามทำ"
   },
   {
+    "id": 1566,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "A user permits a calendar application to read selected data without sharing a password. Which framework supports delegated authorization?",
+    "options": [
+      "NTP",
+      "DNS",
+      "OAuth 2.0",
+      "SCIM"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: NTP synchronizes clocks rather than providing delegated application authorization.\nB. Incorrect: DNS resolves names and records rather than delegating application access.\nC. Correct: OAuth 2.0 supports delegated authorization, enabling scoped application access without giving that application the user's password; it is not by itself an identity-authentication protocol.\nD. Incorrect: SCIM provisions identity resources rather than providing the delegated authorization flow described.",
+    "short_explanation_en": "OAuth 2.0 supports delegated authorization, enabling scoped application access without giving that application the user's password; it is not by itself an identity-authentication protocol.",
+    "question_th": "ผู้ใช้อนุญาตให้แอปปฏิทินอ่านข้อมูลบางส่วนโดยไม่แชร์รหัสผ่าน กรอบงานใดรองรับการมอบอำนาจเข้าถึง?",
+    "options_th": [
+      "โปรโตคอล NTP",
+      "ระบบ DNS",
+      "โอออธ 2.0",
+      "มาตรฐาน SCIM"
+    ],
+    "explanation_th": "A. ผิด: ปรับเวลา\nB. ผิด: ค้นชื่อโดเมน\nC. ถูก: รองรับการมอบอำนาจเข้าถึงแบบจำกัด\nD. ผิด: จัดการวงจรบัญชี",
+    "explanation_detail": {
+      "correct": {
+        "en": "OAuth 2.0 supports delegated authorization, enabling scoped application access without giving that application the user's password; it is not by itself an identity-authentication protocol.",
+        "th": "รองรับการมอบอำนาจเข้าถึงแบบจำกัด"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "NTP synchronizes clocks rather than providing delegated application authorization.",
+          "text_th": "ปรับเวลา"
+        },
+        {
+          "letter": "B",
+          "text_en": "DNS resolves names and records rather than delegating application access.",
+          "text_th": "ค้นชื่อโดเมน"
+        },
+        {
+          "letter": "D",
+          "text_en": "SCIM provisions identity resources rather than providing the delegated authorization flow described.",
+          "text_th": "จัดการวงจรบัญชี"
+        }
+      ],
+      "exam_tip": {
+        "en": "OAuth 2.0 supports delegated authorization, enabling scoped application access without giving that application the user's password; it is not by itself an identity-authentication protocol.",
+        "th": "รองรับการมอบอำนาจเข้าถึงแบบจำกัด"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Delegated",
+        "pronunciation_th": "เดลิเกทิด",
+        "th": "ที่มอบหมาย"
+      }
+    ],
+    "thinking_guide_th": "แยกการมอบสิทธิ์จากการพิสูจน์ตัวตน"
+  },
+  {
     "id": 1395,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -8090,6 +10584,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ PAM & JIT โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1567,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A hospital grants baseline access by job role but permits patient record access only when the patient is assigned to that worker. Which combination BEST describes the design?",
+    "options": [
+      "MAC based only on clearance",
+      "RBAC without additional conditions",
+      "RBAC with attribute-based conditions",
+      "DAC alone"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A clearance-only policy does not describe the job-role baseline plus patient assignment condition.\nB. Incorrect: Role-only RBAC omits the stated additional condition on which patient record may be accessed.\nC. Correct: The design combines a role-based baseline with attribute or relationship conditions linking the worker to the patient.\nD. Incorrect: Owner-only DAC does not describe this role-and-condition policy.",
+    "short_explanation_en": "The design combines a role-based baseline with attribute or relationship conditions linking the worker to the patient.",
+    "question_th": "โรงพยาบาลให้สิทธิ์พื้นฐานตามบทบาทงาน แต่อนุญาตเวชระเบียนเฉพาะเมื่อผู้ป่วยได้รับมอบหมายให้พนักงานคนนั้น การผสมใดอธิบายได้ดีที่สุด?",
+    "options_th": [
+      "MAC ตามระดับการอนุญาตเท่านั้น",
+      "RBAC โดยไม่มีเงื่อนไขเพิ่ม",
+      "RBAC ร่วมกับเงื่อนไขตามคุณลักษณะ",
+      "DAC เพียงอย่างเดียว"
+    ],
+    "explanation_th": "A. ผิด: ไม่อธิบายการมอบหมายผู้ป่วย\nB. ผิด: ละเลยข้อจำกัดตามผู้ป่วย\nC. ถูก: ใช้บทบาทพื้นฐานและประเมินความสัมพันธ์กับผู้ป่วยเพิ่มเติม\nD. ผิด: ไม่อธิบายบทบาทและเงื่อนไขที่ระบุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "The design combines a role-based baseline with attribute or relationship conditions linking the worker to the patient.",
+        "th": "ใช้บทบาทพื้นฐานและประเมินความสัมพันธ์กับผู้ป่วยเพิ่มเติม"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A clearance-only policy does not describe the job-role baseline plus patient assignment condition.",
+          "text_th": "ไม่อธิบายการมอบหมายผู้ป่วย"
+        },
+        {
+          "letter": "B",
+          "text_en": "Role-only RBAC omits the stated additional condition on which patient record may be accessed.",
+          "text_th": "ละเลยข้อจำกัดตามผู้ป่วย"
+        },
+        {
+          "letter": "D",
+          "text_en": "Owner-only DAC does not describe this role-and-condition policy.",
+          "text_th": "ไม่อธิบายบทบาทและเงื่อนไขที่ระบุ"
+        }
+      ],
+      "exam_tip": {
+        "en": "The design combines a role-based baseline with attribute or relationship conditions linking the worker to the patient.",
+        "th": "ใช้บทบาทพื้นฐานและประเมินความสัมพันธ์กับผู้ป่วยเพิ่มเติม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Assigned",
+        "pronunciation_th": "อะไซนด์",
+        "th": "ได้รับมอบหมาย"
+      }
+    ],
+    "thinking_guide_th": "แยกสิทธิ์พื้นฐานจากเงื่อนไขรายทรัพยากร"
   },
   {
     "id": 1396,
@@ -8218,6 +10770,64 @@ const questions = [
     "thinking_guide_th": "BEST = ดีที่สุด — พิจารณาขอบเขตและระยะเวลาของงาน"
   },
   {
+    "id": 1568,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "Which record BEST demonstrates that a newly granted permission was authorized?",
+    "options": [
+      "A successful login alone",
+      "A list of installed applications",
+      "Approved request linked to the provisioning event",
+      "A network speed report"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Successful authentication alone does not show approval of this permission grant.\nB. Incorrect: Installed software does not establish access-approval authority or scope.\nC. Correct: An approved request linked to the provisioning event demonstrates both authorization and implementation of the specific access.\nD. Incorrect: Network performance evidence is unrelated to approval of the permission.",
+    "short_explanation_en": "An approved request linked to the provisioning event demonstrates both authorization and implementation of the specific access.",
+    "question_th": "บันทึกใดแสดงได้ดีที่สุดว่าสิทธิ์ที่เพิ่งมอบได้รับอนุมัติ?",
+    "options_th": [
+      "การเข้าสู่ระบบสำเร็จอย่างเดียว",
+      "รายการแอปที่ติดตั้ง",
+      "คำขอที่อนุมัติเชื่อมกับเหตุการณ์มอบสิทธิ์",
+      "รายงานความเร็วเครือข่าย"
+    ],
+    "explanation_th": "A. ผิด: ไม่พิสูจน์การอนุมัติสิทธิ์\nB. ผิด: ไม่แสดงผู้อนุมัติ\nC. ถูก: แสดงทั้งการอนุมัติและการดำเนินการ\nD. ผิด: ไม่เกี่ยวกับสิทธิ์",
+    "explanation_detail": {
+      "correct": {
+        "en": "An approved request linked to the provisioning event demonstrates both authorization and implementation of the specific access.",
+        "th": "แสดงทั้งการอนุมัติและการดำเนินการ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Successful authentication alone does not show approval of this permission grant.",
+          "text_th": "ไม่พิสูจน์การอนุมัติสิทธิ์"
+        },
+        {
+          "letter": "B",
+          "text_en": "Installed software does not establish access-approval authority or scope.",
+          "text_th": "ไม่แสดงผู้อนุมัติ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Network performance evidence is unrelated to approval of the permission.",
+          "text_th": "ไม่เกี่ยวกับสิทธิ์"
+        }
+      ],
+      "exam_tip": {
+        "en": "An approved request linked to the provisioning event demonstrates both authorization and implementation of the specific access.",
+        "th": "แสดงทั้งการอนุมัติและการดำเนินการ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Audit trail",
+        "pronunciation_th": "ออดิท เทรล",
+        "th": "ร่องรอยตรวจสอบ"
+      }
+    ],
+    "thinking_guide_th": "แยกหลักฐานการอนุมัติจากหลักฐานการใช้งาน"
+  },
+  {
     "id": 1397,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -8334,6 +10944,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ Conditional Access โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1569,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A department is reorganized before the next scheduled review. What is the BEST response?",
+    "options": [
+      "Disable review notifications",
+      "Wait regardless of the change",
+      "Approve every existing permission",
+      "Trigger an access review for affected users"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Disabling reminders reduces oversight instead of responding to the reorganization.\nB. Incorrect: Waiting regardless of the change can leave permissions inconsistent with new duties.\nC. Incorrect: Approving every permission without review assumes the previous access still fits.\nD. Correct: Trigger a review for affected users because a reorganization is a relevant event that may change legitimate access needs before the scheduled review.",
+    "short_explanation_en": "Trigger a review for affected users because a reorganization is a relevant event that may change legitimate access needs before the scheduled review.",
+    "question_th": "แผนกปรับโครงสร้างก่อนรอบทบทวนสิทธิ์ครั้งถัดไป ควรตอบสนองอย่างไรดีที่สุด?",
+    "options_th": [
+      "ปิดการแจ้งเตือนทบทวน",
+      "รอรอบเดิมไม่ว่ามีการเปลี่ยนแปลงใด",
+      "อนุมัติสิทธิ์เดิมทั้งหมด",
+      "เริ่มทบทวนสิทธิ์ผู้ได้รับผลกระทบ"
+    ],
+    "explanation_th": "A. ผิด: ลดการกำกับดูแล\nB. ผิด: ปล่อยความเสี่ยงค้าง\nC. ผิด: ไม่ตรวจความจำเป็น\nD. ถูก: การเปลี่ยนหน้าที่อาจทำให้สิทธิ์เดิมไม่เหมาะสม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Trigger a review for affected users because a reorganization is a relevant event that may change legitimate access needs before the scheduled review.",
+        "th": "การเปลี่ยนหน้าที่อาจทำให้สิทธิ์เดิมไม่เหมาะสม"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Disabling reminders reduces oversight instead of responding to the reorganization.",
+          "text_th": "ลดการกำกับดูแล"
+        },
+        {
+          "letter": "B",
+          "text_en": "Waiting regardless of the change can leave permissions inconsistent with new duties.",
+          "text_th": "ปล่อยความเสี่ยงค้าง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Approving every permission without review assumes the previous access still fits.",
+          "text_th": "ไม่ตรวจความจำเป็น"
+        }
+      ],
+      "exam_tip": {
+        "en": "Trigger a review for affected users because a reorganization is a relevant event that may change legitimate access needs before the scheduled review.",
+        "th": "การเปลี่ยนหน้าที่อาจทำให้สิทธิ์เดิมไม่เหมาะสม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Trigger",
+        "pronunciation_th": "ทริกเกอร์",
+        "th": "กระตุ้นให้เริ่ม"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงเหตุการณ์ที่เปลี่ยนความจำเป็นของสิทธิ์"
+  },
+  {
     "id": 1434,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -8400,6 +11068,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "EXCEPT = ยกเว้น — หาแนวทางที่ไม่สอดคล้องกับวงจรชีวิต"
+  },
+  {
+    "id": 1570,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "Which arrangement BEST separates software development from production release?",
+    "options": [
+      "Developers submit changes and an independent release team authorizes deployment",
+      "Release approval is optional for developers",
+      "All developers share a release account",
+      "Developers approve their own releases"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Independent release authorization separates the creation of changes from the authority to deploy them into production.\nB. Incorrect: Optional approval leaves developers able to bypass the separation requirement.\nC. Incorrect: A shared release account weakens accountability and does not establish independent approval.\nD. Incorrect: Self-approval combines development and release authority in the same party.",
+    "short_explanation_en": "Independent release authorization separates the creation of changes from the authority to deploy them into production.",
+    "question_th": "การจัดหน้าที่ใดแยกการพัฒนาซอฟต์แวร์จากการเผยแพร่สู่ระบบจริงได้ดีที่สุด?",
+    "options_th": [
+      "นักพัฒนาส่งการเปลี่ยนแปลงและทีมเผยแพร่อิสระอนุมัติการนำขึ้นระบบ",
+      "นักพัฒนาเลือกข้ามการอนุมัติได้",
+      "นักพัฒนาทุกคนใช้บัญชีเผยแพร่ร่วมกัน",
+      "นักพัฒนาอนุมัติการเผยแพร่ของตน"
+    ],
+    "explanation_th": "A. ถูก: แยกการสร้างจากการอนุมัติใช้งานจริง\nB. ผิด: ไม่บังคับแยกหน้าที่\nC. ผิด: ไม่แยกความรับผิดชอบ\nD. ผิด: ไม่มีการตรวจอิสระ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Independent release authorization separates the creation of changes from the authority to deploy them into production.",
+        "th": "แยกการสร้างจากการอนุมัติใช้งานจริง"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Optional approval leaves developers able to bypass the separation requirement.",
+          "text_th": "ไม่บังคับแยกหน้าที่"
+        },
+        {
+          "letter": "C",
+          "text_en": "A shared release account weakens accountability and does not establish independent approval.",
+          "text_th": "ไม่แยกความรับผิดชอบ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Self-approval combines development and release authority in the same party.",
+          "text_th": "ไม่มีการตรวจอิสระ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Independent release authorization separates the creation of changes from the authority to deploy them into production.",
+        "th": "แยกการสร้างจากการอนุมัติใช้งานจริง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Deployment",
+        "pronunciation_th": "ดีพลอยเมนต์",
+        "th": "การนำระบบขึ้นใช้งาน"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงผู้สร้างและผู้อนุมัติการเปลี่ยนแปลง"
   },
   {
     "id": 1399,
@@ -8518,6 +11244,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ AI-assisted IAM โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1571,
+    "dom": 3,
+    "difficulty": "easy",
+    "question": "A departing administrator knew a shared recovery secret. What additional action BEST reduces risk?",
+    "options": [
+      "Hide the secret from the inventory",
+      "Rotate the shared secret and update authorized dependencies",
+      "Rename the administrator account only",
+      "Extend the secret lifetime"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Hiding inventory information does not invalidate the secret already known by the departed administrator.\nB. Correct: Rotate the shared secret, invalidate the previous value and update authorized dependencies so the old knowledge cannot be used for continued access.\nC. Incorrect: Renaming the administrator account does not change the independently shared recovery secret.\nD. Incorrect: Extending the secret's lifetime prolongs the opportunity to use the known value.",
+    "short_explanation_en": "Rotate the shared secret, invalidate the previous value and update authorized dependencies so the old knowledge cannot be used for continued access.",
+    "question_th": "ผู้ดูแลที่ลาออกรู้ข้อมูลลับกู้คืนที่ใช้ร่วมกัน การกระทำเพิ่มเติมใดลดความเสี่ยงได้ดีที่สุด?",
+    "options_th": [
+      "ซ่อนข้อมูลลับจากทะเบียน",
+      "เปลี่ยนข้อมูลลับและอัปเดตระบบที่ได้รับอนุญาตซึ่งพึ่งพาข้อมูลนั้น",
+      "เปลี่ยนชื่อบัญชีผู้ดูแลเท่านั้น",
+      "ยืดอายุข้อมูลลับ"
+    ],
+    "explanation_th": "A. ผิด: ไม่เพิกถอนข้อมูลที่รู้แล้ว\nB. ถูก: ทำให้ข้อมูลลับเดิมใช้ไม่ได้\nC. ผิด: ข้อมูลลับเดิมยังใช้ได้\nD. ผิด: เพิ่มระยะเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Rotate the shared secret, invalidate the previous value and update authorized dependencies so the old knowledge cannot be used for continued access.",
+        "th": "ทำให้ข้อมูลลับเดิมใช้ไม่ได้"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Hiding inventory information does not invalidate the secret already known by the departed administrator.",
+          "text_th": "ไม่เพิกถอนข้อมูลที่รู้แล้ว"
+        },
+        {
+          "letter": "C",
+          "text_en": "Renaming the administrator account does not change the independently shared recovery secret.",
+          "text_th": "ข้อมูลลับเดิมยังใช้ได้"
+        },
+        {
+          "letter": "D",
+          "text_en": "Extending the secret's lifetime prolongs the opportunity to use the known value.",
+          "text_th": "เพิ่มระยะเสี่ยง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Rotate the shared secret, invalidate the previous value and update authorized dependencies so the old knowledge cannot be used for continued access.",
+        "th": "ทำให้ข้อมูลลับเดิมใช้ไม่ได้"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Rotate",
+        "pronunciation_th": "โรเทต",
+        "th": "หมุนเปลี่ยนข้อมูลรับรอง"
+      }
+    ],
+    "thinking_guide_th": "คิดถึงข้อมูลรับรองที่บุคคลยังจำได้"
+  },
+  {
     "id": 1401,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -8634,6 +11418,64 @@ const questions = [
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ AI-assisted IAM โดยไม่เพิ่มสมมติฐานเอง"
   },
   {
+    "id": 1572,
+    "dom": 3,
+    "difficulty": "medium",
+    "question": "A worker may hold two roles but cannot activate both in the same session. What control is illustrated?",
+    "options": [
+      "Identity proofing",
+      "Single sign-on",
+      "Dynamic separation of duties",
+      "Static separation of duties"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Identity proofing validates identity evidence rather than constraining simultaneous role activation.\nB. Incorrect: SSO reuses authentication across applications rather than limiting conflicting active roles.\nC. Correct: Dynamic separation of duties permits role assignment but constrains activating conflicting roles in the same session.\nD. Incorrect: Static separation of duties restricts incompatible role assignments themselves, unlike the session-activation limit stated here.",
+    "short_explanation_en": "Dynamic separation of duties permits role assignment but constrains activating conflicting roles in the same session.",
+    "question_th": "พนักงานถือสองบทบาทได้แต่เปิดใช้พร้อมกันในเซสชันเดียวไม่ได้ เป็นการควบคุมใด?",
+    "options_th": [
+      "การพิสูจน์ตัวตน",
+      "การเข้าสู่ระบบครั้งเดียว",
+      "การแบ่งหน้าที่แบบไดนามิก",
+      "การแบ่งหน้าที่แบบคงที่"
+    ],
+    "explanation_th": "A. ผิด: ตรวจตัวตนจริง\nB. ผิด: ไม่กำหนดข้อขัดแย้งบทบาท\nC. ถูก: จำกัดการใช้บทบาทในบริบทการทำงาน\nD. ผิด: ห้ามมอบบทบาทขัดแย้งตั้งแต่ต้น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Dynamic separation of duties permits role assignment but constrains activating conflicting roles in the same session.",
+        "th": "จำกัดการใช้บทบาทในบริบทการทำงาน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Identity proofing validates identity evidence rather than constraining simultaneous role activation.",
+          "text_th": "ตรวจตัวตนจริง"
+        },
+        {
+          "letter": "B",
+          "text_en": "SSO reuses authentication across applications rather than limiting conflicting active roles.",
+          "text_th": "ไม่กำหนดข้อขัดแย้งบทบาท"
+        },
+        {
+          "letter": "D",
+          "text_en": "Static separation of duties restricts incompatible role assignments themselves, unlike the session-activation limit stated here.",
+          "text_th": "ห้ามมอบบทบาทขัดแย้งตั้งแต่ต้น"
+        }
+      ],
+      "exam_tip": {
+        "en": "Dynamic separation of duties permits role assignment but constrains activating conflicting roles in the same session.",
+        "th": "จำกัดการใช้บทบาทในบริบทการทำงาน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Activate",
+        "pronunciation_th": "แอ็กทิเวต",
+        "th": "เปิดใช้งาน"
+      }
+    ],
+    "thinking_guide_th": "แยกการถือบทบาทออกจากการเปิดใช้"
+  },
+  {
     "id": 1403,
     "dom": 3,
     "difficulty": "easy-medium",
@@ -8748,6 +11590,64 @@ const questions = [
       }
     ],
     "thinking_guide_th": "พิจารณาคำสำคัญในโจทย์และเงื่อนไขที่ระบุ แล้วเปรียบเทียบตัวเลือกตามหัวข้อ AI-assisted IAM โดยไม่เพิ่มสมมติฐานเอง"
+  },
+  {
+    "id": 1573,
+    "dom": 3,
+    "difficulty": "easy-medium",
+    "question": "A departing employee owns shared business documents. What should be done to preserve authorized team access?",
+    "options": [
+      "Share the departing user's password",
+      "Transfer ownership to an authorized custodian",
+      "Make documents public",
+      "Delete all shared documents"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Password sharing preserves use of the departed employee's identity and weakens attribution.\nB. Correct: Transfer ownership through the authorized process to a suitable custodian so approved team access can continue without keeping the former user's access active.\nC. Incorrect: Making documents public expands access beyond the authorized team.\nD. Incorrect: Deleting all shared documents destroys needed business information rather than preserving controlled access.",
+    "short_explanation_en": "Transfer ownership through the authorized process to a suitable custodian so approved team access can continue without keeping the former user's access active.",
+    "question_th": "พนักงานที่กำลังออกเป็นเจ้าของเอกสารธุรกิจที่แชร์ ควรทำอะไรเพื่อรักษาสิทธิ์ทีมที่ได้รับอนุญาต?",
+    "options_th": [
+      "แชร์รหัสผ่านผู้ลาออก",
+      "โอนความเป็นเจ้าของให้ผู้ดูแลที่ได้รับอนุญาต",
+      "เปิดเอกสารสาธารณะ",
+      "ลบเอกสารที่แชร์ทั้งหมด"
+    ],
+    "explanation_th": "A. ผิด: ทำลายการตรวจสอบรายบุคคล\nB. ถูก: รักษาการบริหารเอกสารโดยไม่ต้องคงบัญชีเดิม\nC. ผิด: ขยายสิทธิ์เกินจำเป็น\nD. ผิด: ทำให้ทีมสูญเสียข้อมูล",
+    "explanation_detail": {
+      "correct": {
+        "en": "Transfer ownership through the authorized process to a suitable custodian so approved team access can continue without keeping the former user's access active.",
+        "th": "รักษาการบริหารเอกสารโดยไม่ต้องคงบัญชีเดิม"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Password sharing preserves use of the departed employee's identity and weakens attribution.",
+          "text_th": "ทำลายการตรวจสอบรายบุคคล"
+        },
+        {
+          "letter": "C",
+          "text_en": "Making documents public expands access beyond the authorized team.",
+          "text_th": "ขยายสิทธิ์เกินจำเป็น"
+        },
+        {
+          "letter": "D",
+          "text_en": "Deleting all shared documents destroys needed business information rather than preserving controlled access.",
+          "text_th": "ทำให้ทีมสูญเสียข้อมูล"
+        }
+      ],
+      "exam_tip": {
+        "en": "Transfer ownership through the authorized process to a suitable custodian so approved team access can continue without keeping the former user's access active.",
+        "th": "รักษาการบริหารเอกสารโดยไม่ต้องคงบัญชีเดิม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Custodian",
+        "pronunciation_th": "คัสโทเดียน",
+        "th": "ผู้ดูแล"
+      }
+    ],
+    "thinking_guide_th": "แยกความเป็นเจ้าของทรัพยากรจากบัญชีผู้ลาออก"
   }
 ];
 

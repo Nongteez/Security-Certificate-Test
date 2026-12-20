@@ -8,10 +8,12 @@ import assert from 'node:assert/strict';
 // Shared browser harness for the imported Domain 1/3/4 cohorts.
 const domain=Number(process.env.QA_DOMAIN || 1);
 assert.ok([1,2,3,4].includes(domain));
-const cohort=domain===2?{first:608,last:1473,count:50,bankCount:50,slug:'refined50'}:
-  domain===3&&process.env.QA_BATCH==='easy29'?{first:1435,last:1463,count:29,bankCount:150,slug:'easy29'}:
-  domain===3&&process.env.QA_BATCH==='keyword30'?{first:1405,last:1434,count:30,bankCount:150,slug:'keyword30'}:
-  {1:{first:1286,last:1315,count:30,bankCount:150,slug:'easy30'},3:{first:1345,last:1404,count:60,bankCount:150,slug:'update60'},4:{first:1316,last:1344,count:29,bankCount:200,slug:'easy29'}}[domain];
+const cohort=domain===1&&process.env.QA_BATCH==='set2-50'?{first:1474,last:1523,count:50,bankCount:200,slug:'set2-50'}:
+  domain===2?{first:608,last:1473,count:50,bankCount:50,slug:'refined50'}:
+  domain===3&&process.env.QA_BATCH==='mixedv2-50'?{first:1524,last:1573,count:50,bankCount:200,slug:'mixedv2-50'}:
+  domain===3&&process.env.QA_BATCH==='easy29'?{first:1435,last:1463,count:29,bankCount:200,slug:'easy29'}:
+  domain===3&&process.env.QA_BATCH==='keyword30'?{first:1405,last:1434,count:30,bankCount:200,slug:'keyword30'}:
+  {1:{first:1286,last:1315,count:30,bankCount:200,slug:'easy30'},3:{first:1345,last:1404,count:60,bankCount:200,slug:'update60'},4:{first:1316,last:1344,count:29,bankCount:200,slug:'easy29'}}[domain];
 const root = path.resolve(process.env.QA_ROOT || '.'), out = path.join(root, `artifacts/qa/domain${domain}-${cohort.slug}`);
 const port = 5290+domain, debug = 9390+domain;
 fs.mkdirSync(out, { recursive: true });

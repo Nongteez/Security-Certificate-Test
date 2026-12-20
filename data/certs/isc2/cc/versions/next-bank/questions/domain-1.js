@@ -1,7 +1,7 @@
 /**
  * ISC2 Certified in Cybersecurity (CC) - 2026 Outline
  * Domain 1: Security Principles
- * Question Count: 150
+ * Question Count: 200
  * Version: next-bank (ISC2 CC 2026 Exam Outline)
  */
 
@@ -2569,6 +2569,74 @@ const questions = [
     }
   },
   {
+    "id": 1474,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Who normally establishes organization-wide risk tolerance?",
+    "options": [
+      "Firewall vendor",
+      "Any new employee",
+      "External customers alone",
+      "Executive leadership and governing board"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: A firewall vendor can advise on its product but does not establish the customer organization's risk tolerance.\nB. Incorrect: A new employee does not normally hold organization-wide risk-governance authority.\nC. Incorrect: Customers can influence requirements but do not alone establish the organization's internal risk tolerance.\nD. Correct: Executive leadership and the governing board normally establish risk direction and tolerance, with responsibilities delegated under the governance structure.",
+    "short_explanation_en": "Executive leadership and the governing board normally establish risk direction and tolerance, with responsibilities delegated under the governance structure.",
+    "question_th": "โดยทั่วไปใครกำหนดระดับความเสี่ยงที่องค์กรยอมรับได้?",
+    "options_th": [
+      "ผู้ขายไฟร์วอลล์",
+      "พนักงานใหม่คนใดก็ได้",
+      "ลูกค้าภายนอกเท่านั้น",
+      "ผู้บริหารระดับสูงและคณะกรรมการกำกับดูแล"
+    ],
+    "explanation_th": "A. ผิด: ไม่รับผิดชอบการกำกับองค์กร\nB. ผิด: ไม่มีอำนาจระดับองค์กร\nC. ผิด: ไม่ใช่ผู้กำหนดภายใน\nD. ถูก: กำหนดทิศทางและขอบเขตความเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Executive leadership and the governing board normally establish risk direction and tolerance, with responsibilities delegated under the governance structure.",
+        "th": "กำหนดทิศทางและขอบเขตความเสี่ยง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A firewall vendor can advise on its product but does not establish the customer organization's risk tolerance.",
+          "text_th": "ไม่รับผิดชอบการกำกับองค์กร"
+        },
+        {
+          "letter": "B",
+          "text_en": "A new employee does not normally hold organization-wide risk-governance authority.",
+          "text_th": "ไม่มีอำนาจระดับองค์กร"
+        },
+        {
+          "letter": "C",
+          "text_en": "Customers can influence requirements but do not alone establish the organization's internal risk tolerance.",
+          "text_th": "ไม่ใช่ผู้กำหนดภายใน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Executive leadership and the governing board normally establish risk direction and tolerance, with responsibilities delegated under the governance structure.",
+        "th": "Risk ownership: กำหนดทิศทางและขอบเขตความเสี่ยง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Firewall vendor",
+        "th": "ผู้ขายไฟร์วอลล์"
+      },
+      {
+        "en": "Any new employee",
+        "th": "พนักงานใหม่คนใดก็ได้"
+      },
+      {
+        "en": "External customers alone",
+        "th": "ลูกค้าภายนอกเท่านั้น"
+      },
+      {
+        "en": "Executive leadership and governing board",
+        "th": "ผู้บริหารระดับสูงและคณะกรรมการกำกับดูแล"
+      }
+    ]
+  },
+  {
     "id": 1282,
     "dom": 1,
     "question": "A company evaluates a vendor's security controls before signing a contract and continues reviewing the vendor throughout the relationship. What does this demonstrate?",
@@ -2663,6 +2731,74 @@ const questions = [
     }
   },
   {
+    "id": 1475,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A manager requires formal approval before privileged accounts are issued. What type of control is the approval requirement itself?",
+    "options": [
+      "Physical control",
+      "Environmental control",
+      "Administrative control",
+      "Technical encryption control"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A physical control governs tangible access or barriers rather than management approval.\nB. Incorrect: Environmental controls address conditions such as temperature or power, not approval authority.\nC. Correct: The requirement for formal approval is an administrative control: a management rule and process, even when software enforces it.\nD. Incorrect: Encryption protects data through technology rather than defining who must approve an account.",
+    "short_explanation_en": "The requirement for formal approval is an administrative control: a management rule and process, even when software enforces it.",
+    "question_th": "ผู้จัดการกำหนดให้อนุมัติอย่างเป็นทางการก่อนออกบัญชีสิทธิ์สูง ข้อกำหนดการอนุมัติเองเป็นมาตรการประเภทใด?",
+    "options_th": [
+      "มาตรการทางกายภาพ",
+      "มาตรการควบคุมสภาพแวดล้อม",
+      "มาตรการทางการบริหาร",
+      "มาตรการเข้ารหัสทางเทคนิค"
+    ],
+    "explanation_th": "A. ผิด: เกี่ยวกับการเข้าพื้นที่\nB. ผิด: เช่น อุณหภูมิ ไม่ใช่การอนุมัติ\nC. ถูก: เป็นข้อกำหนดและกระบวนการจัดการ\nD. ผิด: ไม่ใช่ข้อกำหนดอนุมัติ",
+    "explanation_detail": {
+      "correct": {
+        "en": "The requirement for formal approval is an administrative control: a management rule and process, even when software enforces it.",
+        "th": "เป็นข้อกำหนดและกระบวนการจัดการ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A physical control governs tangible access or barriers rather than management approval.",
+          "text_th": "เกี่ยวกับการเข้าพื้นที่"
+        },
+        {
+          "letter": "B",
+          "text_en": "Environmental controls address conditions such as temperature or power, not approval authority.",
+          "text_th": "เช่น อุณหภูมิ ไม่ใช่การอนุมัติ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Encryption protects data through technology rather than defining who must approve an account.",
+          "text_th": "ไม่ใช่ข้อกำหนดอนุมัติ"
+        }
+      ],
+      "exam_tip": {
+        "en": "The requirement for formal approval is an administrative control: a management rule and process, even when software enforces it.",
+        "th": "Administrative controls: เป็นข้อกำหนดและกระบวนการจัดการ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Physical control",
+        "th": "มาตรการทางกายภาพ"
+      },
+      {
+        "en": "Environmental control",
+        "th": "มาตรการควบคุมสภาพแวดล้อม"
+      },
+      {
+        "en": "Administrative control",
+        "th": "มาตรการทางการบริหาร"
+      },
+      {
+        "en": "Technical encryption control",
+        "th": "มาตรการเข้ารหัสทางเทคนิค"
+      }
+    ]
+  },
+  {
     "id": 1093,
     "dom": 1,
     "question": "A user logs in successfully but cannot open the finance folder. Which function denied access?",
@@ -2751,6 +2887,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1476,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A retailer collected addresses for delivery. It now wants to use them for unrelated marketing. What should it check FIRST?",
+    "options": [
+      "Whether the database has more space",
+      "Whether marketing staff prefer spreadsheets",
+      "Whether the new use is permitted under applicable privacy requirements",
+      "Whether the addresses are compressed"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Storage capacity does not establish whether personal data may be reused for a different purpose.\nB. Incorrect: A spreadsheet preference does not determine whether the proposed data use is permitted.\nC. Correct: Check applicable privacy requirements and the permitted purpose or basis for the new use before reusing delivery addresses for unrelated marketing.\nD. Incorrect: Compression changes the data representation, not whether the organization is permitted to use it.",
+    "short_explanation_en": "Check applicable privacy requirements and the permitted purpose or basis for the new use before reusing delivery addresses for unrelated marketing.",
+    "question_th": "ร้านค้าเก็บที่อยู่เพื่อจัดส่งสินค้าและต้องการใช้เพื่อการตลาดที่ไม่เกี่ยวข้อง ควรตรวจอะไรเป็นอันดับแรก?",
+    "options_th": [
+      "ฐานข้อมูลมีพื้นที่เพิ่มหรือไม่",
+      "ฝ่ายการตลาดชอบสเปรดชีตหรือไม่",
+      "การใช้ใหม่ได้รับอนุญาตตามข้อกำหนดความเป็นส่วนตัวหรือไม่",
+      "ที่อยู่ถูกบีบอัดหรือไม่"
+    ],
+    "explanation_th": "A. ผิด: ไม่ตอบเรื่องสิทธิ์ใช้ข้อมูล\nB. ผิด: ไม่ใช่เกณฑ์ความเป็นส่วนตัว\nC. ถูก: ต้องพิจารณาวัตถุประสงค์และฐานการใช้ข้อมูลที่เหมาะสม\nD. ผิด: ไม่ทำให้การใช้ชอบด้วยข้อกำหนด",
+    "explanation_detail": {
+      "correct": {
+        "en": "Check applicable privacy requirements and the permitted purpose or basis for the new use before reusing delivery addresses for unrelated marketing.",
+        "th": "ต้องพิจารณาวัตถุประสงค์และฐานการใช้ข้อมูลที่เหมาะสม"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Storage capacity does not establish whether personal data may be reused for a different purpose.",
+          "text_th": "ไม่ตอบเรื่องสิทธิ์ใช้ข้อมูล"
+        },
+        {
+          "letter": "B",
+          "text_en": "A spreadsheet preference does not determine whether the proposed data use is permitted.",
+          "text_th": "ไม่ใช่เกณฑ์ความเป็นส่วนตัว"
+        },
+        {
+          "letter": "D",
+          "text_en": "Compression changes the data representation, not whether the organization is permitted to use it.",
+          "text_th": "ไม่ทำให้การใช้ชอบด้วยข้อกำหนด"
+        }
+      ],
+      "exam_tip": {
+        "en": "Check applicable privacy requirements and the permitted purpose or basis for the new use before reusing delivery addresses for unrelated marketing.",
+        "th": "Privacy: ต้องพิจารณาวัตถุประสงค์และฐานการใช้ข้อมูลที่เหมาะสม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Whether the database has more space",
+        "th": "ฐานข้อมูลมีพื้นที่เพิ่มหรือไม่"
+      },
+      {
+        "en": "Whether marketing staff prefer spreadsheets",
+        "th": "ฝ่ายการตลาดชอบสเปรดชีตหรือไม่"
+      },
+      {
+        "en": "Whether the new use is permitted under applicable privacy requirements",
+        "th": "การใช้ใหม่ได้รับอนุญาตตามข้อกำหนดความเป็นส่วนตัวหรือไม่"
+      },
+      {
+        "en": "Whether the addresses are compressed",
+        "th": "ที่อยู่ถูกบีบอัดหรือไม่"
+      }
+    ]
   },
   {
     "id": 1124,
@@ -2843,6 +3047,74 @@ const questions = [
     }
   },
   {
+    "id": 1477,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "What is the primary purpose of the CIS Controls?",
+    "options": [
+      "Assign internet domain names",
+      "Replace all privacy laws",
+      "Issue criminal sentences",
+      "Provide prioritized cybersecurity safeguards"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Internet domain-name administration is not the purpose of the CIS Controls.\nB. Incorrect: A safeguard framework does not replace applicable privacy laws.\nC. Incorrect: The CIS Controls are not a court and do not issue criminal sentences.\nD. Correct: The CIS Controls provide prioritized practical cybersecurity safeguards to help organizations strengthen their security.",
+    "short_explanation_en": "The CIS Controls provide prioritized practical cybersecurity safeguards to help organizations strengthen their security.",
+    "question_th": "วัตถุประสงค์หลักของ CIS Controls คืออะไร?",
+    "options_th": [
+      "จัดสรรชื่อโดเมนอินเทอร์เน็ต",
+      "แทนกฎหมายความเป็นส่วนตัวทั้งหมด",
+      "กำหนดโทษอาญา",
+      "ให้มาตรการป้องกันไซเบอร์ที่จัดลำดับความสำคัญ"
+    ],
+    "explanation_th": "A. ผิด: ไม่ใช่หน้าที่หลัก\nB. ผิด: ไม่ลบข้อผูกพันทางกฎหมาย\nC. ผิด: ไม่ใช่หน่วยงานตุลาการ\nD. ถูก: ช่วยองค์กรเลือกการป้องกันเชิงปฏิบัติ",
+    "explanation_detail": {
+      "correct": {
+        "en": "The CIS Controls provide prioritized practical cybersecurity safeguards to help organizations strengthen their security.",
+        "th": "ช่วยองค์กรเลือกการป้องกันเชิงปฏิบัติ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Internet domain-name administration is not the purpose of the CIS Controls.",
+          "text_th": "ไม่ใช่หน้าที่หลัก"
+        },
+        {
+          "letter": "B",
+          "text_en": "A safeguard framework does not replace applicable privacy laws.",
+          "text_th": "ไม่ลบข้อผูกพันทางกฎหมาย"
+        },
+        {
+          "letter": "C",
+          "text_en": "The CIS Controls are not a court and do not issue criminal sentences.",
+          "text_th": "ไม่ใช่หน่วยงานตุลาการ"
+        }
+      ],
+      "exam_tip": {
+        "en": "The CIS Controls provide prioritized practical cybersecurity safeguards to help organizations strengthen their security.",
+        "th": "CIS Controls: ช่วยองค์กรเลือกการป้องกันเชิงปฏิบัติ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Assign internet domain names",
+        "th": "จัดสรรชื่อโดเมนอินเทอร์เน็ต"
+      },
+      {
+        "en": "Replace all privacy laws",
+        "th": "แทนกฎหมายความเป็นส่วนตัวทั้งหมด"
+      },
+      {
+        "en": "Issue criminal sentences",
+        "th": "กำหนดโทษอาญา"
+      },
+      {
+        "en": "Provide prioritized cybersecurity safeguards",
+        "th": "ให้มาตรการป้องกันไซเบอร์ที่จัดลำดับความสำคัญ"
+      }
+    ]
+  },
+  {
     "id": 1053,
     "dom": 1,
     "question": "A team closes a risk-treatment action after installing a required second-approver control. A subsequent controlled test shows that one user can still authorize the transaction alone. The asset and business use have not changed. Which response best completes risk monitoring and review?",
@@ -2933,6 +3205,74 @@ const questions = [
     }
   },
   {
+    "id": 1478,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A security policy is outdated after a major regulatory change. Who should approve its formal revision?",
+    "options": [
+      "An automated log collector",
+      "Authorized management or governance body",
+      "A random customer",
+      "Any employee without authority"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: A log collector records events and has no delegated authority to approve organizational policy.\nB. Correct: Authorized management or the designated governance body should approve the revision through the organization's policy process.\nC. Incorrect: An arbitrary customer is not the organization's authorized policy approver.\nD. Incorrect: Being an employee does not confer authority to approve formal policy revisions.",
+    "short_explanation_en": "Authorized management or the designated governance body should approve the revision through the organization's policy process.",
+    "question_th": "นโยบายความปลอดภัยล้าสมัยหลังข้อบังคับเปลี่ยนมาก ใครควรอนุมัติการแก้ไขอย่างเป็นทางการ?",
+    "options_th": [
+      "ระบบรวบรวมบันทึกอัตโนมัติ",
+      "ผู้บริหารหรือหน่วยกำกับที่มีอำนาจ",
+      "ลูกค้าแบบสุ่ม",
+      "พนักงานใดก็ได้ที่ไม่มีอำนาจ"
+    ],
+    "explanation_th": "A. ผิด: ไม่มีอำนาจกำกับ\nB. ถูก: รับผิดชอบอนุมัตินโยบายตามกระบวนการองค์กร\nC. ผิด: ไม่ใช่ผู้อนุมัติ\nD. ผิด: ไม่ผ่านการอนุมัติ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Authorized management or the designated governance body should approve the revision through the organization's policy process.",
+        "th": "รับผิดชอบอนุมัตินโยบายตามกระบวนการองค์กร"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A log collector records events and has no delegated authority to approve organizational policy.",
+          "text_th": "ไม่มีอำนาจกำกับ"
+        },
+        {
+          "letter": "C",
+          "text_en": "An arbitrary customer is not the organization's authorized policy approver.",
+          "text_th": "ไม่ใช่ผู้อนุมัติ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Being an employee does not confer authority to approve formal policy revisions.",
+          "text_th": "ไม่ผ่านการอนุมัติ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Authorized management or the designated governance body should approve the revision through the organization's policy process.",
+        "th": "Policy governance: รับผิดชอบอนุมัตินโยบายตามกระบวนการองค์กร"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "An automated log collector",
+        "th": "ระบบรวบรวมบันทึกอัตโนมัติ"
+      },
+      {
+        "en": "Authorized management or governance body",
+        "th": "ผู้บริหารหรือหน่วยกำกับที่มีอำนาจ"
+      },
+      {
+        "en": "A random customer",
+        "th": "ลูกค้าแบบสุ่ม"
+      },
+      {
+        "en": "Any employee without authority",
+        "th": "พนักงานใดก็ได้ที่ไม่มีอำนาจ"
+      }
+    ]
+  },
+  {
     "id": 1052,
     "dom": 1,
     "question": "A team's approved matrix rates high-likelihood/high-impact risks as Critical and high-likelihood/low-impact risks as Medium. Issue A has 40 findings, high likelihood and low business impact. Issue B has two findings, high likelihood and high business impact. Policy treats Critical risks before Medium risks. Which priority follows this assessment?",
@@ -3021,6 +3361,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1479,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A user types an account name before entering a password. What does the account name provide?",
+    "options": [
+      "Authorization",
+      "Accounting",
+      "Identification",
+      "Non-repudiation"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Authorization determines permitted actions and resources, not the identity claimed by an account name.\nB. Incorrect: Accounting records activity for review and attribution.\nC. Correct: An account name identifies the account the user claims; it does not by itself verify control of that account.\nD. Incorrect: Non-repudiation supports evidence of an action rather than merely naming an account.",
+    "short_explanation_en": "An account name identifies the account the user claims; it does not by itself verify control of that account.",
+    "question_th": "ผู้ใช้กรอกชื่อบัญชีก่อนรหัสผ่าน ชื่อบัญชีทำหน้าที่อะไร?",
+    "options_th": [
+      "การกำหนดสิทธิ์",
+      "การบันทึกกิจกรรม",
+      "การระบุตัวตน",
+      "การไม่สามารถปฏิเสธการกระทำ"
+    ],
+    "explanation_th": "A. ผิด: กำหนดสิ่งที่ทำได้\nB. ผิด: เก็บหลักฐานกิจกรรม\nC. ถูก: ระบุว่าผู้ใช้อ้างว่าเป็นใคร\nD. ผิด: สนับสนุนหลักฐานการกระทำ",
+    "explanation_detail": {
+      "correct": {
+        "en": "An account name identifies the account the user claims; it does not by itself verify control of that account.",
+        "th": "ระบุว่าผู้ใช้อ้างว่าเป็นใคร"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Authorization determines permitted actions and resources, not the identity claimed by an account name.",
+          "text_th": "กำหนดสิ่งที่ทำได้"
+        },
+        {
+          "letter": "B",
+          "text_en": "Accounting records activity for review and attribution.",
+          "text_th": "เก็บหลักฐานกิจกรรม"
+        },
+        {
+          "letter": "D",
+          "text_en": "Non-repudiation supports evidence of an action rather than merely naming an account.",
+          "text_th": "สนับสนุนหลักฐานการกระทำ"
+        }
+      ],
+      "exam_tip": {
+        "en": "An account name identifies the account the user claims; it does not by itself verify control of that account.",
+        "th": "Identification: ระบุว่าผู้ใช้อ้างว่าเป็นใคร"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Authorization",
+        "th": "การกำหนดสิทธิ์"
+      },
+      {
+        "en": "Accounting",
+        "th": "การบันทึกกิจกรรม"
+      },
+      {
+        "en": "Identification",
+        "th": "การระบุตัวตน"
+      },
+      {
+        "en": "Non-repudiation",
+        "th": "การไม่สามารถปฏิเสธการกระทำ"
+      }
+    ]
   },
   {
     "id": 1269,
@@ -3117,6 +3525,74 @@ const questions = [
     }
   },
   {
+    "id": 1480,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "An analyst is assigned a task beyond their competence and requests qualified assistance to deliver reliable work. Which canon is MOST directly supported?",
+    "options": [
+      "Canon 1",
+      "Canon 4",
+      "Canon 3",
+      "Canon 2"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Canon 1 emphasizes society, the common good, public trust and infrastructure rather than specifically competent service to a principal.\nB. Incorrect: Canon 4 concerns advancing and protecting the profession.\nC. Correct: Seeking qualified assistance to deliver competent and diligent service to the principal most directly supports Canon 3.\nD. Incorrect: Canon 2 concerns honest, just, responsible and lawful conduct generally; competent service to a principal is the more specific Canon 3 focus.",
+    "short_explanation_en": "Seeking qualified assistance to deliver competent and diligent service to the principal most directly supports Canon 3.",
+    "question_th": "นักวิเคราะห์ได้รับงานเกินความสามารถและขอความช่วยเหลือจากผู้มีคุณสมบัติเพื่อส่งมอบงานที่เชื่อถือได้ สนับสนุนหลักข้อใดโดยตรงที่สุด?",
+    "options_th": [
+      "หลักข้อ 1",
+      "หลักข้อ 4",
+      "หลักข้อ 3",
+      "หลักข้อ 2"
+    ],
+    "explanation_th": "A. ผิด: เน้นสังคมและประโยชน์ส่วนรวม\nB. ผิด: เน้นพัฒนาและปกป้องวิชาชีพ\nC. ถูก: ให้บริการอย่างขยันและมีความสามารถแก่ผู้ว่าจ้าง\nD. ผิด: เน้นความซื่อสัตย์และความรับผิดชอบทั่วไป",
+    "explanation_detail": {
+      "correct": {
+        "en": "Seeking qualified assistance to deliver competent and diligent service to the principal most directly supports Canon 3.",
+        "th": "ให้บริการอย่างขยันและมีความสามารถแก่ผู้ว่าจ้าง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Canon 1 emphasizes society, the common good, public trust and infrastructure rather than specifically competent service to a principal.",
+          "text_th": "เน้นสังคมและประโยชน์ส่วนรวม"
+        },
+        {
+          "letter": "B",
+          "text_en": "Canon 4 concerns advancing and protecting the profession.",
+          "text_th": "เน้นพัฒนาและปกป้องวิชาชีพ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Canon 2 concerns honest, just, responsible and lawful conduct generally; competent service to a principal is the more specific Canon 3 focus.",
+          "text_th": "เน้นความซื่อสัตย์และความรับผิดชอบทั่วไป"
+        }
+      ],
+      "exam_tip": {
+        "en": "Seeking qualified assistance to deliver competent and diligent service to the principal most directly supports Canon 3.",
+        "th": "Canon 3: ให้บริการอย่างขยันและมีความสามารถแก่ผู้ว่าจ้าง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Canon 1",
+        "th": "หลักข้อ 1"
+      },
+      {
+        "en": "Canon 4",
+        "th": "หลักข้อ 4"
+      },
+      {
+        "en": "Canon 3",
+        "th": "หลักข้อ 3"
+      },
+      {
+        "en": "Canon 2",
+        "th": "หลักข้อ 2"
+      }
+    ]
+  },
+  {
     "id": 1092,
     "dom": 1,
     "question": "A user enters a password and a one-time code. Which AAA function is performed?",
@@ -3205,6 +3681,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1481,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which item is an example of personally identifiable information?",
+    "options": [
+      "A person's passport number",
+      "Generic software version",
+      "Public weather forecast",
+      "Empty form template"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: A passport number is linked to an individual and is an example of personally identifiable information.\nB. Incorrect: A generic software version alone does not identify a person in the stated context.\nC. Incorrect: A public weather forecast is not personal information about an identifiable person.\nD. Incorrect: An empty template contains no completed personal data.",
+    "short_explanation_en": "A passport number is linked to an individual and is an example of personally identifiable information.",
+    "question_th": "ข้อใดเป็นตัวอย่างข้อมูลที่ระบุตัวบุคคลได้?",
+    "options_th": [
+      "หมายเลขหนังสือเดินทางของบุคคล",
+      "รุ่นซอฟต์แวร์ทั่วไป",
+      "พยากรณ์อากาศสาธารณะ",
+      "แบบฟอร์มเปล่า"
+    ],
+    "explanation_th": "A. ถูก: เชื่อมโยงกับบุคคลได้\nB. ผิด: ไม่ระบุบุคคล\nC. ผิด: ไม่ระบุบุคคล\nD. ผิด: ไม่มีข้อมูลบุคคล",
+    "explanation_detail": {
+      "correct": {
+        "en": "A passport number is linked to an individual and is an example of personally identifiable information.",
+        "th": "เชื่อมโยงกับบุคคลได้"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A generic software version alone does not identify a person in the stated context.",
+          "text_th": "ไม่ระบุบุคคล"
+        },
+        {
+          "letter": "C",
+          "text_en": "A public weather forecast is not personal information about an identifiable person.",
+          "text_th": "ไม่ระบุบุคคล"
+        },
+        {
+          "letter": "D",
+          "text_en": "An empty template contains no completed personal data.",
+          "text_th": "ไม่มีข้อมูลบุคคล"
+        }
+      ],
+      "exam_tip": {
+        "en": "A passport number is linked to an individual and is an example of personally identifiable information.",
+        "th": "Privacy: เชื่อมโยงกับบุคคลได้"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "A person's passport number",
+        "th": "หมายเลขหนังสือเดินทางของบุคคล"
+      },
+      {
+        "en": "Generic software version",
+        "th": "รุ่นซอฟต์แวร์ทั่วไป"
+      },
+      {
+        "en": "Public weather forecast",
+        "th": "พยากรณ์อากาศสาธารณะ"
+      },
+      {
+        "en": "Empty form template",
+        "th": "แบบฟอร์มเปล่า"
+      }
+    ]
   },
   {
     "id": 1265,
@@ -3301,6 +3845,74 @@ const questions = [
     }
   },
   {
+    "id": 1482,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A backup exists, but nobody has tested restoring it. Which action BEST verifies recoverability?",
+    "options": [
+      "Count user accounts",
+      "Rename the backup file",
+      "Increase password length",
+      "Perform a controlled restoration test"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Counting accounts does not demonstrate that backup data can be restored.\nB. Incorrect: Renaming a backup does not test its completeness or recoverability.\nC. Incorrect: Increasing password length does not exercise restoration of the backup.\nD. Correct: A controlled restoration test supplies evidence that the tested backup can be recovered under the tested conditions; merely possessing a backup does not establish this.",
+    "short_explanation_en": "A controlled restoration test supplies evidence that the tested backup can be recovered under the tested conditions; merely possessing a backup does not establish this.",
+    "question_th": "มีข้อมูลสำรองแต่ยังไม่มีใครทดสอบกู้คืน การกระทำใดยืนยันความสามารถกู้คืนได้ดีที่สุด?",
+    "options_th": [
+      "นับบัญชีผู้ใช้",
+      "เปลี่ยนชื่อไฟล์สำรอง",
+      "เพิ่มความยาวรหัสผ่าน",
+      "ทดสอบกู้คืนในสภาพแวดล้อมควบคุม"
+    ],
+    "explanation_th": "A. ผิด: ไม่ทดสอบข้อมูลสำรอง\nB. ผิด: ไม่พิสูจน์การกู้คืน\nC. ผิด: ไม่พิสูจน์การกู้คืน\nD. ถูก: ให้หลักฐานว่ากู้คืนข้อมูลสำรองได้ตามเงื่อนไขที่ทดสอบ ไม่ได้ยืนยันว่าจะกู้คืนได้ทุกสถานการณ์ในอนาคต",
+    "explanation_detail": {
+      "correct": {
+        "en": "A controlled restoration test supplies evidence that the tested backup can be recovered under the tested conditions; merely possessing a backup does not establish this.",
+        "th": "ให้หลักฐานว่ากู้คืนข้อมูลสำรองได้ตามเงื่อนไขที่ทดสอบ ไม่ได้ยืนยันว่าจะกู้คืนได้ทุกสถานการณ์ในอนาคต"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Counting accounts does not demonstrate that backup data can be restored.",
+          "text_th": "ไม่ทดสอบข้อมูลสำรอง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Renaming a backup does not test its completeness or recoverability.",
+          "text_th": "ไม่พิสูจน์การกู้คืน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Increasing password length does not exercise restoration of the backup.",
+          "text_th": "ไม่พิสูจน์การกู้คืน"
+        }
+      ],
+      "exam_tip": {
+        "en": "A controlled restoration test supplies evidence that the tested backup can be recovered under the tested conditions; merely possessing a backup does not establish this.",
+        "th": "Availability testing: ยืนยันว่าข้อมูลสำรองใช้งานได้จริง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Count user accounts",
+        "th": "นับบัญชีผู้ใช้"
+      },
+      {
+        "en": "Rename the backup file",
+        "th": "เปลี่ยนชื่อไฟล์สำรอง"
+      },
+      {
+        "en": "Increase password length",
+        "th": "เพิ่มความยาวรหัสผ่าน"
+      },
+      {
+        "en": "Perform a controlled restoration test",
+        "th": "ทดสอบกู้คืนในสภาพแวดล้อมควบคุม"
+      }
+    ]
+  },
+  {
     "id": 591,
     "dom": 1,
     "question": "During a threat modeling session, an analyst reviews the following scenario: 'An internet-facing web server contains an unpatched software flaw that allows arbitrary code execution. Malicious threat actors are actively scanning the subnet, which could lead to unauthorized access to the customer database.' In this relational risk analysis, what does the unpatched code execution flaw represent?",
@@ -3395,6 +4007,74 @@ const questions = [
     }
   },
   {
+    "id": 1483,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "An internal policy permits an activity that applicable law prohibits. What should a security professional do?",
+    "options": [
+      "Ignore both requirements",
+      "Follow applicable law and escalate the policy conflict",
+      "Ask a vendor to waive the law",
+      "Follow the policy regardless of law"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Ignoring both requirements leaves the known policy conflict unresolved.\nB. Correct: Comply with the applicable law and escalate the internal conflict through authorized channels; an internal policy cannot waive a legal prohibition.\nC. Incorrect: A vendor does not have authority to waive the applicable law for the organization.\nD. Incorrect: Following an internal policy does not excuse violating an applicable legal prohibition.",
+    "short_explanation_en": "Comply with the applicable law and escalate the internal conflict through authorized channels; an internal policy cannot waive a legal prohibition.",
+    "question_th": "นโยบายภายในอนุญาตกิจกรรมที่กฎหมายที่ใช้บังคับห้ามไว้ ผู้เชี่ยวชาญควรทำอะไร?",
+    "options_th": [
+      "ละเลยทั้งสองข้อ",
+      "ปฏิบัติตามกฎหมายและส่งต่อข้อขัดแย้งของนโยบาย",
+      "ขอผู้ขายยกเว้นกฎหมาย",
+      "ทำตามนโยบายโดยไม่สนกฎหมาย"
+    ],
+    "explanation_th": "A. ผิด: ไม่แก้ข้อขัดแย้ง\nB. ถูก: นโยบายภายในไม่ลบข้อกำหนดทางกฎหมาย\nC. ผิด: ผู้ขายไม่มีอำนาจดังกล่าว\nD. ผิด: อาจฝ่าฝืนกฎหมาย",
+    "explanation_detail": {
+      "correct": {
+        "en": "Comply with the applicable law and escalate the internal conflict through authorized channels; an internal policy cannot waive a legal prohibition.",
+        "th": "นโยบายภายในไม่ลบข้อกำหนดทางกฎหมาย"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Ignoring both requirements leaves the known policy conflict unresolved.",
+          "text_th": "ไม่แก้ข้อขัดแย้ง"
+        },
+        {
+          "letter": "C",
+          "text_en": "A vendor does not have authority to waive the applicable law for the organization.",
+          "text_th": "ผู้ขายไม่มีอำนาจดังกล่าว"
+        },
+        {
+          "letter": "D",
+          "text_en": "Following an internal policy does not excuse violating an applicable legal prohibition.",
+          "text_th": "อาจฝ่าฝืนกฎหมาย"
+        }
+      ],
+      "exam_tip": {
+        "en": "Comply with the applicable law and escalate the internal conflict through authorized channels; an internal policy cannot waive a legal prohibition.",
+        "th": "Laws and policies: นโยบายภายในไม่ลบข้อกำหนดทางกฎหมาย"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Ignore both requirements",
+        "th": "ละเลยทั้งสองข้อ"
+      },
+      {
+        "en": "Follow applicable law and escalate the policy conflict",
+        "th": "ปฏิบัติตามกฎหมายและส่งต่อข้อขัดแย้งของนโยบาย"
+      },
+      {
+        "en": "Ask a vendor to waive the law",
+        "th": "ขอผู้ขายยกเว้นกฎหมาย"
+      },
+      {
+        "en": "Follow the policy regardless of law",
+        "th": "ทำตามนโยบายโดยไม่สนกฎหมาย"
+      }
+    ]
+  },
+  {
     "id": 1043,
     "dom": 1,
     "question": "A training provider needs to send joining instructions to registered attendees. Its proposed form asks for an email address, date of birth, home address and passport number. Only the email address is needed for the stated purpose, and no other collection requirement applies. Which change best applies data minimization?",
@@ -3483,6 +4163,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1484,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A documented procedure produces inconsistent results because staff interpret a step differently. What is the BEST improvement?",
+    "options": [
+      "Remove all instructions",
+      "Clarify the step and define measurable success criteria",
+      "Replace it with a broad mission statement",
+      "Allow undocumented exceptions for everyone"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Removing instructions increases ambiguity instead of making the task reproducible.\nB. Correct: Clarify the ambiguous step and define measurable success criteria so staff can execute and verify it consistently.\nC. Incorrect: A broad mission statement does not replace the operational detail needed for a procedure.\nD. Incorrect: Unrecorded exceptions reduce consistency and accountability rather than resolve the unclear instruction.",
+    "short_explanation_en": "Clarify the ambiguous step and define measurable success criteria so staff can execute and verify it consistently.",
+    "question_th": "ขั้นตอนที่บันทึกไว้ให้ผลไม่สม่ำเสมอเพราะพนักงานตีความต่างกัน ควรปรับปรุงอย่างไร?",
+    "options_th": [
+      "ลบคำสั่งทั้งหมด",
+      "ทำขั้นตอนให้ชัดและกำหนดเกณฑ์ความสำเร็จที่วัดได้",
+      "แทนด้วยพันธกิจภาพกว้าง",
+      "อนุญาตข้อยกเว้นที่ไม่บันทึกแก่ทุกคน"
+    ],
+    "explanation_th": "A. ผิด: เพิ่มความคลุมเครือ\nB. ถูก: ทำให้ปฏิบัติซ้ำและตรวจผลได้\nC. ผิด: ไม่ให้รายละเอียดการทำงาน\nD. ผิด: ลดความสม่ำเสมอ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Clarify the ambiguous step and define measurable success criteria so staff can execute and verify it consistently.",
+        "th": "ทำให้ปฏิบัติซ้ำและตรวจผลได้"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Removing instructions increases ambiguity instead of making the task reproducible.",
+          "text_th": "เพิ่มความคลุมเครือ"
+        },
+        {
+          "letter": "C",
+          "text_en": "A broad mission statement does not replace the operational detail needed for a procedure.",
+          "text_th": "ไม่ให้รายละเอียดการทำงาน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Unrecorded exceptions reduce consistency and accountability rather than resolve the unclear instruction.",
+          "text_th": "ลดความสม่ำเสมอ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Clarify the ambiguous step and define measurable success criteria so staff can execute and verify it consistently.",
+        "th": "Procedures: ทำให้ปฏิบัติซ้ำและตรวจผลได้"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Remove all instructions",
+        "th": "ลบคำสั่งทั้งหมด"
+      },
+      {
+        "en": "Clarify the step and define measurable success criteria",
+        "th": "ทำขั้นตอนให้ชัดและกำหนดเกณฑ์ความสำเร็จที่วัดได้"
+      },
+      {
+        "en": "Replace it with a broad mission statement",
+        "th": "แทนด้วยพันธกิจภาพกว้าง"
+      },
+      {
+        "en": "Allow undocumented exceptions for everyone",
+        "th": "อนุญาตข้อยกเว้นที่ไม่บันทึกแก่ทุกคน"
+      }
+    ]
   },
   {
     "id": 1085,
@@ -3575,6 +4323,74 @@ const questions = [
     }
   },
   {
+    "id": 1485,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "An analyst evaluating vendors discovers that a close relative owns one of the bidders. What should the analyst do FIRST?",
+    "options": [
+      "Secretly favor the relative",
+      "Hide the relationship if prices are low",
+      "Delete the competing bids",
+      "Disclose the conflict through the appropriate process"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Secretly favoring a relative compromises fairness and does not address the conflict.\nB. Incorrect: A low price does not remove the need to disclose the personal relationship.\nC. Incorrect: Deleting competing bids compromises the evaluation and its evidence.\nD. Correct: Disclose the relationship through the appropriate conflict-of-interest process first so authorized parties can determine recusal or other safeguards.",
+    "short_explanation_en": "Disclose the relationship through the appropriate conflict-of-interest process first so authorized parties can determine recusal or other safeguards.",
+    "question_th": "นักวิเคราะห์ประเมินผู้ขายพบว่าญาติสนิทเป็นเจ้าของบริษัทผู้เสนอราคารายหนึ่ง ควรทำอะไรเป็นอันดับแรก?",
+    "options_th": [
+      "แอบให้ประโยชน์แก่ญาติ",
+      "ปิดบังความสัมพันธ์หากราคาต่ำ",
+      "ลบข้อเสนอคู่แข่ง",
+      "เปิดเผยผลประโยชน์ทับซ้อนตามกระบวนการที่เหมาะสม"
+    ],
+    "explanation_th": "A. ผิด: ขัดความเป็นธรรม\nB. ผิด: ราคาต่ำไม่ลบผลประโยชน์ทับซ้อน\nC. ผิด: ทำลายความเป็นธรรมและข้อมูล\nD. ถูก: ช่วยให้องค์กรจัดการความลำเอียงอย่างโปร่งใส",
+    "explanation_detail": {
+      "correct": {
+        "en": "Disclose the relationship through the appropriate conflict-of-interest process first so authorized parties can determine recusal or other safeguards.",
+        "th": "ช่วยให้องค์กรจัดการความลำเอียงอย่างโปร่งใส"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Secretly favoring a relative compromises fairness and does not address the conflict.",
+          "text_th": "ขัดความเป็นธรรม"
+        },
+        {
+          "letter": "B",
+          "text_en": "A low price does not remove the need to disclose the personal relationship.",
+          "text_th": "ราคาต่ำไม่ลบผลประโยชน์ทับซ้อน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Deleting competing bids compromises the evaluation and its evidence.",
+          "text_th": "ทำลายความเป็นธรรมและข้อมูล"
+        }
+      ],
+      "exam_tip": {
+        "en": "Disclose the relationship through the appropriate conflict-of-interest process first so authorized parties can determine recusal or other safeguards.",
+        "th": "Conflict of interest: ช่วยให้องค์กรจัดการความลำเอียงอย่างโปร่งใส"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Secretly favor the relative",
+        "th": "แอบให้ประโยชน์แก่ญาติ"
+      },
+      {
+        "en": "Hide the relationship if prices are low",
+        "th": "ปิดบังความสัมพันธ์หากราคาต่ำ"
+      },
+      {
+        "en": "Delete the competing bids",
+        "th": "ลบข้อเสนอคู่แข่ง"
+      },
+      {
+        "en": "Disclose the conflict through the appropriate process",
+        "th": "เปิดเผยผลประโยชน์ทับซ้อนตามกระบวนการที่เหมาะสม"
+      }
+    ]
+  },
+  {
     "id": 1096,
     "dom": 1,
     "question": "Which pair represents two DIFFERENT authentication factor categories?",
@@ -3665,6 +4481,74 @@ const questions = [
     }
   },
   {
+    "id": 1486,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A team rates risks as low, medium or high using expert judgment. What method is this?",
+    "options": [
+      "Qualitative risk assessment",
+      "Quantitative monetary analysis",
+      "Authentication",
+      "Risk avoidance"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Qualitative assessment uses descriptive categories such as low, medium and high, supported by informed judgment.\nB. Incorrect: Quantitative monetary analysis uses numerical financial estimates rather than only the stated descriptive ratings.\nC. Incorrect: Authentication verifies a claimed identity and is not a risk-rating method.\nD. Incorrect: Risk avoidance is a treatment decision, not the method used to rate likelihood or impact.",
+    "short_explanation_en": "Qualitative assessment uses descriptive categories such as low, medium and high, supported by informed judgment.",
+    "question_th": "ทีมจัดระดับความเสี่ยงต่ำ กลาง สูงด้วยดุลยพินิจผู้เชี่ยวชาญ เป็นวิธีใด?",
+    "options_th": [
+      "การประเมินความเสี่ยงเชิงคุณภาพ",
+      "การวิเคราะห์เชิงปริมาณเป็นเงิน",
+      "การพิสูจน์ตัวตน",
+      "การหลีกเลี่ยงความเสี่ยง"
+    ],
+    "explanation_th": "A. ถูก: ใช้ระดับเชิงพรรณนา\nB. ผิด: ต้องใช้ค่าตัวเลขเชิงปริมาณ\nC. ผิด: ไม่ใช่การประเมินความเสี่ยง\nD. ผิด: เป็นวิธีจัดการไม่ใช่วิธีประเมิน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Qualitative assessment uses descriptive categories such as low, medium and high, supported by informed judgment.",
+        "th": "ใช้ระดับเชิงพรรณนา"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Quantitative monetary analysis uses numerical financial estimates rather than only the stated descriptive ratings.",
+          "text_th": "ต้องใช้ค่าตัวเลขเชิงปริมาณ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Authentication verifies a claimed identity and is not a risk-rating method.",
+          "text_th": "ไม่ใช่การประเมินความเสี่ยง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Risk avoidance is a treatment decision, not the method used to rate likelihood or impact.",
+          "text_th": "เป็นวิธีจัดการไม่ใช่วิธีประเมิน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Qualitative assessment uses descriptive categories such as low, medium and high, supported by informed judgment.",
+        "th": "Qualitative assessment: ใช้ระดับเชิงพรรณนา"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Qualitative risk assessment",
+        "th": "การประเมินความเสี่ยงเชิงคุณภาพ"
+      },
+      {
+        "en": "Quantitative monetary analysis",
+        "th": "การวิเคราะห์เชิงปริมาณเป็นเงิน"
+      },
+      {
+        "en": "Authentication",
+        "th": "การพิสูจน์ตัวตน"
+      },
+      {
+        "en": "Risk avoidance",
+        "th": "การหลีกเลี่ยงความเสี่ยง"
+      }
+    ]
+  },
+  {
     "id": 1088,
     "dom": 1,
     "question": "Which mechanism BEST supports non-repudiation of a digitally signed message?",
@@ -3753,6 +4637,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1487,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A colleague asks an analyst to share confidential client data for a personal project. What is the BEST response?",
+    "options": [
+      "Post the data publicly",
+      "Decline and follow applicable confidentiality requirements",
+      "Send it from a personal account",
+      "Share it because the colleague is trusted"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Public disclosure would breach the stated confidentiality obligation.\nB. Correct: Decline unauthorized sharing and follow the applicable confidentiality requirements; personal trust does not establish permission to reuse client information.\nC. Incorrect: Using a personal account does not make unauthorized disclosure permissible.\nD. Incorrect: Trusting a colleague does not authorize disclosure for an unrelated personal project.",
+    "short_explanation_en": "Decline unauthorized sharing and follow the applicable confidentiality requirements; personal trust does not establish permission to reuse client information.",
+    "question_th": "เพื่อนร่วมงานขอข้อมูลลับลูกค้าไปใช้ในโครงการส่วนตัว ควรตอบสนองอย่างไรดีที่สุด?",
+    "options_th": [
+      "เผยแพร่ข้อมูลสาธารณะ",
+      "ปฏิเสธและปฏิบัติตามข้อกำหนดการรักษาความลับ",
+      "ส่งจากบัญชีส่วนตัว",
+      "ส่งให้เพราะไว้ใจเพื่อนร่วมงาน"
+    ],
+    "explanation_th": "A. ผิด: ละเมิดความลับ\nB. ถูก: ไม่มีวัตถุประสงค์หรือสิทธิ์ที่เหมาะสม\nC. ผิด: ไม่ทำให้การเปิดเผยได้รับอนุญาต\nD. ผิด: ความไว้ใจไม่เท่ากับการอนุญาต",
+    "explanation_detail": {
+      "correct": {
+        "en": "Decline unauthorized sharing and follow the applicable confidentiality requirements; personal trust does not establish permission to reuse client information.",
+        "th": "ไม่มีวัตถุประสงค์หรือสิทธิ์ที่เหมาะสม"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Public disclosure would breach the stated confidentiality obligation.",
+          "text_th": "ละเมิดความลับ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Using a personal account does not make unauthorized disclosure permissible.",
+          "text_th": "ไม่ทำให้การเปิดเผยได้รับอนุญาต"
+        },
+        {
+          "letter": "D",
+          "text_en": "Trusting a colleague does not authorize disclosure for an unrelated personal project.",
+          "text_th": "ความไว้ใจไม่เท่ากับการอนุญาต"
+        }
+      ],
+      "exam_tip": {
+        "en": "Decline unauthorized sharing and follow the applicable confidentiality requirements; personal trust does not establish permission to reuse client information.",
+        "th": "Professional conduct: ไม่มีวัตถุประสงค์หรือสิทธิ์ที่เหมาะสม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Post the data publicly",
+        "th": "เผยแพร่ข้อมูลสาธารณะ"
+      },
+      {
+        "en": "Decline and follow applicable confidentiality requirements",
+        "th": "ปฏิเสธและปฏิบัติตามข้อกำหนดการรักษาความลับ"
+      },
+      {
+        "en": "Send it from a personal account",
+        "th": "ส่งจากบัญชีส่วนตัว"
+      },
+      {
+        "en": "Share it because the colleague is trusted",
+        "th": "ส่งให้เพราะไว้ใจเพื่อนร่วมงาน"
+      }
+    ]
   },
   {
     "id": 1042,
@@ -3849,6 +4801,74 @@ const questions = [
     }
   },
   {
+    "id": 1488,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A risk assessment identifies a major business impact. Who should receive the findings to support a treatment decision?",
+    "options": [
+      "Nobody until an incident occurs",
+      "Relevant risk owner and authorized management",
+      "Every external competitor",
+      "Only unrelated visitors"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Delaying until an incident withholds information needed for preventive risk decisions.\nB. Correct: The relevant risk owner and authorized management need the findings to make an informed treatment decision.\nC. Incorrect: Competitors are not the authorized decision-makers and disclosure may expose sensitive information.\nD. Incorrect: Unrelated visitors have no established role in deciding how the business risk should be treated.",
+    "short_explanation_en": "The relevant risk owner and authorized management need the findings to make an informed treatment decision.",
+    "question_th": "การประเมินพบผลกระทบธุรกิจสูง ใครควรได้รับผลเพื่อสนับสนุนการตัดสินใจจัดการ?",
+    "options_th": [
+      "ไม่แจ้งใครจนเกิดเหตุ",
+      "ผู้รับผิดชอบความเสี่ยงและผู้บริหารที่มีอำนาจ",
+      "คู่แข่งภายนอกทุกคน",
+      "ผู้มาเยือนที่ไม่เกี่ยวข้องเท่านั้น"
+    ],
+    "explanation_th": "A. ผิด: ทำให้จัดการล่าช้า\nB. ถูก: สามารถตัดสินใจและจัดสรรทรัพยากร\nC. ผิด: ไม่เหมาะกับข้อมูลความเสี่ยงภายใน\nD. ผิด: ไม่มีหน้าที่ตัดสินใจ",
+    "explanation_detail": {
+      "correct": {
+        "en": "The relevant risk owner and authorized management need the findings to make an informed treatment decision.",
+        "th": "สามารถตัดสินใจและจัดสรรทรัพยากร"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Delaying until an incident withholds information needed for preventive risk decisions.",
+          "text_th": "ทำให้จัดการล่าช้า"
+        },
+        {
+          "letter": "C",
+          "text_en": "Competitors are not the authorized decision-makers and disclosure may expose sensitive information.",
+          "text_th": "ไม่เหมาะกับข้อมูลความเสี่ยงภายใน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Unrelated visitors have no established role in deciding how the business risk should be treated.",
+          "text_th": "ไม่มีหน้าที่ตัดสินใจ"
+        }
+      ],
+      "exam_tip": {
+        "en": "The relevant risk owner and authorized management need the findings to make an informed treatment decision.",
+        "th": "Risk communication: สามารถตัดสินใจและจัดสรรทรัพยากร"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Nobody until an incident occurs",
+        "th": "ไม่แจ้งใครจนเกิดเหตุ"
+      },
+      {
+        "en": "Relevant risk owner and authorized management",
+        "th": "ผู้รับผิดชอบความเสี่ยงและผู้บริหารที่มีอำนาจ"
+      },
+      {
+        "en": "Every external competitor",
+        "th": "คู่แข่งภายนอกทุกคน"
+      },
+      {
+        "en": "Only unrelated visitors",
+        "th": "ผู้มาเยือนที่ไม่เกี่ยวข้องเท่านั้น"
+      }
+    ]
+  },
+  {
     "id": 1048,
     "dom": 1,
     "question": "A risk assessment estimates exposure to unauthorized transfers before considering any controls. It then estimates the exposure remaining after a transaction-approval control operates. Which pair correctly names these estimates?",
@@ -3939,6 +4959,74 @@ const questions = [
     }
   },
   {
+    "id": 1489,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which action prevents nearby visitors from reading sensitive information on a monitor?",
+    "options": [
+      "Increase screen brightness",
+      "Use a privacy screen",
+      "Install a backup disk",
+      "Check system uptime"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: A brighter screen can make the information easier for nearby people to see.\nB. Correct: A privacy screen limits off-angle viewing and helps protect confidentiality from nearby observers; positioning and access practices still matter.\nC. Incorrect: A backup disk supports recovery rather than shielding a displayed document from view.\nD. Incorrect: Uptime monitoring assesses availability rather than preventing visual disclosure.",
+    "short_explanation_en": "A privacy screen limits off-angle viewing and helps protect confidentiality from nearby observers; positioning and access practices still matter.",
+    "question_th": "การกระทำใดป้องกันผู้มาเยือนใกล้เคียงอ่านข้อมูลสำคัญบนจอ?",
+    "options_th": [
+      "เพิ่มความสว่างจอ",
+      "ใช้แผ่นกรองความเป็นส่วนตัว",
+      "ติดตั้งดิสก์สำรอง",
+      "ตรวจเวลาทำงานระบบ"
+    ],
+    "explanation_th": "A. ผิด: ไม่จำกัดมุมมอง\nB. ถูก: จำกัดมุมมองจอ\nC. ผิด: ช่วยกู้คืนข้อมูล\nD. ผิด: วัดความพร้อมใช้งาน",
+    "explanation_detail": {
+      "correct": {
+        "en": "A privacy screen limits off-angle viewing and helps protect confidentiality from nearby observers; positioning and access practices still matter.",
+        "th": "จำกัดมุมมองจอ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A brighter screen can make the information easier for nearby people to see.",
+          "text_th": "ไม่จำกัดมุมมอง"
+        },
+        {
+          "letter": "C",
+          "text_en": "A backup disk supports recovery rather than shielding a displayed document from view.",
+          "text_th": "ช่วยกู้คืนข้อมูล"
+        },
+        {
+          "letter": "D",
+          "text_en": "Uptime monitoring assesses availability rather than preventing visual disclosure.",
+          "text_th": "วัดความพร้อมใช้งาน"
+        }
+      ],
+      "exam_tip": {
+        "en": "A privacy screen limits off-angle viewing and helps protect confidentiality from nearby observers; positioning and access practices still matter.",
+        "th": "Confidentiality: จำกัดมุมมองจอ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Increase screen brightness",
+        "th": "เพิ่มความสว่างจอ"
+      },
+      {
+        "en": "Use a privacy screen",
+        "th": "ใช้แผ่นกรองความเป็นส่วนตัว"
+      },
+      {
+        "en": "Install a backup disk",
+        "th": "ติดตั้งดิสก์สำรอง"
+      },
+      {
+        "en": "Check system uptime",
+        "th": "ตรวจเวลาทำงานระบบ"
+      }
+    ]
+  },
+  {
     "id": 1130,
     "dom": 1,
     "question": "Which BEST illustrates due care?",
@@ -4027,6 +5115,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1490,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A professional contributes accurate educational material to improve the quality of cybersecurity practice. Which canon is MOST directly supported?",
+    "options": [
+      "Canon 4",
+      "Canon 3",
+      "Canon 2",
+      "Canon 1"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Contributing accurate material that improves cybersecurity practice most directly supports Canon 4: advancing and protecting the profession.\nB. Incorrect: Canon 3 focuses on diligent and competent service to principals rather than this profession-wide contribution.\nC. Incorrect: Canon 2 addresses honest and responsible conduct generally, but Canon 4 is the more specific match.\nD. Incorrect: Canon 1 addresses society and public trust; improving the profession is specifically addressed by Canon 4.",
+    "short_explanation_en": "Contributing accurate material that improves cybersecurity practice most directly supports Canon 4: advancing and protecting the profession.",
+    "question_th": "ผู้เชี่ยวชาญเผยแพร่สื่อการเรียนรู้ที่ถูกต้องเพื่อยกระดับการปฏิบัติงานไซเบอร์ สนับสนุนหลักข้อใดโดยตรงที่สุด?",
+    "options_th": [
+      "หลักข้อ 4",
+      "หลักข้อ 3",
+      "หลักข้อ 2",
+      "หลักข้อ 1"
+    ],
+    "explanation_th": "A. ถูก: พัฒนาและปกป้องวิชาชีพ\nB. ผิด: เน้นการให้บริการแก่ผู้ว่าจ้าง\nC. ผิด: เน้นการประพฤติอย่างซื่อสัตย์\nD. ผิด: เน้นประโยชน์ส่วนรวม",
+    "explanation_detail": {
+      "correct": {
+        "en": "Contributing accurate material that improves cybersecurity practice most directly supports Canon 4: advancing and protecting the profession.",
+        "th": "พัฒนาและปกป้องวิชาชีพ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Canon 3 focuses on diligent and competent service to principals rather than this profession-wide contribution.",
+          "text_th": "เน้นการให้บริการแก่ผู้ว่าจ้าง"
+        },
+        {
+          "letter": "C",
+          "text_en": "Canon 2 addresses honest and responsible conduct generally, but Canon 4 is the more specific match.",
+          "text_th": "เน้นการประพฤติอย่างซื่อสัตย์"
+        },
+        {
+          "letter": "D",
+          "text_en": "Canon 1 addresses society and public trust; improving the profession is specifically addressed by Canon 4.",
+          "text_th": "เน้นประโยชน์ส่วนรวม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Contributing accurate material that improves cybersecurity practice most directly supports Canon 4: advancing and protecting the profession.",
+        "th": "Canon 4: พัฒนาและปกป้องวิชาชีพ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Canon 4",
+        "th": "หลักข้อ 4"
+      },
+      {
+        "en": "Canon 3",
+        "th": "หลักข้อ 3"
+      },
+      {
+        "en": "Canon 2",
+        "th": "หลักข้อ 2"
+      },
+      {
+        "en": "Canon 1",
+        "th": "หลักข้อ 1"
+      }
+    ]
   },
   {
     "id": 1271,
@@ -4123,6 +5279,74 @@ const questions = [
     }
   },
   {
+    "id": 1491,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "A valid employee account is compromised. The attacker reads records allowed by that account. Which improvement MOST limits the scope of such access?",
+    "options": [
+      "Apply least privilege to account permissions",
+      "Change the login page color",
+      "Add more permissions",
+      "Remove access logs"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Least privilege limits which records and operations the compromised account can reach, reducing the scope of misuse without guaranteeing that no harm can occur.\nB. Incorrect: Changing the page color does not restrict the compromised account's permissions.\nC. Incorrect: Adding permissions expands the attacker's potential access through that account.\nD. Incorrect: Removing logs weakens detection and accountability without limiting the account's access.",
+    "short_explanation_en": "Least privilege limits which records and operations the compromised account can reach, reducing the scope of misuse without guaranteeing that no harm can occur.",
+    "question_th": "บัญชีพนักงานถูกยึดและผู้โจมตีอ่านข้อมูลที่บัญชีมีสิทธิ์ วิธีใดจำกัดขอบเขตการเข้าถึงดังกล่าวได้มากที่สุด?",
+    "options_th": [
+      "ใช้หลักสิทธิ์เท่าที่จำเป็นกับบัญชี",
+      "เปลี่ยนสีหน้าเข้าสู่ระบบ",
+      "เพิ่มสิทธิ์",
+      "ลบบันทึกการเข้าถึง"
+    ],
+    "explanation_th": "A. ถูก: จำกัดข้อมูลที่บัญชีเข้าถึงได้แม้ถูกยึด\nB. ผิด: ไม่จำกัดสิทธิ์\nC. ผิด: ขยายผลกระทบ\nD. ผิด: ไม่จำกัดสิทธิ์และลดหลักฐาน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Least privilege limits which records and operations the compromised account can reach, reducing the scope of misuse without guaranteeing that no harm can occur.",
+        "th": "จำกัดข้อมูลที่บัญชีเข้าถึงได้แม้ถูกยึด"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Changing the page color does not restrict the compromised account's permissions.",
+          "text_th": "ไม่จำกัดสิทธิ์"
+        },
+        {
+          "letter": "C",
+          "text_en": "Adding permissions expands the attacker's potential access through that account.",
+          "text_th": "ขยายผลกระทบ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Removing logs weakens detection and accountability without limiting the account's access.",
+          "text_th": "ไม่จำกัดสิทธิ์และลดหลักฐาน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Least privilege limits which records and operations the compromised account can reach, reducing the scope of misuse without guaranteeing that no harm can occur.",
+        "th": "Authentication vs authorization: จำกัดข้อมูลที่บัญชีเข้าถึงได้แม้ถูกยึด"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Apply least privilege to account permissions",
+        "th": "ใช้หลักสิทธิ์เท่าที่จำเป็นกับบัญชี"
+      },
+      {
+        "en": "Change the login page color",
+        "th": "เปลี่ยนสีหน้าเข้าสู่ระบบ"
+      },
+      {
+        "en": "Add more permissions",
+        "th": "เพิ่มสิทธิ์"
+      },
+      {
+        "en": "Remove access logs",
+        "th": "ลบบันทึกการเข้าถึง"
+      }
+    ]
+  },
+  {
     "id": 1094,
     "dom": 1,
     "question": "A server records who accessed a database and when. Which AAA function is this?",
@@ -4215,6 +5439,74 @@ const questions = [
         "th": "วิธีที่เลือกใช้ได้อาจช่วยให้บรรลุข้อกำหนดที่บังคับ จึงต้องแยกคำแนะนำออกจากข้อกำหนดที่คำแนะนำนั้นสนับสนุน"
       }
     }
+  },
+  {
+    "id": 1492,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "Risk A has high likelihood and high impact. Risk B has low likelihood and low impact. With no other constraints, which should be addressed FIRST?",
+    "options": [
+      "Choose randomly",
+      "Risk A",
+      "Risk B",
+      "Both must always be ignored"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Random selection ignores the stated likelihood and impact information.\nB. Correct: With no other constraints, the risk with both high likelihood and high impact has the stronger basis for priority treatment.\nC. Incorrect: The lower-likelihood, lower-impact risk does not take priority over Risk A on the facts given.\nD. Incorrect: Neither risk is automatically safe to ignore, and the question explicitly asks for prioritization.",
+    "short_explanation_en": "With no other constraints, the risk with both high likelihood and high impact has the stronger basis for priority treatment.",
+    "question_th": "ความเสี่ยง A มีโอกาสและผลกระทบสูง ส่วน B ต่ำทั้งคู่ หากไม่มีเงื่อนไขอื่นควรจัดการอะไรก่อน?",
+    "options_th": [
+      "เลือกแบบสุ่ม",
+      "ความเสี่ยง A",
+      "ความเสี่ยง B",
+      "ต้องละเลยทั้งคู่เสมอ"
+    ],
+    "explanation_th": "A. ผิด: ไม่ใช้ผลประเมิน\nB. ถูก: มีระดับความเสี่ยงสูงกว่า\nC. ผิด: มีระดับต่ำกว่า\nD. ผิด: ขัดการจัดการความเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "With no other constraints, the risk with both high likelihood and high impact has the stronger basis for priority treatment.",
+        "th": "มีระดับความเสี่ยงสูงกว่า"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Random selection ignores the stated likelihood and impact information.",
+          "text_th": "ไม่ใช้ผลประเมิน"
+        },
+        {
+          "letter": "C",
+          "text_en": "The lower-likelihood, lower-impact risk does not take priority over Risk A on the facts given.",
+          "text_th": "มีระดับต่ำกว่า"
+        },
+        {
+          "letter": "D",
+          "text_en": "Neither risk is automatically safe to ignore, and the question explicitly asks for prioritization.",
+          "text_th": "ขัดการจัดการความเสี่ยง"
+        }
+      ],
+      "exam_tip": {
+        "en": "With no other constraints, the risk with both high likelihood and high impact has the stronger basis for priority treatment.",
+        "th": "Risk prioritization: มีระดับความเสี่ยงสูงกว่า"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Choose randomly",
+        "th": "เลือกแบบสุ่ม"
+      },
+      {
+        "en": "Risk A",
+        "th": "ความเสี่ยง A"
+      },
+      {
+        "en": "Risk B",
+        "th": "ความเสี่ยง B"
+      },
+      {
+        "en": "Both must always be ignored",
+        "th": "ต้องละเลยทั้งคู่เสมอ"
+      }
+    ]
   },
   {
     "id": 1057,
@@ -4311,6 +5603,74 @@ const questions = [
     }
   },
   {
+    "id": 1493,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "A control passed its initial assessment, but the business process has changed significantly. What is the BEST next step?",
+    "options": [
+      "Wait for confirmed damage",
+      "Remove all controls immediately",
+      "Reassess risk and control effectiveness",
+      "Rely permanently on the initial result"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Waiting for damage postpones assessment despite a known significant change.\nB. Incorrect: Removing every control without assessing the change can introduce additional risk.\nC. Correct: Reassess the changed process, its risk and control effectiveness because the initial result may no longer apply.\nD. Incorrect: An initial assessment is not permanent evidence that a control remains suitable after major changes.",
+    "short_explanation_en": "Reassess the changed process, its risk and control effectiveness because the initial result may no longer apply.",
+    "question_th": "มาตรการผ่านการประเมินครั้งแรก แต่กระบวนการธุรกิจเปลี่ยนมาก ขั้นตอนถัดไปที่ดีที่สุดคืออะไร?",
+    "options_th": [
+      "รอจนเกิดความเสียหายจริง",
+      "ถอนมาตรการทั้งหมดทันที",
+      "ประเมินความเสี่ยงและประสิทธิผลมาตรการใหม่",
+      "พึ่งผลเดิมตลอดไป"
+    ],
+    "explanation_th": "A. ผิด: ไม่ใช่การจัดการเชิงรุก\nB. ผิด: ไม่มีเหตุรองรับ\nC. ถูก: วงจรความเสี่ยงต้องตอบสนองต่อการเปลี่ยนแปลง\nD. ผิด: ผลเดิมอาจไม่สะท้อนสภาพใหม่",
+    "explanation_detail": {
+      "correct": {
+        "en": "Reassess the changed process, its risk and control effectiveness because the initial result may no longer apply.",
+        "th": "วงจรความเสี่ยงต้องตอบสนองต่อการเปลี่ยนแปลง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Waiting for damage postpones assessment despite a known significant change.",
+          "text_th": "ไม่ใช่การจัดการเชิงรุก"
+        },
+        {
+          "letter": "B",
+          "text_en": "Removing every control without assessing the change can introduce additional risk.",
+          "text_th": "ไม่มีเหตุรองรับ"
+        },
+        {
+          "letter": "D",
+          "text_en": "An initial assessment is not permanent evidence that a control remains suitable after major changes.",
+          "text_th": "ผลเดิมอาจไม่สะท้อนสภาพใหม่"
+        }
+      ],
+      "exam_tip": {
+        "en": "Reassess the changed process, its risk and control effectiveness because the initial result may no longer apply.",
+        "th": "Risk lifecycle: วงจรความเสี่ยงต้องตอบสนองต่อการเปลี่ยนแปลง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Wait for confirmed damage",
+        "th": "รอจนเกิดความเสียหายจริง"
+      },
+      {
+        "en": "Remove all controls immediately",
+        "th": "ถอนมาตรการทั้งหมดทันที"
+      },
+      {
+        "en": "Reassess risk and control effectiveness",
+        "th": "ประเมินความเสี่ยงและประสิทธิผลมาตรการใหม่"
+      },
+      {
+        "en": "Rely permanently on the initial result",
+        "th": "พึ่งผลเดิมตลอดไป"
+      }
+    ]
+  },
+  {
     "id": 1049,
     "dom": 1,
     "question": "For a simple loss estimate, an equipment asset is valued at USD60,000. One specified incident is expected to destroy 30% of that value. Using SLE = asset value × exposure fraction, what is the estimated loss for one such incident?",
@@ -4403,6 +5763,74 @@ const questions = [
         "th": "ดูจุดอ้างอิงของโจทย์ ก่อนพิจารณามาตรการคือความเสี่ยงโดยธรรมชาติ หลังใช้มาตรการคือความเสี่ยงคงเหลือ"
       }
     }
+  },
+  {
+    "id": 1494,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A service must remain accessible when one network link fails. Which design BEST meets this requirement?",
+    "options": [
+      "Independent redundant network links",
+      "Data masking",
+      "File hashing",
+      "Stronger password rules"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Independent redundant links provide an alternative network path when one link fails, provided the failover design works as intended.\nB. Incorrect: Data masking limits disclosure rather than providing an alternative network path.\nC. Incorrect: File hashing checks content consistency rather than maintaining network connectivity.\nD. Incorrect: Stronger passwords improve authentication but do not replace a failed network link.",
+    "short_explanation_en": "Independent redundant links provide an alternative network path when one link fails, provided the failover design works as intended.",
+    "question_th": "บริการต้องยังเข้าถึงได้เมื่อเส้นทางเครือข่ายหนึ่งขัดข้อง การออกแบบใดตอบโจทย์ที่สุด?",
+    "options_th": [
+      "เส้นทางเครือข่ายสำรองที่เป็นอิสระ",
+      "การปกปิดข้อมูลบางส่วน",
+      "การแฮชไฟล์",
+      "กฎรหัสผ่านที่เข้มขึ้น"
+    ],
+    "explanation_th": "A. ถูก: ลดจุดล้มเหลวเดียว\nB. ผิด: ลดการเปิดเผยข้อมูล\nC. ผิด: ตรวจความถูกต้อง\nD. ผิด: ไม่สร้างเส้นทางสำรอง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Independent redundant links provide an alternative network path when one link fails, provided the failover design works as intended.",
+        "th": "ลดจุดล้มเหลวเดียว"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Data masking limits disclosure rather than providing an alternative network path.",
+          "text_th": "ลดการเปิดเผยข้อมูล"
+        },
+        {
+          "letter": "C",
+          "text_en": "File hashing checks content consistency rather than maintaining network connectivity.",
+          "text_th": "ตรวจความถูกต้อง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Stronger passwords improve authentication but do not replace a failed network link.",
+          "text_th": "ไม่สร้างเส้นทางสำรอง"
+        }
+      ],
+      "exam_tip": {
+        "en": "Independent redundant links provide an alternative network path when one link fails, provided the failover design works as intended.",
+        "th": "Availability: ลดจุดล้มเหลวเดียว"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Independent redundant network links",
+        "th": "เส้นทางเครือข่ายสำรองที่เป็นอิสระ"
+      },
+      {
+        "en": "Data masking",
+        "th": "การปกปิดข้อมูลบางส่วน"
+      },
+      {
+        "en": "File hashing",
+        "th": "การแฮชไฟล์"
+      },
+      {
+        "en": "Stronger password rules",
+        "th": "กฎรหัสผ่านที่เข้มขึ้น"
+      }
+    ]
   },
   {
     "id": 1281,
@@ -4503,6 +5931,74 @@ const questions = [
     }
   },
   {
+    "id": 1495,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "An audit log shows actions under a shared administrator account. What change BEST improves individual accountability?",
+    "options": [
+      "Keep the shared account and increase log size",
+      "Encrypt the shared password",
+      "Remove timestamps",
+      "Use individual administrator accounts with logging"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: A larger shared-account log still does not reliably distinguish which person used the shared identity.\nB. Incorrect: Encrypting a shared password protects its storage or transmission but does not create individual attribution.\nC. Incorrect: Removing timestamps discards useful audit context.\nD. Correct: Individual administrator accounts linked to activity logs improve attribution to specific people; logging must still be protected and reviewed.",
+    "short_explanation_en": "Individual administrator accounts linked to activity logs improve attribution to specific people; logging must still be protected and reviewed.",
+    "question_th": "บันทึกตรวจสอบแสดงกิจกรรมภายใต้บัญชีผู้ดูแลที่ใช้ร่วมกัน ควรเปลี่ยนอะไรเพื่อเพิ่มความรับผิดชอบรายบุคคล?",
+    "options_th": [
+      "คงบัญชีร่วมและเพิ่มขนาดบันทึก",
+      "เข้ารหัสรหัสผ่านร่วม",
+      "ลบเวลาจากบันทึก",
+      "ใช้บัญชีผู้ดูแลรายบุคคลพร้อมบันทึกกิจกรรม"
+    ],
+    "explanation_th": "A. ผิด: ยังแยกผู้กระทำไม่ได้\nB. ผิด: ไม่แยกผู้ใช้\nC. ผิด: ลดหลักฐานการตรวจสอบ\nD. ถูก: เชื่อมกิจกรรมกับผู้ใช้แต่ละคนได้ดีขึ้น",
+    "explanation_detail": {
+      "correct": {
+        "en": "Individual administrator accounts linked to activity logs improve attribution to specific people; logging must still be protected and reviewed.",
+        "th": "เชื่อมกิจกรรมกับผู้ใช้แต่ละคนได้ดีขึ้น"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A larger shared-account log still does not reliably distinguish which person used the shared identity.",
+          "text_th": "ยังแยกผู้กระทำไม่ได้"
+        },
+        {
+          "letter": "B",
+          "text_en": "Encrypting a shared password protects its storage or transmission but does not create individual attribution.",
+          "text_th": "ไม่แยกผู้ใช้"
+        },
+        {
+          "letter": "C",
+          "text_en": "Removing timestamps discards useful audit context.",
+          "text_th": "ลดหลักฐานการตรวจสอบ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Individual administrator accounts linked to activity logs improve attribution to specific people; logging must still be protected and reviewed.",
+        "th": "Accounting: เชื่อมกิจกรรมกับผู้ใช้แต่ละคนได้ดีขึ้น"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Keep the shared account and increase log size",
+        "th": "คงบัญชีร่วมและเพิ่มขนาดบันทึก"
+      },
+      {
+        "en": "Encrypt the shared password",
+        "th": "เข้ารหัสรหัสผ่านร่วม"
+      },
+      {
+        "en": "Remove timestamps",
+        "th": "ลบเวลาจากบันทึก"
+      },
+      {
+        "en": "Use individual administrator accounts with logging",
+        "th": "ใช้บัญชีผู้ดูแลรายบุคคลพร้อมบันทึกกิจกรรม"
+      }
+    ]
+  },
+  {
     "id": 1099,
     "dom": 1,
     "question": "What is a threat in risk terminology?",
@@ -4591,6 +6087,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1496,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A professional refuses to falsify a security report. Which canon MOST directly addresses honest conduct?",
+    "options": [
+      "Canon 1",
+      "Canon 3",
+      "Canon 4",
+      "Canon 2"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Canon 1 prioritizes society and public trust, while honest conduct is specifically addressed by Canon 2.\nB. Incorrect: Canon 3 focuses on diligent and competent service to principals.\nC. Incorrect: Canon 4 focuses on advancing and protecting the profession.\nD. Correct: Refusing to falsify a report directly supports Canon 2's requirement for honest and responsible conduct.",
+    "short_explanation_en": "Refusing to falsify a report directly supports Canon 2's requirement for honest and responsible conduct.",
+    "question_th": "ผู้เชี่ยวชาญปฏิเสธการปลอมรายงานความปลอดภัย หลักข้อใดกล่าวถึงความซื่อสัตย์โดยตรงที่สุด?",
+    "options_th": [
+      "หลักข้อ 1",
+      "หลักข้อ 3",
+      "หลักข้อ 4",
+      "หลักข้อ 2"
+    ],
+    "explanation_th": "A. ผิด: เน้นสังคมและความไว้วางใจสาธารณะ\nB. ผิด: เน้นบริการที่มีความสามารถ\nC. ผิด: เน้นการพัฒนาวิชาชีพ\nD. ถูก: เน้นการประพฤติอย่างซื่อสัตย์ ยุติธรรม รับผิดชอบและถูกกฎหมาย",
+    "explanation_detail": {
+      "correct": {
+        "en": "Refusing to falsify a report directly supports Canon 2's requirement for honest and responsible conduct.",
+        "th": "เน้นการประพฤติอย่างซื่อสัตย์ ยุติธรรม รับผิดชอบและถูกกฎหมาย"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Canon 1 prioritizes society and public trust, while honest conduct is specifically addressed by Canon 2.",
+          "text_th": "เน้นสังคมและความไว้วางใจสาธารณะ"
+        },
+        {
+          "letter": "B",
+          "text_en": "Canon 3 focuses on diligent and competent service to principals.",
+          "text_th": "เน้นบริการที่มีความสามารถ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Canon 4 focuses on advancing and protecting the profession.",
+          "text_th": "เน้นการพัฒนาวิชาชีพ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Refusing to falsify a report directly supports Canon 2's requirement for honest and responsible conduct.",
+        "th": "Canon 2: เน้นการประพฤติอย่างซื่อสัตย์ ยุติธรรม รับผิดชอบและถูกกฎหมาย"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Canon 1",
+        "th": "หลักข้อ 1"
+      },
+      {
+        "en": "Canon 3",
+        "th": "หลักข้อ 3"
+      },
+      {
+        "en": "Canon 4",
+        "th": "หลักข้อ 4"
+      },
+      {
+        "en": "Canon 2",
+        "th": "หลักข้อ 2"
+      }
+    ]
   },
   {
     "id": 1266,
@@ -4687,6 +6251,74 @@ const questions = [
     }
   },
   {
+    "id": 1497,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "An employee moves from payroll to marketing. Which action BEST maintains appropriate authorization?",
+    "options": [
+      "Keep all previous permissions",
+      "Remove obsolete payroll permissions",
+      "Disable audit logging",
+      "Change the username only"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Keeping obsolete access promotes privilege creep after the employee changes duties.\nB. Correct: Remove payroll permissions that are no longer needed so access reflects the employee's current authorized duties.\nC. Incorrect: Disabling audit logging weakens oversight rather than correcting permissions.\nD. Incorrect: A username change does not remove obsolete authorizations.",
+    "short_explanation_en": "Remove payroll permissions that are no longer needed so access reflects the employee's current authorized duties.",
+    "question_th": "พนักงานย้ายจากฝ่ายเงินเดือนไปฝ่ายการตลาด ควรทำอะไรเพื่อรักษาสิทธิ์ที่เหมาะสมที่สุด?",
+    "options_th": [
+      "คงสิทธิ์เดิมทั้งหมด",
+      "ถอนสิทธิ์ฝ่ายเงินเดือนที่ไม่จำเป็น",
+      "ปิดการบันทึกตรวจสอบ",
+      "เปลี่ยนชื่อผู้ใช้อย่างเดียว"
+    ],
+    "explanation_th": "A. ผิด: ทำให้มีสิทธิ์เกินจำเป็น\nB. ถูก: สิทธิ์ต้องตรงกับหน้าที่ปัจจุบัน\nC. ผิด: ลดความสามารถตรวจสอบ\nD. ผิด: ไม่แก้สิทธิ์",
+    "explanation_detail": {
+      "correct": {
+        "en": "Remove payroll permissions that are no longer needed so access reflects the employee's current authorized duties.",
+        "th": "สิทธิ์ต้องตรงกับหน้าที่ปัจจุบัน"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Keeping obsolete access promotes privilege creep after the employee changes duties.",
+          "text_th": "ทำให้มีสิทธิ์เกินจำเป็น"
+        },
+        {
+          "letter": "C",
+          "text_en": "Disabling audit logging weakens oversight rather than correcting permissions.",
+          "text_th": "ลดความสามารถตรวจสอบ"
+        },
+        {
+          "letter": "D",
+          "text_en": "A username change does not remove obsolete authorizations.",
+          "text_th": "ไม่แก้สิทธิ์"
+        }
+      ],
+      "exam_tip": {
+        "en": "Remove payroll permissions that are no longer needed so access reflects the employee's current authorized duties.",
+        "th": "Authorization: สิทธิ์ต้องตรงกับหน้าที่ปัจจุบัน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Keep all previous permissions",
+        "th": "คงสิทธิ์เดิมทั้งหมด"
+      },
+      {
+        "en": "Remove obsolete payroll permissions",
+        "th": "ถอนสิทธิ์ฝ่ายเงินเดือนที่ไม่จำเป็น"
+      },
+      {
+        "en": "Disable audit logging",
+        "th": "ปิดการบันทึกตรวจสอบ"
+      },
+      {
+        "en": "Change the username only",
+        "th": "เปลี่ยนชื่อผู้ใช้อย่างเดียว"
+      }
+    ]
+  },
+  {
     "id": 594,
     "dom": 1,
     "question": "A logistics company evaluates the financial exposure associated with potential warehouse fire damage to its server infrastructure. The executive leadership decides to purchase a comprehensive commercial cyber and property insurance policy that covers recovery costs and business interruption losses resulting from a catastrophe. Which risk treatment strategy has the company executed?",
@@ -4775,6 +6407,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1498,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "After mitigation, residual risk exceeds the approved tolerance. What should the analyst do NEXT?",
+    "options": [
+      "Accept it without approval",
+      "Mark it as eliminated",
+      "Escalate to the authorized risk decision-maker for further treatment",
+      "Hide the assessment"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: The analyst must not unilaterally accept risk that exceeds approved tolerance without the necessary authority.\nB. Incorrect: Residual risk above tolerance has not been eliminated.\nC. Correct: Escalate the remaining risk to the authorized decision-maker to consider further treatment or a properly authorized risk decision.\nD. Incorrect: Hiding the assessment prevents informed and accountable risk treatment.",
+    "short_explanation_en": "Escalate the remaining risk to the authorized decision-maker to consider further treatment or a properly authorized risk decision.",
+    "question_th": "หลังลดความเสี่ยง ความเสี่ยงคงเหลือสูงกว่าระดับที่อนุมัติให้ยอมรับได้ นักวิเคราะห์ควรทำอะไรต่อ?",
+    "options_th": [
+      "ยอมรับโดยไม่ขออนุมัติ",
+      "ระบุว่ากำจัดแล้ว",
+      "ส่งต่อผู้มีอำนาจตัดสินใจเพื่อพิจารณาจัดการเพิ่มเติม",
+      "ซ่อนผลประเมิน"
+    ],
+    "explanation_th": "A. ผิด: ข้ามอำนาจตัดสินใจ\nB. ผิด: ไม่ตรงข้อเท็จจริง\nC. ถูก: ไม่ควรยอมรับเกินอำนาจ\nD. ผิด: ทำให้ตัดสินใจผิดพลาด",
+    "explanation_detail": {
+      "correct": {
+        "en": "Escalate the remaining risk to the authorized decision-maker to consider further treatment or a properly authorized risk decision.",
+        "th": "ไม่ควรยอมรับเกินอำนาจ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "The analyst must not unilaterally accept risk that exceeds approved tolerance without the necessary authority.",
+          "text_th": "ข้ามอำนาจตัดสินใจ"
+        },
+        {
+          "letter": "B",
+          "text_en": "Residual risk above tolerance has not been eliminated.",
+          "text_th": "ไม่ตรงข้อเท็จจริง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Hiding the assessment prevents informed and accountable risk treatment.",
+          "text_th": "ทำให้ตัดสินใจผิดพลาด"
+        }
+      ],
+      "exam_tip": {
+        "en": "Escalate the remaining risk to the authorized decision-maker to consider further treatment or a properly authorized risk decision.",
+        "th": "Risk tolerance: ไม่ควรยอมรับเกินอำนาจ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Accept it without approval",
+        "th": "ยอมรับโดยไม่ขออนุมัติ"
+      },
+      {
+        "en": "Mark it as eliminated",
+        "th": "ระบุว่ากำจัดแล้ว"
+      },
+      {
+        "en": "Escalate to the authorized risk decision-maker for further treatment",
+        "th": "ส่งต่อผู้มีอำนาจตัดสินใจเพื่อพิจารณาจัดการเพิ่มเติม"
+      },
+      {
+        "en": "Hide the assessment",
+        "th": "ซ่อนผลประเมิน"
+      }
+    ]
   },
   {
     "id": 596,
@@ -4867,6 +6567,74 @@ const questions = [
     }
   },
   {
+    "id": 1499,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A team discovers a new business process that handles sensitive data. What should it do before choosing controls?",
+    "options": [
+      "Delete the risk register",
+      "Accept every risk",
+      "Purchase the most expensive tool",
+      "Identify assets, threats and vulnerabilities"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Deleting the register discards risk-management information.\nB. Incorrect: Accepting all risks before identifying them is not an informed treatment decision.\nC. Incorrect: Tool cost alone does not establish that it addresses the new process's risks.\nD. Correct: Identify the relevant assets, threats and vulnerabilities so control selection is based on the actual risk.",
+    "short_explanation_en": "Identify the relevant assets, threats and vulnerabilities so control selection is based on the actual risk.",
+    "question_th": "ทีมพบกระบวนการธุรกิจใหม่ที่จัดการข้อมูลสำคัญ ควรทำอะไรก่อนเลือกมาตรการ?",
+    "options_th": [
+      "ลบทะเบียนความเสี่ยง",
+      "ยอมรับทุกความเสี่ยง",
+      "ซื้อเครื่องมือแพงที่สุด",
+      "ระบุทรัพย์สิน ภัยคุกคาม และช่องโหว่"
+    ],
+    "explanation_th": "A. ผิด: สูญเสียข้อมูลติดตาม\nB. ผิด: ยังไม่ประเมิน\nC. ผิด: ยังไม่ทราบความต้องการ\nD. ถูก: เป็นพื้นฐานประเมินความเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Identify the relevant assets, threats and vulnerabilities so control selection is based on the actual risk.",
+        "th": "เป็นพื้นฐานประเมินความเสี่ยง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Deleting the register discards risk-management information.",
+          "text_th": "สูญเสียข้อมูลติดตาม"
+        },
+        {
+          "letter": "B",
+          "text_en": "Accepting all risks before identifying them is not an informed treatment decision.",
+          "text_th": "ยังไม่ประเมิน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Tool cost alone does not establish that it addresses the new process's risks.",
+          "text_th": "ยังไม่ทราบความต้องการ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Identify the relevant assets, threats and vulnerabilities so control selection is based on the actual risk.",
+        "th": "Risk identification: เป็นพื้นฐานประเมินความเสี่ยง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Delete the risk register",
+        "th": "ลบทะเบียนความเสี่ยง"
+      },
+      {
+        "en": "Accept every risk",
+        "th": "ยอมรับทุกความเสี่ยง"
+      },
+      {
+        "en": "Purchase the most expensive tool",
+        "th": "ซื้อเครื่องมือแพงที่สุด"
+      },
+      {
+        "en": "Identify assets, threats and vulnerabilities",
+        "th": "ระบุทรัพย์สิน ภัยคุกคาม และช่องโหว่"
+      }
+    ]
+  },
+  {
     "id": 1121,
     "dom": 1,
     "question": "What is a security framework primarily used for?",
@@ -4957,6 +6725,74 @@ const questions = [
     }
   },
   {
+    "id": 1500,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "A guideline suggests a configuration that conflicts with a mandatory internal standard. What should an employee do FIRST?",
+    "options": [
+      "Follow the guideline because it is easier",
+      "Follow the mandatory standard and seek clarification",
+      "Disable the control",
+      "Rewrite the standard without approval"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Convenience does not override a mandatory internal standard.\nB. Correct: Follow the mandatory standard and seek clarification through the proper process; an optional guideline does not authorize overriding it.\nC. Incorrect: Disabling the control bypasses the requirement rather than resolving the conflict.\nD. Incorrect: An employee cannot unilaterally rewrite the mandatory standard without authorization.",
+    "short_explanation_en": "Follow the mandatory standard and seek clarification through the proper process; an optional guideline does not authorize overriding it.",
+    "question_th": "แนวทางแนะนำค่าตั้งค่าที่ขัดกับมาตรฐานภายในที่บังคับใช้ พนักงานควรทำอะไรเป็นอันดับแรก?",
+    "options_th": [
+      "ทำตามแนวทางเพราะง่ายกว่า",
+      "ทำตามมาตรฐานบังคับและขอคำชี้แจง",
+      "ปิดมาตรการ",
+      "เขียนมาตรฐานใหม่โดยไม่อนุมัติ"
+    ],
+    "explanation_th": "A. ผิด: ไม่ปฏิบัติตามมาตรฐาน\nB. ถูก: แนวทางไม่ลบข้อกำหนดบังคับ\nC. ผิด: ไม่แก้ข้อขัดแย้ง\nD. ผิด: ข้ามการกำกับดูแล",
+    "explanation_detail": {
+      "correct": {
+        "en": "Follow the mandatory standard and seek clarification through the proper process; an optional guideline does not authorize overriding it.",
+        "th": "แนวทางไม่ลบข้อกำหนดบังคับ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Convenience does not override a mandatory internal standard.",
+          "text_th": "ไม่ปฏิบัติตามมาตรฐาน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Disabling the control bypasses the requirement rather than resolving the conflict.",
+          "text_th": "ไม่แก้ข้อขัดแย้ง"
+        },
+        {
+          "letter": "D",
+          "text_en": "An employee cannot unilaterally rewrite the mandatory standard without authorization.",
+          "text_th": "ข้ามการกำกับดูแล"
+        }
+      ],
+      "exam_tip": {
+        "en": "Follow the mandatory standard and seek clarification through the proper process; an optional guideline does not authorize overriding it.",
+        "th": "Guidelines and standards: แนวทางไม่ลบข้อกำหนดบังคับ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Follow the guideline because it is easier",
+        "th": "ทำตามแนวทางเพราะง่ายกว่า"
+      },
+      {
+        "en": "Follow the mandatory standard and seek clarification",
+        "th": "ทำตามมาตรฐานบังคับและขอคำชี้แจง"
+      },
+      {
+        "en": "Disable the control",
+        "th": "ปิดมาตรการ"
+      },
+      {
+        "en": "Rewrite the standard without approval",
+        "th": "เขียนมาตรฐานใหม่โดยไม่อนุมัติ"
+      }
+    ]
+  },
+  {
     "id": 1113,
     "dom": 1,
     "question": "A company requires annual security awareness training. Which control category is this?",
@@ -5045,6 +6881,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1501,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which standard specifies requirements for an information security management system (ISMS)?",
+    "options": [
+      "HTTP",
+      "ISO/IEC 27001",
+      "IEEE 802.11",
+      "HIPAA"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: HTTP is a web communication protocol, not an ISMS requirements standard.\nB. Correct: ISO/IEC 27001 specifies requirements for an information security management system.\nC. Incorrect: IEEE 802.11 concerns wireless LAN technology rather than ISMS requirements.\nD. Incorrect: HIPAA is a U.S. health-information law, not the ISO standard specifying ISMS requirements.",
+    "short_explanation_en": "ISO/IEC 27001 specifies requirements for an information security management system.",
+    "question_th": "มาตรฐานใดระบุข้อกำหนดระบบบริหารความมั่นคงปลอดภัยสารสนเทศ?",
+    "options_th": [
+      "โปรโตคอล HTTP",
+      "มาตรฐาน ISO/IEC 27001",
+      "มาตรฐาน IEEE 802.11",
+      "กฎหมาย HIPAA"
+    ],
+    "explanation_th": "A. ผิด: ใช้สื่อสารเว็บ\nB. ถูก: ระบุข้อกำหนด ISMS\nC. ผิด: เกี่ยวกับเครือข่ายไร้สาย\nD. ผิด: เกี่ยวกับข้อมูลสุขภาพในสหรัฐฯ",
+    "explanation_detail": {
+      "correct": {
+        "en": "ISO/IEC 27001 specifies requirements for an information security management system.",
+        "th": "ระบุข้อกำหนด ISMS"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "HTTP is a web communication protocol, not an ISMS requirements standard.",
+          "text_th": "ใช้สื่อสารเว็บ"
+        },
+        {
+          "letter": "C",
+          "text_en": "IEEE 802.11 concerns wireless LAN technology rather than ISMS requirements.",
+          "text_th": "เกี่ยวกับเครือข่ายไร้สาย"
+        },
+        {
+          "letter": "D",
+          "text_en": "HIPAA is a U.S. health-information law, not the ISO standard specifying ISMS requirements.",
+          "text_th": "เกี่ยวกับข้อมูลสุขภาพในสหรัฐฯ"
+        }
+      ],
+      "exam_tip": {
+        "en": "ISO/IEC 27001 specifies requirements for an information security management system.",
+        "th": "ISO: ระบุข้อกำหนด ISMS"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "HTTP",
+        "th": "โปรโตคอล HTTP"
+      },
+      {
+        "en": "ISO/IEC 27001",
+        "th": "มาตรฐาน ISO/IEC 27001"
+      },
+      {
+        "en": "IEEE 802.11",
+        "th": "มาตรฐาน IEEE 802.11"
+      },
+      {
+        "en": "HIPAA",
+        "th": "กฎหมาย HIPAA"
+      }
+    ]
   },
   {
     "id": 1109,
@@ -5141,6 +7045,74 @@ const questions = [
     }
   },
   {
+    "id": 1502,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "A low-cost control reduces a major risk to an acceptable level without stopping a critical service. Which treatment is BEST supported?",
+    "options": [
+      "Avoid the activity entirely",
+      "Transfer all responsibility to users",
+      "Mitigate the risk",
+      "Accept the original risk unchanged"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Avoidance would stop the activity, whereas the stated approach keeps the critical service running.\nB. Incorrect: Assigning all responsibility to users is not the described control-based risk reduction.\nC. Correct: A control that lowers risk to an acceptable level while preserving the activity supports risk mitigation.\nD. Incorrect: Accepting the original risk unchanged does not describe the reduction produced by the new control.",
+    "short_explanation_en": "A control that lowers risk to an acceptable level while preserving the activity supports risk mitigation.",
+    "question_th": "มาตรการต้นทุนต่ำลดความเสี่ยงสำคัญสู่ระดับยอมรับได้โดยไม่หยุดบริการสำคัญ วิธีจัดการใดเหมาะที่สุด?",
+    "options_th": [
+      "เลิกกิจกรรมทั้งหมด",
+      "โอนความรับผิดชอบทั้งหมดให้ผู้ใช้",
+      "ลดความเสี่ยง",
+      "ยอมรับความเสี่ยงเดิมโดยไม่เปลี่ยน"
+    ],
+    "explanation_th": "A. ผิด: หยุดบริการโดยไม่จำเป็น\nB. ผิด: ไม่ใช่การจัดการที่รองรับด้วยโจทย์\nC. ถูก: ลดความเสี่ยงโดยรักษาบริการ\nD. ผิด: ไม่ใช้มาตรการที่เหมาะสม",
+    "explanation_detail": {
+      "correct": {
+        "en": "A control that lowers risk to an acceptable level while preserving the activity supports risk mitigation.",
+        "th": "ลดความเสี่ยงโดยรักษาบริการ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Avoidance would stop the activity, whereas the stated approach keeps the critical service running.",
+          "text_th": "หยุดบริการโดยไม่จำเป็น"
+        },
+        {
+          "letter": "B",
+          "text_en": "Assigning all responsibility to users is not the described control-based risk reduction.",
+          "text_th": "ไม่ใช่การจัดการที่รองรับด้วยโจทย์"
+        },
+        {
+          "letter": "D",
+          "text_en": "Accepting the original risk unchanged does not describe the reduction produced by the new control.",
+          "text_th": "ไม่ใช้มาตรการที่เหมาะสม"
+        }
+      ],
+      "exam_tip": {
+        "en": "A control that lowers risk to an acceptable level while preserving the activity supports risk mitigation.",
+        "th": "Risk treatment selection: ลดความเสี่ยงโดยรักษาบริการ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Avoid the activity entirely",
+        "th": "เลิกกิจกรรมทั้งหมด"
+      },
+      {
+        "en": "Transfer all responsibility to users",
+        "th": "โอนความรับผิดชอบทั้งหมดให้ผู้ใช้"
+      },
+      {
+        "en": "Mitigate the risk",
+        "th": "ลดความเสี่ยง"
+      },
+      {
+        "en": "Accept the original risk unchanged",
+        "th": "ยอมรับความเสี่ยงเดิมโดยไม่เปลี่ยน"
+      }
+    ]
+  },
+  {
     "id": 1058,
     "dom": 1,
     "question": "A records room already has a functioning door lock. A new sensor records after-hours entry and sends an alert to the duty officer, but it does not block the door or change access rights. What is the new sensor's primary security function in this use?",
@@ -5231,6 +7203,74 @@ const questions = [
     }
   },
   {
+    "id": 1503,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which control restricts entry into a server room using a locked door?",
+    "options": [
+      "Physical control",
+      "Risk transfer",
+      "Technical data control",
+      "Administrative policy"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: A locked room door is a physical barrier restricting entry to a facility.\nB. Incorrect: Risk transfer shifts specified consequences or responsibilities and does not describe a door barrier.\nC. Incorrect: Technical data controls operate on systems or information rather than the physical entry described.\nD. Incorrect: A written policy can govern entry, but the locked door itself is a physical control.",
+    "short_explanation_en": "A locked room door is a physical barrier restricting entry to a facility.",
+    "question_th": "มาตรการใดจำกัดการเข้าห้องเซิร์ฟเวอร์ด้วยประตูล็อก?",
+    "options_th": [
+      "มาตรการทางกายภาพ",
+      "การถ่ายโอนความเสี่ยง",
+      "มาตรการทางเทคนิคกับข้อมูล",
+      "นโยบายทางการบริหาร"
+    ],
+    "explanation_th": "A. ถูก: จำกัดการเข้าถึงสถานที่\nB. ผิด: ไม่ใช่การจำกัดทางเข้า\nC. ผิด: ควบคุมระบบหรือข้อมูล\nD. ผิด: กำหนดกฎ ไม่ใช่ตัวประตู",
+    "explanation_detail": {
+      "correct": {
+        "en": "A locked room door is a physical barrier restricting entry to a facility.",
+        "th": "จำกัดการเข้าถึงสถานที่"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Risk transfer shifts specified consequences or responsibilities and does not describe a door barrier.",
+          "text_th": "ไม่ใช่การจำกัดทางเข้า"
+        },
+        {
+          "letter": "C",
+          "text_en": "Technical data controls operate on systems or information rather than the physical entry described.",
+          "text_th": "ควบคุมระบบหรือข้อมูล"
+        },
+        {
+          "letter": "D",
+          "text_en": "A written policy can govern entry, but the locked door itself is a physical control.",
+          "text_th": "กำหนดกฎ ไม่ใช่ตัวประตู"
+        }
+      ],
+      "exam_tip": {
+        "en": "A locked room door is a physical barrier restricting entry to a facility.",
+        "th": "Physical controls: จำกัดการเข้าถึงสถานที่"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Physical control",
+        "th": "มาตรการทางกายภาพ"
+      },
+      {
+        "en": "Risk transfer",
+        "th": "การถ่ายโอนความเสี่ยง"
+      },
+      {
+        "en": "Technical data control",
+        "th": "มาตรการทางเทคนิคกับข้อมูล"
+      },
+      {
+        "en": "Administrative policy",
+        "th": "นโยบายทางการบริหาร"
+      }
+    ]
+  },
+  {
     "id": 604,
     "dom": 1,
     "question": "Management posts a mandatory notice on all server room entry doors stating: 'NOTICE: Tailgating is strictly prohibited. Every employee must badge in individually, and all external visitors must be escorted by authorized IT staff at all times.' Which functional control type is illustrated by this posted notice?",
@@ -5319,6 +7359,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1504,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "A review identifies inadequate protection of sensitive records. Management has approved a reasonable corrective action. What BEST demonstrates due care now?",
+    "options": [
+      "Assume approval alone removes the risk",
+      "Hide the findings",
+      "Implement the approved safeguards and verify their operation",
+      "Repeat the review indefinitely without action"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Approval alone does not implement the corrective protection.\nB. Incorrect: Hiding findings prevents accountable corrective action.\nC. Correct: Implement and verify the approved reasonable safeguards: due care requires appropriate protective action, not merely an approval or assessment.\nD. Incorrect: Repeated assessment without implementing approved protection does not demonstrate the required corrective action now.",
+    "short_explanation_en": "Implement and verify the approved reasonable safeguards: due care requires appropriate protective action, not merely an approval or assessment.",
+    "question_th": "การตรวจสอบพบการป้องกันข้อมูลสำคัญไม่เพียงพอ ผู้บริหารอนุมัติการแก้ไขที่สมเหตุสมผลแล้ว การกระทำใดแสดง due care ได้ดีที่สุดในตอนนี้?",
+    "options_th": [
+      "ถือว่าการอนุมัติอย่างเดียวกำจัดความเสี่ยง",
+      "ซ่อนผลตรวจ",
+      "ใช้มาตรการที่อนุมัติและตรวจการทำงาน",
+      "ตรวจซ้ำไม่สิ้นสุดโดยไม่ลงมือ"
+    ],
+    "explanation_th": "A. ผิด: ยังไม่ได้ใช้มาตรการจริง\nB. ผิด: ขัดความรับผิดชอบ\nC. ถูก: ลงมือป้องกันอย่างเหมาะสมและยืนยันผล\nD. ผิด: การตรวจอย่างเดียวไม่แก้ปัญหาที่ทราบ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Implement and verify the approved reasonable safeguards: due care requires appropriate protective action, not merely an approval or assessment.",
+        "th": "ลงมือป้องกันอย่างเหมาะสมและยืนยันผล"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Approval alone does not implement the corrective protection.",
+          "text_th": "ยังไม่ได้ใช้มาตรการจริง"
+        },
+        {
+          "letter": "B",
+          "text_en": "Hiding findings prevents accountable corrective action.",
+          "text_th": "ขัดความรับผิดชอบ"
+        },
+        {
+          "letter": "D",
+          "text_en": "Repeated assessment without implementing approved protection does not demonstrate the required corrective action now.",
+          "text_th": "การตรวจอย่างเดียวไม่แก้ปัญหาที่ทราบ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Implement and verify the approved reasonable safeguards: due care requires appropriate protective action, not merely an approval or assessment.",
+        "th": "Due care and due diligence: ลงมือป้องกันอย่างเหมาะสมและยืนยันผล"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Assume approval alone removes the risk",
+        "th": "ถือว่าการอนุมัติอย่างเดียวกำจัดความเสี่ยง"
+      },
+      {
+        "en": "Hide the findings",
+        "th": "ซ่อนผลตรวจ"
+      },
+      {
+        "en": "Implement the approved safeguards and verify their operation",
+        "th": "ใช้มาตรการที่อนุมัติและตรวจการทำงาน"
+      },
+      {
+        "en": "Repeat the review indefinitely without action",
+        "th": "ตรวจซ้ำไม่สิ้นสุดโดยไม่ลงมือ"
+      }
+    ]
   },
   {
     "id": 1285,
@@ -5415,6 +7523,74 @@ const questions = [
     }
   },
   {
+    "id": 1505,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A company uses a written access policy, a locked server room and account permissions. What does this combination demonstrate?",
+    "options": [
+      "Multiple complementary control categories",
+      "Only physical controls",
+      "Risk elimination",
+      "Only technical controls"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Policy, a locked room and account permissions combine administrative, physical and technical controls that can complement one another.\nB. Incorrect: The written policy and account permissions are not physical barriers.\nC. Incorrect: Layering controls can reduce risk but does not guarantee its elimination.\nD. Incorrect: The policy and locked room show that the combination is not solely technical.",
+    "short_explanation_en": "Policy, a locked room and account permissions combine administrative, physical and technical controls that can complement one another.",
+    "question_th": "บริษัทใช้นโยบายการเข้าถึง ห้องเซิร์ฟเวอร์ล็อก และสิทธิ์บัญชี การรวมกันนี้แสดงถึงอะไร?",
+    "options_th": [
+      "มาตรการหลายประเภทที่เสริมกัน",
+      "มาตรการกายภาพเท่านั้น",
+      "การกำจัดความเสี่ยงทั้งหมด",
+      "มาตรการทางเทคนิคเท่านั้น"
+    ],
+    "explanation_th": "A. ถูก: ผสานการบริหาร กายภาพ และเทคนิค\nB. ผิด: มีสิทธิ์บัญชีและนโยบายด้วย\nC. ผิด: ยังอาจมีความเสี่ยงเหลือ\nD. ผิด: มีนโยบายและประตูด้วย",
+    "explanation_detail": {
+      "correct": {
+        "en": "Policy, a locked room and account permissions combine administrative, physical and technical controls that can complement one another.",
+        "th": "ผสานการบริหาร กายภาพ และเทคนิค"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "The written policy and account permissions are not physical barriers.",
+          "text_th": "มีสิทธิ์บัญชีและนโยบายด้วย"
+        },
+        {
+          "letter": "C",
+          "text_en": "Layering controls can reduce risk but does not guarantee its elimination.",
+          "text_th": "ยังอาจมีความเสี่ยงเหลือ"
+        },
+        {
+          "letter": "D",
+          "text_en": "The policy and locked room show that the combination is not solely technical.",
+          "text_th": "มีนโยบายและประตูด้วย"
+        }
+      ],
+      "exam_tip": {
+        "en": "Policy, a locked room and account permissions combine administrative, physical and technical controls that can complement one another.",
+        "th": "Layered controls: ผสานการบริหาร กายภาพ และเทคนิค"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Multiple complementary control categories",
+        "th": "มาตรการหลายประเภทที่เสริมกัน"
+      },
+      {
+        "en": "Only physical controls",
+        "th": "มาตรการกายภาพเท่านั้น"
+      },
+      {
+        "en": "Risk elimination",
+        "th": "การกำจัดความเสี่ยงทั้งหมด"
+      },
+      {
+        "en": "Only technical controls",
+        "th": "มาตรการทางเทคนิคเท่านั้น"
+      }
+    ]
+  },
+  {
     "id": 1127,
     "dom": 1,
     "question": "A consultant accepts work requiring expertise they do not possess and hides the limitation. What is the BEST ethical response?",
@@ -5503,6 +7679,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1506,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "Which NIST CSF 2.0 function focuses on establishing cybersecurity risk strategy, expectations and policy?",
+    "options": [
+      "Respond",
+      "Recover",
+      "Detect",
+      "Govern"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Respond focuses on actions concerning detected cybersecurity incidents rather than establishing the risk strategy and policy.\nB. Incorrect: Recover focuses on restoring affected assets and operations rather than establishing the organization's risk strategy.\nC. Incorrect: Detect focuses on identifying and analyzing possible cybersecurity events.\nD. Correct: Govern in NIST CSF 2.0 concerns establishing, communicating and monitoring cybersecurity risk strategy, expectations and policy.",
+    "short_explanation_en": "Govern in NIST CSF 2.0 concerns establishing, communicating and monitoring cybersecurity risk strategy, expectations and policy.",
+    "question_th": "ฟังก์ชันใดของ NIST CSF 2.0 เน้นกำหนดกลยุทธ์ความเสี่ยง ความคาดหวัง และนโยบาย?",
+    "options_th": [
+      "การตอบสนอง",
+      "การกู้คืน",
+      "การตรวจจับ",
+      "การกำกับดูแล"
+    ],
+    "explanation_th": "A. ผิด: ดำเนินการต่อเหตุการณ์ที่ตรวจพบ\nB. ผิด: ฟื้นฟูการดำเนินงาน\nC. ผิด: ค้นหาเหตุการณ์ที่อาจเกิดขึ้น\nD. ถูก: กำหนดและติดตามทิศทางการบริหารความเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Govern in NIST CSF 2.0 concerns establishing, communicating and monitoring cybersecurity risk strategy, expectations and policy.",
+        "th": "กำหนดและติดตามทิศทางการบริหารความเสี่ยง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Respond focuses on actions concerning detected cybersecurity incidents rather than establishing the risk strategy and policy.",
+          "text_th": "ดำเนินการต่อเหตุการณ์ที่ตรวจพบ"
+        },
+        {
+          "letter": "B",
+          "text_en": "Recover focuses on restoring affected assets and operations rather than establishing the organization's risk strategy.",
+          "text_th": "ฟื้นฟูการดำเนินงาน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Detect focuses on identifying and analyzing possible cybersecurity events.",
+          "text_th": "ค้นหาเหตุการณ์ที่อาจเกิดขึ้น"
+        }
+      ],
+      "exam_tip": {
+        "en": "Govern in NIST CSF 2.0 concerns establishing, communicating and monitoring cybersecurity risk strategy, expectations and policy.",
+        "th": "Frameworks: กำหนดและติดตามทิศทางการบริหารความเสี่ยง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Respond",
+        "th": "การตอบสนอง"
+      },
+      {
+        "en": "Recover",
+        "th": "การกู้คืน"
+      },
+      {
+        "en": "Detect",
+        "th": "การตรวจจับ"
+      },
+      {
+        "en": "Govern",
+        "th": "การกำกับดูแล"
+      }
+    ]
   },
   {
     "id": 1111,
@@ -5595,6 +7839,74 @@ const questions = [
     }
   },
   {
+    "id": 1507,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A downloaded file has a different hash from the trusted published hash. What should the analyst conclude FIRST?",
+    "options": [
+      "The file was definitely stolen",
+      "The server is unavailable",
+      "The sender is authenticated",
+      "The file differs from the expected content"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: A content mismatch does not establish that the file was stolen.\nB. Incorrect: A mismatching file hash does not establish server unavailability.\nC. Incorrect: A hash comparison alone does not authenticate the sender.\nD. Correct: The mismatch means the received content does not match the trusted expected content, assuming correct comparison; it does not alone prove the cause or malicious intent.",
+    "short_explanation_en": "The mismatch means the received content does not match the trusted expected content, assuming correct comparison; it does not alone prove the cause or malicious intent.",
+    "question_th": "ไฟล์ที่ดาวน์โหลดมีค่าแฮชต่างจากค่าที่เผยแพร่จากแหล่งที่เชื่อถือได้ นักวิเคราะห์ควรสรุปอะไรเป็นอันดับแรก?",
+    "options_th": [
+      "ไฟล์ถูกขโมยแน่นอน",
+      "เซิร์ฟเวอร์ไม่พร้อมใช้งาน",
+      "ผู้ส่งได้รับการพิสูจน์ตัวตน",
+      "ไฟล์ต่างจากเนื้อหาที่คาดไว้"
+    ],
+    "explanation_th": "A. ผิด: แฮชไม่พิสูจน์การขโมย\nB. ผิด: การดาวน์โหลดสำเร็จไม่ได้บ่งชี้เหตุขัดข้อง\nC. ผิด: แฮชอย่างเดียวไม่พิสูจน์ตัวตน\nD. ถูก: ค่าแฮชไม่ตรงบ่งชี้ว่าข้อมูลต่างกัน แต่ไม่ระบุสาเหตุ",
+    "explanation_detail": {
+      "correct": {
+        "en": "The mismatch means the received content does not match the trusted expected content, assuming correct comparison; it does not alone prove the cause or malicious intent.",
+        "th": "ค่าแฮชไม่ตรงบ่งชี้ว่าข้อมูลต่างกัน แต่ไม่ระบุสาเหตุ"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A content mismatch does not establish that the file was stolen.",
+          "text_th": "แฮชไม่พิสูจน์การขโมย"
+        },
+        {
+          "letter": "B",
+          "text_en": "A mismatching file hash does not establish server unavailability.",
+          "text_th": "การดาวน์โหลดสำเร็จไม่ได้บ่งชี้เหตุขัดข้อง"
+        },
+        {
+          "letter": "C",
+          "text_en": "A hash comparison alone does not authenticate the sender.",
+          "text_th": "แฮชอย่างเดียวไม่พิสูจน์ตัวตน"
+        }
+      ],
+      "exam_tip": {
+        "en": "The mismatch means the received content does not match the trusted expected content, assuming correct comparison; it does not alone prove the cause or malicious intent.",
+        "th": "Integrity: ค่าแฮชไม่ตรงบ่งชี้ว่าข้อมูลต่างกัน แต่ไม่ระบุสาเหตุ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "The file was definitely stolen",
+        "th": "ไฟล์ถูกขโมยแน่นอน"
+      },
+      {
+        "en": "The server is unavailable",
+        "th": "เซิร์ฟเวอร์ไม่พร้อมใช้งาน"
+      },
+      {
+        "en": "The sender is authenticated",
+        "th": "ผู้ส่งได้รับการพิสูจน์ตัวตน"
+      },
+      {
+        "en": "The file differs from the expected content",
+        "th": "ไฟล์ต่างจากเนื้อหาที่คาดไว้"
+      }
+    ]
+  },
+  {
     "id": 585,
     "dom": 1,
     "question": "A bank's customer service representatives must view customer payment histories to address transaction inquiries, but internal policy prohibits representatives from viewing full 16-digit payment card numbers. Which bounded security control BEST satisfies this confidentiality requirement without disrupting customer support operations?",
@@ -5683,6 +7995,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1508,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "Which mechanism BEST supports evidence that a specific sender approved a message?",
+    "options": [
+      "Compression",
+      "Digital signature using the sender's private key",
+      "Shared password",
+      "Unsigned checksum"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Compression changes representation or size and does not attribute approval to a specific sender.\nB. Correct: A digital signature using a properly bound and controlled private key supports evidence linking the sender to the message and its integrity; it is not an unconditional guarantee of human intent.\nC. Incorrect: A shared password is known by multiple people and provides weak individual attribution.\nD. Incorrect: An unsigned checksum does not establish which specific sender approved the message.",
+    "short_explanation_en": "A digital signature using a properly bound and controlled private key supports evidence linking the sender to the message and its integrity; it is not an unconditional guarantee of human intent.",
+    "question_th": "กลไกใดสนับสนุนหลักฐานว่าผู้ส่งรายหนึ่งอนุมัติข้อความได้ดีที่สุด?",
+    "options_th": [
+      "การบีบอัด",
+      "ลายเซ็นดิจิทัลด้วยกุญแจส่วนตัวของผู้ส่ง",
+      "รหัสผ่านร่วม",
+      "ค่า checksum ที่ไม่ลงนาม"
+    ],
+    "explanation_th": "A. ผิด: ลดขนาดข้อมูล\nB. ถูก: เชื่อมข้อความกับกุญแจผู้ลงนามเมื่อจัดการกุญแจและตัวตนเหมาะสม\nC. ผิด: ไม่แยกผู้กระทำ\nD. ผิด: ไม่ยืนยันผู้อนุมัติ",
+    "explanation_detail": {
+      "correct": {
+        "en": "A digital signature using a properly bound and controlled private key supports evidence linking the sender to the message and its integrity; it is not an unconditional guarantee of human intent.",
+        "th": "เชื่อมข้อความกับกุญแจผู้ลงนามเมื่อจัดการกุญแจและตัวตนเหมาะสม"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Compression changes representation or size and does not attribute approval to a specific sender.",
+          "text_th": "ลดขนาดข้อมูล"
+        },
+        {
+          "letter": "C",
+          "text_en": "A shared password is known by multiple people and provides weak individual attribution.",
+          "text_th": "ไม่แยกผู้กระทำ"
+        },
+        {
+          "letter": "D",
+          "text_en": "An unsigned checksum does not establish which specific sender approved the message.",
+          "text_th": "ไม่ยืนยันผู้อนุมัติ"
+        }
+      ],
+      "exam_tip": {
+        "en": "A digital signature using a properly bound and controlled private key supports evidence linking the sender to the message and its integrity; it is not an unconditional guarantee of human intent.",
+        "th": "Non-repudiation: เชื่อมข้อความกับกุญแจผู้ลงนามเมื่อจัดการกุญแจและตัวตนเหมาะสม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Compression",
+        "th": "การบีบอัด"
+      },
+      {
+        "en": "Digital signature using the sender's private key",
+        "th": "ลายเซ็นดิจิทัลด้วยกุญแจส่วนตัวของผู้ส่ง"
+      },
+      {
+        "en": "Shared password",
+        "th": "รหัสผ่านร่วม"
+      },
+      {
+        "en": "Unsigned checksum",
+        "th": "ค่า checksum ที่ไม่ลงนาม"
+      }
+    ]
   },
   {
     "id": 598,
@@ -5779,6 +8159,74 @@ const questions = [
     }
   },
   {
+    "id": 1509,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which control automatically detects malicious files on a workstation?",
+    "options": [
+      "Visitor sign-in sheet",
+      "Security fence",
+      "Endpoint protection software",
+      "Security policy document"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A visitor sheet is an administrative record rather than automated workstation malware detection.\nB. Incorrect: A fence controls physical access rather than inspecting files on a workstation.\nC. Correct: Endpoint protection software can automatically detect malicious files through technical mechanisms; no detector guarantees finding every threat.\nD. Incorrect: A policy states required behavior but does not itself perform automatic file detection.",
+    "short_explanation_en": "Endpoint protection software can automatically detect malicious files through technical mechanisms; no detector guarantees finding every threat.",
+    "question_th": "มาตรการใดตรวจจับไฟล์อันตรายบนเครื่องงานโดยอัตโนมัติ?",
+    "options_th": [
+      "ใบลงชื่อผู้มาเยือน",
+      "รั้วรักษาความปลอดภัย",
+      "ซอฟต์แวร์ป้องกันเครื่องปลายทาง",
+      "เอกสารนโยบายความปลอดภัย"
+    ],
+    "explanation_th": "A. ผิด: บันทึกการเข้าพื้นที่\nB. ผิด: ป้องกันทางกายภาพ\nC. ถูก: ใช้เทคโนโลยีตรวจจับไฟล์\nD. ผิด: กำหนดข้อปฏิบัติ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Endpoint protection software can automatically detect malicious files through technical mechanisms; no detector guarantees finding every threat.",
+        "th": "ใช้เทคโนโลยีตรวจจับไฟล์"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A visitor sheet is an administrative record rather than automated workstation malware detection.",
+          "text_th": "บันทึกการเข้าพื้นที่"
+        },
+        {
+          "letter": "B",
+          "text_en": "A fence controls physical access rather than inspecting files on a workstation.",
+          "text_th": "ป้องกันทางกายภาพ"
+        },
+        {
+          "letter": "D",
+          "text_en": "A policy states required behavior but does not itself perform automatic file detection.",
+          "text_th": "กำหนดข้อปฏิบัติ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Endpoint protection software can automatically detect malicious files through technical mechanisms; no detector guarantees finding every threat.",
+        "th": "Technical controls: ใช้เทคโนโลยีตรวจจับไฟล์"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Visitor sign-in sheet",
+        "th": "ใบลงชื่อผู้มาเยือน"
+      },
+      {
+        "en": "Security fence",
+        "th": "รั้วรักษาความปลอดภัย"
+      },
+      {
+        "en": "Endpoint protection software",
+        "th": "ซอฟต์แวร์ป้องกันเครื่องปลายทาง"
+      },
+      {
+        "en": "Security policy document",
+        "th": "เอกสารนโยบายความปลอดภัย"
+      }
+    ]
+  },
+  {
     "id": 1126,
     "dom": 1,
     "question": "A security analyst falsifies audit evidence to satisfy a manager. Which canon is MOST directly violated?",
@@ -5867,6 +8315,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1510,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which two factors are commonly used in a qualitative risk matrix?",
+    "options": [
+      "Policy and procedure",
+      "Username and password",
+      "Likelihood and impact",
+      "Cost and color"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: Policies and procedures are governance documents rather than the two usual risk-matrix dimensions.\nB. Incorrect: Usernames and passwords concern identity claims and authentication rather than risk-matrix dimensions.\nC. Correct: Likelihood and impact are commonly used axes for qualitative risk ratings.\nD. Incorrect: Cost may influence treatment choices, but cost and color are not the two standard risk-matrix dimensions.",
+    "short_explanation_en": "Likelihood and impact are commonly used axes for qualitative risk ratings.",
+    "question_th": "ปัจจัยสองอย่างใดมักใช้ในตารางความเสี่ยงเชิงคุณภาพ?",
+    "options_th": [
+      "นโยบายและขั้นตอน",
+      "ชื่อผู้ใช้และรหัสผ่าน",
+      "โอกาสเกิดและผลกระทบ",
+      "ต้นทุนและสี"
+    ],
+    "explanation_th": "A. ผิด: เป็นเอกสารกำกับดูแล\nB. ผิด: ใช้พิสูจน์ตัวตน\nC. ถูก: ใช้ประเมินระดับความเสี่ยง\nD. ผิด: ไม่ใช่สองแกนหลัก",
+    "explanation_detail": {
+      "correct": {
+        "en": "Likelihood and impact are commonly used axes for qualitative risk ratings.",
+        "th": "ใช้ประเมินระดับความเสี่ยง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Policies and procedures are governance documents rather than the two usual risk-matrix dimensions.",
+          "text_th": "เป็นเอกสารกำกับดูแล"
+        },
+        {
+          "letter": "B",
+          "text_en": "Usernames and passwords concern identity claims and authentication rather than risk-matrix dimensions.",
+          "text_th": "ใช้พิสูจน์ตัวตน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Cost may influence treatment choices, but cost and color are not the two standard risk-matrix dimensions.",
+          "text_th": "ไม่ใช่สองแกนหลัก"
+        }
+      ],
+      "exam_tip": {
+        "en": "Likelihood and impact are commonly used axes for qualitative risk ratings.",
+        "th": "Likelihood and impact: ใช้ประเมินระดับความเสี่ยง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Policy and procedure",
+        "th": "นโยบายและขั้นตอน"
+      },
+      {
+        "en": "Username and password",
+        "th": "ชื่อผู้ใช้และรหัสผ่าน"
+      },
+      {
+        "en": "Likelihood and impact",
+        "th": "โอกาสเกิดและผลกระทบ"
+      },
+      {
+        "en": "Cost and color",
+        "th": "ต้นทุนและสี"
+      }
+    ]
   },
   {
     "id": 1100,
@@ -5959,6 +8475,74 @@ const questions = [
     }
   },
   {
+    "id": 1511,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which practice BEST limits disclosure of sensitive documents to unauthorized staff?",
+    "options": [
+      "Add redundant servers",
+      "Restrict document access",
+      "Check file hashes",
+      "Increase storage capacity"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: Redundant servers primarily support availability rather than restricting who can read sensitive documents.\nB. Correct: Restricting document access limits disclosure to the people authorized to read the information.\nC. Incorrect: Hash checks help detect content changes rather than controlling who can read documents.\nD. Incorrect: Additional storage capacity does not restrict access to sensitive information.",
+    "short_explanation_en": "Restricting document access limits disclosure to the people authorized to read the information.",
+    "question_th": "วิธีใดจำกัดการเปิดเผยเอกสารสำคัญแก่พนักงานที่ไม่มีสิทธิ์ได้ดีที่สุด?",
+    "options_th": [
+      "เพิ่มเซิร์ฟเวอร์สำรอง",
+      "จำกัดสิทธิ์เข้าถึงเอกสาร",
+      "ตรวจค่าแฮชไฟล์",
+      "เพิ่มพื้นที่จัดเก็บ"
+    ],
+    "explanation_th": "A. ผิด: ช่วยความพร้อมใช้งาน\nB. ถูก: จำกัดผู้ที่อ่านข้อมูลได้\nC. ผิด: ตรวจการเปลี่ยนแปลง\nD. ผิด: ไม่จำกัดผู้ที่อ่านข้อมูล",
+    "explanation_detail": {
+      "correct": {
+        "en": "Restricting document access limits disclosure to the people authorized to read the information.",
+        "th": "จำกัดผู้ที่อ่านข้อมูลได้"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Redundant servers primarily support availability rather than restricting who can read sensitive documents.",
+          "text_th": "ช่วยความพร้อมใช้งาน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Hash checks help detect content changes rather than controlling who can read documents.",
+          "text_th": "ตรวจการเปลี่ยนแปลง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Additional storage capacity does not restrict access to sensitive information.",
+          "text_th": "ไม่จำกัดผู้ที่อ่านข้อมูล"
+        }
+      ],
+      "exam_tip": {
+        "en": "Restricting document access limits disclosure to the people authorized to read the information.",
+        "th": "Confidentiality: จำกัดผู้ที่อ่านข้อมูลได้"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Add redundant servers",
+        "th": "เพิ่มเซิร์ฟเวอร์สำรอง"
+      },
+      {
+        "en": "Restrict document access",
+        "th": "จำกัดสิทธิ์เข้าถึงเอกสาร"
+      },
+      {
+        "en": "Check file hashes",
+        "th": "ตรวจค่าแฮชไฟล์"
+      },
+      {
+        "en": "Increase storage capacity",
+        "th": "เพิ่มพื้นที่จัดเก็บ"
+      }
+    ]
+  },
+  {
     "id": 1128,
     "dom": 1,
     "question": "Which canon MOST directly addresses serving employers and clients competently?",
@@ -6047,6 +8631,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1512,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "A written policy requires screen locking, but employees frequently forget. Which additional control BEST enforces the requirement?",
+    "options": [
+      "Configure automatic screen locking",
+      "Print another copy of the same policy",
+      "Remove login passwords",
+      "Add a backup printer"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Automatic screen locking technically enforces the policy when the configured conditions occur, reducing reliance on employee memory.\nB. Incorrect: Another printed copy can communicate the policy but does not enforce screen locking automatically.\nC. Incorrect: Removing login passwords weakens protection rather than enforcing locking.\nD. Incorrect: A backup printer does not address unattended unlocked screens.",
+    "short_explanation_en": "Automatic screen locking technically enforces the policy when the configured conditions occur, reducing reliance on employee memory.",
+    "question_th": "นโยบายกำหนดให้ล็อกหน้าจอ แต่พนักงานมักลืม มาตรการเพิ่มเติมใดบังคับใช้ข้อกำหนดได้ดีที่สุด?",
+    "options_th": [
+      "ตั้งค่าล็อกหน้าจออัตโนมัติ",
+      "พิมพ์นโยบายเดิมอีกฉบับ",
+      "ลบรหัสผ่านเข้าสู่ระบบ",
+      "เพิ่มเครื่องพิมพ์สำรอง"
+    ],
+    "explanation_th": "A. ถูก: ใช้เทคนิคบังคับใช้นโยบายโดยไม่พึ่งความจำ\nB. ผิด: ไม่บังคับใช้โดยอัตโนมัติ\nC. ผิด: ลดการป้องกัน\nD. ผิด: ไม่แก้ปัญหาล็อกหน้าจอ",
+    "explanation_detail": {
+      "correct": {
+        "en": "Automatic screen locking technically enforces the policy when the configured conditions occur, reducing reliance on employee memory.",
+        "th": "ใช้เทคนิคบังคับใช้นโยบายโดยไม่พึ่งความจำ"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Another printed copy can communicate the policy but does not enforce screen locking automatically.",
+          "text_th": "ไม่บังคับใช้โดยอัตโนมัติ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Removing login passwords weakens protection rather than enforcing locking.",
+          "text_th": "ลดการป้องกัน"
+        },
+        {
+          "letter": "D",
+          "text_en": "A backup printer does not address unattended unlocked screens.",
+          "text_th": "ไม่แก้ปัญหาล็อกหน้าจอ"
+        }
+      ],
+      "exam_tip": {
+        "en": "Automatic screen locking technically enforces the policy when the configured conditions occur, reducing reliance on employee memory.",
+        "th": "Control effectiveness: ใช้เทคนิคบังคับใช้นโยบายโดยไม่พึ่งความจำ"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Configure automatic screen locking",
+        "th": "ตั้งค่าล็อกหน้าจออัตโนมัติ"
+      },
+      {
+        "en": "Print another copy of the same policy",
+        "th": "พิมพ์นโยบายเดิมอีกฉบับ"
+      },
+      {
+        "en": "Remove login passwords",
+        "th": "ลบรหัสผ่านเข้าสู่ระบบ"
+      },
+      {
+        "en": "Add a backup printer",
+        "th": "เพิ่มเครื่องพิมพ์สำรอง"
+      }
+    ]
   },
   {
     "id": 588,
@@ -6139,6 +8791,74 @@ const questions = [
     }
   },
   {
+    "id": 1513,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A supplier's security certification expires during a contract. What action BEST demonstrates ongoing due diligence?",
+    "options": [
+      "Review current evidence and reassess supplier risk",
+      "Ignore the expiry date",
+      "Assume the old certificate is sufficient forever",
+      "Delete the supplier records"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Review current evidence and reassess the supplier's risk rather than relying indefinitely on an expired certification; diligence continues during the relationship.\nB. Incorrect: Ignoring expiry omits information relevant to the current assurance assessment.\nC. Incorrect: An old certificate does not establish that the current certified status or control effectiveness remains unchanged.\nD. Incorrect: Deleting supplier records destroys useful assurance evidence rather than updating it.",
+    "short_explanation_en": "Review current evidence and reassess the supplier's risk rather than relying indefinitely on an expired certification; diligence continues during the relationship.",
+    "question_th": "ใบรับรองความปลอดภัยของผู้ขายหมดอายุระหว่างสัญญา การกระทำใดแสดงการตรวจสอบอย่างรอบคอบต่อเนื่องได้ดีที่สุด?",
+    "options_th": [
+      "ตรวจหลักฐานปัจจุบันและประเมินความเสี่ยงผู้ขายใหม่",
+      "ละเลยวันหมดอายุ",
+      "ถือว่าใบรับรองเดิมเพียงพอตลอดไป",
+      "ลบข้อมูลผู้ขาย"
+    ],
+    "explanation_th": "A. ถูก: ตรวจสอบความเหมาะสมอย่างต่อเนื่อง\nB. ผิด: ไม่ประเมินหลักฐานใหม่\nC. ผิด: ไม่ตรวจสถานะปัจจุบัน\nD. ผิด: สูญเสียหลักฐาน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Review current evidence and reassess the supplier's risk rather than relying indefinitely on an expired certification; diligence continues during the relationship.",
+        "th": "ตรวจสอบความเหมาะสมอย่างต่อเนื่อง"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Ignoring expiry omits information relevant to the current assurance assessment.",
+          "text_th": "ไม่ประเมินหลักฐานใหม่"
+        },
+        {
+          "letter": "C",
+          "text_en": "An old certificate does not establish that the current certified status or control effectiveness remains unchanged.",
+          "text_th": "ไม่ตรวจสถานะปัจจุบัน"
+        },
+        {
+          "letter": "D",
+          "text_en": "Deleting supplier records destroys useful assurance evidence rather than updating it.",
+          "text_th": "สูญเสียหลักฐาน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Review current evidence and reassess the supplier's risk rather than relying indefinitely on an expired certification; diligence continues during the relationship.",
+        "th": "Due diligence: ตรวจสอบความเหมาะสมอย่างต่อเนื่อง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Review current evidence and reassess supplier risk",
+        "th": "ตรวจหลักฐานปัจจุบันและประเมินความเสี่ยงผู้ขายใหม่"
+      },
+      {
+        "en": "Ignore the expiry date",
+        "th": "ละเลยวันหมดอายุ"
+      },
+      {
+        "en": "Assume the old certificate is sufficient forever",
+        "th": "ถือว่าใบรับรองเดิมเพียงพอตลอดไป"
+      },
+      {
+        "en": "Delete the supplier records",
+        "th": "ลบข้อมูลผู้ขาย"
+      }
+    ]
+  },
+  {
     "id": 595,
     "dom": 1,
     "question": "A healthcare provider explores implementing an experimental generative artificial intelligence platform to summarize patient consultation audio recordings. Following a security and compliance assessment, the compliance committee determines that the legal liability and privacy breach risks exceed organizational tolerance, and current vendor safeguards cannot sufficiently guarantee data protection. Consequently, the organization decides not to purchase or deploy the AI platform. Which risk treatment strategy was applied?",
@@ -6227,6 +8947,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1514,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A company requires every managed laptop to use an approved encryption configuration. What document BEST defines this mandatory technical baseline?",
+    "options": [
+      "Optional guideline",
+      "Standard",
+      "Audit log",
+      "Risk register"
+    ],
+    "correct_idx": 1,
+    "explanation": "A. Incorrect: An optional guideline does not express the mandatory baseline described.\nB. Correct: A standard defines consistent mandatory requirements such as the approved laptop encryption configuration.\nC. Incorrect: An audit log records activity rather than specifying a mandatory configuration baseline.\nD. Incorrect: A risk register tracks risk information rather than specifying the required device configuration.",
+    "short_explanation_en": "A standard defines consistent mandatory requirements such as the approved laptop encryption configuration.",
+    "question_th": "บริษัทกำหนดให้แล็ปท็อปทุกเครื่องใช้ค่าการเข้ารหัสที่อนุมัติ เอกสารใดเหมาะที่สุดในการกำหนดเกณฑ์ทางเทคนิคบังคับนี้?",
+    "options_th": [
+      "แนวทางสมัครใจ",
+      "มาตรฐาน",
+      "บันทึกตรวจสอบ",
+      "ทะเบียนความเสี่ยง"
+    ],
+    "explanation_th": "A. ผิด: ไม่สื่อข้อบังคับ\nB. ถูก: ระบุข้อกำหนดที่สม่ำเสมอและวัดได้\nC. ผิด: เก็บกิจกรรม\nD. ผิด: ติดตามความเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "A standard defines consistent mandatory requirements such as the approved laptop encryption configuration.",
+        "th": "ระบุข้อกำหนดที่สม่ำเสมอและวัดได้"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "An optional guideline does not express the mandatory baseline described.",
+          "text_th": "ไม่สื่อข้อบังคับ"
+        },
+        {
+          "letter": "C",
+          "text_en": "An audit log records activity rather than specifying a mandatory configuration baseline.",
+          "text_th": "เก็บกิจกรรม"
+        },
+        {
+          "letter": "D",
+          "text_en": "A risk register tracks risk information rather than specifying the required device configuration.",
+          "text_th": "ติดตามความเสี่ยง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A standard defines consistent mandatory requirements such as the approved laptop encryption configuration.",
+        "th": "Standards: ระบุข้อกำหนดที่สม่ำเสมอและวัดได้"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Optional guideline",
+        "th": "แนวทางสมัครใจ"
+      },
+      {
+        "en": "Standard",
+        "th": "มาตรฐาน"
+      },
+      {
+        "en": "Audit log",
+        "th": "บันทึกตรวจสอบ"
+      },
+      {
+        "en": "Risk register",
+        "th": "ทะเบียนความเสี่ยง"
+      }
+    ]
   },
   {
     "id": 1267,
@@ -6323,6 +9111,74 @@ const questions = [
     }
   },
   {
+    "id": 1515,
+    "dom": 1,
+    "difficulty": "medium-plus",
+    "question": "A clinic needs emergency access to patient records while limiting unnecessary disclosure. Which approach BEST balances these goals?",
+    "options": [
+      "Controlled emergency access with audit logs",
+      "Block all emergency access",
+      "Give everyone permanent full access",
+      "Delete patient records after each visit"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Controlled emergency access with logs supports necessary timely care while restricting and auditing exceptional disclosure; approvals, scope and review must follow policy.\nB. Incorrect: Blocking all emergency access can prevent necessary care and harm availability.\nC. Incorrect: Permanent full access for everyone permits unnecessary disclosure and excessive privileges.\nD. Incorrect: Routine deletion after every visit can undermine necessary care and applicable retention requirements.",
+    "short_explanation_en": "Controlled emergency access with logs supports necessary timely care while restricting and auditing exceptional disclosure; approvals, scope and review must follow policy.",
+    "question_th": "คลินิกต้องเข้าถึงข้อมูลผู้ป่วยในเหตุฉุกเฉินพร้อมจำกัดการเปิดเผยที่ไม่จำเป็น วิธีใดสมดุลที่สุด?",
+    "options_th": [
+      "สิทธิ์ฉุกเฉินที่ควบคุมพร้อมบันทึกตรวจสอบ",
+      "ปิดกั้นสิทธิ์ฉุกเฉินทั้งหมด",
+      "ให้ทุกคนมีสิทธิ์เต็มถาวร",
+      "ลบข้อมูลหลังการตรวจทุกครั้ง"
+    ],
+    "explanation_th": "A. ถูก: รองรับการเข้าถึงจำเป็นและตรวจสอบได้\nB. ผิด: กระทบการรักษาและความพร้อมใช้งาน\nC. ผิด: เปิดเผยเกินจำเป็น\nD. ผิด: อาจขัดข้อกำหนดและความจำเป็นทางคลินิก",
+    "explanation_detail": {
+      "correct": {
+        "en": "Controlled emergency access with logs supports necessary timely care while restricting and auditing exceptional disclosure; approvals, scope and review must follow policy.",
+        "th": "รองรับการเข้าถึงจำเป็นและตรวจสอบได้"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Blocking all emergency access can prevent necessary care and harm availability.",
+          "text_th": "กระทบการรักษาและความพร้อมใช้งาน"
+        },
+        {
+          "letter": "C",
+          "text_en": "Permanent full access for everyone permits unnecessary disclosure and excessive privileges.",
+          "text_th": "เปิดเผยเกินจำเป็น"
+        },
+        {
+          "letter": "D",
+          "text_en": "Routine deletion after every visit can undermine necessary care and applicable retention requirements.",
+          "text_th": "อาจขัดข้อกำหนดและความจำเป็นทางคลินิก"
+        }
+      ],
+      "exam_tip": {
+        "en": "Controlled emergency access with logs supports necessary timely care while restricting and auditing exceptional disclosure; approvals, scope and review must follow policy.",
+        "th": "CIA trade-offs: รองรับการเข้าถึงจำเป็นและตรวจสอบได้"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Controlled emergency access with audit logs",
+        "th": "สิทธิ์ฉุกเฉินที่ควบคุมพร้อมบันทึกตรวจสอบ"
+      },
+      {
+        "en": "Block all emergency access",
+        "th": "ปิดกั้นสิทธิ์ฉุกเฉินทั้งหมด"
+      },
+      {
+        "en": "Give everyone permanent full access",
+        "th": "ให้ทุกคนมีสิทธิ์เต็มถาวร"
+      },
+      {
+        "en": "Delete patient records after each visit",
+        "th": "ลบข้อมูลหลังการตรวจทุกครั้ง"
+      }
+    ]
+  },
+  {
     "id": 1110,
     "dom": 1,
     "question": "An intrusion detection system alerts staff about suspicious traffic. Which function is PRIMARY?",
@@ -6415,6 +9271,74 @@ const questions = [
         "th": "Due Care = การลงมือปฏิบัติอย่างรอบคอบ (Doing the right thing); Due Diligence = การตรวจสอบหาข้อเท็จจริงอย่างละเอียด (Knowing the right thing)"
       }
     }
+  },
+  {
+    "id": 1516,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "A company buys cyber insurance with a deductible and exclusions. Which statement is MOST accurate?",
+    "options": [
+      "Some financial risk remains with the company",
+      "All cyber risks disappear",
+      "Security controls are no longer needed",
+      "The insurer owns every business decision"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Deductibles, exclusions and coverage limits leave some financial consequences with the company, so transfer is partial.\nB. Incorrect: Insurance does not remove the underlying cyber threats or every consequence.\nC. Incorrect: Coverage does not replace necessary safeguards or compliance obligations.\nD. Incorrect: An insurance policy does not hand every business decision to the insurer.",
+    "short_explanation_en": "Deductibles, exclusions and coverage limits leave some financial consequences with the company, so transfer is partial.",
+    "question_th": "บริษัทซื้อประกันไซเบอร์ที่มีค่าเสียหายส่วนแรกและข้อยกเว้น ข้อใดถูกต้องที่สุด?",
+    "options_th": [
+      "ความเสี่ยงทางการเงินบางส่วนยังอยู่กับบริษัท",
+      "ความเสี่ยงไซเบอร์ทั้งหมดหายไป",
+      "ไม่ต้องมีมาตรการอีก",
+      "ผู้รับประกันเป็นเจ้าของทุกการตัดสินใจ"
+    ],
+    "explanation_th": "A. ถูก: ประกันถ่ายโอนเฉพาะส่วนที่คุ้มครอง\nB. ผิด: ประกันไม่กำจัดภัย\nC. ผิด: ยังต้องป้องกันและปฏิบัติตามข้อกำหนด\nD. ผิด: ไม่ใช่ผลของประกัน",
+    "explanation_detail": {
+      "correct": {
+        "en": "Deductibles, exclusions and coverage limits leave some financial consequences with the company, so transfer is partial.",
+        "th": "ประกันถ่ายโอนเฉพาะส่วนที่คุ้มครอง"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Insurance does not remove the underlying cyber threats or every consequence.",
+          "text_th": "ประกันไม่กำจัดภัย"
+        },
+        {
+          "letter": "C",
+          "text_en": "Coverage does not replace necessary safeguards or compliance obligations.",
+          "text_th": "ยังต้องป้องกันและปฏิบัติตามข้อกำหนด"
+        },
+        {
+          "letter": "D",
+          "text_en": "An insurance policy does not hand every business decision to the insurer.",
+          "text_th": "ไม่ใช่ผลของประกัน"
+        }
+      ],
+      "exam_tip": {
+        "en": "Deductibles, exclusions and coverage limits leave some financial consequences with the company, so transfer is partial.",
+        "th": "Risk transfer: ประกันถ่ายโอนเฉพาะส่วนที่คุ้มครอง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Some financial risk remains with the company",
+        "th": "ความเสี่ยงทางการเงินบางส่วนยังอยู่กับบริษัท"
+      },
+      {
+        "en": "All cyber risks disappear",
+        "th": "ความเสี่ยงไซเบอร์ทั้งหมดหายไป"
+      },
+      {
+        "en": "Security controls are no longer needed",
+        "th": "ไม่ต้องมีมาตรการอีก"
+      },
+      {
+        "en": "The insurer owns every business decision",
+        "th": "ผู้รับประกันเป็นเจ้าของทุกการตัดสินใจ"
+      }
+    ]
   },
   {
     "id": 1270,
@@ -6511,6 +9435,74 @@ const questions = [
     }
   },
   {
+    "id": 1517,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "Which ISC2 canon places society, the common good and public trust first?",
+    "options": [
+      "Canon 1",
+      "Canon 4",
+      "Canon 3",
+      "Canon 2"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: Canon 1 prioritizes society, the common good, public trust and infrastructure.\nB. Incorrect: Canon 4 concerns advancing and protecting the profession.\nC. Incorrect: Canon 3 concerns diligent and competent service to principals.\nD. Incorrect: Canon 2 concerns honest, just, responsible and lawful conduct.",
+    "short_explanation_en": "Canon 1 prioritizes society, the common good, public trust and infrastructure.",
+    "question_th": "หลักจรรยาบรรณ ISC2 ข้อใดให้ความสำคัญกับสังคม ประโยชน์ส่วนรวม และความไว้วางใจสาธารณะ?",
+    "options_th": [
+      "หลักข้อ 1",
+      "หลักข้อ 4",
+      "หลักข้อ 3",
+      "หลักข้อ 2"
+    ],
+    "explanation_th": "A. ถูก: ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและโครงสร้างพื้นฐาน\nB. ผิด: พัฒนาและปกป้องวิชาชีพ\nC. ผิด: ให้บริการอย่างขยันและมีความสามารถแก่ผู้ว่าจ้าง\nD. ผิด: เน้นความซื่อสัตย์และการกระทำที่ถูกกฎหมาย",
+    "explanation_detail": {
+      "correct": {
+        "en": "Canon 1 prioritizes society, the common good, public trust and infrastructure.",
+        "th": "ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและโครงสร้างพื้นฐาน"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "Canon 4 concerns advancing and protecting the profession.",
+          "text_th": "พัฒนาและปกป้องวิชาชีพ"
+        },
+        {
+          "letter": "C",
+          "text_en": "Canon 3 concerns diligent and competent service to principals.",
+          "text_th": "ให้บริการอย่างขยันและมีความสามารถแก่ผู้ว่าจ้าง"
+        },
+        {
+          "letter": "D",
+          "text_en": "Canon 2 concerns honest, just, responsible and lawful conduct.",
+          "text_th": "เน้นความซื่อสัตย์และการกระทำที่ถูกกฎหมาย"
+        }
+      ],
+      "exam_tip": {
+        "en": "Canon 1 prioritizes society, the common good, public trust and infrastructure.",
+        "th": "Canon 1: ปกป้องสังคม ประโยชน์ส่วนรวม ความไว้วางใจและโครงสร้างพื้นฐาน"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Canon 1",
+        "th": "หลักข้อ 1"
+      },
+      {
+        "en": "Canon 4",
+        "th": "หลักข้อ 4"
+      },
+      {
+        "en": "Canon 3",
+        "th": "หลักข้อ 3"
+      },
+      {
+        "en": "Canon 2",
+        "th": "หลักข้อ 2"
+      }
+    ]
+  },
+  {
     "id": 605,
     "dom": 1,
     "question": "A bank protects its core customer banking application using perimeter firewalls, internal network segmentation, host-based endpoint protection, multi-factor authentication, database-level encryption, and continuous log auditing. Why is this multi-tiered architecture considered superior to relying solely on a powerful perimeter firewall?",
@@ -6599,6 +9591,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1518,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "Which document BEST tracks identified risks, owners and treatment status?",
+    "options": [
+      "Network cable diagram",
+      "Employee attendance sheet",
+      "Risk register",
+      "Password list"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A cable diagram shows network connections rather than risk ownership and treatment progress.\nB. Incorrect: Attendance records do not maintain identified cybersecurity risks and their treatment status.\nC. Correct: A risk register records identified risks, accountable owners and treatment or monitoring status.\nD. Incorrect: A password list is not a risk-management register and creates separate credential-protection concerns.",
+    "short_explanation_en": "A risk register records identified risks, accountable owners and treatment or monitoring status.",
+    "question_th": "เอกสารใดเหมาะที่สุดสำหรับติดตามความเสี่ยง ผู้รับผิดชอบ และสถานะการจัดการ?",
+    "options_th": [
+      "แผนผังสายเครือข่าย",
+      "ใบบันทึกเวลาพนักงาน",
+      "ทะเบียนความเสี่ยง",
+      "รายการรหัสผ่าน"
+    ],
+    "explanation_th": "A. ผิด: แสดงการเชื่อมต่อ\nB. ผิด: ไม่ติดตามความเสี่ยง\nC. ถูก: รวมข้อมูลเพื่อบริหารและติดตาม\nD. ผิด: ไม่ใช่ทะเบียนความเสี่ยง",
+    "explanation_detail": {
+      "correct": {
+        "en": "A risk register records identified risks, accountable owners and treatment or monitoring status.",
+        "th": "รวมข้อมูลเพื่อบริหารและติดตาม"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A cable diagram shows network connections rather than risk ownership and treatment progress.",
+          "text_th": "แสดงการเชื่อมต่อ"
+        },
+        {
+          "letter": "B",
+          "text_en": "Attendance records do not maintain identified cybersecurity risks and their treatment status.",
+          "text_th": "ไม่ติดตามความเสี่ยง"
+        },
+        {
+          "letter": "D",
+          "text_en": "A password list is not a risk-management register and creates separate credential-protection concerns.",
+          "text_th": "ไม่ใช่ทะเบียนความเสี่ยง"
+        }
+      ],
+      "exam_tip": {
+        "en": "A risk register records identified risks, accountable owners and treatment or monitoring status.",
+        "th": "Risk register: รวมข้อมูลเพื่อบริหารและติดตาม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Network cable diagram",
+        "th": "แผนผังสายเครือข่าย"
+      },
+      {
+        "en": "Employee attendance sheet",
+        "th": "ใบบันทึกเวลาพนักงาน"
+      },
+      {
+        "en": "Risk register",
+        "th": "ทะเบียนความเสี่ยง"
+      },
+      {
+        "en": "Password list",
+        "th": "รายการรหัสผ่าน"
+      }
+    ]
   },
   {
     "id": 602,
@@ -6695,6 +9755,74 @@ const questions = [
     }
   },
   {
+    "id": 1519,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "An administrator needs recommended secure configuration settings for an operating system. Which resource is MOST relevant?",
+    "options": [
+      "Employee leave policy",
+      "Privacy notice",
+      "Risk acceptance form",
+      "CIS Benchmarks"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: A leave policy concerns staff absence rather than operating-system hardening settings.\nB. Incorrect: A privacy notice explains personal-data handling rather than technology-specific secure configuration.\nC. Incorrect: A risk acceptance form records a risk decision rather than recommended operating-system settings.\nD. Correct: CIS Benchmarks provide technology-specific secure configuration recommendations; they should be applied with appropriate testing and tailoring.",
+    "short_explanation_en": "CIS Benchmarks provide technology-specific secure configuration recommendations; they should be applied with appropriate testing and tailoring.",
+    "question_th": "ผู้ดูแลต้องการค่าตั้งค่าความปลอดภัยที่แนะนำสำหรับระบบปฏิบัติการ แหล่งใดตรงที่สุด?",
+    "options_th": [
+      "นโยบายการลา",
+      "ประกาศความเป็นส่วนตัว",
+      "แบบฟอร์มยอมรับความเสี่ยง",
+      "แนวทางตั้งค่าระบบอย่างปลอดภัยของ CIS"
+    ],
+    "explanation_th": "A. ผิด: ไม่เกี่ยวกับการตั้งค่าระบบ\nB. ผิด: อธิบายการใช้ข้อมูลส่วนบุคคล\nC. ผิด: ใช้บันทึกการตัดสินใจ\nD. ถูก: ให้คำแนะนำการตั้งค่าเฉพาะเทคโนโลยี",
+    "explanation_detail": {
+      "correct": {
+        "en": "CIS Benchmarks provide technology-specific secure configuration recommendations; they should be applied with appropriate testing and tailoring.",
+        "th": "ให้คำแนะนำการตั้งค่าเฉพาะเทคโนโลยี"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A leave policy concerns staff absence rather than operating-system hardening settings.",
+          "text_th": "ไม่เกี่ยวกับการตั้งค่าระบบ"
+        },
+        {
+          "letter": "B",
+          "text_en": "A privacy notice explains personal-data handling rather than technology-specific secure configuration.",
+          "text_th": "อธิบายการใช้ข้อมูลส่วนบุคคล"
+        },
+        {
+          "letter": "C",
+          "text_en": "A risk acceptance form records a risk decision rather than recommended operating-system settings.",
+          "text_th": "ใช้บันทึกการตัดสินใจ"
+        }
+      ],
+      "exam_tip": {
+        "en": "CIS Benchmarks provide technology-specific secure configuration recommendations; they should be applied with appropriate testing and tailoring.",
+        "th": "CIS Benchmarks: ให้คำแนะนำการตั้งค่าเฉพาะเทคโนโลยี"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Employee leave policy",
+        "th": "นโยบายการลา"
+      },
+      {
+        "en": "Privacy notice",
+        "th": "ประกาศความเป็นส่วนตัว"
+      },
+      {
+        "en": "Risk acceptance form",
+        "th": "แบบฟอร์มยอมรับความเสี่ยง"
+      },
+      {
+        "en": "CIS Benchmarks",
+        "th": "แนวทางตั้งค่าระบบอย่างปลอดภัยของ CIS"
+      }
+    ]
+  },
+  {
     "id": 1086,
     "dom": 1,
     "question": "A leaked employee salary spreadsheet MOST directly violates which principle?",
@@ -6785,6 +9913,74 @@ const questions = [
     }
   },
   {
+    "id": 1520,
+    "dom": 1,
+    "difficulty": "easy",
+    "question": "A flood could damage a company's server room. What is the flood in this context?",
+    "options": [
+      "Control",
+      "Risk owner",
+      "Threat",
+      "Asset"
+    ],
+    "correct_idx": 2,
+    "explanation": "A. Incorrect: A control is a safeguard that reduces risk, not the potentially harmful flood.\nB. Incorrect: A risk owner is an accountable person or function rather than a natural event.\nC. Correct: The flood is a threat event that could damage the server-room assets.\nD. Incorrect: The protected assets are valuable systems or information, not the harmful flood itself.",
+    "short_explanation_en": "The flood is a threat event that could damage the server-room assets.",
+    "question_th": "น้ำท่วมอาจทำให้ห้องเซิร์ฟเวอร์เสียหาย น้ำท่วมในบริบทนี้คืออะไร?",
+    "options_th": [
+      "มาตรการควบคุม",
+      "ผู้รับผิดชอบความเสี่ยง",
+      "ภัยคุกคาม",
+      "ทรัพย์สิน"
+    ],
+    "explanation_th": "A. ผิด: สิ่งที่ลดความเสี่ยง\nB. ผิด: บุคคลที่รับผิดชอบจัดการความเสี่ยง\nC. ถูก: เป็นเหตุที่อาจก่อความเสียหาย\nD. ผิด: สิ่งมีค่า เช่น เซิร์ฟเวอร์",
+    "explanation_detail": {
+      "correct": {
+        "en": "The flood is a threat event that could damage the server-room assets.",
+        "th": "เป็นเหตุที่อาจก่อความเสียหาย"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "A control is a safeguard that reduces risk, not the potentially harmful flood.",
+          "text_th": "สิ่งที่ลดความเสี่ยง"
+        },
+        {
+          "letter": "B",
+          "text_en": "A risk owner is an accountable person or function rather than a natural event.",
+          "text_th": "บุคคลที่รับผิดชอบจัดการความเสี่ยง"
+        },
+        {
+          "letter": "D",
+          "text_en": "The protected assets are valuable systems or information, not the harmful flood itself.",
+          "text_th": "สิ่งมีค่า เช่น เซิร์ฟเวอร์"
+        }
+      ],
+      "exam_tip": {
+        "en": "The flood is a threat event that could damage the server-room assets.",
+        "th": "Threat: เป็นเหตุที่อาจก่อความเสียหาย"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Control",
+        "th": "มาตรการควบคุม"
+      },
+      {
+        "en": "Risk owner",
+        "th": "ผู้รับผิดชอบความเสี่ยง"
+      },
+      {
+        "en": "Threat",
+        "th": "ภัยคุกคาม"
+      },
+      {
+        "en": "Asset",
+        "th": "ทรัพย์สิน"
+      }
+    ]
+  },
+  {
     "id": 1114,
     "dom": 1,
     "question": "A badge-controlled door to a server room is primarily which control category?",
@@ -6873,6 +10069,74 @@ const questions = [
         }
       ]
     }
+  },
+  {
+    "id": 1521,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "Which combination uses two distinct authentication factor types?",
+    "options": [
+      "Password and hardware token",
+      "PIN and passphrase",
+      "Fingerprint and face scan",
+      "Password and security question"
+    ],
+    "correct_idx": 0,
+    "explanation": "A. Correct: A password is a knowledge factor and a hardware token is a possession factor, providing two distinct factor types.\nB. Incorrect: A PIN and passphrase are both knowledge factors.\nC. Incorrect: Fingerprint and face scan are both biometric inherence factors.\nD. Incorrect: A password and a security-question answer are both knowledge factors.",
+    "short_explanation_en": "A password is a knowledge factor and a hardware token is a possession factor, providing two distinct factor types.",
+    "question_th": "คู่ใดใช้ปัจจัยพิสูจน์ตัวตนต่างประเภทกันสองประเภท?",
+    "options_th": [
+      "รหัสผ่านและโทเคนฮาร์ดแวร์",
+      "PIN และวลีรหัสผ่าน",
+      "ลายนิ้วมือและสแกนใบหน้า",
+      "รหัสผ่านและคำถามความปลอดภัย"
+    ],
+    "explanation_th": "A. ถูก: ใช้ความรู้และสิ่งที่ครอบครอง\nB. ผิด: ทั้งคู่เป็นความรู้\nC. ผิด: ทั้งคู่เป็นชีวมิติ\nD. ผิด: ทั้งคู่เป็นความรู้",
+    "explanation_detail": {
+      "correct": {
+        "en": "A password is a knowledge factor and a hardware token is a possession factor, providing two distinct factor types.",
+        "th": "ใช้ความรู้และสิ่งที่ครอบครอง"
+      },
+      "incorrect": [
+        {
+          "letter": "B",
+          "text_en": "A PIN and passphrase are both knowledge factors.",
+          "text_th": "ทั้งคู่เป็นความรู้"
+        },
+        {
+          "letter": "C",
+          "text_en": "Fingerprint and face scan are both biometric inherence factors.",
+          "text_th": "ทั้งคู่เป็นชีวมิติ"
+        },
+        {
+          "letter": "D",
+          "text_en": "A password and a security-question answer are both knowledge factors.",
+          "text_th": "ทั้งคู่เป็นความรู้"
+        }
+      ],
+      "exam_tip": {
+        "en": "A password is a knowledge factor and a hardware token is a possession factor, providing two distinct factor types.",
+        "th": "MFA: ใช้ความรู้และสิ่งที่ครอบครอง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Password and hardware token",
+        "th": "รหัสผ่านและโทเคนฮาร์ดแวร์"
+      },
+      {
+        "en": "PIN and passphrase",
+        "th": "PIN และวลีรหัสผ่าน"
+      },
+      {
+        "en": "Fingerprint and face scan",
+        "th": "ลายนิ้วมือและสแกนใบหน้า"
+      },
+      {
+        "en": "Password and security question",
+        "th": "รหัสผ่านและคำถามความปลอดภัย"
+      }
+    ]
   },
   {
     "id": 1280,
@@ -6969,6 +10233,74 @@ const questions = [
     }
   },
   {
+    "id": 1522,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "Two staff members must approve changes to supplier bank details. Which security goal is MOST directly supported?",
+    "options": [
+      "Availability of internet access",
+      "Anonymity of approvers",
+      "Confidentiality of public advertisements",
+      "Integrity of payment information"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: Approving bank-detail changes does not directly provide internet availability.\nB. Incorrect: Approvers should be attributable; anonymity would undermine accountability for the changes.\nC. Incorrect: Public advertising confidentiality is unrelated to protecting supplier payment details.\nD. Correct: Independent approval of bank-detail changes supports the integrity of payment information by reducing unauthorized or erroneous changes.",
+    "short_explanation_en": "Independent approval of bank-detail changes supports the integrity of payment information by reducing unauthorized or erroneous changes.",
+    "question_th": "พนักงานสองคนต้องอนุมัติการเปลี่ยนบัญชีธนาคารผู้ขาย เป้าหมายใดได้รับการสนับสนุนโดยตรงที่สุด?",
+    "options_th": [
+      "ความพร้อมใช้งานอินเทอร์เน็ต",
+      "การไม่เปิดเผยตัวผู้อนุมัติ",
+      "ความลับของโฆษณาสาธารณะ",
+      "ความถูกต้องสมบูรณ์ของข้อมูลชำระเงิน"
+    ],
+    "explanation_th": "A. ผิด: ไม่เกี่ยวกับการอนุมัติข้อมูล\nB. ผิด: การอนุมัติควรตรวจสอบได้\nC. ผิด: ไม่ใช่ข้อมูลที่ควบคุม\nD. ถูก: ลดการแก้ไขที่ไม่ถูกต้อง",
+    "explanation_detail": {
+      "correct": {
+        "en": "Independent approval of bank-detail changes supports the integrity of payment information by reducing unauthorized or erroneous changes.",
+        "th": "ลดการแก้ไขที่ไม่ถูกต้อง"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "Approving bank-detail changes does not directly provide internet availability.",
+          "text_th": "ไม่เกี่ยวกับการอนุมัติข้อมูล"
+        },
+        {
+          "letter": "B",
+          "text_en": "Approvers should be attributable; anonymity would undermine accountability for the changes.",
+          "text_th": "การอนุมัติควรตรวจสอบได้"
+        },
+        {
+          "letter": "C",
+          "text_en": "Public advertising confidentiality is unrelated to protecting supplier payment details.",
+          "text_th": "ไม่ใช่ข้อมูลที่ควบคุม"
+        }
+      ],
+      "exam_tip": {
+        "en": "Independent approval of bank-detail changes supports the integrity of payment information by reducing unauthorized or erroneous changes.",
+        "th": "Integrity controls: ลดการแก้ไขที่ไม่ถูกต้อง"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "Availability of internet access",
+        "th": "ความพร้อมใช้งานอินเทอร์เน็ต"
+      },
+      {
+        "en": "Anonymity of approvers",
+        "th": "การไม่เปิดเผยตัวผู้อนุมัติ"
+      },
+      {
+        "en": "Confidentiality of public advertisements",
+        "th": "ความลับของโฆษณาสาธารณะ"
+      },
+      {
+        "en": "Integrity of payment information",
+        "th": "ความถูกต้องสมบูรณ์ของข้อมูลชำระเงิน"
+      }
+    ]
+  },
+  {
     "id": 593,
     "dom": 1,
     "question": "Six months ago, an enterprise formally accepted the risk of operating an unpatched internal document archive because it was completely isolated from the internet. Recently, the engineering department connected this archive to a public cloud storage service to enable remote collaboration. In accordance with the risk management lifecycle, how should the organization respond to this operational change?",
@@ -7061,6 +10393,74 @@ const questions = [
         "th": "โครงสร้างที่จัดระเบียบผลลัพธ์สื่อถึงกรอบการดำเนินงาน ส่วนคำสั่งทำงานทีละขั้นสื่อถึงขั้นตอนปฏิบัติ"
       }
     }
+  },
+  {
+    "id": 1523,
+    "dom": 1,
+    "difficulty": "medium",
+    "question": "Which resource provides information security control guidance that can support an ISO/IEC 27001 ISMS?",
+    "options": [
+      "An incident ticket",
+      "DNS",
+      "GDPR alone",
+      "ISO/IEC 27002"
+    ],
+    "correct_idx": 3,
+    "explanation": "A. Incorrect: An incident ticket records a particular event rather than providing a general information-security control reference.\nB. Incorrect: DNS resolves names and records; it is not ISO information-security control guidance.\nC. Incorrect: The GDPR is a personal-data protection regulation, not the ISO control-guidance standard requested.\nD. Correct: ISO/IEC 27002 provides information-security control guidance that can support implementation of an ISO/IEC 27001 ISMS.",
+    "short_explanation_en": "ISO/IEC 27002 provides information-security control guidance that can support implementation of an ISO/IEC 27001 ISMS.",
+    "question_th": "แหล่งใดให้แนวทางมาตรการความมั่นคงปลอดภัยสารสนเทศที่สนับสนุน ISMS ตาม ISO/IEC 27001?",
+    "options_th": [
+      "ใบแจ้งเหตุการณ์",
+      "ระบบชื่อโดเมน",
+      "GDPR เพียงอย่างเดียว",
+      "มาตรฐาน ISO/IEC 27002"
+    ],
+    "explanation_th": "A. ผิด: บันทึกเหตุเฉพาะราย\nB. ผิด: เป็นบริการเครือข่าย\nC. ผิด: เป็นข้อบังคับคุ้มครองข้อมูล ไม่ใช่คู่มือมาตรการ ISO\nD. ถูก: ให้แนวทางเกี่ยวกับมาตรการควบคุม",
+    "explanation_detail": {
+      "correct": {
+        "en": "ISO/IEC 27002 provides information-security control guidance that can support implementation of an ISO/IEC 27001 ISMS.",
+        "th": "ให้แนวทางเกี่ยวกับมาตรการควบคุม"
+      },
+      "incorrect": [
+        {
+          "letter": "A",
+          "text_en": "An incident ticket records a particular event rather than providing a general information-security control reference.",
+          "text_th": "บันทึกเหตุเฉพาะราย"
+        },
+        {
+          "letter": "B",
+          "text_en": "DNS resolves names and records; it is not ISO information-security control guidance.",
+          "text_th": "เป็นบริการเครือข่าย"
+        },
+        {
+          "letter": "C",
+          "text_en": "The GDPR is a personal-data protection regulation, not the ISO control-guidance standard requested.",
+          "text_th": "เป็นข้อบังคับคุ้มครองข้อมูล ไม่ใช่คู่มือมาตรการ ISO"
+        }
+      ],
+      "exam_tip": {
+        "en": "ISO/IEC 27002 provides information-security control guidance that can support implementation of an ISO/IEC 27001 ISMS.",
+        "th": "ISO guidance: ให้แนวทางเกี่ยวกับมาตรการควบคุม"
+      }
+    },
+    "vocabulary": [
+      {
+        "en": "An incident ticket",
+        "th": "ใบแจ้งเหตุการณ์"
+      },
+      {
+        "en": "DNS",
+        "th": "ระบบชื่อโดเมน"
+      },
+      {
+        "en": "GDPR alone",
+        "th": "GDPR เพียงอย่างเดียว"
+      },
+      {
+        "en": "ISO/IEC 27002",
+        "th": "มาตรฐาน ISO/IEC 27002"
+      }
+    ]
   },
   {
     "id": 1055,
