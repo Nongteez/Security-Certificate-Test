@@ -5,10 +5,11 @@ import path from 'node:path';
 import os from 'node:os';
 import assert from 'node:assert/strict';
 
-// Shared browser harness for the imported Domain 1/3/4 cohorts.
+// Shared browser harness for the imported question cohorts.
 const domain=Number(process.env.QA_DOMAIN || 1);
-assert.ok([1,2,3,4].includes(domain));
-const cohort=domain===1&&process.env.QA_BATCH==='set2-50'?{first:1474,last:1523,count:50,bankCount:200,slug:'set2-50'}:
+assert.ok([1,2,3,4,5].includes(domain));
+const cohort=domain===5?{first:1574,last:1733,count:160,bankCount:200,slug:'import160'}:
+  domain===1&&process.env.QA_BATCH==='set2-50'?{first:1474,last:1523,count:50,bankCount:200,slug:'set2-50'}:
   domain===2?{first:608,last:1473,count:50,bankCount:50,slug:'refined50'}:
   domain===3&&process.env.QA_BATCH==='mixedv2-50'?{first:1524,last:1573,count:50,bankCount:200,slug:'mixedv2-50'}:
   domain===3&&process.env.QA_BATCH==='easy29'?{first:1435,last:1463,count:29,bankCount:200,slug:'easy29'}:

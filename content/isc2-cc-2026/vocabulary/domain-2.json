@@ -3,13 +3,13 @@
   "domain_name": "Security Governance",
   "version": "2026",
   "total_entries": 101,
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-21",
   "categories_summary": {
     "core_term": 64,
     "acronym": 14,
-    "exam_language": 6,
+    "confusing_term": 12,
     "scenario_vocabulary": 5,
-    "confusing_term": 12
+    "exam_language": 6
   },
   "entries": [
     {
@@ -1679,13 +1679,13 @@
       "acronym": null,
       "full_form": null,
       "thai_meaning": "การฝึกซ้อมแผนแบบจำลองบนโต๊ะ (Tabletop Exercise)",
-      "definition_en": "A structured, discussion-based disaster recovery exercise where key stakeholders review an emergency scenario around a conference table to assess roles and plan effectiveness without disrupting live operations.",
-      "explanation_th": "การฝึกซ้อมแผนการกู้คืนแบบพูดคุยแลกเปลี่ยน โดยผู้มีส่วนเกี่ยวข้องหลักจะนั่งประชุมร่วมกันรอบโต๊ะเพื่อซักซ้อมบทบาทหน้าที่และประเมินประสิทธิผลของแผนตามสถานการณ์สมมติ โดยไม่กระทบต่อการทำงานจริง",
+      "definition_en": "A structured, discussion-based incident response or disaster recovery exercise where stakeholders walk through a scenario to validate roles, communication, and decision-making without disrupting live systems.",
+      "explanation_th": "การฝึกซ้อมแผนรับมือเหตุการณ์ (IRP) หรือแผนกู้คืนระบบ (DRP) แบบอภิปรายร่วมกันตามสถานการณ์สมมติ เพื่อตรวจบทบาท การประสานงาน และการตัดสินใจ โดยไม่รบกวนระบบใช้งานจริง แต่ไม่ได้ทดสอบการใช้เครื่องมือเชิงเทคนิคจริง",
       "category": "scenario_vocabulary",
       "domain": 2,
       "objective": "2.2",
-      "exam_relevance": "Tabletop exercises are cost-effective, low-stress, and cause zero operational interruption. They are ideal for validating decision-making chains and communications before conducting technical simulations.",
-      "exam_relevance_th": "การซ้อมแผนบนโต๊ะ (Tabletop) ประหยัดค่าใช้จ่าย ไม่สร้างความตึงเครียด และไม่กระทบต่อการดำเนินงานจริงเลย เหมาะอย่างยิ่งสำหรับการตรวจสอบยืนยันสายการบังคับบัญชาและการสื่อสาร ก่อนที่จะลงมือจำลองเชิงเทคนิค",
+      "exam_relevance": "Cost-effective and low-impact for validating roles, escalation, and decision chains in IR or DR plans; however, a tabletop exercise does not prove that technical tools or recovery procedures work in practice.",
+      "exam_relevance_th": "ประหยัดและกระทบน้อย เหมาะสำหรับตรวจบทบาท การส่งต่อเหตุ และการตัดสินใจในแผน IR หรือ DR แต่การซ้อมบนโต๊ะไม่สามารถพิสูจน์ได้ว่าเครื่องมือหรือขั้นตอนกู้คืนเชิงเทคนิคทำงานได้จริง",
       "example_en": "The executive team participated in a two-hour tabletop exercise simulating a catastrophic ransomware lockout across all regional branch servers.",
       "example_th": "ทีมผู้บริหารเข้าร่วมการฝึกซ้อมบนโต๊ะเป็นเวลา 2 ชั่วโมง เพื่อจำลองสถานการณ์การถูกโจมตีด้วยมัลแวร์เรียกค่าไถ่ที่ล็อคเซิร์ฟเวอร์ของทุกสาขาในภูมิภาค",
       "confused_with": [
@@ -1705,10 +1705,14 @@
           "locator": "S18",
           "timestamp": "T@00:04:18",
           "concept_id": "KNOW-D2-027"
+        },
+        {
+          "source_id": "D5-VOCAB-300-DESK-REVIEW",
+          "locator": "docs/reviews/domain5-vocabulary300-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved",
+      "review_status": "needs_human_review",
       "id": "VOC-CC26-D2-046"
     },
     {
@@ -1716,8 +1720,8 @@
       "acronym": null,
       "full_form": null,
       "thai_meaning": "การฝึกซ้อมแผนแบบจำลองสถานการณ์จริง",
-      "definition_en": "A hands-on disaster recovery drill where technical personnel execute recovery procedures in an isolated staging environment using actual backup data without terminating production operations.",
-      "explanation_th": "การฝึกซ้อมกู้คืนระบบแบบลงมือปฏิบัติจริง โดยเจ้าหน้าที่ฝ่ายเทคนิคจะดำเนินการกู้คืนระบบในสภาพแวดล้อมทดสอบที่แยกออกมาต่างหาก โดยใช้ข้อมูลสำรองจริงโดยไม่หยุดการทำงานของระบบจริง",
+      "definition_en": "A hands-on incident response or disaster recovery exercise in which personnel execute response or recovery procedures in a realistic simulated environment without disrupting production operations.",
+      "explanation_th": "การฝึกซ้อมแบบจำลองสถานการณ์จริงที่ให้บุคลากรลงมือปฏิบัติตามขั้นตอนตอบสนองเหตุการณ์หรือกู้คืนระบบในสภาพแวดล้อมจำลองที่แยกออกมา เพื่อตรวจทักษะและขั้นตอนโดยไม่กระทบระบบผลิตจริง",
       "category": "scenario_vocabulary",
       "domain": 2,
       "objective": "2.2",
@@ -1742,10 +1746,14 @@
           "locator": "S18",
           "timestamp": "T@00:04:20",
           "concept_id": "KNOW-D2-027"
+        },
+        {
+          "source_id": "D5-VOCAB-300-DESK-REVIEW",
+          "locator": "docs/reviews/domain5-vocabulary300-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved",
+      "review_status": "needs_human_review",
       "id": "VOC-CC26-D2-047"
     },
     {
@@ -2043,9 +2051,9 @@
       "term": "Phishing",
       "acronym": null,
       "full_form": null,
-      "thai_meaning": "ฟิชชิง (การหลอกลวงวงกว้าง)",
-      "definition_en": "A broad, untargeted social engineering attack distributed via email, messaging, or deceptive websites to large masses of generic recipients seeking to harvest credentials or deliver malware.",
-      "explanation_th": "การโจมตีแบบวิศวกรรมสังคมในวงกว้างที่ไม่เจาะจงเป้าหมาย โดยส่งผ่านอีเมล ข้อความ หรือเว็บไซต์ปลอมไปยังผู้รับจำนวนมากเพื่อหลอกขโมยข้อมูลรับรอง หรือส่งมัลแวร์เข้าสู่ระบบ",
+      "thai_meaning": "ฟิชชิง (การหลอกลวงผ่านการสื่อสาร)",
+      "definition_en": "A social engineering attack using deceptive electronic communications (such as email, messages, or spoofed websites) to trick recipients into disclosing credentials, sensitive data, or taking unsafe actions—often sent broadly, with targeted variants such as spear phishing and whaling.",
+      "explanation_th": "การโจมตีแบบวิศวกรรมสังคมผ่านการสื่อสารอิเล็กทรอนิกส์ (เช่น อีเมล ข้อความ หรือเว็บปลอม) เพื่อหลอกให้เปิดเผยข้อมูลรับรอง ข้อมูลลับ หรือกระทำสิ่งที่ไม่ปลอดภัย มักส่งในวงกว้างและมีรูปแบบย่อยที่เจาะจงเป้าหมาย เช่น Spear Phishing และ Whaling",
       "category": "core_term",
       "domain": 2,
       "objective": "2.3",
@@ -2070,10 +2078,14 @@
           "locator": "S25",
           "timestamp": "T@00:05:30",
           "concept_id": "KNOW-D2-033"
+        },
+        {
+          "source_id": "D5-VOCAB-300-DESK-REVIEW",
+          "locator": "docs/reviews/domain5-vocabulary300-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "approved",
+      "review_status": "needs_human_review",
       "id": "VOC-CC26-D2-056"
     },
     {

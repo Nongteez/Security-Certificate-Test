@@ -1,0 +1,3334 @@
+{
+  "date": "2026-12-21",
+  "source": "ISC2 Update 2026/Domain 5/ISC2_CC_Domain5_Vocabulary_300.md",
+  "source_sha256": "90b62e3a8b8e71b161c1f3992d1d803deb834feb3fcb493dfa461d2bc8787368",
+  "input_count": 300,
+  "added_count": 215,
+  "reused_count": 85,
+  "corrected_existing_count": 11,
+  "domain5_total": 250,
+  "all_domains_total": 972,
+  "changed_domains": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "corrections": [
+    {
+      "id": "VOC-CC26-D1-020",
+      "term": "Hashing",
+      "before": {
+        "example_en": "Verifying that the SHA-256 hash matches the vendor's published value proves that the file was not altered in transit.",
+        "example_th": "การตรวจสอบว่าค่าแฮช SHA-256 ตรงกับค่าที่ผู้ผลิตประกาศไว้ แสดงว่าไฟล์ไม่ถูกดัดแปลงแก้ไขระหว่างการส่ง",
+        "exam_relevance": "Used for integrity verification and password storage. Key characteristic: one-way (irreversible), unlike encryption which is two-way (reversible with key). Even a 1-bit change creates a vastly different hash (avalanche effect).",
+        "exam_relevance_th": "ใช้สำหรับการตรวจสอบความถูกต้องสมบูรณ์ของข้อมูลและการจัดเก็บรหัสผ่าน คุณสมบัติสำคัญ: เป็นกระบวนการทางเดียว (ไม่สามารถย้อนกลับได้) ซึ่งแตกต่างจากการเข้ารหัสที่เป็นแบบสองทาง (สามารถถอดรหัสกลับคืนได้ด้วยกุญแจ) และการเปลี่ยนแปลงข้อมูลแม้เพียง 1 บิตจะทำให้ค่าแฮชเปลี่ยนไปอย่างสิ้นเชิง (Avalanche Effect)"
+      },
+      "after": {
+        "example_en": "Verifying that the SHA-256 hash matches a trusted vendor-published digest confirms that the downloaded file was not altered in transit.",
+        "example_th": "การตรวจสอบว่าค่าแฮช SHA-256 ตรงกับค่าอ้างอิงที่ผู้ผลิตเผยแพร่ผ่านช่องทางที่น่าเชื่อถือ ช่วยยืนยันว่าไฟล์ที่ดาวน์โหลดไม่ถูกดัดแปลงระหว่างการส่ง",
+        "exam_relevance": "Used for integrity verification and password storage (typically with a unique salt). Key characteristic: one-way (irreversible), unlike two-way encryption; integrity checks rely on obtaining the reference hash from a trusted source.",
+        "exam_relevance_th": "ใช้ตรวจสอบความถูกต้องสมบูรณ์ของข้อมูลและจัดเก็บรหัสผ่าน (นิยมใช้ร่วมกับ Salt) คุณสมบัติหลักคือเป็นทางเดียว (ย้อนกลับไม่ได้) ต่างจากการเข้ารหัสแบบสองทาง และการตรวจความสมบูรณ์ต้องเทียบกับค่าแฮชอ้างอิงจากแหล่งที่เชื่อถือได้"
+      }
+    },
+    {
+      "id": "VOC-CC26-D1-022",
+      "term": "Digital Signature",
+      "before": {
+        "definition_en": "A cryptographic mechanism providing integrity verification, origin authentication, and non-repudiation by encrypting a hash digest with the sender's private key.",
+        "explanation_th": "กลไกทางวิทยาการรหัสลับที่ให้ทั้งการตรวจสอบความถูกต้องของข้อมูล (Integrity) การพิสูจน์แหล่งกำเนิด (Authentication) และการไม่สามารถปฏิเสธความรับผิดชอบได้ (Non-repudiation) โดยการเข้ารหัสค่าแฮชด้วยกุญแจส่วนตัวของผู้ส่ง",
+        "exam_relevance": "Provides BOTH integrity and proof of origin. If a message is digitally signed, any alteration breaks the signature, and the sender cannot credibly deny authoring it.",
+        "exam_relevance_th": "ให้ทั้งคุณสมบัติด้านความถูกต้องสมบูรณ์ของข้อมูล (Integrity) และหลักฐานยืนยันแหล่งกำเนิด (Proof of Origin) หากข้อความได้รับการลงลายมือชื่อดิจิทัลแล้ว การดัดแปลงใดๆ จะทำให้ลายมือชื่อใช้งานไม่ได้ทันที และผู้ส่งจะไม่สามารถปฏิเสธการเป็นผู้ส่งข้อความนั้นได้อย่างน่าเชื่อถือ"
+      },
+      "after": {
+        "definition_en": "A cryptographic value computed over a message or its hash digest using the signer's private key and verified with the signer's public key to support integrity, origin authentication, and non-repudiation.",
+        "explanation_th": "กลไกทางวิทยาการรหัสลับที่ใช้กุญแจส่วนตัวของผู้ลงนามคำนวณลายมือชื่อจากข้อความหรือค่าแฮช และตรวจสอบด้วยกุญแจสาธารณะของผู้ลงนาม เพื่อสนับสนุนความถูกต้องครบถ้วน (Integrity) การยืนยันแหล่งที่มา (Origin Authentication) และ Non-repudiation โดยไม่ได้เข้ารหัสเนื้อหาเพื่อรักษาความลับโดยลำพัง",
+        "exam_relevance": "Supports integrity, origin authentication, and non-repudiation—not confidentiality. Signing uses the signer's private key and verification uses the signer's public key; modern schemes (e.g., ECDSA, EdDSA, RSA-PSS) are signing algorithms rather than generic hash encryption.",
+        "exam_relevance_th": "สนับสนุนความครบถ้วน การยืนยันแหล่งที่มา และ Non-repudiation แต่ไม่ได้ให้ความลับของเนื้อหาโดยอัตโนมัติ การลงนามใช้กุญแจส่วนตัวของผู้ส่งและตรวจด้วยกุญแจสาธารณะของผู้ส่ง ทั้งนี้มาตรฐานสมัยใหม่ (เช่น ECDSA, EdDSA, RSA-PSS) ใช้อัลกอริทึมลงนามโดยเฉพาะ ไม่ใช่การเข้ารหัสแฮชแบบทั่วไป"
+      }
+    },
+    {
+      "id": "VOC-CC26-D1-034",
+      "term": "Data Retention",
+      "before": {
+        "definition_en": "The practice and organizational policy governing how long data must be stored for legal, operational, and regulatory reasons, and when it must be securely purged.",
+        "explanation_th": "นโยบายและแนวปฏิบัติขององค์กรที่กำหนดว่าต้องเก็บรักษาข้อมูลไว้นานเท่าใดเพื่อให้เป็นไปตามกฎหมายหรือวัตถุประสงค์ทางธุรกิจ และต้องทำลายทิ้งอย่างปลอดภัยเมื่อพ้นกำหนด"
+      },
+      "after": {
+        "definition_en": "The practice and organizational policy governing how long data must be stored for legal, operational, and regulatory reasons, and when it must be securely disposed of or sanitized unless subject to an active legal hold.",
+        "explanation_th": "นโยบายและแนวปฏิบัติขององค์กรที่กำหนดระยะเวลาการเก็บรักษาข้อมูลให้สอดคล้องกับกฎหมายและงานปฏิบัติการ รวมถึงการกำจัดหรือทำลายอย่างปลอดภัยเมื่อครบกำหนด เว้นแต่มีคำสั่งระงับการลบ (Legal Hold) ที่มีผลอยู่"
+      }
+    },
+    {
+      "id": "VOC-CC26-D1-082",
+      "term": "Compensating Control",
+      "before": {
+        "exam_relevance": "Deployed when the ideal control is impossible. Example: An obsolete medical device cannot support encryption, so it is isolated on an air-gapped VLAN with strict firewalling as a compensating control.",
+        "exam_relevance_th": "นำมาใช้เมื่อไม่สามารถนำมาตรการควบคุมในอุดมคติมาใช้งานได้จริง ตัวอย่างเช่น อุปกรณ์ทางการแพทย์รุ่นเก่าที่ไม่รองรับการเข้ารหัสข้อมูล จึงถูกแยกไปไว้ในระบบเครือข่ายเสมือน (VLAN) ที่ตัดขาดจากอินเทอร์เน็ตพร้อมกำหนดไฟร์วอลล์อย่างเข้มงวด เพื่อเป็นมาตรการชดเชย"
+      },
+      "after": {
+        "exam_relevance": "Deployed when a primary control is infeasible due to technical or business constraints (e.g., isolating an unpatchable legacy device on a dedicated network segment with strict firewall rules). Reduces exposure without eliminating the underlying vulnerability.",
+        "exam_relevance_th": "ใช้เมื่อติดตั้งมาตรการหลักไม่ได้จากข้อจำกัดทางเทคนิคหรือธุรกิจ (เช่น แยกอุปกรณ์รุ่นเก่าที่อัปเดตแพตช์ไม่ได้ไว้ในส่วนเครือข่ายเฉพาะพร้อมกฎไฟร์วอลล์เข้มงวด) ช่วยลดความเสี่ยงแต่ไม่ได้กำจัดช่องโหว่ต้นเหตุให้หมดไป"
+      }
+    },
+    {
+      "id": "VOC-CC26-D1-108",
+      "term": "Patch Management / Patching",
+      "before": {
+        "example_en": "Implementing automated patch management prevents attackers from exploiting known operating system weaknesses.",
+        "example_th": "การติดตั้งระบบจัดการแพตช์แบบอัตโนมัติช่วยป้องกันไม่ให้ผู้โจมตีเจาะผ่านช่องโหว่ที่ทราบแล้วของระบบปฏิบัติการ"
+      },
+      "after": {
+        "example_en": "Following a structured patch management process—testing, deploying, and verifying updates—reduces exposure to known operating system vulnerabilities.",
+        "example_th": "การดำเนินกระบวนการบริหารจัดการแพตช์อย่างเป็นระบบ ทั้งการทดสอบ ติดตั้ง และตรวจยืนยัน ช่วยลดความเสี่ยงจากช่องโหว่ที่ทราบแล้วของระบบปฏิบัติการ"
+      }
+    },
+    {
+      "id": "VOC-CC26-D2-046",
+      "term": "Tabletop Exercise",
+      "before": {
+        "definition_en": "A structured, discussion-based disaster recovery exercise where key stakeholders review an emergency scenario around a conference table to assess roles and plan effectiveness without disrupting live operations.",
+        "explanation_th": "การฝึกซ้อมแผนการกู้คืนแบบพูดคุยแลกเปลี่ยน โดยผู้มีส่วนเกี่ยวข้องหลักจะนั่งประชุมร่วมกันรอบโต๊ะเพื่อซักซ้อมบทบาทหน้าที่และประเมินประสิทธิผลของแผนตามสถานการณ์สมมติ โดยไม่กระทบต่อการทำงานจริง",
+        "exam_relevance": "Tabletop exercises are cost-effective, low-stress, and cause zero operational interruption. They are ideal for validating decision-making chains and communications before conducting technical simulations.",
+        "exam_relevance_th": "การซ้อมแผนบนโต๊ะ (Tabletop) ประหยัดค่าใช้จ่าย ไม่สร้างความตึงเครียด และไม่กระทบต่อการดำเนินงานจริงเลย เหมาะอย่างยิ่งสำหรับการตรวจสอบยืนยันสายการบังคับบัญชาและการสื่อสาร ก่อนที่จะลงมือจำลองเชิงเทคนิค"
+      },
+      "after": {
+        "definition_en": "A structured, discussion-based incident response or disaster recovery exercise where stakeholders walk through a scenario to validate roles, communication, and decision-making without disrupting live systems.",
+        "explanation_th": "การฝึกซ้อมแผนรับมือเหตุการณ์ (IRP) หรือแผนกู้คืนระบบ (DRP) แบบอภิปรายร่วมกันตามสถานการณ์สมมติ เพื่อตรวจบทบาท การประสานงาน และการตัดสินใจ โดยไม่รบกวนระบบใช้งานจริง แต่ไม่ได้ทดสอบการใช้เครื่องมือเชิงเทคนิคจริง",
+        "exam_relevance": "Cost-effective and low-impact for validating roles, escalation, and decision chains in IR or DR plans; however, a tabletop exercise does not prove that technical tools or recovery procedures work in practice.",
+        "exam_relevance_th": "ประหยัดและกระทบน้อย เหมาะสำหรับตรวจบทบาท การส่งต่อเหตุ และการตัดสินใจในแผน IR หรือ DR แต่การซ้อมบนโต๊ะไม่สามารถพิสูจน์ได้ว่าเครื่องมือหรือขั้นตอนกู้คืนเชิงเทคนิคทำงานได้จริง"
+      }
+    },
+    {
+      "id": "VOC-CC26-D2-047",
+      "term": "Simulation Exercise",
+      "before": {
+        "definition_en": "A hands-on disaster recovery drill where technical personnel execute recovery procedures in an isolated staging environment using actual backup data without terminating production operations.",
+        "explanation_th": "การฝึกซ้อมกู้คืนระบบแบบลงมือปฏิบัติจริง โดยเจ้าหน้าที่ฝ่ายเทคนิคจะดำเนินการกู้คืนระบบในสภาพแวดล้อมทดสอบที่แยกออกมาต่างหาก โดยใช้ข้อมูลสำรองจริงโดยไม่หยุดการทำงานของระบบจริง"
+      },
+      "after": {
+        "definition_en": "A hands-on incident response or disaster recovery exercise in which personnel execute response or recovery procedures in a realistic simulated environment without disrupting production operations.",
+        "explanation_th": "การฝึกซ้อมแบบจำลองสถานการณ์จริงที่ให้บุคลากรลงมือปฏิบัติตามขั้นตอนตอบสนองเหตุการณ์หรือกู้คืนระบบในสภาพแวดล้อมจำลองที่แยกออกมา เพื่อตรวจทักษะและขั้นตอนโดยไม่กระทบระบบผลิตจริง"
+      }
+    },
+    {
+      "id": "VOC-CC26-D2-056",
+      "term": "Phishing",
+      "before": {
+        "thai_meaning": "ฟิชชิง (การหลอกลวงวงกว้าง)",
+        "definition_en": "A broad, untargeted social engineering attack distributed via email, messaging, or deceptive websites to large masses of generic recipients seeking to harvest credentials or deliver malware.",
+        "explanation_th": "การโจมตีแบบวิศวกรรมสังคมในวงกว้างที่ไม่เจาะจงเป้าหมาย โดยส่งผ่านอีเมล ข้อความ หรือเว็บไซต์ปลอมไปยังผู้รับจำนวนมากเพื่อหลอกขโมยข้อมูลรับรอง หรือส่งมัลแวร์เข้าสู่ระบบ"
+      },
+      "after": {
+        "thai_meaning": "ฟิชชิง (การหลอกลวงผ่านการสื่อสาร)",
+        "definition_en": "A social engineering attack using deceptive electronic communications (such as email, messages, or spoofed websites) to trick recipients into disclosing credentials, sensitive data, or taking unsafe actions—often sent broadly, with targeted variants such as spear phishing and whaling.",
+        "explanation_th": "การโจมตีแบบวิศวกรรมสังคมผ่านการสื่อสารอิเล็กทรอนิกส์ (เช่น อีเมล ข้อความ หรือเว็บปลอม) เพื่อหลอกให้เปิดเผยข้อมูลรับรอง ข้อมูลลับ หรือกระทำสิ่งที่ไม่ปลอดภัย มักส่งในวงกว้างและมีรูปแบบย่อยที่เจาะจงเป้าหมาย เช่น Spear Phishing และ Whaling"
+      }
+    },
+    {
+      "id": "VOC-CC26-D3-205",
+      "term": "Evidence",
+      "before": {
+        "exam_relevance": "Apply ownership, least privilege and lifecycle controls to automated identities; validate alerts using evidence and context.",
+        "exam_relevance_th": "ใช้เจ้าของที่รับผิดชอบ หลักสิทธิ์เท่าที่จำเป็น และการจัดการวงจรชีวิตกับตัวตนอัตโนมัติ ตรวจแจ้งเตือนจากหลักฐานและบริบท"
+      },
+      "after": {
+        "exam_relevance": "Assess evidence reliability, integrity, and context before drawing conclusions; preserve relevant records under chain-of-custody or retention rules during investigations and incident response.",
+        "exam_relevance_th": "ประเมินความน่าเชื่อถือ ความครบถ้วน และบริบทของหลักฐานก่อนสรุปผล และเก็บรักษาบันทึกที่เกี่ยวข้องตามขั้นตอนห่วงโซ่หลักฐานหรือนโยบายระหว่างการสืบสวนและตอบสนองเหตุการณ์"
+      }
+    },
+    {
+      "id": "VOC-CC26-D4-205",
+      "term": "Denial of Service",
+      "before": {
+        "definition_en": "An attack launched from a single source designed to exhaust network bandwidth, system resources, or protocol state so legitimate users cannot access a service.",
+        "explanation_th": "การโจมตีจากแหล่งเดียวที่มุ่งทำให้ทรัพยากรเครือข่าย CPU หน่วยความจำ หรือเซสชันของระบบเต็มหรือล่ม จนผู้ใช้งานจริงไม่สามารถเข้าถึงบริการได้ (โจมตีด้าน Availability โดยตรง)"
+      },
+      "after": {
+        "definition_en": "An attack or threat (also a STRIDE category) aimed at exhausting bandwidth, system resources, or application state so legitimate users cannot access a service; when launched from many distributed sources, it is called Distributed Denial of Service (DDoS).",
+        "explanation_th": "การโจมตีหรือประเภทภัยคุกคาม (รวมถึงในกรอบ STRIDE) ที่มุ่งทำให้ทรัพยากรเครือข่าย ระบบ หรือบริการไม่พร้อมใช้งานต่อผู้ใช้ที่ได้รับอนุญาต (กระทบ Availability) หากระดมยิงจากหลายแหล่งพร้อมกันเรียกว่า DDoS"
+      }
+    },
+    {
+      "id": "VOC-CC26-D4-208",
+      "term": "Spoofing",
+      "before": {
+        "explanation_th": "การปลอมแปลงข้อมูลระบุตัวตนต้นทาง เช่น ปลอม IP Address, ปลอม MAC Address หรือปลอมข้อมูลตอบกลับ DNS เพื่อให้ระบบหลงเชื่อว่าเป็นอุปกรณ์หรือแหล่งที่ได้รับอนุญาต"
+      },
+      "after": {
+        "explanation_th": "การปลอมแปลงข้อมูลระบุตัวตนหรือแหล่งที่มา เช่น ปลอม IP Address, MAC Address, ข้อมูลตอบกลับ DNS, หมายเลขผู้โทร หรือผู้ส่งอีเมล เพื่อให้ระบบหรือผู้ใช้หลงเชื่อว่าเป็นแหล่งที่ได้รับอนุญาต (ตรงกับหมวด Spoofing ในกรอบ STRIDE)"
+      }
+    }
+  ],
+  "search_aliases": [
+    {
+      "source_id": "V084",
+      "id": "VOC-CC26-D5-034",
+      "alias": "Insider threat"
+    },
+    {
+      "source_id": "V129",
+      "id": "VOC-CC26-D5-017",
+      "alias": "Legal hold"
+    },
+    {
+      "source_id": "V152",
+      "id": "VOC-CC26-D5-022",
+      "alias": "EOS"
+    },
+    {
+      "source_id": "V166",
+      "id": "VOC-CC26-D5-025",
+      "alias": "Change management"
+    }
+  ],
+  "existing_changes": [
+    {
+      "id": "VOC-CC26-D1-020",
+      "fields": [
+        "exam_relevance",
+        "exam_relevance_th",
+        "example_en",
+        "example_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D1-022",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D1-034",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D1-082",
+      "fields": [
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D1-108",
+      "fields": [
+        "example_en",
+        "example_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D2-046",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D2-047",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D2-056",
+      "fields": [
+        "thai_meaning",
+        "definition_en",
+        "explanation_th",
+        "sources",
+        "review_status"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D3-205",
+      "fields": [
+        "exam_relevance",
+        "exam_relevance_th",
+        "sources"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D4-205",
+      "fields": [
+        "definition_en",
+        "explanation_th",
+        "sources"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D4-208",
+      "fields": [
+        "explanation_th",
+        "sources"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D5-017",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D5-022",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D5-025",
+      "fields": [
+        "keywords"
+      ]
+    },
+    {
+      "id": "VOC-CC26-D5-034",
+      "fields": [
+        "keywords"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "source_id": "V001",
+      "term": "Data classification",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-001",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 12,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V002",
+      "term": "Data labeling",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-002",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 13,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V003",
+      "term": "Public",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-036",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 14,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V004",
+      "term": "Internal",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-037",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 15,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V005",
+      "term": "Confidential",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-038",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 16,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V006",
+      "term": "Restricted",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-039",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 17,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V007",
+      "term": "Data owner",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-040",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 18,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V008",
+      "term": "Data custodian",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-041",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 19,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V009",
+      "term": "Data handling",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-042",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 20,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V010",
+      "term": "Data retention",
+      "objective": "5.1",
+      "target": "VOC-CC26-D1-034",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 21,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V011",
+      "term": "Data disposal",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-043",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 22,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V012",
+      "term": "Data at rest",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-044",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 23,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V013",
+      "term": "Data in transit",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-045",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 24,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V014",
+      "term": "Data in use",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-046",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 25,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V015",
+      "term": "Data masking",
+      "objective": "5.1",
+      "target": "VOC-CC26-D1-017",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 26,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V016",
+      "term": "Static masking",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-047",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 27,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V017",
+      "term": "Dynamic masking",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-048",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 28,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V018",
+      "term": "Redaction",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-049",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 29,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V019",
+      "term": "Tokenization",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-050",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 30,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V020",
+      "term": "Anonymization",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-051",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 31,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V021",
+      "term": "Pseudonymization",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-052",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 32,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V022",
+      "term": "Sanitization",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-003",
+      "action": "reuse",
+      "match_rule": "equivalent to Media Sanitization (Domain 5)",
+      "source_line": 33,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V023",
+      "term": "Clear",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-053",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 34,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V024",
+      "term": "Purge",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-054",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 35,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V025",
+      "term": "Destroy",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-055",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 36,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V026",
+      "term": "Cryptographic erase",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-004",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 37,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V027",
+      "term": "Encryption",
+      "objective": "5.1",
+      "target": "VOC-CC26-D1-016",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 38,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V028",
+      "term": "Decryption",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-056",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 39,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V029",
+      "term": "Plaintext",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-057",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 40,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V030",
+      "term": "Ciphertext",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-058",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 41,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V031",
+      "term": "Cipher",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-059",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 42,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V032",
+      "term": "Symmetric encryption",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-005",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 43,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V033",
+      "term": "Asymmetric cryptography",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-006",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 44,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V034",
+      "term": "Shared secret",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-060",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 45,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V035",
+      "term": "Public key",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-061",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 46,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V036",
+      "term": "Private key",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-062",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 47,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V037",
+      "term": "AES",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-063",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 48,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V038",
+      "term": "RSA",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-064",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 49,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V039",
+      "term": "ECC",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-065",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 50,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V040",
+      "term": "Hashing",
+      "objective": "5.1",
+      "target": "VOC-CC26-D1-020",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 51,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V041",
+      "term": "Hash digest",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-066",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 52,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V042",
+      "term": "SHA-256",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-067",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 53,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V043",
+      "term": "SHA-512",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-068",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 54,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V044",
+      "term": "Collision",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-069",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 55,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V045",
+      "term": "Salt",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-070",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 56,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V046",
+      "term": "HMAC",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-071",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 57,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V047",
+      "term": "Digital signature",
+      "objective": "5.1",
+      "target": "VOC-CC26-D1-022",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 58,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V048",
+      "term": "Key rotation",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-072",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 59,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V049",
+      "term": "Post-quantum cryptography",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-008",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 60,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V050",
+      "term": "Cryptographic agility",
+      "objective": "5.1",
+      "target": "VOC-CC26-D5-073",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 61,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V051",
+      "term": "Logging",
+      "objective": "5.2",
+      "target": "VOC-CC26-D1-109",
+      "action": "reuse",
+      "match_rule": "equivalent to Audit Trail / Logging (Domain 1)",
+      "source_line": 67,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V052",
+      "term": "Monitoring",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-074",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 68,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V053",
+      "term": "Event",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-075",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 69,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V054",
+      "term": "Alert",
+      "objective": "5.2",
+      "target": "VOC-CC26-D4-201",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 70,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V055",
+      "term": "Incident",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-076",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 71,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V056",
+      "term": "Audit log",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-077",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 72,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V057",
+      "term": "Authentication log",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-078",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 73,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V058",
+      "term": "System log",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-079",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 74,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V059",
+      "term": "Application log",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-080",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 75,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V060",
+      "term": "Log aggregation",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-009",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 76,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V061",
+      "term": "Log forwarding",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-081",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 77,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V062",
+      "term": "Log retention",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-082",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 78,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V063",
+      "term": "Timestamp",
+      "objective": "5.2",
+      "target": "VOC-CC26-D4-155",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 79,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V064",
+      "term": "Time synchronization",
+      "objective": "5.2",
+      "target": "VOC-CC26-D4-156",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 80,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V065",
+      "term": "SIEM",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-010",
+      "action": "reuse",
+      "match_rule": "exact existing acronym (Domain 5)",
+      "source_line": 81,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V066",
+      "term": "SOC",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-083",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 82,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V067",
+      "term": "Triage",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-011",
+      "action": "reuse",
+      "match_rule": "equivalent to Security Event Triage (Domain 5)",
+      "source_line": 83,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V068",
+      "term": "Use case",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-084",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 84,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V069",
+      "term": "Prioritization",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-085",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 85,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V070",
+      "term": "Correlation",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-012",
+      "action": "reuse",
+      "match_rule": "equivalent to Event Correlation (Domain 5)",
+      "source_line": 86,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V071",
+      "term": "Severity",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-086",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 87,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V072",
+      "term": "Impact",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-087",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 88,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V073",
+      "term": "Urgency",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-088",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 89,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V074",
+      "term": "Asset criticality",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-089",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 90,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V075",
+      "term": "False positive",
+      "objective": "5.2",
+      "target": "VOC-CC26-D4-035",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 91,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V076",
+      "term": "False negative",
+      "objective": "5.2",
+      "target": "VOC-CC26-D4-036",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 92,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V077",
+      "term": "True positive",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-090",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 93,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V078",
+      "term": "True negative",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-091",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 94,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V079",
+      "term": "Threat actor",
+      "objective": "5.2",
+      "target": "VOC-CC26-D1-124",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 95,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V080",
+      "term": "Cybercriminal",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-092",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 96,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V081",
+      "term": "Nation-state",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-093",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 97,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V082",
+      "term": "Hacktivist",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-094",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 98,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V083",
+      "term": "Script kiddie",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-095",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 99,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V084",
+      "term": "Insider threat",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-034",
+      "action": "reuse",
+      "match_rule": "equivalent to Insider Risk (Domain 5; alias added)",
+      "source_line": 100,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V085",
+      "term": "Malicious insider",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-096",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 101,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V086",
+      "term": "Negligent insider",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-097",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 102,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V087",
+      "term": "Financial gain",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-098",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 103,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V088",
+      "term": "Espionage",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-099",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 104,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V089",
+      "term": "Ideology",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-100",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 105,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V090",
+      "term": "Revenge",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-101",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 106,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V091",
+      "term": "Disruption",
+      "objective": "5.2",
+      "target": "VOC-CC26-D4-265",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 107,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V092",
+      "term": "Cyber threat intelligence",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-013",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 108,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V093",
+      "term": "IOC",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-014",
+      "action": "reuse",
+      "match_rule": "exact existing acronym (Domain 5)",
+      "source_line": 109,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V094",
+      "term": "IOA",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-102",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 110,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V095",
+      "term": "TTPs",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-103",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 111,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V096",
+      "term": "Threat feed",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-104",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 112,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V097",
+      "term": "Strategic intelligence",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-105",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 113,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V098",
+      "term": "Tactical intelligence",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-106",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 114,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V099",
+      "term": "Operational intelligence",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-107",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 115,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V100",
+      "term": "Technical intelligence",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-108",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 116,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V101",
+      "term": "MITRE ATT&CK",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-015",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 117,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V102",
+      "term": "Cyber Kill Chain",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-109",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 118,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V103",
+      "term": "Diamond Model",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-110",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 119,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V104",
+      "term": "Brute force",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-111",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 120,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V105",
+      "term": "Data exfiltration",
+      "objective": "5.2",
+      "target": "VOC-CC26-D5-112",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 121,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V106",
+      "term": "Incident response",
+      "objective": "5.3",
+      "target": "VOC-CC26-D1-110",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 127,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V107",
+      "term": "IRP",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-016",
+      "action": "reuse",
+      "match_rule": "exact existing acronym (Domain 5)",
+      "source_line": 128,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V108",
+      "term": "Preparation",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-113",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 129,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V109",
+      "term": "Detection",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-114",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 130,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V110",
+      "term": "Analysis",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-115",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 131,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V111",
+      "term": "Containment",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-018",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 132,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V112",
+      "term": "Eradication",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-019",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 133,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V113",
+      "term": "Recovery",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-116",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 134,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V114",
+      "term": "Post-incident activity",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-117",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 135,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V115",
+      "term": "Lessons learned",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-118",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 136,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V116",
+      "term": "Root cause analysis",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-119",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 137,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V117",
+      "term": "Playbook",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-120",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 138,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V118",
+      "term": "Runbook",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-121",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 139,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V119",
+      "term": "Escalation",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-122",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 140,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V120",
+      "term": "Notification",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-123",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 141,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V121",
+      "term": "Incident reporting",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-124",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 142,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V122",
+      "term": "Incident commander",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-125",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 143,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V123",
+      "term": "Evidence",
+      "objective": "5.3",
+      "target": "VOC-CC26-D3-205",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 3)",
+      "source_line": 144,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V124",
+      "term": "Evidence preservation",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-126",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 145,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V125",
+      "term": "Evidence integrity",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-127",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 146,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V126",
+      "term": "Chain of custody",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-128",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 147,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V127",
+      "term": "Forensic image",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-129",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 148,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V128",
+      "term": "Volatile data",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-130",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 149,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V129",
+      "term": "Legal hold",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-017",
+      "action": "reuse",
+      "match_rule": "equivalent to Preservation Hold (Domain 5; alias added)",
+      "source_line": 150,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V130",
+      "term": "Secure storage",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-131",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 151,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V131",
+      "term": "Authorized access",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-132",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 152,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V132",
+      "term": "Isolation",
+      "objective": "5.3",
+      "target": "VOC-CC26-D4-177",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 153,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V133",
+      "term": "Quarantine",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-133",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 154,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V134",
+      "term": "Remediation",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-134",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 155,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V135",
+      "term": "Restoration",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-135",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 156,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V136",
+      "term": "Validation",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-136",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 157,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V137",
+      "term": "Tabletop exercise",
+      "objective": "5.3",
+      "target": "VOC-CC26-D2-046",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 2)",
+      "source_line": 158,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V138",
+      "term": "Functional exercise",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-020",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 159,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V139",
+      "term": "Simulation",
+      "objective": "5.3",
+      "target": "VOC-CC26-D2-047",
+      "action": "reuse",
+      "match_rule": "equivalent to Simulation Exercise (Domain 2)",
+      "source_line": 160,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V140",
+      "term": "After-action report",
+      "objective": "5.3",
+      "target": "VOC-CC26-D5-137",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 161,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V141",
+      "term": "Asset",
+      "objective": "5.4",
+      "target": "VOC-CC26-D1-037",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 167,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V142",
+      "term": "Asset lifecycle",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-021",
+      "action": "reuse",
+      "match_rule": "equivalent to Asset Lifecycle Management (Domain 5)",
+      "source_line": 168,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V143",
+      "term": "Asset inventory",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-138",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 169,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V144",
+      "term": "Asset owner",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-139",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 170,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V145",
+      "term": "Asset tracking",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-140",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 171,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V146",
+      "term": "Acquisition",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-141",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 172,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V147",
+      "term": "Deployment",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-142",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 173,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V148",
+      "term": "Maintenance",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-143",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 174,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V149",
+      "term": "Retirement",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-144",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 175,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V150",
+      "term": "Decommissioning",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-145",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 176,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V151",
+      "term": "EOL",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-146",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 177,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V152",
+      "term": "EOS",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-022",
+      "action": "reuse",
+      "match_rule": "acronym for End of Support (Domain 5; alias added)",
+      "source_line": 178,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V153",
+      "term": "Legacy system",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-147",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 179,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V154",
+      "term": "Unsupported software",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-148",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 180,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V155",
+      "term": "Compensating control",
+      "objective": "5.4",
+      "target": "VOC-CC26-D1-082",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 181,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V156",
+      "term": "Configuration",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-149",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 182,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V157",
+      "term": "Configuration management",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-150",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 183,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V158",
+      "term": "Baseline",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-023",
+      "action": "reuse",
+      "match_rule": "equivalent to Configuration Baseline (Domain 5)",
+      "source_line": 184,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V159",
+      "term": "Configuration drift",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-024",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 185,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V160",
+      "term": "Hardening",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-151",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 186,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V161",
+      "term": "Default account",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-152",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 187,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V162",
+      "term": "Unnecessary service",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-153",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 188,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V163",
+      "term": "Patch",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-154",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 189,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V164",
+      "term": "Patch management",
+      "objective": "5.4",
+      "target": "VOC-CC26-D1-108",
+      "action": "reuse",
+      "match_rule": "equivalent to Patch Management / Patching (Domain 1)",
+      "source_line": 190,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V165",
+      "term": "Patch verification",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-155",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 191,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V166",
+      "term": "Change management",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-025",
+      "action": "reuse",
+      "match_rule": "equivalent to Change Control (Domain 5; alias added)",
+      "source_line": 192,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V167",
+      "term": "Change request",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-156",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 193,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V168",
+      "term": "Change approval",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-157",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 194,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V169",
+      "term": "Impact assessment",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-158",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 195,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V170",
+      "term": "Standard change",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-159",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 196,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V171",
+      "term": "Normal change",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-160",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 197,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V172",
+      "term": "Emergency change",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-161",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 198,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V173",
+      "term": "Rollback",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-026",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 199,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V174",
+      "term": "Maintenance window",
+      "objective": "5.4",
+      "target": "VOC-CC26-D4-246",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 200,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V175",
+      "term": "Configuration backup",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-162",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 201,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V176",
+      "term": "Change documentation",
+      "objective": "5.4",
+      "target": "VOC-CC26-D5-163",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 202,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V177",
+      "term": "Security readiness",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-164",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 208,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V178",
+      "term": "Red team",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-027",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 209,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V179",
+      "term": "Blue team",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-028",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 210,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V180",
+      "term": "Purple team",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-029",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 211,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V181",
+      "term": "White team",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-165",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 212,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V182",
+      "term": "Adversary simulation",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-166",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 213,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V183",
+      "term": "Penetration testing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-167",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 214,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V184",
+      "term": "Scope",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-168",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 215,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V185",
+      "term": "Rules of engagement",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-169",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 216,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V186",
+      "term": "Black-box testing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-170",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 217,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V187",
+      "term": "White-box testing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-171",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 218,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V188",
+      "term": "Gray-box testing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-172",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 219,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V189",
+      "term": "Vulnerability",
+      "objective": "5.5",
+      "target": "VOC-CC26-D1-039",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 220,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V190",
+      "term": "Vulnerability scanning",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-030",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 221,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V191",
+      "term": "Authenticated scan",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-173",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 222,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V192",
+      "term": "Unauthenticated scan",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-174",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 223,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V193",
+      "term": "CVE",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-175",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 224,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V194",
+      "term": "CVSS",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-176",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 225,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V195",
+      "term": "Exploit",
+      "objective": "5.5",
+      "target": "VOC-CC26-D1-125",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 226,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V196",
+      "term": "SAST",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-031",
+      "action": "reuse",
+      "match_rule": "exact existing acronym (Domain 5)",
+      "source_line": 227,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V197",
+      "term": "DAST",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-032",
+      "action": "reuse",
+      "match_rule": "exact existing acronym (Domain 5)",
+      "source_line": 228,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V198",
+      "term": "Source code",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-177",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 229,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V199",
+      "term": "Runtime",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-178",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 230,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V200",
+      "term": "Dependency scanning",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-179",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 231,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V201",
+      "term": "Threat modeling",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-033",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 232,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V202",
+      "term": "Attack surface",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-180",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 233,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V203",
+      "term": "Attack path",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-181",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 234,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V204",
+      "term": "Trust boundary",
+      "objective": "5.5",
+      "target": "VOC-CC26-D4-062",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 235,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V205",
+      "term": "STRIDE",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-182",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 236,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V206",
+      "term": "Spoofing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D4-208",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 237,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V207",
+      "term": "Tampering",
+      "objective": "5.5",
+      "target": "VOC-CC26-D1-019",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 238,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V208",
+      "term": "Repudiation",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-183",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 239,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V209",
+      "term": "Information disclosure",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-184",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 240,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V210",
+      "term": "Denial of service",
+      "objective": "5.5",
+      "target": "VOC-CC26-D4-205",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 241,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V211",
+      "term": "Elevation of privilege",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-185",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 242,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V212",
+      "term": "SQL injection",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-186",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 243,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V213",
+      "term": "XSS",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-187",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 244,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V214",
+      "term": "Broken access control",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-188",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 245,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V215",
+      "term": "Social engineering",
+      "objective": "5.5",
+      "target": "VOC-CC26-D2-055",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 2)",
+      "source_line": 246,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V216",
+      "term": "Phishing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D2-056",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 2)",
+      "source_line": 247,
+      "corrected_existing": true
+    },
+    {
+      "source_id": "V217",
+      "term": "Spear phishing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D2-057",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 2)",
+      "source_line": 248,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V218",
+      "term": "Whaling",
+      "objective": "5.5",
+      "target": "VOC-CC26-D2-058",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 2)",
+      "source_line": 249,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V219",
+      "term": "CEO fraud",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-189",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 250,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V220",
+      "term": "BEC",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-190",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 251,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V221",
+      "term": "Vishing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D2-060",
+      "action": "reuse",
+      "match_rule": "exact existing acronym (Domain 2)",
+      "source_line": 252,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V222",
+      "term": "Smishing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D2-061",
+      "action": "reuse",
+      "match_rule": "exact existing acronym (Domain 2)",
+      "source_line": 253,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V223",
+      "term": "Quishing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-191",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 254,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V224",
+      "term": "Clone phishing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-192",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 255,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V225",
+      "term": "Pretexting",
+      "objective": "5.5",
+      "target": "VOC-CC26-D2-062",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 2)",
+      "source_line": 256,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V226",
+      "term": "Baiting",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-193",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 257,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V227",
+      "term": "Quid pro quo",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-194",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 258,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V228",
+      "term": "Tailgating",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-035",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 5)",
+      "source_line": 259,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V229",
+      "term": "Piggybacking",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-195",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 260,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V230",
+      "term": "Impersonation",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-196",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 261,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V231",
+      "term": "Shoulder surfing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-197",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 262,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V232",
+      "term": "Dumpster diving",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-198",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 263,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V233",
+      "term": "Caller ID spoofing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-199",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 264,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V234",
+      "term": "Email spoofing",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-200",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 265,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V235",
+      "term": "Watering hole",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-201",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 266,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V236",
+      "term": "Independent verification",
+      "objective": "5.5",
+      "target": "VOC-CC26-D5-202",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 267,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V237",
+      "term": "Identify",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-203",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 273,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V238",
+      "term": "Determine",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-204",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 274,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V239",
+      "term": "Detect",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-205",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 275,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V240",
+      "term": "Prevent",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-206",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 276,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V241",
+      "term": "Mitigate",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D1-102",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 277,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V242",
+      "term": "Assess",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D1-105",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 278,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V243",
+      "term": "Evaluate",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D1-105",
+      "action": "reuse",
+      "match_rule": "existing alias on Assess (Domain 1)",
+      "source_line": 279,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V244",
+      "term": "Verify",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-207",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 280,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V245",
+      "term": "Validate",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-208",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 281,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V246",
+      "term": "Implement",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D1-104",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 282,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V247",
+      "term": "Enforce",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D1-103",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 283,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V248",
+      "term": "Require",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D3-132",
+      "action": "reuse",
+      "match_rule": "equivalent to REQUIRED (Domain 3)",
+      "source_line": 284,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V249",
+      "term": "Restrict",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-209",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 285,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V250",
+      "term": "Allow",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-210",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 286,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V251",
+      "term": "Deny",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-211",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 287,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V252",
+      "term": "Remove",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D3-165",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 3)",
+      "source_line": 288,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V253",
+      "term": "Restore",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-212",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 289,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V254",
+      "term": "Preserve",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-213",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 290,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V255",
+      "term": "Retain",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D3-162",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 3)",
+      "source_line": 291,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V256",
+      "term": "Discard",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-214",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 292,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V257",
+      "term": "Replace",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-215",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 293,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V258",
+      "term": "Revoke",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D3-113",
+      "action": "reuse",
+      "match_rule": "existing alias on Access Revocation (Domain 3)",
+      "source_line": 294,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V259",
+      "term": "Suspend",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-216",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 295,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V260",
+      "term": "Resume",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-217",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 296,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V261",
+      "term": "Ensure",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-218",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 297,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V262",
+      "term": "Maintain",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-219",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 298,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V263",
+      "term": "Review",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-220",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 299,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V264",
+      "term": "Investigate",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-221",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 300,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V265",
+      "term": "Collect",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-222",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 301,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V266",
+      "term": "Compare",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-223",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 302,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V267",
+      "term": "Appropriate",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-224",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 303,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V268",
+      "term": "Effective",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-225",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 304,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V269",
+      "term": "Primarily",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-226",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 305,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V270",
+      "term": "Immediately",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-227",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 306,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V271",
+      "term": "Previously",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-228",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 307,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V272",
+      "term": "Potential",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-229",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 308,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V273",
+      "term": "Suspected",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-230",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 309,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V274",
+      "term": "Confirmed",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-231",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 310,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V275",
+      "term": "Affected",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-232",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 311,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V276",
+      "term": "Compromised",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D4-257",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 312,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V277",
+      "term": "Unauthorized",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-233",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 313,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V278",
+      "term": "Sensitive",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-234",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 314,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V279",
+      "term": "Critical",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-235",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 315,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V280",
+      "term": "Relevant",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-236",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 316,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V281",
+      "term": "Sufficient",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-237",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 317,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V282",
+      "term": "Necessary",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-238",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 318,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V283",
+      "term": "Least",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D1-096",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 319,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V284",
+      "term": "Most",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-239",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 320,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V285",
+      "term": "Best",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D1-093",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 321,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V286",
+      "term": "First",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D1-094",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 322,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V287",
+      "term": "Next",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D3-130",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 3)",
+      "source_line": 323,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V288",
+      "term": "Before",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-240",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 324,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V289",
+      "term": "After",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-241",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 325,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V290",
+      "term": "During",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-242",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 326,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V291",
+      "term": "Unless",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-243",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 327,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V292",
+      "term": "Despite",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-244",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 328,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V293",
+      "term": "Instead",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-245",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 329,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V294",
+      "term": "Without",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-246",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 330,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V295",
+      "term": "According to",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-247",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 331,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V296",
+      "term": "Based on",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-248",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 332,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V297",
+      "term": "Regardless of",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D4-266",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 4)",
+      "source_line": 333,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V298",
+      "term": "Which of the following",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-249",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 334,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V299",
+      "term": "Most likely",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D1-098",
+      "action": "reuse",
+      "match_rule": "exact existing term (Domain 1)",
+      "source_line": 335,
+      "corrected_existing": false
+    },
+    {
+      "source_id": "V300",
+      "term": "Least likely",
+      "objective": "exam_strategy",
+      "target": "VOC-CC26-D5-250",
+      "action": "add",
+      "match_rule": "new term",
+      "source_line": 336,
+      "corrected_existing": false
+    }
+  ],
+  "protected_hashes": {
+    "ISC2 Update 2026/Domain 5/ISC2_CC_Domain5_Vocabulary_300.md": "90b62e3a8b8e71b161c1f3992d1d803deb834feb3fcb493dfa461d2bc8787368",
+    "data/certs/isc2/cc/versions/next-bank/question-metadata.json": "b58963f4c17fed65835e0016cfac1ec58e72fe8bc78e031186a266a699b21f4a",
+    "js/core/quiz-engine.js": "d532415dab3f1afd471d76fc88b9a6fea7fac4a2ae268e90edc39f324b4781f5",
+    "js/core/question-loader.js": "2775a4e50b0308c92485b4c7df750d2dc009eed79010bdca396a240a2de7290f",
+    "js/core/vocabulary-loader.js": "b1f482cde2c53fc732b4dee4a84d75b1dcd230ba3b6a0a9ec8e8ce78de5cb7a9",
+    "js/ui/screen-vocabulary.js": "4e274bf8cabcc2c2580e0fde9248de98ec0e599202a33862aa74c529ea303631",
+    "data/certs/isc2/cc/versions/2026/questions/domain-1.js": "2c40f8a74161c1c9a8be9137b3cec18523a9a1c4185e7895330acbb759ee5653",
+    "data/certs/isc2/cc/versions/2026/questions/domain-2.js": "2a21ef59c70b9137d86499cb645cee176e3c416bd95e8ffe57d6789af88dbb98",
+    "data/certs/isc2/cc/versions/2026/questions/domain-3.js": "7c6cacefce91396d44de848275b97e92553111d7885b19bbf168c36f1ed7ed83",
+    "data/certs/isc2/cc/versions/2026/questions/domain-4.js": "6517574ad8626d5d272b962cf2f7fc87b6458a0105dad223c9d4ed657c776935",
+    "data/certs/isc2/cc/versions/2026/questions/domain-5.js": "07dfe9df8a78c8c96b7869e25727ab9d70b92f415d2c8b178881d7caccfa2361",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-1.js": "5764979bbbe5d6f29c0987f3803b0ada7fe54a1fa15f2ee9240c1b869b2bfd4f",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-2.js": "909960a6925e565ad555cebd7493008d37d376ac18f87e36f7513e7441b0eaf3",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-3.js": "4cdce92a3aa1bf79a44a346586d0f2057d9302342cb426ac6efde7bf637010ff",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-4.js": "cc628b287f738e0d6956fbc2c28a2021825061f7a42291c76dd79c9f30df189a",
+    "data/certs/isc2/cc/versions/next-bank/questions/domain-5.js": "ca376e707823ab494ae6936a32d972ad3b95b26dd7d860d2be8d721659e72779"
+  }
+}

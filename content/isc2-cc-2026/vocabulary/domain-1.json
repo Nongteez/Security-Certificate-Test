@@ -3,13 +3,13 @@
   "domain_name": "Security Principles",
   "version": "2026",
   "total_entries": 150,
-  "last_updated": "2026-12-14",
+  "last_updated": "2026-12-21",
   "categories_summary": {
     "core_term": 113,
     "acronym": 18,
-    "exam_language": 7,
+    "confusing_term": 0,
     "scenario_vocabulary": 12,
-    "confusing_term": 0
+    "exam_language": 7
   },
   "entries": [
     {
@@ -712,10 +712,10 @@
       "category": "core_term",
       "domain": 1,
       "objective": "1.1",
-      "exam_relevance": "Used for integrity verification and password storage. Key characteristic: one-way (irreversible), unlike encryption which is two-way (reversible with key). Even a 1-bit change creates a vastly different hash (avalanche effect).",
-      "exam_relevance_th": "ใช้สำหรับการตรวจสอบความถูกต้องสมบูรณ์ของข้อมูลและการจัดเก็บรหัสผ่าน คุณสมบัติสำคัญ: เป็นกระบวนการทางเดียว (ไม่สามารถย้อนกลับได้) ซึ่งแตกต่างจากการเข้ารหัสที่เป็นแบบสองทาง (สามารถถอดรหัสกลับคืนได้ด้วยกุญแจ) และการเปลี่ยนแปลงข้อมูลแม้เพียง 1 บิตจะทำให้ค่าแฮชเปลี่ยนไปอย่างสิ้นเชิง (Avalanche Effect)",
-      "example_en": "Verifying that the SHA-256 hash matches the vendor's published value proves that the file was not altered in transit.",
-      "example_th": "การตรวจสอบว่าค่าแฮช SHA-256 ตรงกับค่าที่ผู้ผลิตประกาศไว้ แสดงว่าไฟล์ไม่ถูกดัดแปลงแก้ไขระหว่างการส่ง",
+      "exam_relevance": "Used for integrity verification and password storage (typically with a unique salt). Key characteristic: one-way (irreversible), unlike two-way encryption; integrity checks rely on obtaining the reference hash from a trusted source.",
+      "exam_relevance_th": "ใช้ตรวจสอบความถูกต้องสมบูรณ์ของข้อมูลและจัดเก็บรหัสผ่าน (นิยมใช้ร่วมกับ Salt) คุณสมบัติหลักคือเป็นทางเดียว (ย้อนกลับไม่ได้) ต่างจากการเข้ารหัสแบบสองทาง และการตรวจความสมบูรณ์ต้องเทียบกับค่าแฮชอ้างอิงจากแหล่งที่เชื่อถือได้",
+      "example_en": "Verifying that the SHA-256 hash matches a trusted vendor-published digest confirms that the downloaded file was not altered in transit.",
+      "example_th": "การตรวจสอบว่าค่าแฮช SHA-256 ตรงกับค่าอ้างอิงที่ผู้ผลิตเผยแพร่ผ่านช่องทางที่น่าเชื่อถือ ช่วยยืนยันว่าไฟล์ที่ดาวน์โหลดไม่ถูกดัดแปลงระหว่างการส่ง",
       "confused_with": [
         "Encryption",
         "Encoding"
@@ -733,10 +733,14 @@
           "locator": "S07",
           "timestamp": "T@00:13:16",
           "concept_id": "KNOW-D1-005"
+        },
+        {
+          "source_id": "D5-VOCAB-300-DESK-REVIEW",
+          "locator": "docs/reviews/domain5-vocabulary300-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "draft"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D1-021",
@@ -780,13 +784,13 @@
       "acronym": null,
       "full_form": null,
       "thai_meaning": "ลายมือชื่อดิจิทัล",
-      "definition_en": "A cryptographic mechanism providing integrity verification, origin authentication, and non-repudiation by encrypting a hash digest with the sender's private key.",
-      "explanation_th": "กลไกทางวิทยาการรหัสลับที่ให้ทั้งการตรวจสอบความถูกต้องของข้อมูล (Integrity) การพิสูจน์แหล่งกำเนิด (Authentication) และการไม่สามารถปฏิเสธความรับผิดชอบได้ (Non-repudiation) โดยการเข้ารหัสค่าแฮชด้วยกุญแจส่วนตัวของผู้ส่ง",
+      "definition_en": "A cryptographic value computed over a message or its hash digest using the signer's private key and verified with the signer's public key to support integrity, origin authentication, and non-repudiation.",
+      "explanation_th": "กลไกทางวิทยาการรหัสลับที่ใช้กุญแจส่วนตัวของผู้ลงนามคำนวณลายมือชื่อจากข้อความหรือค่าแฮช และตรวจสอบด้วยกุญแจสาธารณะของผู้ลงนาม เพื่อสนับสนุนความถูกต้องครบถ้วน (Integrity) การยืนยันแหล่งที่มา (Origin Authentication) และ Non-repudiation โดยไม่ได้เข้ารหัสเนื้อหาเพื่อรักษาความลับโดยลำพัง",
       "category": "core_term",
       "domain": 1,
       "objective": "1.1",
-      "exam_relevance": "Provides BOTH integrity and proof of origin. If a message is digitally signed, any alteration breaks the signature, and the sender cannot credibly deny authoring it.",
-      "exam_relevance_th": "ให้ทั้งคุณสมบัติด้านความถูกต้องสมบูรณ์ของข้อมูล (Integrity) และหลักฐานยืนยันแหล่งกำเนิด (Proof of Origin) หากข้อความได้รับการลงลายมือชื่อดิจิทัลแล้ว การดัดแปลงใดๆ จะทำให้ลายมือชื่อใช้งานไม่ได้ทันที และผู้ส่งจะไม่สามารถปฏิเสธการเป็นผู้ส่งข้อความนั้นได้อย่างน่าเชื่อถือ",
+      "exam_relevance": "Supports integrity, origin authentication, and non-repudiation—not confidentiality. Signing uses the signer's private key and verification uses the signer's public key; modern schemes (e.g., ECDSA, EdDSA, RSA-PSS) are signing algorithms rather than generic hash encryption.",
+      "exam_relevance_th": "สนับสนุนความครบถ้วน การยืนยันแหล่งที่มา และ Non-repudiation แต่ไม่ได้ให้ความลับของเนื้อหาโดยอัตโนมัติ การลงนามใช้กุญแจส่วนตัวของผู้ส่งและตรวจด้วยกุญแจสาธารณะของผู้ส่ง ทั้งนี้มาตรฐานสมัยใหม่ (เช่น ECDSA, EdDSA, RSA-PSS) ใช้อัลกอริทึมลงนามโดยเฉพาะ ไม่ใช่การเข้ารหัสแฮชแบบทั่วไป",
       "example_en": "Signing the software update with a digital signature confirms the software originated from the legitimate developer.",
       "example_th": "การลงลายมือชื่อดิจิทัลบนไฟล์อัปเดตซอฟต์แวร์ช่วยยืนยันว่าซอฟต์แวร์มาจากผู้พัฒนาที่แท้จริงและไม่ถูกดัดแปลง",
       "confused_with": [
@@ -806,10 +810,14 @@
           "locator": "S07",
           "timestamp": "T@00:12:33",
           "concept_id": "KNOW-D1-005"
+        },
+        {
+          "source_id": "D5-VOCAB-300-DESK-REVIEW",
+          "locator": "docs/reviews/domain5-vocabulary300-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "draft"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D1-023",
@@ -1215,8 +1223,8 @@
       "acronym": null,
       "full_form": null,
       "thai_meaning": "การเก็บรักษาข้อมูลตามระยะเวลาที่กำหนด",
-      "definition_en": "The practice and organizational policy governing how long data must be stored for legal, operational, and regulatory reasons, and when it must be securely purged.",
-      "explanation_th": "นโยบายและแนวปฏิบัติขององค์กรที่กำหนดว่าต้องเก็บรักษาข้อมูลไว้นานเท่าใดเพื่อให้เป็นไปตามกฎหมายหรือวัตถุประสงค์ทางธุรกิจ และต้องทำลายทิ้งอย่างปลอดภัยเมื่อพ้นกำหนด",
+      "definition_en": "The practice and organizational policy governing how long data must be stored for legal, operational, and regulatory reasons, and when it must be securely disposed of or sanitized unless subject to an active legal hold.",
+      "explanation_th": "นโยบายและแนวปฏิบัติขององค์กรที่กำหนดระยะเวลาการเก็บรักษาข้อมูลให้สอดคล้องกับกฎหมายและงานปฏิบัติการ รวมถึงการกำจัดหรือทำลายอย่างปลอดภัยเมื่อครบกำหนด เว้นแต่มีคำสั่งระงับการลบ (Legal Hold) ที่มีผลอยู่",
       "category": "core_term",
       "domain": 1,
       "objective": "1.1",
@@ -1240,10 +1248,14 @@
           "locator": "S18",
           "timestamp": "T@00:30:34",
           "concept_id": "KNOW-D1-015"
+        },
+        {
+          "source_id": "D5-VOCAB-300-DESK-REVIEW",
+          "locator": "docs/reviews/domain5-vocabulary300-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "draft"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D1-035",
@@ -2959,8 +2971,8 @@
       "category": "core_term",
       "domain": 1,
       "objective": "1.4",
-      "exam_relevance": "Deployed when the ideal control is impossible. Example: An obsolete medical device cannot support encryption, so it is isolated on an air-gapped VLAN with strict firewalling as a compensating control.",
-      "exam_relevance_th": "นำมาใช้เมื่อไม่สามารถนำมาตรการควบคุมในอุดมคติมาใช้งานได้จริง ตัวอย่างเช่น อุปกรณ์ทางการแพทย์รุ่นเก่าที่ไม่รองรับการเข้ารหัสข้อมูล จึงถูกแยกไปไว้ในระบบเครือข่ายเสมือน (VLAN) ที่ตัดขาดจากอินเทอร์เน็ตพร้อมกำหนดไฟร์วอลล์อย่างเข้มงวด เพื่อเป็นมาตรการชดเชย",
+      "exam_relevance": "Deployed when a primary control is infeasible due to technical or business constraints (e.g., isolating an unpatchable legacy device on a dedicated network segment with strict firewall rules). Reduces exposure without eliminating the underlying vulnerability.",
+      "exam_relevance_th": "ใช้เมื่อติดตั้งมาตรการหลักไม่ได้จากข้อจำกัดทางเทคนิคหรือธุรกิจ (เช่น แยกอุปกรณ์รุ่นเก่าที่อัปเดตแพตช์ไม่ได้ไว้ในส่วนเครือข่ายเฉพาะพร้อมกฎไฟร์วอลล์เข้มงวด) ช่วยลดความเสี่ยงแต่ไม่ได้กำจัดช่องโหว่ต้นเหตุให้หมดไป",
       "example_en": "Isolating an unpatchable legacy server on a dedicated network segment serves as a compensating control.",
       "example_th": "การแยกเซิร์ฟเวอร์ระบบเก่าที่ไม่สามารถอัปเดตแพตช์ได้ให้อยู่ในเครือข่ายเฉพาะถือเป็นมาตรการควบคุมเพื่อชดเชย",
       "confused_with": [
@@ -2979,10 +2991,14 @@
           "locator": "S53",
           "timestamp": "T@01:03:13",
           "concept_id": "KNOW-D1-037"
+        },
+        {
+          "source_id": "D5-VOCAB-300-DESK-REVIEW",
+          "locator": "docs/reviews/domain5-vocabulary300-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "draft"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D1-083",
@@ -3884,8 +3900,8 @@
       "objective": "1.4",
       "exam_relevance": "Fundamental security hygiene. Eliminates known vulnerabilities. Demonstrates Due Care in operational maintenance.",
       "exam_relevance_th": "สุขอนามัยพื้นฐานด้านความมั่นคงปลอดภัย ช่วยกำจัดช่องโหว่ที่เป็นที่รู้จัก และสะท้อนถึงการปฏิบัติหน้าที่ด้วยความระมัดระวัง (Due Care) ในการบำรุงรักษาระบบ",
-      "example_en": "Implementing automated patch management prevents attackers from exploiting known operating system weaknesses.",
-      "example_th": "การติดตั้งระบบจัดการแพตช์แบบอัตโนมัติช่วยป้องกันไม่ให้ผู้โจมตีเจาะผ่านช่องโหว่ที่ทราบแล้วของระบบปฏิบัติการ",
+      "example_en": "Following a structured patch management process—testing, deploying, and verifying updates—reduces exposure to known operating system vulnerabilities.",
+      "example_th": "การดำเนินกระบวนการบริหารจัดการแพตช์อย่างเป็นระบบ ทั้งการทดสอบ ติดตั้ง และตรวจยืนยัน ช่วยลดความเสี่ยงจากช่องโหว่ที่ทราบแล้วของระบบปฏิบัติการ",
       "confused_with": [
         "Software Upgrade",
         "Reinstallation"
@@ -3902,10 +3918,14 @@
           "locator": "S54",
           "timestamp": "T@01:02:34",
           "concept_id": "KNOW-D1-037"
+        },
+        {
+          "source_id": "D5-VOCAB-300-DESK-REVIEW",
+          "locator": "docs/reviews/domain5-vocabulary300-import.md"
         }
       ],
       "source_status": "source_supported",
-      "review_status": "draft"
+      "review_status": "needs_human_review"
     },
     {
       "id": "VOC-CC26-D1-109",
