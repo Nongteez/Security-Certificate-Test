@@ -1,5 +1,5 @@
 import { state, updateSetup } from '../core/state.js';
-import { canStudyAnswers, studyAnswers } from '../core/study-answers.js';
+import { canStudyAnswers, persistCurrentStudyAnswers, studyAnswers } from '../core/study-answers.js';
 import { resolveExamVersion } from '../../data/exam-versions.js';
 import { escapeHtml, renderStudyExplanation2026Content } from './components/explanation-2026.js';
 import { renderThemeToggle, attachThemeToggle } from './components/theme-toggle.js';
@@ -62,13 +62,26 @@ export function renderStudyAnswersScreen(container, rerender, focusId) {
       </section>
     </main>`;
   attachThemeToggle(container, 'study-theme-toggle');
-  container.querySelector('#study-back').addEventListener('click', () => window.history.back());
+  container.querySelector('#study-back').addEventListener('click', () => {
+    if (studyAnswers.hasConfigHistory && typeof window !== 'undefined' && window.history) {
+      window.history.back();
+    } else {
+      const version = state.selectedExamVersion || studyAnswers.version;
+      if (typeof window !== 'undefined' && window.history && version) {
+        window.history.replaceState({ studyAnswers: 'config', version }, '', `#isc2-cc-${version}-config`);
+      }
+      state.screen = 'cert-start';
+      rerender();
+    }
+  });
   container.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => {
     updateSetup({ language: button.dataset.lang });
+    persistCurrentStudyAnswers(state);
     renderStudyAnswersScreen(container, rerender, button.id);
   }));
   const navigate = delta => {
     studyAnswers.index = Math.min(questions.length - 1, Math.max(0, index + delta));
+    persistCurrentStudyAnswers(state);
     renderStudyAnswersScreen(container, rerender, 'study-question');
     container.querySelector('#study-question').scrollIntoView({ block: 'nearest' });
   };

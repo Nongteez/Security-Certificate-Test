@@ -3,6 +3,13 @@ import updatedExamConfig from './certs/isc2/cc/versions/next-bank/exam.config.js
 import {vocabularyCount} from './vocabulary-count.js';
 const versions = [
   {
+    id: 'isc2-cc-matching', certificationId: 'isc2-cc', type: 'matching',
+    title: 'ISC2 CC 2026 — Matching Questions',
+    description: 'Practice drag-and-drop matching questions covering cybersecurity concepts across multiple domains, aligned with the 2026 exam outline.',
+    descriptionTh: 'ฝึกทำข้อสอบจับคู่แบบลากและวาง ครอบคลุมแนวคิดด้านความมั่นคงปลอดภัยไซเบอร์จากหลาย Domain ตามขอบเขตการสอบปี 2026',
+    status: 'under-development'
+  },
+  {
     id: '2026',
     certificationId: 'isc2-cc',
     title: 'ISC2 CC — Legacy Practice Exam',

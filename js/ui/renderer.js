@@ -7,6 +7,7 @@ import { state, selectCertification, selectExamVersion, resetToHome, selectLearn
 import { getExamVersions } from '../../data/exam-versions.js';
 import certifications from '../../data/certifications.js';
 import { loadExamConfig } from '../core/question-loader.js';
+import { renderMatchingScreen } from './screen-matching.js';
 import { renderHomeScreen } from './screen-home.js';
 import { renderExamVersionsScreen } from './screen-versions.js';
 import { renderCertStartScreen } from './screen-start.js';
@@ -70,6 +71,18 @@ export async function renderApp(versionError = '') {
         },
         () => {
           renderApp();
+        },
+        () => {
+          state.selectedCertification = certifications.find(c => c.id === 'isc2-cc') || certifications[0];
+          state.screen = 'reading-notes-edit';
+          history.pushState(null, '', '#reading-notes-edit');
+          renderApp();
+        },
+        () => {
+          state.selectedCertification = certifications.find(c => c.id === 'isc2-cc') || certifications[0];
+          state.screen = 'matching';
+          history.pushState(null, '', '#isc2-cc-matching');
+          renderApp();
         }
       );
       break;
@@ -81,6 +94,11 @@ export async function renderApp(versionError = '') {
         return renderApp();
       }
       const versionScreen = renderExamVersionsScreen(container, cert, async id => {
+        if (id === 'isc2-cc-matching') {
+          history.pushState(null, '', '#isc2-cc-matching');
+          state.screen = 'matching';
+          return renderApp();
+        }
         if (id === 'isc2-cc-learning-slides') {
           if (!await hasPublishedLearning() || state.screen !== 'exam-versions' || state.selectedCertification !== cert) return;
           selectLearningScreen('learning-center'); return renderApp();
@@ -125,6 +143,14 @@ export async function renderApp(versionError = '') {
       module.renderLearningRoute(container, renderApp);
       break;
     }
+
+    case 'matching':
+      renderMatchingScreen(container, () => {
+        history.pushState(null, '', '#isc2-cc');
+        state.screen = 'exam-versions';
+        renderApp();
+      });
+      break;
 
     case 'vocabulary':
       renderVocabularyScreen(

@@ -13,7 +13,14 @@ import { loadActiveQuizSession, clearActiveQuizSession, resolveSessionVersion, h
 import { getExamVersions, resolveExamVersion } from '../../data/exam-versions.js';
 import certifications from '../../data/certifications.js';
 import { renderThemeToggle, attachThemeToggle } from './components/theme-toggle.js';
-import { canStudyAnswers, createStudySelection, openStudyAnswers } from '../core/study-answers.js';
+import {
+  canStudyAnswers,
+  createStudySelection,
+  openStudyAnswers,
+  loadStudyAnswersSession,
+  clearStudyAnswersSession,
+  resumeStudyAnswersSession
+} from '../core/study-answers.js';
 
 /**
  * Renders the Certification Start / Setup screen into the given container.
@@ -39,10 +46,16 @@ export function renderCertStartScreen(container, cert, version, onBackToHome, ex
   const domains = examConfig?.domains || [];
   const totalQuestions = examConfig?.totalQuestions || 0;
 
-  // Check for existing active session
+  // Check for existing active quiz and study answers sessions
   const activeSession = loadActiveQuizSession();
   const savedVersion = resolveSessionVersion(activeSession);
   const isSessionForThisCert = savedVersion && savedVersion.certificationId === cert?.id && savedVersion.id === examVersion;
+
+  const activeStudySession = loadStudyAnswersSession();
+  const isStudySessionForThisVersion = canStudyAnswers(cert, examVersion) &&
+    activeStudySession &&
+    (activeStudySession.certificationId || 'isc2-cc') === cert?.id &&
+    activeStudySession.version === examVersion;
 
   // Domain selection based on mode
   const availableDomains = domains.filter(d => (d.questionCount || 0) > 0 && d.available !== false);
@@ -233,6 +246,49 @@ export function renderCertStartScreen(container, cert, version, onBackToHome, ex
     `;
   }
 
+  // Study Answers Resume Banner HTML
+  let studyResumeBannerHtml = '';
+  if (isStudySessionForThisVersion) {
+    const studyProgressPercent = Math.round(((activeStudySession.currentIndex + 1) / (activeStudySession.questionCount || 1)) * 100);
+    const savedDomains = Array.isArray(activeStudySession.selectedDomains)
+      ? [...new Set(activeStudySession.selectedDomains)].sort((a, b) => a - b)
+      : [];
+    const studyDomainMeta = savedDomains.length >= 5
+      ? 'All Domains'
+      : savedDomains.length === 1
+        ? `Domain ${savedDomains[0]}`
+        : savedDomains.length > 1
+          ? `Domains ${savedDomains.join(', ')}`
+          : '';
+
+    studyResumeBannerHtml = `
+      <div class="resume-session-card" id="resume-study-banner" data-resume-type="study-answers">
+        <div class="resume-session-header">
+          <span class="resume-badge"><span class="pulse-dot"></span> STUDY ANSWERS IN PROGRESS</span>
+          <span class="resume-mode-tag">STUDY ANSWERS</span>
+        </div>
+        <div class="resume-session-body">
+          <h3 class="resume-title">${activeStudySession.outlineTitle || versionEntry?.title || certName}</h3>
+          <div class="resume-progress-bar-wrap">
+            <div class="resume-progress-bar-fill" style="width: ${studyProgressPercent}%"></div>
+          </div>
+          <div class="resume-progress-meta">
+            <span>Question ${activeStudySession.currentIndex + 1} of ${activeStudySession.questionCount}</span>
+            <span>${studyDomainMeta}</span>
+          </div>
+        </div>
+        <div class="resume-actions">
+          <button type="button" class="btn btn-primary" id="btn-resume-study-banner">
+            Resume Study →
+          </button>
+          <button type="button" class="btn btn-text-danger" id="btn-discard-study-session">
+            Discard Study
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
   // Start New Confirmation Modal HTML
   const confirmModalHtml = `
     <div class="setup-modal-backdrop" id="confirm-start-new-modal" style="display: none;">
@@ -305,6 +361,7 @@ export function renderCertStartScreen(container, cert, version, onBackToHome, ex
         </div>
 
         ${resumeBannerHtml}
+        ${studyResumeBannerHtml}
         <p role="alert" id="setup-error" hidden></p>
 
         <div class="start-form-divider"></div>
@@ -592,6 +649,47 @@ export function renderCertStartScreen(container, cert, version, onBackToHome, ex
   if (discardBtn) {
     discardBtn.addEventListener('click', () => {
       clearActiveQuizSession();
+      renderCertStartScreen(container, cert, version, onBackToHome, examConfig, onStartQuiz);
+    });
+  }
+
+  // Study Answers Resume Banner Button
+  const resumeStudyBtn = container.querySelector('#btn-resume-study-banner');
+  if (resumeStudyBtn && isStudySessionForThisVersion) {
+    resumeStudyBtn.addEventListener('click', async () => {
+      resumeStudyBtn.disabled = true;
+      const origText = resumeStudyBtn.textContent;
+      resumeStudyBtn.textContent = 'Loading Session...';
+
+      try {
+        if (!stillOnSetup() || JSON.stringify(loadStudyAnswersSession()) !== JSON.stringify(activeStudySession)) return;
+        const res = await resumeStudyAnswersSession({
+          storedSession: activeStudySession,
+          cert,
+          state
+        });
+        if (!stillOnSetup() && state.screen !== 'study-answers') return;
+
+        if (res.success && onStartQuiz) {
+          onStartQuiz();
+        } else if (!res.success) {
+          throw new Error('The saved study session could not be restored. Saved progress has been kept.');
+        }
+      } catch (err) {
+        console.error('Failed to resume study answers session:', err);
+        resumeStudyBtn.disabled = false;
+        resumeStudyBtn.textContent = origText;
+        const error = container.querySelector('#setup-error');
+        if (error) { error.textContent = err.message; error.hidden = false; }
+      }
+    });
+  }
+
+  // Discard Study Answers Session Button
+  const discardStudyBtn = container.querySelector('#btn-discard-study-session');
+  if (discardStudyBtn) {
+    discardStudyBtn.addEventListener('click', () => {
+      clearStudyAnswersSession();
       renderCertStartScreen(container, cert, version, onBackToHome, examConfig, onStartQuiz);
     });
   }

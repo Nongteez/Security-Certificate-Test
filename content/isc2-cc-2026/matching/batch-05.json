@@ -1,0 +1,1395 @@
+{
+  "schemaVersion": 1,
+  "bankId": "isc2-cc-2026-matching-batch-05",
+  "status": "integrated_pending_human_acceptance",
+  "examOutline": "ISC2 CC 2026 (Effective September 1, 2026)",
+  "batch": "batch-05",
+  "createdDate": "2026-12-25",
+  "questionCount": 10,
+  "pairCount": 50,
+  "questions": [
+    {
+      "id": "MATCH-CC26-038",
+      "difficulty": "easy",
+      "domainScope": "single-domain",
+      "domains": [
+        5
+      ],
+      "objectives": [
+        "5.2",
+        "5.5"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-038-term-blue-team",
+          "targetId": "MATCH-CC26-038-target-blue-team",
+          "term": {
+            "en": "Blue Team",
+            "th": "ทีมป้องกันความปลอดภัย (Blue Team)"
+          },
+          "description": {
+            "en": "Defends organizational systems through monitoring, hardening, triage, and incident response.",
+            "th": "ปกป้องระบบองค์กรด้วยการเฝ้าระวัง ปรับแต่งให้ปลอดภัย คัดกรองแจ้งเตือน และตอบสนองเหตุการณ์"
+          },
+          "explanation": {
+            "en": "Blue teams operate SIEMs, EDR tools, firewalls, and detection rules to defend assets continuously and remediate confirmed threats.",
+            "th": "Blue Team ดูแลเครื่องมืออย่าง SIEM, EDR และไฟร์วอลล์ เพื่อตรวจจับ ป้องกัน และรับมือภัยคุกคามอย่างต่อเนื่อง"
+          },
+          "domain": 5,
+          "objective": "5.5",
+          "topic": "Security teams: Blue Team",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-038-term-red-team",
+          "targetId": "MATCH-CC26-038-target-red-team",
+          "term": {
+            "en": "Red Team",
+            "th": "ทีมจำลองการโจมตี (Red Team)"
+          },
+          "description": {
+            "en": "Conducts authorized adversary emulation to test organizational detection and response.",
+            "th": "จำลองพฤติกรรมผู้โจมตีจริงภายใต้การอนุญาตเพื่อทดสอบความสามารถในการตรวจจับและรับมือ"
+          },
+          "explanation": {
+            "en": "Red teams use realistic tactics and techniques (such as MITRE ATT&CK TTPs) against defined objectives to uncover gaps missed by routine vulnerability scans.",
+            "th": "Red Team จำลองยุทธวิธีผู้โจมตีจริงตามเป้าหมายที่กำหนด เพื่อทดสอบความพร้อมของทีมป้องกันและค้นหาช่องว่างที่การสแกนทั่วไปมองไม่เห็น"
+          },
+          "domain": 5,
+          "objective": "5.5",
+          "topic": "Security teams: Red Team",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-038-term-threat-hunting",
+          "targetId": "MATCH-CC26-038-target-threat-hunting",
+          "term": {
+            "en": "Threat Hunting",
+            "th": "การออกล่าภัยคุกคามเชิงรุก (Threat Hunting)"
+          },
+          "description": {
+            "en": "Proactively searches networks and endpoints for hidden threats that evaded alerts.",
+            "th": "ค้นหาภัยคุกคามที่แฝงตัวอยู่ในเครือข่ายและเครื่องลูกข่ายเชิงรุกโดยไม่รอสัญญาณแจ้งเตือน"
+          },
+          "explanation": {
+            "en": "Threat hunters form hypotheses using threat intelligence and inspect raw telemetry to uncover stealthy persistence before major damage occurs.",
+            "th": "Threat Hunting เริ่มจากสมมติฐานและข่าวกรองภัยคุกคามเพื่อตรวจหาร่องรอยผู้บุกรุกที่หลบเลี่ยงระบบแจ้งเตือนอัตโนมัติได้"
+          },
+          "domain": 5,
+          "objective": "5.2",
+          "topic": "Proactive SecOps",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-038-term-soc",
+          "targetId": "MATCH-CC26-038-target-soc",
+          "term": {
+            "en": "Security Operations Center (SOC)",
+            "th": "ศูนย์ปฏิบัติการด้านความปลอดภัยไซเบอร์ (SOC)"
+          },
+          "description": {
+            "en": "Centralized team and facility monitoring, analyzing, and responding to security threats.",
+            "th": "ศูนย์รวมทีมงานและเครื่องมือสำหรับเฝ้าระวัง วิเคราะห์ และตอบสนองต่อภัยคุกคามไซเบอร์ตลอดเวลา"
+          },
+          "explanation": {
+            "en": "A SOC coordinates tiered analysts, SIEM telemetry, and incident response playbooks to detect and contain threats rapidly across the enterprise.",
+            "th": "SOC ประสานงานนักวิเคราะห์หลายระดับ เครื่องมือเฝ้าระวัง และคู่มือรับมือ เพื่อให้ตรวจจับและควบคุมเหตุไซเบอร์ได้รวดเร็ว"
+          },
+          "domain": 5,
+          "objective": "5.2",
+          "topic": "SecOps organization: SOC",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-038-term-ioc",
+          "targetId": "MATCH-CC26-038-target-ioc",
+          "term": {
+            "en": "Indicator of Compromise (IoC)",
+            "th": "ตัวบ่งชี้การถูกบุกรุก (IoC)"
+          },
+          "description": {
+            "en": "Forensic artifact such as a malicious hash or IP signaling potential intrusion.",
+            "th": "ร่องรอยหลักฐานเชิงเทคนิค เช่น ค่าแฮชไฟล์หรือไอพีอันตรายที่บ่งชี้ว่าอาจมีการบุกรุก"
+          },
+          "explanation": {
+            "en": "IoCs provide concrete observable clues for SIEM rules and endpoint searches, though attackers can quickly rotate indicators compared to behavioral TTPs.",
+            "th": "IoC เป็นเบาะแสเชิงเทคนิคที่ใช้ค้นหาและตั้งกฎแจ้งเตือนได้ทันที แต่ผู้โจมตีสามารถเปลี่ยนไอพีหรือค่าแฮชใหม่ได้ง่ายกว่าการเปลี่ยนพฤติกรรม"
+          },
+          "domain": 5,
+          "objective": "5.2",
+          "topic": "Threat intelligence: IoC",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ],
+      "examTip": {
+        "en": "Distinguish threat testing teams cleanly: Blue defends, Red emulates adversaries, and Threat Hunting proactively searches for hidden intrusions.",
+        "th": "แยกบทบาทด้านปฏิบัติการให้ชัด: Blue Team ป้องกัน, Red Team จำลองผู้โจมตี, Threat Hunting ออกล่าภัยที่แฝงตัวอยู่เชิงรุก"
+      }
+    },
+    {
+      "id": "MATCH-CC26-039",
+      "difficulty": "easy",
+      "domainScope": "mixed-domains",
+      "domains": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.1",
+        "2.3",
+        "3.1",
+        "4.1",
+        "5.4"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-039-term-pii",
+          "targetId": "MATCH-CC26-039-target-pii",
+          "term": {
+            "en": "Personally Identifiable Information (PII)",
+            "th": "ข้อมูลส่วนบุคคลที่ระบุตัวตนได้ (PII)"
+          },
+          "description": {
+            "en": "Any data that can directly or indirectly identify a specific living individual.",
+            "th": "ข้อมูลใด ๆ ที่สามารถระบุตัวตนของบุคคลหนึ่งได้ทั้งโดยตรงหรือโดยอ้อม"
+          },
+          "explanation": {
+            "en": "Examples include national ID numbers, full names paired with birthdates, and financial account details; privacy laws mandate strict handling and minimization of PII.",
+            "th": "ตัวอย่างเช่น เลขบัตรประชาชน ชื่อพร้อมวันเกิด และข้อมูลบัญชีการเงิน ซึ่งกฎหมายคุ้มครองข้อมูลส่วนบุคคลกำหนดให้จัดเก็บและใช้อย่างรัดกุม"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "Data privacy: PII",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-039-term-role-based-training",
+          "targetId": "MATCH-CC26-039-target-role-based-training",
+          "term": {
+            "en": "Role-Based Training",
+            "th": "การอบรมความปลอดภัยตามบทบาทงาน (Role-Based Training)"
+          },
+          "description": {
+            "en": "Tailors security education to the specific threats faced by a job function.",
+            "th": "ออกแบบเนื้อหาการอบรมความปลอดภัยให้ตรงกับภัยคุกคามเฉพาะของแต่ละตำแหน่งหน้าที่"
+          },
+          "explanation": {
+            "en": "Finance staff learn payment-fraud verification while developers learn secure coding, addressing practical risks that generic annual orientation cannot cover alone.",
+            "th": "ฝ่ายการเงินฝึกตรวจจับการปลอมใบแจ้งหนี้ ขณะที่นักพัฒนาเรียนรู้การเขียนโค้ดปลอดภัย ทำให้แก้ความเสี่ยงได้ตรงจุดกว่าการอบรมทั่วไป"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Security awareness",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-039-term-rbac-least-priv-review",
+          "targetId": "MATCH-CC26-039-target-rbac-least-priv-review",
+          "term": {
+            "en": "Dormant Account",
+            "th": "บัญชีที่ไม่มีการใช้งาน (Dormant Account)"
+          },
+          "description": {
+            "en": "An active user account left unused for an extended period of time.",
+            "th": "บัญชีผู้ใช้ที่ยังคงเปิดใช้งานอยู่แต่ไม่มีการล็อกอินหรือใช้งานเป็นเวลานาน"
+          },
+          "explanation": {
+            "en": "Attackers target dormant accounts because owners rarely notice suspicious sign-ins; automated inactivity alerts and regular access reviews disable them safely.",
+            "th": "ผู้โจมตีมักเล็งบัญชีที่ถูกทิ้งร้างเพราะเจ้าของไม่สังเกตเห็นการใช้งานผิดปกติ การตรวจจับบัญชีที่ไม่เคลื่อนไหวช่วยลดความเสี่ยงนี้"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "Identity hygiene",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-039-term-ssid",
+          "targetId": "MATCH-CC26-039-target-ssid",
+          "term": {
+            "en": "Service Set Identifier (SSID)",
+            "th": "ชื่อเครือข่ายไร้สาย (SSID)"
+          },
+          "description": {
+            "en": "Human-readable name identifying a specific wireless local area network.",
+            "th": "ชื่อที่อ่านเข้าใจได้สำหรับระบุเครือข่ายไร้สายท้องถิ่น (Wi-Fi)"
+          },
+          "explanation": {
+            "en": "Hiding an SSID broadcast provides minimal security because wireless frames still reveal it; strong encryption like WPA3 is what actually protects Wi-Fi traffic.",
+            "th": "การซ่อนชื่อ SSID ไม่ถือเป็นมาตรการป้องกันที่แท้จริงเพราะดักดูจากเฟรมไร้สายได้ การเข้ารหัสอย่าง WPA3 ต่างหากที่ปกป้องการเชื่อมต่อ"
+          },
+          "domain": 4,
+          "objective": "4.1",
+          "topic": "Wireless networking: SSID",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-039-term-cve",
+          "targetId": "MATCH-CC26-039-target-cve",
+          "term": {
+            "en": "Common Vulnerabilities and Exposures (CVE)",
+            "th": "รหัสอ้างอิงช่องโหว่มาตรฐาน (CVE)"
+          },
+          "description": {
+            "en": "Assigns a unique public identifier to each cataloged software security flaw.",
+            "th": "กำหนดรหัสอ้างอิงสาธารณะที่ไม่ซ้ำกันให้แก่ช่องโหว่ด้านความปลอดภัยของซอฟต์แวร์แต่ละรายการ"
+          },
+          "explanation": {
+            "en": "A CVE ID lets security teams, scanners, and vendors refer to the exact same vulnerability consistently; it names the flaw rather than scoring its severity.",
+            "th": "รหัส CVE ช่วยให้ทีมความปลอดภัยและผู้ผลิตอ้างถึงช่องโหว่เดียวกันได้ตรงกัน โดยเป็นเพียงรหัสระบุชื่อช่องโหว่ไม่ใช่คะแนนความรุนแรง"
+          },
+          "domain": 5,
+          "objective": "5.4",
+          "topic": "Vulnerability management: CVE",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-040",
+      "difficulty": "easy-medium",
+      "domainScope": "cross-domain",
+      "domains": [
+        1,
+        2,
+        5
+      ],
+      "objectives": [
+        "1.2",
+        "2.4",
+        "5.2",
+        "5.4"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-040-term-cvss",
+          "targetId": "MATCH-CC26-040-target-cvss",
+          "term": {
+            "en": "Common Vulnerability Scoring System (CVSS)",
+            "th": "ระบบให้คะแนนความรุนแรงช่องโหว่ (CVSS)"
+          },
+          "description": {
+            "en": "Rates the technical severity of software vulnerabilities on a standardized scale.",
+            "th": "ประเมินระดับความรุนแรงเชิงเทคนิคของช่องโหว่ซอฟต์แวร์ด้วยมาตราส่วนมาตรฐาน"
+          },
+          "explanation": {
+            "en": "CVSS scores range from 0.0 to 10.0 to help triage technical severity, but organizations must also factor in asset criticality and active exploitation to measure true risk.",
+            "th": "คะแนน CVSS (0.0–10.0) ช่วยจัดระดับความรุนแรงเชิงเทคนิค แต่ยังต้องพิจารณาร่วมกับความสำคัญของสินทรัพย์และบริบทองค์กรเพื่อประเมินความเสี่ยงจริง"
+          },
+          "domain": 5,
+          "objective": "5.4",
+          "topic": "Vulnerability severity: CVSS",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-040-term-false-positive",
+          "targetId": "MATCH-CC26-040-target-false-positive",
+          "term": {
+            "en": "False Positive",
+            "th": "ผลบวกลวง (False Positive)"
+          },
+          "description": {
+            "en": "Triggers a security alert on benign activity that is not an actual threat.",
+            "th": "เกิดการแจ้งเตือนความปลอดภัยต่อกิจกรรมปกติที่ไม่ได้เป็นภัยคุกคามจริง"
+          },
+          "explanation": {
+            "en": "Excessive false positives waste SOC analyst time and cause alert fatigue, raising the risk that genuine alerts get overlooked; tuning detection rules reduces noise.",
+            "th": "False Positive ที่มากเกินไปทำให้นักวิเคราะห์เสียเวลาและเกิดอาการล้าต่อการแจ้งเตือน จึงต้องปรับจูนกฎตรวจจับอย่างสม่ำเสมอ"
+          },
+          "domain": 5,
+          "objective": "5.2",
+          "topic": "Detection accuracy: False Positive",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-040-term-leading-indicator",
+          "targetId": "MATCH-CC26-040-target-leading-indicator",
+          "term": {
+            "en": "Leading Indicator",
+            "th": "ตัวชี้วัดนำ (Leading Indicator)"
+          },
+          "description": {
+            "en": "Provides an early warning of rising security risk before an incident occurs.",
+            "th": "ให้สัญญาณเตือนล่วงหน้าถึงความเสี่ยงที่เพิ่มขึ้นก่อนที่เหตุเสียหายจะเกิดขึ้นจริง"
+          },
+          "explanation": {
+            "en": "Tracking overdue critical patches or overdue restore tests surfaces control gaps early so management can act before an outage or breach happens.",
+            "th": "การติดตามแพตช์สำคัญที่เลยกำหนดหรือการทดสอบกู้คืนที่ค้างอยู่ช่วยเตือนให้แก้ไขก่อนเกิดเหตุขัดข้องหรือการรั่วไหลจริง"
+          },
+          "domain": 2,
+          "objective": "2.4",
+          "topic": "Metrics: Leading Indicator",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-040-term-lagging-indicator",
+          "targetId": "MATCH-CC26-040-target-lagging-indicator",
+          "term": {
+            "en": "Lagging Indicator",
+            "th": "ตัวชี้วัดตาม (Lagging Indicator)"
+          },
+          "description": {
+            "en": "Measures security outcomes or incident losses that have already occurred.",
+            "th": "วัดผลลัพธ์ด้านความปลอดภัยหรือความเสียหายจากเหตุการณ์ที่เกิดขึ้นแล้วในอดีต"
+          },
+          "explanation": {
+            "en": "Total annual breach losses and confirmed incidents last quarter are lagging indicators; they show historical performance but cannot warn in advance by themselves.",
+            "th": "ยอดความเสียหายจากเหตุรั่วไหลปีที่ผ่านมาเป็นตัวชี้วัดตามที่สะท้อนผลในอดีต ใช้สรุปผลได้แต่ไม่ได้เตือนภัยล่วงหน้า"
+          },
+          "domain": 2,
+          "objective": "2.4",
+          "topic": "Metrics: Lagging Indicator",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-040-term-qualitative-risk",
+          "targetId": "MATCH-CC26-040-target-qualitative-risk",
+          "term": {
+            "en": "Qualitative Risk Assessment",
+            "th": "การประเมินความเสี่ยงเชิงคุณภาพ (Qualitative Risk Assessment)"
+          },
+          "description": {
+            "en": "Evaluates risk using descriptive scales such as Low, Medium, and High.",
+            "th": "ประเมินความเสี่ยงด้วยระดับคำบรรยาย เช่น ต่ำ ปานกลาง และสูง"
+          },
+          "explanation": {
+            "en": "Qualitative assessment is faster and requires less financial data than quantitative modeling, relying on expert judgment and defined rating criteria.",
+            "th": "การประเมินเชิงคุณภาพทำได้รวดเร็วและไม่ต้องใช้ตัวเลขทางการเงินละเอียดเท่าเชิงปริมาณ โดยอาศัยเกณฑ์ระดับและวิจารณญาณผู้เชี่ยวชาญ"
+          },
+          "domain": 1,
+          "objective": "1.2",
+          "topic": "Risk assessment methods",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-041",
+      "difficulty": "easy",
+      "domainScope": "single-domain",
+      "domains": [
+        4
+      ],
+      "objectives": [
+        "4.1",
+        "4.3"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-041-term-wpa3",
+          "targetId": "MATCH-CC26-041-target-wpa3",
+          "term": {
+            "en": "WPA3",
+            "th": "มาตรฐานความปลอดภัยไร้สาย WPA3"
+          },
+          "description": {
+            "en": "Modern Wi-Fi security standard providing stronger encryption and offline guessing resistance.",
+            "th": "มาตรฐานความปลอดภัย Wi-Fi สมัยใหม่ที่เข้ารหัสแข็งแกร่งและต้านการเดารหัสแบบออฟไลน์ได้ดีกว่าเดิม"
+          },
+          "explanation": {
+            "en": "WPA3 replaces older WPA2 handshakes with Simultaneous Authentication of Equals (SAE) and adds forward secrecy to protect captured wireless traffic.",
+            "th": "WPA3 ใช้กลไก SAE แทนการจับมือแบบเดิมใน WPA2 พร้อม Forward Secrecy ช่วยป้องกันการดักจับแล้วนำไปแกะรหัสภายหลัง"
+          },
+          "domain": 4,
+          "objective": "4.1",
+          "topic": "Wireless security: WPA3",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-041-term-ipv6",
+          "targetId": "MATCH-CC26-041-target-ipv6",
+          "term": {
+            "en": "IPv6",
+            "th": "โปรโตคอลอินเทอร์เน็ตเวอร์ชัน 6 (IPv6)"
+          },
+          "description": {
+            "en": "Uses 128-bit addresses to solve IPv4 address exhaustion on modern networks.",
+            "th": "ใช้หมายเลขที่อยู่ขนาด 128 บิตเพื่อแก้ปัญหาการขาดแคลนหมายเลขของ IPv4 บนเครือข่ายสมัยใหม่"
+          },
+          "explanation": {
+            "en": "IPv6 vastly expands available IP addresses using hexadecimal notation and simplifies header structure compared to 32-bit IPv4.",
+            "th": "IPv6 ขยายพื้นที่หมายเลข IP มหาศาลด้วยเลขฐานสิบหกและปรับโครงสร้างส่วนหัวให้ทันสมัยกว่า IPv4 ขนาด 32 บิต"
+          },
+          "domain": 4,
+          "objective": "4.1",
+          "topic": "IP addressing: IPv6",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-041-term-private-cloud",
+          "targetId": "MATCH-CC26-041-target-private-cloud",
+          "term": {
+            "en": "Private Cloud",
+            "th": "คลาวด์ส่วนตัว (Private Cloud)"
+          },
+          "description": {
+            "en": "Dedicates cloud computing infrastructure exclusively to a single organization.",
+            "th": "จัดสรรโครงสร้างพื้นฐานคลาวด์ไว้ใช้งานเฉพาะสำหรับองค์กรเดียวเท่านั้น"
+          },
+          "explanation": {
+            "en": "Private clouds offer greater control over customization and compliance boundaries than multi-tenant public clouds, at higher capital or operational cost.",
+            "th": "Private Cloud ให้การควบคุมด้านการตั้งค่าและข้อกำหนดสูงกว่าคลาวด์สาธารณะที่ใช้ร่วมกันหลายองค์กร แต่มีต้นทุนดูแลสูงกว่า"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud deployment: Private Cloud",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-041-term-public-cloud",
+          "targetId": "MATCH-CC26-041-target-public-cloud",
+          "term": {
+            "en": "Public Cloud",
+            "th": "คลาวด์สาธารณะ (Public Cloud)"
+          },
+          "description": {
+            "en": "Delivers shared, on-demand cloud services over the internet to multiple customers.",
+            "th": "ให้บริการคลาวด์แบบแบ่งปันทรัพยากรตามความต้องการผ่านอินเทอร์เน็ตแก่ลูกค้าหลายองค์กร"
+          },
+          "explanation": {
+            "en": "Public clouds provide rapid elasticity and pay-as-you-go pricing across multi-tenant infrastructure secured logically between customers.",
+            "th": "Public Cloud ให้ความยืดหยุ่นในการขยายทรัพยากรและคิดค่าใช้จ่ายตามการใช้งานจริงบนโครงสร้างพื้นฐานที่แยกผู้เช่าเชิงตรรกะ"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud deployment: Public Cloud",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-041-term-casb",
+          "targetId": "MATCH-CC26-041-target-casb",
+          "term": {
+            "en": "Cloud Access Security Broker (CASB)",
+            "th": "ตัวกลางควบคุมความปลอดภัยคลาวด์ (CASB)"
+          },
+          "description": {
+            "en": "Enforces security policies and visibility between enterprise users and cloud services.",
+            "th": "บังคับใช้นโยบายความปลอดภัยและเพิ่มการมองเห็นการใช้งานระหว่างผู้ใช้กับบริการคลาวด์"
+          },
+          "explanation": {
+            "en": "A CASB helps organizations discover shadow IT cloud apps, enforce DLP rules, and monitor risky cloud access patterns across SaaS platforms.",
+            "th": "CASB ช่วยค้นหาแอปคลาวด์ที่ใช้นอกการอนุมัติ บังคับใช้กฎป้องกันข้อมูลรั่ว และติดตามพฤติกรรมเสี่ยงบนบริการ SaaS"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud security tools: CASB",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        }
+      ],
+      "examTip": {
+        "en": "Classify cloud & wireless essentials clearly: WPA3 secures Wi-Fi, IPv6 expands address space to 128 bits, and Private Cloud is dedicated to one organization.",
+        "th": "จำพื้นฐานเครือข่ายและคลาวด์ให้แม่น: WPA3 ปกป้อง Wi-Fi, IPv6 ใช้แอดเดรส 128 บิต และ Private Cloud ใช้เฉพาะองค์กรเดียว"
+      }
+    },
+    {
+      "id": "MATCH-CC26-042",
+      "difficulty": "easy-medium",
+      "domainScope": "cross-domain",
+      "domains": [
+        3,
+        5
+      ],
+      "objectives": [
+        "3.2",
+        "5.1"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-042-term-tpm",
+          "targetId": "MATCH-CC26-042-target-tpm",
+          "term": {
+            "en": "Trusted Platform Module (TPM)",
+            "th": "ชิปความปลอดภัยบนเมนบอร์ด (TPM)"
+          },
+          "description": {
+            "en": "Embedded hardware chip on a device motherboard that secures keys and boot integrity.",
+            "th": "ชิปฮาร์ดแวร์ฝังบนเมนบอร์ดของอุปกรณ์สำหรับปกป้องกุญแจและตรวจสอบความสมบูรณ์ตอนเปิดเครื่อง"
+          },
+          "explanation": {
+            "en": "TPMs support full-disk encryption (such as BitLocker) and measured boot on individual laptops or servers, whereas HSMs serve enterprise-scale cryptographic workloads.",
+            "th": "TPM สนับสนุนการเข้ารหัสดิสก์และการตรวจสอบการบูตบนเครื่องแต่ละเครื่อง ต่างจาก HSM ที่เป็นอุปกรณ์เฉพาะทางระดับศูนย์ข้อมูล"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Cryptographic hardware: TPM",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-042-term-data-in-use",
+          "targetId": "MATCH-CC26-042-target-data-in-use",
+          "term": {
+            "en": "Data in Use",
+            "th": "ข้อมูลขณะประมวลผล (Data in Use)"
+          },
+          "description": {
+            "en": "Refers to active information currently loaded in system memory or CPU registers.",
+            "th": "ข้อมูลที่กำลังถูกโหลดอยู่ในหน่วยความจำหลักหรือหน่วยประมวลผลเพื่อใช้งาน"
+          },
+          "explanation": {
+            "en": "Because encrypted data normally must be decrypted to process, securing data in use relies on endpoint hardening, memory isolation, and confidential computing.",
+            "th": "เนื่องจากข้อมูลมักต้องถูกถอดรหัสขณะประมวลผล การปกป้องข้อมูลสถานะนี้จึงต้องพึ่งความมั่นคงของเครื่องลูกข่ายและการแยกหน่วยความจำ"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Data states: In Use",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-042-term-cryptographic-erase",
+          "targetId": "MATCH-CC26-042-target-cryptographic-erase",
+          "term": {
+            "en": "Cryptographic Erase (CE)",
+            "th": "การทำลายข้อมูลด้วยการลบกุญแจเข้ารหัส (Cryptographic Erase)"
+          },
+          "description": {
+            "en": "Sanitizes encrypted media by securely destroying the keys needed to decrypt it.",
+            "th": "ทำให้ข้อมูลที่เข้ารหัสไว้ไม่สามารถกู้คืนได้โดยทำลายกุญแจที่ใช้ถอดรหัสอย่างปลอดภัย"
+          },
+          "explanation": {
+            "en": "Cryptographic erase is fast and particularly useful for SSDs and cloud volumes, provided strong encryption was active before data was written and key destruction is verified.",
+            "th": "Cryptographic Erase ทำงานเร็วและเหมาะกับ SSD หรือคลาวด์ โดยมีเงื่อนไขว่าข้อมูลต้องถูกเข้ารหัสอย่างเหมาะสมตั้งแต่ต้นและยืนยันการลบกุญแจได้"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Sanitization: Crypto Erase",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-042-term-data-custodian",
+          "targetId": "MATCH-CC26-042-target-data-custodian",
+          "term": {
+            "en": "Data Custodian",
+            "th": "ผู้ดูแลรักษาข้อมูล (Data Custodian)"
+          },
+          "description": {
+            "en": "Implements technical safeguards, backups, and day-to-day handling controls for data.",
+            "th": "นำมาตรการเชิงเทคนิค การสำรองข้อมูล และการดูแลประจำวันมาปฏิบัติเพื่อปกป้องข้อมูล"
+          },
+          "explanation": {
+            "en": "While the Data Owner decides classification and who should have access, the Data Custodian (often IT operations) configures permissions and maintains storage security.",
+            "th": "ขณะที่เจ้าของข้อมูลตัดสินใจชั้นความลับและสิทธิ์เข้าถึง ผู้ดูแลข้อมูล (มักเป็นฝ่ายไอที) จะลงมือตั้งค่าสิทธิ์และดูแลระบบจัดเก็บประจำวัน"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Data governance roles",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-042-term-need-to-know",
+          "targetId": "MATCH-CC26-042-target-need-to-know",
+          "term": {
+            "en": "Need-to-Know",
+            "th": "หลักการรู้เท่าที่จำเป็น (Need-to-Know)"
+          },
+          "description": {
+            "en": "Restricts access to specific sensitive information strictly to authorized job requirements.",
+            "th": "จำกัดการเข้าถึงข้อมูลอ่อนไหวเฉพาะผู้ที่มีความจำเป็นต้องใช้ข้อมูลนั้นจริงตามหน้าที่"
+          },
+          "explanation": {
+            "en": "Even if a user holds a high security clearance, need-to-know prevents viewing confidential projects they are not assigned to work on.",
+            "th": "แม้ผู้ใช้จะมีระดับสิทธิ์ความลับสูง แต่หลัก Need-to-Know จะไม่อนุญาตให้เปิดดูข้อมูลโครงการลับที่ตนไม่ได้รับมอบหมายให้รับผิดชอบ"
+          },
+          "domain": 3,
+          "objective": "3.2",
+          "topic": "Access control principles",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-043",
+      "difficulty": "easy",
+      "domainScope": "single-domain",
+      "domains": [
+        2
+      ],
+      "objectives": [
+        "2.1",
+        "2.3"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-043-term-iso-31000",
+          "targetId": "MATCH-CC26-043-target-iso-31000",
+          "term": {
+            "en": "ISO 31000",
+            "th": "มาตรฐานแนวทางบริหารความเสี่ยง ISO 31000"
+          },
+          "description": {
+            "en": "Provides general principles and guidelines for managing enterprise-wide risk.",
+            "th": "ให้หลักการและแนวทางทั่วไปสำหรับการบริหารความเสี่ยงในระดับองค์กร"
+          },
+          "explanation": {
+            "en": "ISO 31000 offers adaptable risk-management guidance applicable to any industry and is not a certifiable management-system standard like ISO/IEC 27001.",
+            "th": "ISO 31000 เป็นแนวทางบริหารความเสี่ยงที่ประยุกต์ใช้ได้ทุกอุตสาหกรรม โดยไม่ใช่มาตรฐานสำหรับขอรับรองใบประกาศเหมือน ISO/IEC 27001"
+          },
+          "domain": 2,
+          "objective": "2.1",
+          "topic": "Risk frameworks: ISO 31000",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-043-term-iso-27002",
+          "targetId": "MATCH-CC26-043-target-iso-27002",
+          "term": {
+            "en": "ISO/IEC 27002",
+            "th": "แนวทางมาตรการควบคุม ISO/IEC 27002"
+          },
+          "description": {
+            "en": "Offers detailed guidance on selecting and implementing information security controls.",
+            "th": "ให้คำแนะนำเชิงลึกในการเลือกและนำมาตรการควบคุมความมั่นคงปลอดภัยสารสนเทศไปปฏิบัติ"
+          },
+          "explanation": {
+            "en": "ISO/IEC 27002 complements ISO/IEC 27001 by explaining how to implement organizational, people, physical, and technological controls effectively.",
+            "th": "ISO/IEC 27002 เสริมการทำงานของ ISO/IEC 27001 โดยอธิบายรายละเอียดการนำมาตรการควบคุมแต่ละด้านไปปฏิบัติจริง"
+          },
+          "domain": 2,
+          "objective": "2.1",
+          "topic": "Security guidance: ISO 27002",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-043-term-cis-controls",
+          "targetId": "MATCH-CC26-043-target-cis-controls",
+          "term": {
+            "en": "CIS Controls",
+            "th": "มาตรการป้องกัน CIS Controls"
+          },
+          "description": {
+            "en": "Provides a prioritized set of practical safeguards against common cyber attacks.",
+            "th": "นำเสนอชุดมาตรการป้องกันเชิงปฏิบัติที่จัดลำดับความสำคัญเพื่อรับมือภัยไซเบอร์ที่พบบ่อย"
+          },
+          "explanation": {
+            "en": "CIS Controls group safeguards into Implementation Groups (IG1–IG3) so small and large organizations can focus first on foundational cyber hygiene.",
+            "th": "CIS Controls จัดกลุ่มมาตรการตามระดับความพร้อม (IG1–IG3) ช่วยให้องค์กรทุกขนาดเริ่มเสริมความปลอดภัยจากจุดที่คุ้มค่าที่สุดก่อน"
+          },
+          "domain": 2,
+          "objective": "2.1",
+          "topic": "Security safeguards: CIS Controls",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-043-term-nist-ai-rmf",
+          "targetId": "MATCH-CC26-043-target-nist-ai-rmf",
+          "term": {
+            "en": "NIST AI RMF",
+            "th": "กรอบบริหารความเสี่ยง AI ของ NIST (AI RMF)"
+          },
+          "description": {
+            "en": "Guides organizations in governing, mapping, measuring, and managing AI system risks.",
+            "th": "แนะแนวทางองค์กรในการกำกับดูแล ทำแผนที่ ประเมิน และจัดการความเสี่ยงของระบบ AI"
+          },
+          "explanation": {
+            "en": "The NIST AI Risk Management Framework organizes trustworthy AI practices into four core functions: Govern, Map, Measure, and Manage.",
+            "th": "NIST AI RMF แบ่งการบริหารความเสี่ยงของระบบ AI ออกเป็น 4 ฟังก์ชันหลัก ได้แก่ Govern, Map, Measure และ Manage"
+          },
+          "domain": 2,
+          "objective": "2.1",
+          "topic": "AI Governance: NIST AI RMF",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-043-term-good-faith-reporting",
+          "targetId": "MATCH-CC26-043-target-good-faith-reporting",
+          "term": {
+            "en": "Good-Faith Reporting Culture",
+            "th": "วัฒนธรรมการรายงานโดยสุจริต (Good-Faith Reporting)"
+          },
+          "description": {
+            "en": "Encourages employees to report security mistakes promptly without fear of punishment.",
+            "th": "ส่งเสริมให้พนักงานรีบแจ้งเหตุผิดพลาดด้านความปลอดภัยทันทีโดยไม่กลัวการถูกลงโทษ"
+          },
+          "explanation": {
+            "en": "When staff fear blame for clicking a phishing link, they hide incidents and delay containment; non-punitive reporting speeds up SOC response.",
+            "th": "หากพนักงานกลัวถูกลงโทษเมื่อเผลอคลิกลิงก์ปลอม พวกเขาจะปกปิดเหตุจนล่าช้า วัฒนธรรมรายงานโดยสุจริตช่วยให้ทีมรับมือได้เร็วขึ้น"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Security culture",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        }
+      ],
+      "examTip": {
+        "en": "Compare governance standards by scope: ISO 31000 = risk guidance, ISO/IEC 27002 = security control guidance, CIS Controls = prioritized practical safeguards.",
+        "th": "แยกกรอบและมาตรฐานตามขอบเขต: ISO 31000 แนวทางความเสี่ยง, ISO 27002 แนวทางมาตรการควบคุม, CIS Controls มาตรการป้องกันจัดลำดับความสำคัญ"
+      }
+    },
+    {
+      "id": "MATCH-CC26-044",
+      "difficulty": "easy-medium",
+      "domainScope": "mixed-domains",
+      "domains": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.4",
+        "2.1",
+        "3.2",
+        "4.1",
+        "5.1"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-044-term-physical-control",
+          "targetId": "MATCH-CC26-044-target-physical-control",
+          "term": {
+            "en": "Physical Control",
+            "th": "มาตรการควบคุมทางกายภาพ (Physical Control)"
+          },
+          "description": {
+            "en": "Uses tangible barriers or mechanisms to restrict entry to facilities and hardware.",
+            "th": "ใช้สิ่งกีดขวางหรืออุปกรณ์ทางกายภาพเพื่อจำกัดการเข้าถึงอาคารและฮาร์ดแวร์"
+          },
+          "explanation": {
+            "en": "Locks, fences, security guards, and badge-controlled server rooms are physical controls preventing theft, tampering, or unauthorized facility access.",
+            "th": "กุญแจ รั้ว เจ้าหน้าที่รักษาความปลอดภัย และห้องเซิร์ฟเวอร์ล็อกบัตรเป็นมาตรการทางกายภาพเพื่อกันการโจรกรรมและบุกรุก"
+          },
+          "domain": 1,
+          "objective": "1.4",
+          "topic": "Control categories: Physical",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-044-term-nist-csf-profile",
+          "targetId": "MATCH-CC26-044-target-nist-csf-profile",
+          "term": {
+            "en": "NIST CSF Target Profile",
+            "th": "โปรไฟล์เป้าหมายใน NIST CSF (Target Profile)"
+          },
+          "description": {
+            "en": "Describes the desired future cybersecurity outcomes an organization aims to achieve.",
+            "th": "อธิบายผลลัพธ์ด้านความมั่นคงปลอดภัยไซเบอร์ในอนาคตที่องค์กรต้องการบรรลุ"
+          },
+          "explanation": {
+            "en": "Comparing a Current Profile against a Target Profile reveals concrete capability gaps that guide budgeting and improvement roadmaps.",
+            "th": "การเปรียบเทียบ Current Profile กับ Target Profile ช่วยให้เห็นช่องว่างด้านความปลอดภัยและจัดทำแผนพัฒนาได้อย่างชัดเจน"
+          },
+          "domain": 2,
+          "objective": "2.1",
+          "topic": "NIST CSF Profiles",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-044-term-mfa-fatigue",
+          "targetId": "MATCH-CC26-044-target-mfa-fatigue",
+          "term": {
+            "en": "MFA Fatigue Attack",
+            "th": "การโจมตีแบบส่งคำขอยืนยันซ้ำจนล้า (MFA Fatigue)"
+          },
+          "description": {
+            "en": "Bombards a user with repeated push notifications until they approve login.",
+            "th": "ส่งการแจ้งเตือนขอยืนยันตัวตนซ้ำ ๆ อย่างต่อเนื่องจนผู้ใช้รำคาญและเผลอกดอนุมัติ"
+          },
+          "explanation": {
+            "en": "Also called prompt bombing, MFA fatigue exploits stolen passwords paired with simple push prompts; number matching and FIDO2 keys strongly mitigate it.",
+            "th": "MFA Fatigue อาศัยรหัสผ่านที่หลุดมาส่งป๊อปอัปอนุมัติซ้ำ ๆ ป้องกันได้ดีด้วย Number Matching หรือคีย์ FIDO2"
+          },
+          "domain": 3,
+          "objective": "3.2",
+          "topic": "MFA threats",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-044-term-iot",
+          "targetId": "MATCH-CC26-044-target-iot",
+          "term": {
+            "en": "Internet of Things (IoT)",
+            "th": "อุปกรณ์อินเทอร์เน็ตของสรรพสิ่ง (IoT)"
+          },
+          "description": {
+            "en": "Network-connected embedded devices such as sensors, cameras, and smart appliances.",
+            "th": "อุปกรณ์ฝังตัวที่เชื่อมต่อเครือข่าย เช่น เซ็นเซอร์ กล้อง และอุปกรณ์อัจฉริยะต่าง ๆ"
+          },
+          "explanation": {
+            "en": "IoT devices often ship with default credentials and limited patching support, making dedicated network segmentation and credential changes essential.",
+            "th": "อุปกรณ์ IoT มักมาพร้อมรหัสผ่านเริ่มต้นและอัปเดตแพตช์ได้จำกัด จึงควรแยกเครือข่ายเฉพาะและเปลี่ยนรหัสผ่านทันที"
+          },
+          "domain": 4,
+          "objective": "4.1",
+          "topic": "Connected devices: IoT",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-044-term-data-classification",
+          "targetId": "MATCH-CC26-044-target-data-classification",
+          "term": {
+            "en": "Data Classification",
+            "th": "การจัดระดับชั้นความลับข้อมูล (Data Classification)"
+          },
+          "description": {
+            "en": "Categorizes information by sensitivity so appropriate protection controls are applied.",
+            "th": "จัดแบ่งประเภทข้อมูลตามระดับความอ่อนไหวเพื่อให้เลือกใช้มาตรการปกป้องได้อย่างเหมาะสม"
+          },
+          "explanation": {
+            "en": "Labeling data (such as Public, Internal, Confidential, Restricted) prevents under-protecting critical assets and avoids wasting budget over-securing public files.",
+            "th": "การจำแนกชั้นข้อมูล เช่น สาธารณะ ภายใน ลับ ช่วยให้คุ้มครองข้อมูลสำคัญอย่างเพียงพอและใช้งบประมาณอย่างคุ้มค่า"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Data handling: Classification",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-045",
+      "difficulty": "medium",
+      "domainScope": "cross-domain",
+      "domains": [
+        1,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.4",
+        "4.3",
+        "5.2",
+        "5.5"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-045-term-stride",
+          "targetId": "MATCH-CC26-045-target-stride",
+          "term": {
+            "en": "STRIDE",
+            "th": "แบบจำลองภัยคุกคาม STRIDE"
+          },
+          "description": {
+            "en": "Categorizes architectural threats into six classes such as spoofing and tampering.",
+            "th": "จำแนกภัยคุกคามเชิงสถาปัตยกรรมออกเป็น 6 กลุ่ม เช่น การปลอมตัวและการแก้ไขข้อมูล"
+          },
+          "explanation": {
+            "en": "STRIDE stands for Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege, mapping directly to security properties.",
+            "th": "STRIDE ย่อมาจาก Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service และ Elevation of Privilege เพื่อชี้ช่องโหว่ตั้งแต่ขั้นออกแบบ"
+          },
+          "domain": 5,
+          "objective": "5.5",
+          "topic": "Threat modeling: STRIDE",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-045-term-mitre-attack",
+          "targetId": "MATCH-CC26-045-target-mitre-attack",
+          "term": {
+            "en": "MITRE ATT&CK",
+            "th": "ฐานความรู้ยุทธวิธีและเทคนิค MITRE ATT&CK"
+          },
+          "description": {
+            "en": "Catalogs real-world adversary tactics, techniques, and procedures to guide defense.",
+            "th": "รวบรวมยุทธวิธี เทคนิค และกระบวนการของผู้โจมตีจากเหตุการณ์จริงเพื่อใช้วางแผนป้องกัน"
+          },
+          "explanation": {
+            "en": "Blue, Red, and Purple teams map detection rules and emulation exercises to MITRE ATT&CK techniques to expose monitoring blind spots.",
+            "th": "ทีมป้องกันและทีมทดสอบใช้ MITRE ATT&CK เป็นภาษากลางในการวางแผนทดสอบและปิดช่องโหว่การตรวจจับของระบบเฝ้าระวัง"
+          },
+          "domain": 5,
+          "objective": "5.2",
+          "topic": "Threat intelligence: ATT&CK",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-045-term-security-group",
+          "targetId": "MATCH-CC26-045-target-security-group",
+          "term": {
+            "en": "Cloud Security Group",
+            "th": "กลุ่มความปลอดภัยบนคลาวด์ (Cloud Security Group)"
+          },
+          "description": {
+            "en": "Acts as a stateful virtual firewall controlling traffic at the instance level.",
+            "th": "ทำหน้าที่เป็นไฟร์วอลล์เสมือนแบบติดตามสถานะเพื่อควบคุมทราฟฟิกระดับเครื่องอินสแตนซ์"
+          },
+          "explanation": {
+            "en": "In cloud platforms like AWS, security groups evaluate allow rules statefully—automatically permitting return traffic for allowed requests—unlike stateless Network ACLs.",
+            "th": "บนคลาวด์อย่าง AWS ตัว Security Group ทำงานแบบ Stateful และอนุญาตทราฟฟิกตอบกลับโดยอัตโนมัติ ต่างจาก Network ACL ที่ทำงานระดับซับเน็ตแบบ Stateless"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud controls: Security Group",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-045-term-network-acl",
+          "targetId": "MATCH-CC26-045-target-network-acl",
+          "term": {
+            "en": "Cloud Network ACL (NACL)",
+            "th": "รายการควบคุมเครือข่ายระดับซับเน็ต (Network ACL)"
+          },
+          "description": {
+            "en": "Acts as a stateless subnet firewall evaluating numbered allow and deny rules.",
+            "th": "ทำหน้าที่เป็นไฟร์วอลล์ระดับซับเน็ตแบบไม่จำสถานะซึ่งประเมินกฎอนุญาตและปฏิเสธตามลำดับเลข"
+          },
+          "explanation": {
+            "en": "Because a cloud NACL is stateless, both inbound and outbound rules must be explicitly configured; it also supports explicit deny rules to block malicious IPs.",
+            "th": "เนื่องจาก NACL เป็นแบบ Stateless จึงต้องตั้งกฎทั้งขาเข้าและขาออกแยกกัน และสามารถระบุกฎปฏิเสธ (Deny) เพื่อบล็อกไอพีอันตรายได้โดยตรง"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud controls: NACL",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-045-term-technical-control",
+          "targetId": "MATCH-CC26-045-target-technical-control",
+          "term": {
+            "en": "Technical Control",
+            "th": "มาตรการควบคุมเชิงเทคนิค (Technical Control)"
+          },
+          "description": {
+            "en": "Uses hardware or software mechanisms to enforce security rules automatically.",
+            "th": "ใช้กลไกฮาร์ดแวร์หรือซอฟต์แวร์ในการบังคับใช้กฎความปลอดภัยโดยอัตโนมัติ"
+          },
+          "explanation": {
+            "en": "Also called logical controls, technical controls include encryption, firewalls, EDR, and MFA—complementing administrative policies and physical locks.",
+            "th": "หรือที่เรียกว่า Logical Control ได้แก่ การเข้ารหัส ไฟร์วอลล์ EDR และ MFA ซึ่งทำงานร่วมกับนโยบายบริหารและมาตรการกายภาพ"
+          },
+          "domain": 1,
+          "objective": "1.4",
+          "topic": "Control categories: Technical",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-046",
+      "difficulty": "easy",
+      "domainScope": "mixed-domains",
+      "domains": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.1",
+        "2.3",
+        "3.1",
+        "4.1",
+        "5.1"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-046-term-identification",
+          "targetId": "MATCH-CC26-046-target-identification",
+          "term": {
+            "en": "Identification",
+            "th": "การระบุตัวตน (Identification)"
+          },
+          "description": {
+            "en": "Claims a unique identity such as a username before verification occurs.",
+            "th": "แสดงตัวตนที่ไม่ซ้ำกัน เช่น ชื่อผู้ใช้ ก่อนเข้าสู่ขั้นตอนการตรวจสอบยืนยัน"
+          },
+          "explanation": {
+            "en": "Identification answers \"Who do you claim to be?\" using a user ID or badge number; it does not prove identity until authentication succeeds.",
+            "th": "Identification คือการแจ้งว่าตนเองคือใคร เช่น การกรอก Username แต่ยังไม่ใช่การพิสูจน์ตัวตนจนกว่าจะผ่านขั้น Authentication"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "AAA: Identification",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-046-term-shoulder-surfing",
+          "targetId": "MATCH-CC26-046-target-shoulder-surfing",
+          "term": {
+            "en": "Shoulder Surfing",
+            "th": "การแอบมองข้อมูลผ่านไหล่ (Shoulder Surfing)"
+          },
+          "description": {
+            "en": "Observes passwords or confidential screens directly by looking near a user.",
+            "th": "แอบสังเกตรหัสผ่านหรือข้อมูลลับบนหน้าจอโดยตรงจากการมองใกล้ตัวผู้ใช้"
+          },
+          "explanation": {
+            "en": "Privacy screen filters, careful workstation placement, and awareness in public spaces protect against visual observation attacks.",
+            "th": "แผ่นฟิล์มกันมองข้าง การจัดวางหน้าจอ และความระมัดระวังในที่สาธารณะช่วยป้องกันการแอบดูข้อมูลได้"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Physical social engineering",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-046-term-directory-service",
+          "targetId": "MATCH-CC26-046-target-directory-service",
+          "term": {
+            "en": "Directory Service",
+            "th": "บริการไดเรกทอรี (Directory Service)"
+          },
+          "description": {
+            "en": "Centralized repository storing user accounts, groups, devices, and access attributes.",
+            "th": "คลังข้อมูลส่วนกลางที่จัดเก็บบัญชีผู้ใช้ กลุ่ม อุปกรณ์ และคุณสมบัติด้านสิทธิ์เข้าถึง"
+          },
+          "explanation": {
+            "en": "Enterprise directory services (such as Active Directory or LDAP directories) enable consistent authentication and policy enforcement across organizational systems.",
+            "th": "บริการไดเรกทอรีเช่น Active Directory หรือ LDAP ช่วยจัดการบัญชีและบังคับใช้นโยบายสิทธิ์ได้อย่างเป็นระบบทั่วองค์กร"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "IAM infrastructure",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-046-term-mac-address",
+          "targetId": "MATCH-CC26-046-target-mac-address",
+          "term": {
+            "en": "MAC Address",
+            "th": "หมายเลขประจำตัวอุปกรณ์เครือข่าย (MAC Address)"
+          },
+          "description": {
+            "en": "Hardware identifier burned into a network interface card for Layer 2 delivery.",
+            "th": "หมายเลขประจำตัวฮาร์ดแวร์ของการ์ดเครือข่ายที่ใช้รับส่งเฟรมในชั้น Layer 2"
+          },
+          "explanation": {
+            "en": "Switches use MAC addresses within a local broadcast domain; because MAC addresses can be spoofed in software, MAC filtering alone is a weak security control.",
+            "th": "สวิตช์ใช้ MAC Address ในการส่งเฟรมภายในเครือข่ายท้องถิ่น แต่สามารถปลอมแปลงด้วยซอฟต์แวร์ได้ จึงไม่ควรพึ่งการกรอง MAC เพียงอย่างเดียว"
+          },
+          "domain": 4,
+          "objective": "4.1",
+          "topic": "Network addressing: MAC",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-046-term-data-retention",
+          "targetId": "MATCH-CC26-046-target-data-retention",
+          "term": {
+            "en": "Data Retention Policy",
+            "th": "นโยบายการเก็บรักษาข้อมูล (Data Retention Policy)"
+          },
+          "description": {
+            "en": "Specifies how long records must be kept before lawful archival or disposal.",
+            "th": "กำหนดระยะเวลาที่ต้องเก็บรักษาข้อมูลก่อนดำเนินการจัดเก็บถาวรหรือทำลายอย่างถูกต้อง"
+          },
+          "explanation": {
+            "en": "Retention schedules balance legal, audit, and business obligations against the privacy and breach risk of holding obsolete sensitive data indefinitely.",
+            "th": "นโยบายการเก็บข้อมูลช่วยสร้างสมดุลระหว่างข้อกำหนดทางกฎหมายกับความเสี่ยงด้านความเป็นส่วนตัวจากการเก็บข้อมูลเก่าเกินจำเป็น"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Data lifecycle: Retention",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-047",
+      "difficulty": "hard",
+      "domainScope": "mixed-domains",
+      "domains": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.2",
+        "2.3",
+        "3.1",
+        "4.2",
+        "5.1"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-047-term-risk-capacity",
+          "targetId": "MATCH-CC26-047-target-risk-capacity",
+          "term": {
+            "en": "Risk Capacity",
+            "th": "ขีดความสามารถรองรับความเสี่ยง (Risk Capacity)"
+          },
+          "description": {
+            "en": "Defines the maximum total risk an organization can absorb without failing.",
+            "th": "กำหนดเพดานความเสี่ยงสูงสุดที่องค์กรสามารถแบกรับได้ก่อนเกิดความเสียหายขั้นวิกฤต"
+          },
+          "explanation": {
+            "en": "Risk capacity is an objective ceiling set by financial and operational resources; risk appetite should always stay safely below risk capacity.",
+            "th": "Risk Capacity คือเพดานสูงสุดตามกำลังทรัพย์และศักยภาพขององค์กร ซึ่งระดับความเสี่ยงที่ยินดีรับ (Risk Appetite) ควรต่ำกว่าเพดานนี้เสมอ"
+          },
+          "domain": 1,
+          "objective": "1.2",
+          "topic": "Risk governance: Capacity",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-047-term-piggybacking",
+          "targetId": "MATCH-CC26-047-target-piggybacking",
+          "term": {
+            "en": "Piggybacking",
+            "th": "การขอผ่านประตูร่วมกับผู้มีสิทธิ์ (Piggybacking)"
+          },
+          "description": {
+            "en": "Enters a restricted door with the authorized person's awareness or unwitting help.",
+            "th": "เข้าพื้นที่จำกัดสิทธิ์โดยอาศัยความช่วยเหลือหรือการเปิดประตูให้จากผู้ที่มีสิทธิ์"
+          },
+          "explanation": {
+            "en": "Unlike tailgating—where an intruder sneaks behind someone unaware—piggybacking tricks an authorized employee into politely holding the door open.",
+            "th": "ต่างจาก Tailgating ที่ลอบตามโดยไม่รู้ตัว Piggybacking อาศัยมารยาทหรือการหลอกให้พนักงานที่มีสิทธิ์ช่วยเปิดประตูค้างไว้ให้เข้าด้วย"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Physical intrusion: Piggybacking",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-047-term-kerberos",
+          "targetId": "MATCH-CC26-047-target-kerberos",
+          "term": {
+            "en": "Kerberos",
+            "th": "โปรโตคอลยืนยันตัวตน Kerberos"
+          },
+          "description": {
+            "en": "Authenticates users on trusted networks using encrypted tickets without resending passwords.",
+            "th": "ยืนยันตัวตนบนเครือข่ายด้วยตั๋วที่เข้ารหัสโดยไม่ต้องส่งรหัสผ่านซ้ำไปมาในเครือข่าย"
+          },
+          "explanation": {
+            "en": "Kerberos uses a Key Distribution Center (KDC) to issue time-limited tickets for mutual authentication, requiring synchronized clocks across participating systems.",
+            "th": "Kerberos ใช้ศูนย์แจกจ่ายกุญแจ (KDC) ออกตั๋วที่มีอายุจำกัดเพื่อยืนยันตัวตนสองทาง และต้องตั้งเวลาของระบบให้ตรงกัน"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "Authentication protocols",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-047-term-ieee-8021q",
+          "targetId": "MATCH-CC26-047-target-ieee-8021q",
+          "term": {
+            "en": "IEEE 802.1Q Tagging",
+            "th": "การติดแท็กเฟรม IEEE 802.1Q"
+          },
+          "description": {
+            "en": "Inserts a VLAN identifier into Ethernet frames crossing switch trunk links.",
+            "th": "แทรกหมายเลขระบุ VLAN ลงในเฟรมอีเทอร์เน็ตที่ส่งผ่านลิงก์ Trunk ระหว่างสวิตช์"
+          },
+          "explanation": {
+            "en": "802.1Q tags let one physical trunk carry traffic for multiple isolated VLANs; misconfigured native VLANs can invite VLAN-hopping attacks.",
+            "th": "แท็ก 802.1Q ช่วยให้สายเชื่อมต่อเส้นเดียวส่งทราฟฟิกได้หลาย VLAN แยกจากกัน แต่ต้องตั้งค่าอย่างรัดกุมเพื่อป้องกัน VLAN Hopping"
+          },
+          "domain": 4,
+          "objective": "4.2",
+          "topic": "VLAN architecture: 802.1Q",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-047-term-degaussing",
+          "targetId": "MATCH-CC26-047-target-degaussing",
+          "term": {
+            "en": "Degaussing",
+            "th": "การล้างสนามแม่เหล็ก (Degaussing)"
+          },
+          "description": {
+            "en": "Destroys data on magnetic storage media using a powerful magnetic field.",
+            "th": "ทำลายข้อมูลบนสื่อจัดเก็บแบบแม่เหล็กโดยใช้สนามแม่เหล็กความเข้มสูง"
+          },
+          "explanation": {
+            "en": "Degaussing is effective for magnetic tapes and traditional hard drives (often rendering them unusable), but it is completely ineffective on solid-state drives (SSDs).",
+            "th": "Degaussing ใช้ได้ผลกับเทปแม่เหล็กและฮาร์ดดิสก์จานหมุน แต่ใช้ล้างข้อมูลบน SSD ไม่ได้เพราะ SSD ไม่ได้เก็บข้อมูลด้วยแม่เหล็ก"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Media sanitization: Degaussing",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ],
+      "examTip": {
+        "en": "Precision check: Piggybacking involves consent (unlike Tailgating), Degaussing fails on SSDs, and Risk Capacity is the absolute survival limit above Risk Appetite.",
+        "th": "จุดต่างระดับยาก: Piggybacking ได้รับความยินยอมจากผู้ถือบัตร (ต่างจาก Tailgating), Degaussing ใช้กับ SSD ไม่ได้ และ Risk Capacity คือเพดานสูงสุดที่องค์กรรับไหว"
+      }
+    }
+  ]
+}

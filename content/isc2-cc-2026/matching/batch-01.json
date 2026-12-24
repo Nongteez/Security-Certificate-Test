@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 1,
+  "bankId": "isc2-cc-2026-matching-batch-01",
+  "status": "staged_pending_human_acceptance",
+  "examOutline": "ISC2 CC 2026 (Effective September 1, 2026)",
+  "batch": "batch-01",
+  "createdDate": "2026-12-25",
+  "questionCount": 5,
+  "pairCount": 25,
+  "questions": [
+    {
+      "id": "MATCH-CC26-003",
+      "difficulty": "easy",
+      "domains": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.1",
+        "2.2",
+        "3.1",
+        "4.1",
+        "5.1"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "examTip": {
+        "en": "Distinguish protective controls by what they safeguard: Non-repudiation proves origin, VPN protects data in transit, and Data Masking conceals sensitive fields in place.",
+        "th": "แยกมาตรการตามสิ่งที่ปกป้อง: Non-repudiation พิสูจน์ผู้กระทำ, VPN ปกป้องข้อมูลระหว่างส่ง และ Data Masking ปิดบังข้อมูลอ่อนไหวในฟิลด์"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-003-term-non-repudiation",
+          "targetId": "MATCH-CC26-003-target-non-repudiation",
+          "term": {
+            "en": "Non-repudiation",
+            "th": "การปฏิเสธความรับผิดไม่ได้ (Non-repudiation)"
+          },
+          "description": {
+            "en": "Prevents someone from denying having sent a message or completed a transaction.",
+            "th": "ป้องกันไม่ให้ผู้ส่งข้อความหรือผู้ทำธุรกรรมปฏิเสธการกระทำของตนในภายหลัง"
+          },
+          "explanation": {
+            "en": "Non-repudiation links an action to a verified identity using cryptographic evidence such as digital signatures and audit logs. Unlike simple hashing, which only checks integrity, non-repudiation proves origin.",
+            "th": "Non-repudiation เชื่อมโยงการกระทำเข้ากับตัวตนที่ยืนยันแล้วด้วยหลักฐานเชิงวิทยาการรหัสลับ เช่น ลายเซ็นดิจิทัลและบันทึกการตรวจสอบ ต่างจากการแฮชทั่วไปที่ตรวจได้เพียงความถูกต้องครบถ้วนของข้อมูล"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "Non-repudiation",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md",
+            "data/exam-version-info.js"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-003-term-bia",
+          "targetId": "MATCH-CC26-003-target-bia",
+          "term": {
+            "en": "Business Impact Analysis (BIA)",
+            "th": "การวิเคราะห์ผลกระทบทางธุรกิจ (BIA)"
+          },
+          "description": {
+            "en": "Identifies critical business functions and evaluates the impact of outages.",
+            "th": "ระบุหน้าที่สำคัญทางธุรกิจและประเมินผลกระทบเมื่อระบบหยุดชะงัก"
+          },
+          "explanation": {
+            "en": "A BIA establishes recovery priorities and informs targets such as RTO and RPO before continuity and disaster recovery plans are finalized. It focuses on disruption consequences rather than technical root-cause analysis.",
+            "th": "BIA ใช้จัดลำดับความสำคัญในการกู้คืนและกำหนดเป้าหมายอย่าง RTO และ RPO ก่อนจัดทำแผนความต่อเนื่องและแผนกู้คืนภัยพิบัติ โดยมุ่งเน้นผลกระทบจากการหยุดชะงัก ไม่ใช่การสืบหาสาเหตุเชิงเทคนิค"
+          },
+          "domain": 2,
+          "objective": "2.2",
+          "topic": "Business Impact Analysis (BIA)",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-003-term-deprovisioning",
+          "targetId": "MATCH-CC26-003-target-deprovisioning",
+          "term": {
+            "en": "Deprovisioning",
+            "th": "การเพิกถอนบัญชีและสิทธิ์ (Deprovisioning)"
+          },
+          "description": {
+            "en": "Revokes user accounts and access privileges when they are no longer needed.",
+            "th": "เพิกถอนบัญชีผู้ใช้และสิทธิ์การเข้าถึงเมื่อไม่มีความจำเป็นต้องใช้งานแล้ว"
+          },
+          "explanation": {
+            "en": "Timely deprovisioning is the closing stage of the Joiner-Mover-Leaver (JML) identity lifecycle and prevents orphaned accounts from being abused. Provisioning creates access at onboarding, whereas deprovisioning removes it.",
+            "th": "Deprovisioning คือขั้นตอนปิดท้ายของวงจรชีวิตตัวตน (JML) เพื่อป้องกันบัญชีค้างที่อาจถูกนำไปใช้ในทางมิชอบ โดย Provisioning คือการสร้างและมอบสิทธิ์ ส่วน Deprovisioning คือการถอนสิทธิ์ออก"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "Identity deprovisioning",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "ISC2 Update 2026/Domain 3/D3 sum.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-003-term-vpn",
+          "targetId": "MATCH-CC26-003-target-vpn",
+          "term": {
+            "en": "Virtual Private Network (VPN)",
+            "th": "เครือข่ายส่วนตัวเสมือน (VPN)"
+          },
+          "description": {
+            "en": "Creates an encrypted communication tunnel across an untrusted public network.",
+            "th": "สร้างช่องทางสื่อสารที่เข้ารหัสผ่านเครือข่ายสาธารณะที่ไม่น่าเชื่อถือ"
+          },
+          "explanation": {
+            "en": "A VPN protects confidentiality and integrity for data in transit across public networks such as the internet, commonly enabling secure remote access or site-to-site links.",
+            "th": "VPN ช่วยรักษาความลับและความถูกต้องครบถ้วนของข้อมูลระหว่างส่งผ่านเครือข่ายสาธารณะอย่างอินเทอร์เน็ต โดยนิยมใช้สำหรับการเข้าถึงระยะไกลหรือเชื่อมโยงระหว่างสาขาอย่างปลอดภัย"
+          },
+          "domain": 4,
+          "objective": "4.1",
+          "topic": "Secure remote communication (VPN)",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/D4 sum.md",
+            "content/isc2-cc-2026/reading/domain-4.md",
+            "data/exam-version-info.js"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-003-term-data-masking",
+          "targetId": "MATCH-CC26-003-target-data-masking",
+          "term": {
+            "en": "Data Masking",
+            "th": "การพรางข้อมูล (Data Masking)"
+          },
+          "description": {
+            "en": "Conceals or replaces sensitive data fields to hide original values.",
+            "th": "ปิดบังหรือแทนที่ช่องข้อมูลอ่อนไหวเพื่อซ่อนค่าจริง"
+          },
+          "explanation": {
+            "en": "Data masking hides real values while keeping the format usable for display or testing (for example, showing only the last four digits). Unlike data sanitization, which permanently removes data at disposal, masking preserves record usability.",
+            "th": "การพรางข้อมูลซ่อนค่าจริงโดยยังคงรูปแบบที่ใช้งานได้สำหรับการแสดงผลหรือการทดสอบ (เช่น แสดงเฉพาะ 4 หลักสุดท้าย) ต่างจากการทำลายข้อมูล (Sanitization) ที่ลบข้อมูลอย่างถาวรเมื่อหมดอายุการใช้งาน"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Data masking",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/D5 Example.md",
+            "content/isc2-cc-2026/reading/domain-5.md",
+            "data/exam-version-info.js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-004",
+      "difficulty": "easy",
+      "domains": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.2",
+        "1.3",
+        "3.2",
+        "4.2",
+        "5.2"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "examTip": {
+        "en": "Remember governance boundaries: a Security Policy states management's mandatory intent, Risk Transfer shifts financial loss without removing accountability, and PoLP limits user permissions.",
+        "th": "จำขอบเขตให้แม่น: Security Policy คือทิศทางบังคับจากผู้บริหาร, Risk Transfer โอนภาระการเงินแต่ไม่ได้โอนความรับผิดชอบทางกฎหมาย และ PoLP จำกัดสิทธิ์ให้เท่าที่จำเป็น"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-004-term-risk-transfer",
+          "targetId": "MATCH-CC26-004-target-risk-transfer",
+          "term": {
+            "en": "Risk Transfer",
+            "th": "การโอนย้ายความเสี่ยง (Risk Transfer)"
+          },
+          "description": {
+            "en": "Shifts financial exposure from potential security losses to a third party.",
+            "th": "ผลักภาระความเสียหายทางการเงินจากเหตุความปลอดภัยไปยังบุคคลที่สาม"
+          },
+          "explanation": {
+            "en": "Risk transfer (also called risk sharing) reduces financial impact via contracts or insurance, whereas risk mitigation deploys controls and risk avoidance stops the risky activity entirely. Legal and reputational accountability still remain with the organization.",
+            "th": "การโอนย้ายความเสี่ยงช่วยลดภาระทางการเงินผ่านสัญญาหรือประกันภัย ต่างจากการบรรเทาความเสี่ยงที่ใช้มาตรการควบคุมและการหลีกเลี่ยงที่ยุติกิจกรรมนั้น ทั้งนี้องค์กรยังคงต้องรับผิดชอบต่อกฎหมายและชื่อเสียงเช่นเดิม"
+          },
+          "domain": 1,
+          "objective": "1.2",
+          "topic": "Risk treatment strategies",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-004-term-security-policy",
+          "targetId": "MATCH-CC26-004-target-security-policy",
+          "term": {
+            "en": "Security Policy",
+            "th": "นโยบายความมั่นคงปลอดภัย (Security Policy)"
+          },
+          "description": {
+            "en": "States senior management's high-level, mandatory direction for protecting organizational assets.",
+            "th": "กำหนดทิศทางระดับสูงที่มีผลบังคับจากผู้บริหารในการปกป้องทรัพย์สินองค์กร"
+          },
+          "explanation": {
+            "en": "Policies sit at the top of the governance hierarchy to define what must be achieved. Standards specify mandatory technical baselines, procedures give step-by-step instructions, and guidelines offer optional advice.",
+            "th": "นโยบายอยู่บนสุดของลำดับชั้นเอกสารเพื่อกำหนดว่าต้องบรรลุเป้าหมายใด ส่วนมาตรฐานกำหนดเกณฑ์บังคับเชิงเทคนิค ขั้นตอนปฏิบัติบอกวิธีทำทีละขั้น และแนวทางเป็นเพียงคำแนะนำไม่บังคับ"
+          },
+          "domain": 1,
+          "objective": "1.3",
+          "topic": "Governance document hierarchy",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md",
+            "data/exam-version-info.js"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-004-term-polp",
+          "targetId": "MATCH-CC26-004-target-polp",
+          "term": {
+            "en": "Principle of Least Privilege (PoLP)",
+            "th": "หลักการให้สิทธิ์เท่าที่จำเป็น (PoLP)"
+          },
+          "description": {
+            "en": "Limits users and systems to only the permissions required for authorized tasks.",
+            "th": "จำกัดสิทธิ์ของผู้ใช้และระบบให้มีเพียงเท่าที่จำเป็นต่องานที่ได้รับอนุญาต"
+          },
+          "explanation": {
+            "en": "PoLP shrinks the blast radius of compromised accounts or human errors by removing unnecessary administrative rights. Unlike Separation of Duties, which splits tasks across people, PoLP bounds what a single account can do.",
+            "th": "PoLP ช่วยลดขอบเขตความเสียหายหากบัญชีถูกยึดหรือเกิดความผิดพลาดโดยไม่ให้สิทธิ์เกินจำเป็น ต่างจาก Separation of Duties ที่แบ่งงานออกเป็นหลายคน ส่วน PoLP จำกัดขอบเขตสิทธิ์ของแต่ละบัญชี"
+          },
+          "domain": 3,
+          "objective": "3.2",
+          "topic": "Principle of Least Privilege (PoLP)",
+          "sources": [
+            "data/exam-version-info.js",
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-004-term-dmz",
+          "targetId": "MATCH-CC26-004-target-dmz",
+          "term": {
+            "en": "Demilitarized Zone (DMZ)",
+            "th": "โซนแยกบริการภายนอก (DMZ)"
+          },
+          "description": {
+            "en": "Isolates public-facing servers in a buffer subnet between external and internal networks.",
+            "th": "แยกเซิร์ฟเวอร์ที่เปิดบริการภายนอกไว้ในเครือข่ายย่อยกันชนระหว่างภายนอกกับภายใน"
+          },
+          "explanation": {
+            "en": "A DMZ adds a controlled perimeter layer so external visitors can reach public services without direct access to internal databases or workstations, limiting lateral movement if a public server is compromised.",
+            "th": "DMZ เพิ่มชั้นกั้นที่ควบคุมทราฟฟิกให้ผู้ใช้ภายนอกเข้าถึงบริการสาธารณะได้โดยไม่เข้าถึงระบบภายในโดยตรง ช่วยจำกัดความเสียหายหากเซิร์ฟเวอร์หน้าด่านถูกเจาะ"
+          },
+          "domain": 4,
+          "objective": "4.2",
+          "topic": "Demilitarized Zone (DMZ) architecture",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "ISC2 Update 2026/Domain 4/D4 sum.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-004-term-siem",
+          "targetId": "MATCH-CC26-004-target-siem",
+          "term": {
+            "en": "Security Information and Event Management (SIEM)",
+            "th": "ระบบจัดการข้อมูลและเหตุการณ์ด้านความปลอดภัย (SIEM)"
+          },
+          "description": {
+            "en": "Collects and correlates logs from multiple systems for centralized security monitoring.",
+            "th": "รวบรวมและเชื่อมโยงบันทึกเหตุการณ์จากหลายระบบเพื่อเฝ้าระวังความปลอดภัยจากศูนย์กลาง"
+          },
+          "explanation": {
+            "en": "A SIEM platform turns scattered firewall, endpoint, and identity logs into correlated security alerts for SOC triage. While individual devices generate raw logs, SIEM correlates patterns across sources.",
+            "th": "SIEM แปลงบันทึกที่กระจัดกระจายจากไฟร์วอลล์ เครื่องลูกข่าย และระบบตัวตนให้เป็นการแจ้งเตือนที่เชื่อมโยงกันสำหรับทีม SOC ช่วยเห็นภาพรวมการโจมตีข้ามหลายระบบได้ดีกว่าการดูล็อกแยกทีละเครื่อง"
+          },
+          "domain": 5,
+          "objective": "5.2",
+          "topic": "Logging, monitoring, and SIEM",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "ISC2 Update 2026/Domain 5/D5 sum.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-005",
+      "difficulty": "moderate",
+      "domains": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "objectives": [
+        "1.4",
+        "2.3",
+        "3.1",
+        "3.2",
+        "5.3"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "examTip": {
+        "en": "Contrast IAM governance controls carefully: Access Review audits permissions periodically over time, while Separation of Duties splits a critical workflow across multiple people.",
+        "th": "แยกมาตรการ IAM ให้ชัด: Access Review คือการตรวจทบทวนสิทธิ์ตามรอบเวลา ส่วน Separation of Duties คือการแบ่งขั้นตอนงานสำคัญให้หลายคนช่วยกันทำ"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-005-term-compensating",
+          "targetId": "MATCH-CC26-005-target-compensating",
+          "term": {
+            "en": "Compensating Control",
+            "th": "มาตรการควบคุมเพื่อชดเชย (Compensating Control)"
+          },
+          "description": {
+            "en": "Provides alternative risk reduction when a primary security control cannot be implemented.",
+            "th": "ให้มาตรการทางเลือกเพื่อลดความเสี่ยงเมื่อไม่สามารถใช้มาตรการหลักได้"
+          },
+          "explanation": {
+            "en": "Compensating controls are commonly applied when legacy or End-of-Life systems cannot receive vendor patches—for example, isolating the host on a restricted VLAN with strict firewall rules.",
+            "th": "มาตรการชดเชยมักถูกนำมาใช้กับระบบเก่าหรือระบบที่สิ้นสุดการสนับสนุน (EOL) ที่ไม่สามารถอัปเดตแพตช์ได้ เช่น การแยกเครื่องไว้ใน VLAN เฉพาะและจำกัดทราฟฟิกอย่างเข้มงวดแทน"
+          },
+          "domain": 1,
+          "objective": "1.4",
+          "topic": "Security control functions",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/D1 sum.md",
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-005-term-pretexting",
+          "targetId": "MATCH-CC26-005-target-pretexting",
+          "term": {
+            "en": "Pretexting",
+            "th": "การสร้างเรื่องอ้างเพื่อหลอกลวง (Pretexting)"
+          },
+          "description": {
+            "en": "Uses a fabricated scenario or persona to deceive targets into disclosing information.",
+            "th": "สร้างเรื่องราวหรือบทบาทสมมติเพื่อหลอกให้เป้าหมายเปิดเผยข้อมูล"
+          },
+          "explanation": {
+            "en": "Pretexting succeeds by manufacturing trust or urgency through a believable cover story, such as pretending to be an external auditor or vendor. Unlike baiting, which lures victims with physical media or downloads, pretexting relies on an invented narrative.",
+            "th": "Pretexting อาศัยการสร้างเรื่องราวหรือบทบาทสมมติที่น่าเชื่อถือ เช่น แอบอ้างเป็นผู้ตรวจสอบภายนอกหรือคู่ค้า เพื่อสร้างความไว้วางใจหรือความเร่งด่วน ต่างจาก Baiting ที่ใช้สื่อหรือสิ่งของล่อใจ"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Social engineering techniques",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "ISC2 Update 2026/Domain 2/D2 sum.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-005-term-access-review",
+          "targetId": "MATCH-CC26-005-target-access-review",
+          "term": {
+            "en": "Access Review",
+            "th": "การทบทวนสิทธิ์การเข้าถึง (Access Review)"
+          },
+          "description": {
+            "en": "Periodically audits user accounts and permissions to confirm they remain appropriate.",
+            "th": "ตรวจสอบบัญชีผู้ใช้และสิทธิ์เป็นระยะเพื่อยืนยันความเหมาะสมกับหน้าที่ปัจจุบัน"
+          },
+          "explanation": {
+            "en": "Regular access reviews detect privilege creep, dormant accounts, and outdated entitlements after employees transfer teams. Deprovisioning removes access upon departure, whereas access reviews catch drift continuously.",
+            "th": "การทบทวนสิทธิ์เป็นระยะช่วยตรวจพบการสะสมสิทธิ์เกินจำเป็น (Privilege Creep) และบัญชีที่ไม่ได้ใช้งานเมื่อพนักงานย้ายแผนก ต่างจาก Deprovisioning ที่ทำเมื่อพนักงานลาออก"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "Access review and recertification",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "ISC2 Update 2026/Domain 3/D3 sum.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-005-term-sod",
+          "targetId": "MATCH-CC26-005-target-sod",
+          "term": {
+            "en": "Separation of Duties (SoD)",
+            "th": "การแบ่งแยกหน้าที่ (SoD)"
+          },
+          "description": {
+            "en": "Divides a critical workflow across multiple people to prevent fraud or abuse.",
+            "th": "แบ่งขั้นตอนงานสำคัญให้หลายคนร่วมดำเนินการเพื่อป้องกันการทุจริตหรือใช้อำนาจโดยมิชอบ"
+          },
+          "explanation": {
+            "en": "Separation of Duties (also called Segregation of Duties) prevents fraud and conflict of interest by dividing initiation, approval, and verification across different people—such as separating payment requestors from payment approvers.",
+            "th": "Separation of Duties (หรือ Segregation of Duties) ป้องกันการทุจริตและผลประโยชน์ทับซ้อนด้วยการแยกผู้สร้างรายการ ผู้อนุมัติ และผู้ตรวจสอบออกจากกัน เช่น แยกคนขอเบิกเงินออกจากคนอนุมัติจ่าย"
+          },
+          "domain": 3,
+          "objective": "3.2",
+          "topic": "Separation of Duties (SoD)",
+          "sources": [
+            "data/exam-version-info.js",
+            "ISC2 Update 2026/Domain 3/D3 sum.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-005-term-chain-of-custody",
+          "targetId": "MATCH-CC26-005-target-chain-of-custody",
+          "term": {
+            "en": "Chain of Custody",
+            "th": "บันทึกการครอบครองและส่งมอบหลักฐาน (Chain of Custody)"
+          },
+          "description": {
+            "en": "Documents everyone who collected, handled, transferred, or stored digital evidence.",
+            "th": "บันทึกประวัติทุกคนที่จัดเก็บ เคลื่อนย้าย หรือดูแลพยานหลักฐานดิจิทัล"
+          },
+          "explanation": {
+            "en": "Chain of custody proves that evidence was not altered or tampered with from collection through investigation and court presentation. Any undocumented gap can render forensic evidence inadmissible.",
+            "th": "Chain of Custody พิสูจน์ได้ว่าพยานหลักฐานไม่ถูกแก้ไขหรือปลอมแปลงตั้งแต่ขั้นตอนจัดเก็บจนถึงชั้นศาล หากมีช่วงเวลาที่ขาดบันทึกอาจทำให้หลักฐานถูกปฏิเสธในทางกฎหมายได้"
+          },
+          "domain": 5,
+          "objective": "5.3",
+          "topic": "Evidence handling and chain of custody",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/D5 surm.md",
+            "ISC2 Update 2026/Domain 5/D5 Example.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-006",
+      "difficulty": "moderate",
+      "domains": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.5",
+        "2.4",
+        "3.2",
+        "4.2",
+        "5.5"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "examTip": {
+        "en": "Notice action verbs in ISC2 questions: 'researching and verifying' signals Due Diligence, 'early warning of rising exposure' signals KRI, and 'clearance vs. labels' signals MAC.",
+        "th": "สังเกตคำสำคัญในข้อสอบ ISC2: การสืบค้นและตรวจพิสูจน์คือ Due Diligence, สัญญาณเตือนความเสี่ยงล่วงหน้าคือ KRI และระดับการเข้าถึงเทียบป้ายชั้นความลับคือ MAC"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-006-term-due-diligence",
+          "targetId": "MATCH-CC26-006-target-due-diligence",
+          "term": {
+            "en": "Due Diligence",
+            "th": "การตรวจสอบและสืบค้นอย่างรอบคอบ (Due Diligence)"
+          },
+          "description": {
+            "en": "Researches, audits, and verifies that security controls and vendor practices work properly.",
+            "th": "สืบค้น ตรวจสอบ และพิสูจน์ว่ามาตรการความปลอดภัยและแนวปฏิบัติของผู้ให้บริการทำงานได้จริง"
+          },
+          "explanation": {
+            "en": "Due diligence is the investigative and verification work—checking controls, reviewing vendor audits, and assessing risks—whereas due care refers to taking reasonable, responsible action to implement and maintain those safeguards.",
+            "th": "Due Diligence คือการตรวจสอบ สืบค้น และพิสูจน์ข้อเท็จจริง เช่น การตรวจประเมินผู้ให้บริการและการทดสอบมาตรการ ส่วน Due Care คือการลงมือปฏิบัติและดูแลรักษาความปลอดภัยอย่างเหมาะสมและรับผิดชอบ"
+          },
+          "domain": 1,
+          "objective": "1.5",
+          "topic": "Due care and due diligence",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "ISC2 Update 2026/Domain 1/D1 sum.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-006-term-kri",
+          "targetId": "MATCH-CC26-006-target-kri",
+          "term": {
+            "en": "Key Risk Indicator (KRI)",
+            "th": "ตัวชี้วัดความเสี่ยงหลัก (KRI)"
+          },
+          "description": {
+            "en": "Signals rising organizational risk exposure before it exceeds acceptable tolerance.",
+            "th": "ส่งสัญญาณเตือนเมื่อระดับความเสี่ยงขององค์กรเพิ่มขึ้นใกล้เกินเกณฑ์ที่ยอมรับได้"
+          },
+          "explanation": {
+            "en": "KRIs highlight emerging risk trends (such as a growing backlog of unpatched critical servers) before a major incident occurs. By contrast, Key Performance Indicators (KPIs) measure how effectively a security process meets operational goals.",
+            "th": "KRI ชี้ให้เห็นแนวโน้มความเสี่ยงที่กำลังก่อตัว (เช่น จำนวนเซิร์ฟเวอร์ที่ยังไม่ได้แพตช์ช่องโหว่ร้ายแรงเพิ่มขึ้น) ก่อนเกิดเหตุรุนแรง ต่างจาก KPI ที่วัดประสิทธิภาพการทำงานว่าบรรลุเป้าหมายปฏิบัติการหรือไม่"
+          },
+          "domain": 2,
+          "objective": "2.4",
+          "topic": "Key Risk Indicators (KRI)",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "ISC2 Update 2026/Domain 2/D2 sum.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-006-term-mac",
+          "targetId": "MATCH-CC26-006-target-mac",
+          "term": {
+            "en": "Mandatory Access Control (MAC)",
+            "th": "การควบคุมการเข้าถึงแบบบังคับ (MAC)"
+          },
+          "description": {
+            "en": "Controls access centrally by matching user security clearances against object classification labels.",
+            "th": "ควบคุมการเข้าถึงจากส่วนกลางโดยเทียบระดับสิทธิ์ของผู้ใช้กับป้ายชั้นความลับของทรัพยากร"
+          },
+          "explanation": {
+            "en": "In MAC, only system administrators can set classification labels and clearances, and end users cannot share files at their own discretion. This contrasts with DAC, where resource owners control permissions, and RBAC, which relies on job roles.",
+            "th": "ในระบบ MAC มีเพียงผู้ดูแลระบบส่วนกลางเท่านั้นที่กำหนดป้ายชั้นความลับและระดับสิทธิ์ ผู้ใช้ไม่สามารถแชร์ไฟล์ให้ผู้อื่นเองได้ ต่างจาก DAC ที่เจ้าของไฟล์กำหนดสิทธิ์เอง และ RBAC ที่อิงตามบทบาทงาน"
+          },
+          "domain": 3,
+          "objective": "3.2",
+          "topic": "Access control models (MAC)",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "ISC2 Update 2026/Domain 3/D3 sum.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-006-term-microsegmentation",
+          "targetId": "MATCH-CC26-006-target-microsegmentation",
+          "term": {
+            "en": "Micro-segmentation",
+            "th": "การแบ่งส่วนเครือข่ายแบบละเอียด (Micro-segmentation)"
+          },
+          "description": {
+            "en": "Applies granular traffic policies to individual workloads to limit lateral movement.",
+            "th": "บังคับใช้นโยบายทราฟฟิกระดับแต่ละเวิร์กโหลดเพื่อจำกัดการเคลื่อนที่แนวขวางภายในเครือข่าย"
+          },
+          "explanation": {
+            "en": "Micro-segmentation aligns closely with Zero Trust by isolating individual workloads rather than relying solely on broad perimeter firewalls or coarse VLAN boundaries, slowing attackers who breach an internal host.",
+            "th": "Micro-segmentation สอดคล้องกับแนวคิด Zero Trust โดยแยกควบคุมระดับแต่ละเวิร์กโหลดแทนการพึ่งพาไฟร์วอลล์รอบนอกหรือการแบ่ง VLAN แบบหยาบ ช่วยสกัดไม่ให้ผู้โจมตีลุกลามข้ามเครื่องภายในได้ง่าย"
+          },
+          "domain": 4,
+          "objective": "4.2",
+          "topic": "Micro-segmentation and east-west control",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "ISC2 Update 2026/Domain 4/D4 sum.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-006-term-purple-teaming",
+          "targetId": "MATCH-CC26-006-target-purple-teaming",
+          "term": {
+            "en": "Purple Teaming",
+            "th": "การทดสอบร่วมระหว่างทีมโจมตีและทีมป้องกัน (Purple Teaming)"
+          },
+          "description": {
+            "en": "Pairs offensive testers and defensive analysts collaboratively to strengthen threat detection.",
+            "th": "ให้ทีมโจมตีจำลองและทีมป้องกันทำงานร่วมกันเพื่อปรับปรุงการตรวจจับภัยคุกคาม"
+          },
+          "explanation": {
+            "en": "Purple teaming bridges Red Team (adversarial attack simulation) and Blue Team (defense and response) through open feedback loops, directly improving SIEM alerts, detection rules, and response playbooks.",
+            "th": "Purple Teaming เชื่อมการทำงานระหว่างทีมแดง (จำลองการโจมตี) กับทีมน้ำเงิน (ป้องกันและเฝ้าระวัง) ด้วยการแลกเปลี่ยนข้อมูลแบบเปิด เพื่อปรับปรุงกฎการแจ้งเตือนของ SIEM และขั้นตอนรับมือให้แม่นยำขึ้น"
+          },
+          "domain": 5,
+          "objective": "5.5",
+          "topic": "Security readiness testing (Blue, Red, Purple)",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "ISC2 Update 2026/Domain 5/D5 sum.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-007",
+      "difficulty": "moderate",
+      "domains": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.1",
+        "2.1",
+        "4.1",
+        "4.3",
+        "5.4"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "examTip": {
+        "en": "Watch for classic ISC2 distinctions: MFA requires different factor categories (not two passwords), and an IDS alerts passively rather than blocking traffic like an IPS.",
+        "th": "ระวังจุดหลอกยอดนิยมในข้อสอบ ISC2: MFA ต้องใช้ปัจจัยคนละประเภทกัน (ไม่ใช่รหัสผ่านสองชุด) และ IDS เน้นตรวจจับแจ้งเตือนไม่ได้บล็อกทราฟฟิกอัตโนมัติเหมือน IPS"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-007-term-mfa",
+          "targetId": "MATCH-CC26-007-target-mfa",
+          "term": {
+            "en": "Multi-Factor Authentication (MFA)",
+            "th": "การยืนยันตัวตนหลายปัจจัย (MFA)"
+          },
+          "description": {
+            "en": "Requires two or more different authentication factors to verify identity.",
+            "th": "กำหนดให้ใช้ปัจจัยการยืนยันตัวตนต่างประเภทกันอย่างน้อยสองปัจจัย"
+          },
+          "explanation": {
+            "en": "True MFA combines distinct factor types—something you know, something you have, or something you are. Requiring a password plus a PIN is multi-step single-factor authentication because both rely only on knowledge.",
+            "th": "MFA ที่แท้จริงต้องผสานปัจจัยต่างประเภทกัน (สิ่งที่รู้ สิ่งที่มี หรือสิ่งที่เป็น) การใช้รหัสผ่านคู่กับ PIN เป็นเพียงการยืนยันหลายขั้นตอนจากปัจจัยประเภทเดียว ไม่ใช่ MFA"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "Multi-Factor Authentication (MFA)",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md",
+            "content/isc2-cc-2026/vocabulary/confusing-terms.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-007-term-risk-register",
+          "targetId": "MATCH-CC26-007-target-risk-register",
+          "term": {
+            "en": "Risk Register",
+            "th": "ทะเบียนความเสี่ยง (Risk Register)"
+          },
+          "description": {
+            "en": "Records identified organizational risks, their likelihood, impact, owners, and treatment status.",
+            "th": "บันทึกความเสี่ยงขององค์กรที่ระบุไว้ โอกาสเกิด ผลกระทบ ผู้รับผิดชอบ และสถานะการจัดการ"
+          },
+          "explanation": {
+            "en": "A risk register is a core GRC artifact that gives management continuous visibility into open risks and remediation progress. Unlike a one-time audit report, it is actively updated as threats and controls evolve.",
+            "th": "Risk Register เป็นเครื่องมือสำคัญด้าน GRC ที่ช่วยให้ผู้บริหารมองเห็นภาพรวมความเสี่ยงและความคืบหน้าในการแก้ไขอย่างต่อเนื่อง ต่างจากรายงานตรวจสอบแบบครั้งเดียวเพราะต้องปรับปรุงให้เป็นปัจจุบันเสมอ"
+          },
+          "domain": 2,
+          "objective": "2.1",
+          "topic": "GRC tools and the Risk Register",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "ISC2 Update 2026/Domain 2/D2 sum.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-007-term-ids",
+          "targetId": "MATCH-CC26-007-target-ids",
+          "term": {
+            "en": "Intrusion Detection System (IDS)",
+            "th": "ระบบตรวจจับการบุกรุก (IDS)"
+          },
+          "description": {
+            "en": "Detects suspicious network or host activity and generates alerts.",
+            "th": "ตรวจจับกิจกรรมเครือข่ายหรือโฮสต์ที่น่าสงสัยและสร้างการแจ้งเตือน"
+          },
+          "explanation": {
+            "en": "An IDS operates as a passive detective control that alerts analysts to potential attacks. By contrast, an Intrusion Prevention System (IPS) sits inline and can actively drop malicious packets or terminate connections.",
+            "th": "IDS เป็นมาตรการตรวจจับแบบเฝ้าสังเกต (Detective) ที่ส่งการแจ้งเตือนให้ผู้ดูแลระบบ ต่างจาก IPS ที่วางขวางเส้นทางทราฟฟิกและสามารถทิ้งแพ็กเก็ตหรือตัดการเชื่อมต่อที่เป็นอันตรายได้ทันที"
+          },
+          "domain": 4,
+          "objective": "4.1",
+          "topic": "Network threat detection (IDS)",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/D4 sum.md",
+            "content/isc2-cc-2026/reading/domain-4.md",
+            "data/exam-version-info.js"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-007-term-shared-responsibility",
+          "targetId": "MATCH-CC26-007-target-shared-responsibility",
+          "term": {
+            "en": "Shared Responsibility Model",
+            "th": "แบบจำลองความรับผิดชอบร่วมกัน (Shared Responsibility Model)"
+          },
+          "description": {
+            "en": "Defines security responsibilities between cloud providers and customers.",
+            "th": "กำหนดขอบเขตหน้าที่ด้านความปลอดภัยระหว่างผู้ให้บริการคลาวด์กับลูกค้า"
+          },
+          "explanation": {
+            "en": "While the cloud provider always secures physical data centers and underlying hardware, responsibility for operating systems and applications shifts across IaaS, PaaS, and SaaS—and the customer always remains accountable for its data and user access.",
+            "th": "แม้ผู้ให้บริการคลาวด์จะดูแลศูนย์ข้อมูลและฮาร์ดแวร์พื้นฐานเสมอ แต่ภาระการดูแลระบบปฏิบัติการและแอปพลิเคชันจะต่างกันตาม IaaS, PaaS และ SaaS โดยลูกค้ายังคงต้องรับผิดชอบข้อมูลและการจัดการสิทธิ์ผู้ใช้เสมอ"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud Shared Responsibility Model",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md",
+            "data/exam-version-info.js"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-007-term-change-management",
+          "targetId": "MATCH-CC26-007-target-change-management",
+          "term": {
+            "en": "Change Management",
+            "th": "การจัดการการเปลี่ยนแปลง (Change Management)"
+          },
+          "description": {
+            "en": "Controls and documents changes to information systems.",
+            "th": "ควบคุมและบันทึกการปรับปรุงเปลี่ยนแปลงระบบสารสนเทศอย่างเป็นระบบ"
+          },
+          "explanation": {
+            "en": "Structured change management (often overseen by a Change Advisory Board) requires risk review and rollback plans before modifying production assets, preventing configuration drift and unapproved security regressions.",
+            "th": "การจัดการการเปลี่ยนแปลงอย่างเป็นระบบ (มักมีคณะกรรมการ CAB ร่วมพิจารณา) กำหนดให้ประเมินความเสี่ยงและมีแผนย้อนกลับก่อนปรับแก้ระบบจริง เพื่อป้องกันการตั้งค่าคลาดเคลื่อนและช่องโหว่ที่ไม่ได้รับอนุญาต"
+          },
+          "domain": 5,
+          "objective": "5.4",
+          "topic": "Configuration and change management",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md",
+            "data/exam-version-info.js"
+          ]
+        }
+      ]
+    }
+  ]
+}

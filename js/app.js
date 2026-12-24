@@ -20,6 +20,11 @@ initTheme();
 function handleInitialRoute() {
   if (typeof window === 'undefined') return;
   const hash = window.location.hash;
+  if (['#isc2-cc-matching', '#isc2-cc'].includes(hash)) {
+    state.selectedCertification = certifications.find(cert => cert.id === 'isc2-cc');
+    state.screen = hash === '#isc2-cc-matching' ? 'matching' : 'exam-versions';
+    return;
+  }
   const editRoute = hash === '#reading-notes-edit' || hash.startsWith('#/reading-edit/');
   if (editRoute) {
     state.selectedCertification = certifications[0];
@@ -57,6 +62,12 @@ function setupHashRouting() {
   if (typeof window === 'undefined') return;
   window.addEventListener('hashchange', () => {
     const hash = window.location.hash;
+    if (['#isc2-cc-matching', '#isc2-cc'].includes(hash) || (state.screen === 'matching' && !hash)) {
+      state.selectedCertification = certifications.find(cert => cert.id === 'isc2-cc');
+      state.screen = hash === '#isc2-cc-matching' ? 'matching' : 'exam-versions';
+      renderApp();
+      return;
+    }
     const editRoute = hash === '#reading-notes-edit' || hash.startsWith('#/reading-edit/');
     if (editRoute && parseEditDeepLink(hash).isReadingRoute) {
       state.selectedCertification ||= certifications[0];

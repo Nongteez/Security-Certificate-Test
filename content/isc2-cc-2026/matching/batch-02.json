@@ -1,0 +1,1383 @@
+{
+  "schemaVersion": 1,
+  "bankId": "isc2-cc-2026-matching-batch-02",
+  "status": "integrated_pending_human_acceptance",
+  "examOutline": "ISC2 CC 2026 (Effective September 1, 2026)",
+  "batch": "batch-02",
+  "createdDate": "2026-12-25",
+  "questionCount": 10,
+  "pairCount": 50,
+  "questions": [
+    {
+      "id": "MATCH-CC26-008",
+      "difficulty": "easy",
+      "domainScope": "single-domain",
+      "domains": [
+        1
+      ],
+      "objectives": [
+        "1.1"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-008-term-confidentiality",
+          "targetId": "MATCH-CC26-008-target-confidentiality",
+          "term": {
+            "en": "Confidentiality",
+            "th": "ความลับของข้อมูล (Confidentiality)"
+          },
+          "description": {
+            "en": "Protects information from unauthorized disclosure or viewing.",
+            "th": "ปกป้องข้อมูลไม่ให้ถูกเปิดเผยหรือเข้าชมโดยไม่ได้รับอนุญาต"
+          },
+          "explanation": {
+            "en": "Confidentiality ensures sensitive records are accessible only to authorized parties through controls such as encryption and access restrictions. Unlike integrity, it focuses on preventing exposure rather than tampering.",
+            "th": "Confidentiality ทำให้มั่นใจว่าผู้มีสิทธิ์เท่านั้นที่เข้าถึงข้อมูลอ่อนไหวได้ผ่านการเข้ารหัสและจำกัดสิทธิ์ ต่างจาก Integrity ที่เน้นป้องกันการแก้ไขข้อมูลโดยมิชอบ"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "CIA Triad: Confidentiality",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-008-term-integrity",
+          "targetId": "MATCH-CC26-008-target-integrity",
+          "term": {
+            "en": "Integrity",
+            "th": "ความครบถ้วนถูกต้องของข้อมูล (Integrity)"
+          },
+          "description": {
+            "en": "Ensures data remains accurate, complete, and unaltered without authorization.",
+            "th": "รับรองว่าข้อมูลยังคงถูกต้อง ครบถ้วน และไม่ถูกแก้ไขโดยมิชอบ"
+          },
+          "explanation": {
+            "en": "Integrity safeguards information from accidental corruption or malicious modification using hashes, digital signatures, and change controls. It verifies trustworthiness rather than hiding content.",
+            "th": "Integrity ป้องกันข้อมูลจากการถูกแก้ไขหรือเสียหายโดยไม่ตั้งใจและจากการโจมตี ด้วยแฮช ลายเซ็นดิจิทัล และการควบคุมการเปลี่ยนแปลง"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "CIA Triad: Integrity",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-008-term-availability",
+          "targetId": "MATCH-CC26-008-target-availability",
+          "term": {
+            "en": "Availability",
+            "th": "ความพร้อมใช้งาน (Availability)"
+          },
+          "description": {
+            "en": "Ensures authorized users can access systems and data when needed.",
+            "th": "ทำให้ผู้ใช้ที่มีสิทธิ์สามารถเข้าถึงระบบและข้อมูลได้เมื่อต้องการ"
+          },
+          "explanation": {
+            "en": "Availability relies on redundancy, backups, patching, and DDoS protection to minimize downtime. Even encrypted, accurate data fails business needs if systems are unreachable.",
+            "th": "Availability อาศัยระบบสำรอง การสำรองข้อมูล และการป้องกัน DDoS เพื่อลดเวลาหยุดชะงัก เพราะข้อมูลที่ถูกต้องแต่เข้าถึงไม่ได้ย่อมกระทบธุรกิจ"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "CIA Triad: Availability",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-008-term-authentication",
+          "targetId": "MATCH-CC26-008-target-authentication",
+          "term": {
+            "en": "Authentication",
+            "th": "การยืนยันตัวตน (Authentication)"
+          },
+          "description": {
+            "en": "Verifies the claimed identity of a user, device, or service.",
+            "th": "ตรวจสอบและยืนยันตัวตนที่อ้างถึงของผู้ใช้ อุปกรณ์ หรือบริการ"
+          },
+          "explanation": {
+            "en": "Authentication proves identity using factors such as passwords, tokens, or biometrics. It occurs after identification and before access permissions are evaluated.",
+            "th": "Authentication พิสูจน์ตัวตนด้วยปัจจัยเช่น รหัสผ่าน โทเค็น หรือชีวมิติ โดยเกิดขึ้นหลังจากการระบุตัวตนและก่อนการตรวจสอบสิทธิ์เข้าถึง"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "AAA: Authentication",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-008-term-authorization",
+          "targetId": "MATCH-CC26-008-target-authorization",
+          "term": {
+            "en": "Authorization",
+            "th": "การกำหนดและตรวจสอบสิทธิ์ (Authorization)"
+          },
+          "description": {
+            "en": "Determines which resources and actions an authenticated identity is permitted to use.",
+            "th": "กำหนดว่าตัวตนที่ผ่านการยืนยันแล้วสามารถเข้าถึงทรัพยากรและกระทำสิ่งใดได้บ้าง"
+          },
+          "explanation": {
+            "en": "Authorization enforces privileges after identity is proven—for example, allowing read access while denying deletion. Confusing it with authentication is a common exam mistake.",
+            "th": "Authorization บังคับใช้สิทธิ์หลังจากยืนยันตัวตนแล้ว เช่น อนุญาตให้อ่านไฟล์แต่ไม่อนุญาตให้ลบ มักถูกสับสนกับ Authentication ในข้อสอบ"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "AAA: Authorization",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        }
+      ],
+      "examTip": {
+        "en": "CIA protects secrecy, accuracy, and uptime; Authentication verifies who you are, while Authorization checks what you may access.",
+        "th": "CIA ดูแลความลับ ความถูกต้อง และความพร้อมใช้ ส่วน Authentication ตรวจตัวตน และ Authorization ตรวจสิทธิ์เข้าถึง"
+      }
+    },
+    {
+      "id": "MATCH-CC26-009",
+      "difficulty": "easy",
+      "domainScope": "mixed-domains",
+      "domains": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.2",
+        "2.2",
+        "3.1",
+        "4.1",
+        "5.1"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-009-term-risk-avoidance",
+          "targetId": "MATCH-CC26-009-target-risk-avoidance",
+          "term": {
+            "en": "Risk Avoidance",
+            "th": "การหลีกเลี่ยงความเสี่ยง (Risk Avoidance)"
+          },
+          "description": {
+            "en": "Eliminates exposure by discontinuing or not starting a risky activity.",
+            "th": "ขจัดการเผชิญความเสี่ยงโดยยุติหรือไม่เริ่มดำเนินกิจกรรมที่มีความเสี่ยงนั้น"
+          },
+          "explanation": {
+            "en": "Risk avoidance removes a risk source altogether—such as retiring an unsafe legacy web service—whereas mitigation keeps operating with added safeguards.",
+            "th": "Risk Avoidance ยุติต้นตอความเสี่ยงทั้งหมด เช่น ปิดบริการออนไลน์ที่ไม่ปลอดภัย ต่างจาก Mitigation ที่ยังคงให้บริการต่อพร้อมเพิ่มมาตรการควบคุม"
+          },
+          "domain": 1,
+          "objective": "1.2",
+          "topic": "Risk treatment: Avoidance",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-009-term-bcp",
+          "targetId": "MATCH-CC26-009-target-bcp",
+          "term": {
+            "en": "Business Continuity Plan (BCP)",
+            "th": "แผนความต่อเนื่องทางธุรกิจ (BCP)"
+          },
+          "description": {
+            "en": "Keeps essential business operations running during and after a major disruption.",
+            "th": "ช่วยให้การดำเนินงานสำคัญของธุรกิจดำเนินต่อไปได้ระหว่างและหลังเหตุขัดข้องรุนแรง"
+          },
+          "explanation": {
+            "en": "BCP focuses on sustaining critical business processes (for example, using alternate sites or manual workarounds), while DRP focuses specifically on restoring IT infrastructure.",
+            "th": "BCP มุ่งรักษาการทำงานหลักของธุรกิจให้เดินต่อได้ เช่น ใช้สถานที่สำรองหรือขั้นตอนสำรอง ต่างจาก DRP ที่เน้นกู้คืนระบบไอทีและข้อมูล"
+          },
+          "domain": 2,
+          "objective": "2.2",
+          "topic": "Business Continuity Planning",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-009-term-provisioning",
+          "targetId": "MATCH-CC26-009-target-provisioning",
+          "term": {
+            "en": "Provisioning",
+            "th": "การจัดสรรบัญชีและสิทธิ์ (Provisioning)"
+          },
+          "description": {
+            "en": "Creates user accounts and assigns initial access privileges during onboarding.",
+            "th": "สร้างบัญชีผู้ใช้และมอบสิทธิ์การเข้าถึงเริ่มต้นเมื่อเข้าทำงานหรือเริ่มใช้งาน"
+          },
+          "explanation": {
+            "en": "Provisioning establishes identity records and baseline permissions aligned with job roles. It is the opening phase of the Joiner-Mover-Leaver lifecycle, opposite to deprovisioning.",
+            "th": "Provisioning เป็นขั้นตอนแรกของวงจรชีวิตตัวตน (JML) เพื่อสร้างบัญชีและมอบสิทธิ์ตามบทบาทงาน ตรงข้ามกับ Deprovisioning ที่เพิกถอนสิทธิ์เมื่อลาออก"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "Identity provisioning",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-009-term-router",
+          "targetId": "MATCH-CC26-009-target-router",
+          "term": {
+            "en": "Router",
+            "th": "เราเตอร์ (Router)"
+          },
+          "description": {
+            "en": "Forwards packets between different networks based on logical IP addresses.",
+            "th": "ส่งต่อแพ็กเก็ตระหว่างเครือข่ายที่แตกต่างกันโดยอ้างอิงที่อยู่ IP เชิงตรรกะ"
+          },
+          "explanation": {
+            "en": "A router operates at OSI Layer 3 (Network layer), separating broadcast domains and selecting paths across subnets or to the internet, unlike a Layer 2 switch.",
+            "th": "เราเตอร์ทำงานที่ชั้น Network (Layer 3) เพื่อแยกโดเมนบรอดแคสต์และเลือกเส้นทางระหว่างเครือข่ายย่อย ต่างจากสวิตช์ชั้น 2 ที่ส่งต่อด้วย MAC Address"
+          },
+          "domain": 4,
+          "objective": "4.1",
+          "topic": "Network devices: Router",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-009-term-encryption",
+          "targetId": "MATCH-CC26-009-target-encryption",
+          "term": {
+            "en": "Encryption",
+            "th": "การเข้ารหัสลับ (Encryption)"
+          },
+          "description": {
+            "en": "Converts readable plaintext into unreadable ciphertext using an algorithm and key.",
+            "th": "แปลงข้อความปกติที่อ่านได้ให้เป็นข้อความเข้ารหัสด้วยอัลกอริทึมและกุญแจ"
+          },
+          "explanation": {
+            "en": "Encryption protects data confidentiality at rest and in transit, allowing authorized holders of the decryption key to recover plaintext—unlike one-way hashing.",
+            "th": "Encryption ปกป้องความลับของข้อมูลทั้งขณะจัดเก็บและระหว่างส่ง โดยผู้ถือรหัสกุญแจที่ถูกต้องสามารถถอดรหัสกลับมาได้ ต่างจากการแฮชแบบทางเดียว"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Cryptography: Encryption",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ],
+      "examTip": {
+        "en": "Each domain contributes a core foundational term: Risk Avoidance stops risky activity, BCP keeps operations moving, and Encryption protects data confidentiality.",
+        "th": "แต่ละโดเมนมีหลักสำคัญชัดเจน: Risk Avoidance หยุดกิจกรรมเสี่ยง, BCP รักษาการดำเนินงานต่อเนื่อง และ Encryption ปกป้องความลับของข้อมูล"
+      }
+    },
+    {
+      "id": "MATCH-CC26-010",
+      "difficulty": "easy-medium",
+      "domainScope": "cross-domain",
+      "domains": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "objectives": [
+        "1.2",
+        "2.2",
+        "3.1",
+        "5.3"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-010-term-risk-mitigation",
+          "targetId": "MATCH-CC26-010-target-risk-mitigation",
+          "term": {
+            "en": "Risk Mitigation",
+            "th": "การบรรเทาความเสี่ยง (Risk Mitigation)"
+          },
+          "description": {
+            "en": "Implements security controls to reduce the likelihood or impact of risk.",
+            "th": "นำมาตรการควบคุมมาใช้เพื่อลดโอกาสเกิดหรือผลกระทบของความเสี่ยง"
+          },
+          "explanation": {
+            "en": "Mitigation lowers risk to an acceptable level while allowing the business activity to continue, such as deploying MFA or patching exposed systems.",
+            "th": "Mitigation ลดระดับความเสี่ยงให้อยู่ในเกณฑ์ที่ยอมรับได้โดยธุรกิจยังดำเนินกิจกรรมต่อ เช่น การติดตั้ง MFA หรือการแพตช์ระบบ"
+          },
+          "domain": 1,
+          "objective": "1.2",
+          "topic": "Risk treatment: Mitigation",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-010-term-drp",
+          "targetId": "MATCH-CC26-010-target-drp",
+          "term": {
+            "en": "Disaster Recovery Plan (DRP)",
+            "th": "แผนกู้คืนระบบจากภัยพิบัติ (DRP)"
+          },
+          "description": {
+            "en": "Restores critical IT systems, networks, and data after a severe outage.",
+            "th": "ฟื้นฟูระบบไอที เครือข่าย และข้อมูลสำคัญให้กลับมาทำงานหลังเหตุภัยพิบัติรุนแรง"
+          },
+          "explanation": {
+            "en": "DRP provides technical recovery procedures—such as failing over to backup sites and restoring data—supporting the broader business continuity strategy.",
+            "th": "DRP ระบุขั้นตอนเชิงเทคนิคในการกู้คืนระบบไอที เช่น การสลับไปยังไซต์สำรองและการกู้ข้อมูล เพื่อสนับสนุนแผนความต่อเนื่องทางธุรกิจโดยรวม"
+          },
+          "domain": 2,
+          "objective": "2.2",
+          "topic": "Disaster Recovery Planning",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-010-term-sso",
+          "targetId": "MATCH-CC26-010-target-sso",
+          "term": {
+            "en": "Single Sign-On (SSO)",
+            "th": "การลงชื่อเข้าใช้ครั้งเดียว (SSO)"
+          },
+          "description": {
+            "en": "Allows a user to authenticate once and access multiple connected applications.",
+            "th": "ช่วยให้ผู้ใช้ยืนยันตัวตนเพียงครั้งเดียวแล้วเข้าใช้งานหลายแอปพลิเคชันที่เชื่อมต่อกันได้"
+          },
+          "explanation": {
+            "en": "SSO reduces password fatigue and centralizes authentication through an identity provider, though it makes protecting the primary sign-in with MFA essential.",
+            "th": "SSO ลดภาระการจำหลายรหัสผ่านและรวมศูนย์การยืนยันตัวตน แต่ต้องปกป้องการล็อกอินหลักด้วย MFA อย่างเข้มงวดเพราะเป็นจุดเข้าถึงหลายระบบ"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "IAM tools: SSO",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-010-term-incident-response-plan",
+          "targetId": "MATCH-CC26-010-target-incident-response-plan",
+          "term": {
+            "en": "Incident Response Plan (IRP)",
+            "th": "แผนการตอบสนองต่อเหตุการณ์ (IRP)"
+          },
+          "description": {
+            "en": "Establishes documented procedures, roles, and escalation paths for handling security incidents.",
+            "th": "กำหนดขั้นตอน บทบาทหน้าที่ และสายการยกระดับเหตุการณ์อย่างเป็นลายลักษณ์อักษรเพื่อรับมือเหตุไซเบอร์"
+          },
+          "explanation": {
+            "en": "An IRP prepares an organization to coordinate detection, containment, eradication, recovery, and communications consistently under pressure.",
+            "th": "IRP ช่วยให้องค์กรประสานงานการตรวจจับ ควบคุม กำจัด กู้คืน และสื่อสารระหว่างเกิดเหตุไซเบอร์ได้อย่างเป็นระบบและรวดเร็ว"
+          },
+          "domain": 5,
+          "objective": "5.3",
+          "topic": "Incident Response Planning",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-010-term-backup-restore-test",
+          "targetId": "MATCH-CC26-010-target-backup-restore-test",
+          "term": {
+            "en": "Restore Test",
+            "th": "การทดสอบกู้คืนข้อมูล (Restore Test)"
+          },
+          "description": {
+            "en": "Verifies that backed-up data can actually be recovered intact when needed.",
+            "th": "พิสูจน์ว่าข้อมูลที่สำรองไว้สามารถกู้คืนกลับมาใช้งานได้สมบูรณ์จริงเมื่อเกิดเหตุ"
+          },
+          "explanation": {
+            "en": "Successful backup job logs do not guarantee recoverability; periodic restore testing confirms backup integrity and helps verify whether RTO targets are realistic.",
+            "th": "ล็อกที่บอกว่าสำรองข้อมูลสำเร็จไม่ได้รับประกันว่าจะกู้คืนได้จริง การทดสอบกู้คืนเป็นระยะช่วยยืนยันความสมบูรณ์ของไฟล์และความเป็นไปได้ของ RTO"
+          },
+          "domain": 2,
+          "objective": "2.2",
+          "topic": "Backup verification",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-011",
+      "difficulty": "easy",
+      "domainScope": "single-domain",
+      "domains": [
+        2
+      ],
+      "objectives": [
+        "2.3"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-011-term-vishing",
+          "targetId": "MATCH-CC26-011-target-vishing",
+          "term": {
+            "en": "Vishing",
+            "th": "ฟิชชิงผ่านเสียง (Vishing)"
+          },
+          "description": {
+            "en": "Uses voice phone calls to deceive victims into revealing sensitive information.",
+            "th": "ใช้การโทรศัพท์หรือข้อความเสียงหลอกลวงให้เหยื่อเปิดเผยข้อมูลอ่อนไหว"
+          },
+          "explanation": {
+            "en": "Vishing (voice phishing) relies on spoken communication—including spoofed caller IDs or AI-cloned voices—to create urgency and bypass verification.",
+            "th": "Vishing ใช้การสื่อสารด้วยเสียง เช่น การปลอมหมายเลขโทรเข้าหรือเสียงสังเคราะห์ เพื่อเร่งรัดให้เหยื่อเปิดเผยรหัสหรือโอนเงิน"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Social engineering: Vishing",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-011-term-smishing",
+          "targetId": "MATCH-CC26-011-target-smishing",
+          "term": {
+            "en": "Smishing",
+            "th": "ฟิชชิงผ่านข้อความ SMS (Smishing)"
+          },
+          "description": {
+            "en": "Delivers fraudulent SMS text messages containing deceptive links or requests.",
+            "th": "ส่งข้อความ SMS หลอกลวงพร้อมลิงก์ปลอมหรือคำขอข้อมูลที่ผิดปกติ"
+          },
+          "explanation": {
+            "en": "Smishing specifically identifies SMS text messaging as the delivery channel, often impersonating banks, delivery services, or payroll alerts.",
+            "th": "Smishing ระบุช่องทางโจมตีผ่านข้อความ SMS โดยมักแอบอ้างเป็นธนาคาร บริการขนส่ง หรือแจ้งเตือนระบบเงินเดือน"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Social engineering: Smishing",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-011-term-baiting",
+          "targetId": "MATCH-CC26-011-target-baiting",
+          "term": {
+            "en": "Baiting",
+            "th": "การใช้สิ่งล่อใจ (Baiting)"
+          },
+          "description": {
+            "en": "Lures victims with an enticing offer or infected physical media.",
+            "th": "ล่อลวงเหยื่อด้วยข้อเสนอที่น่าดึงดูดหรือสื่อบันทึกข้อมูลที่ฝังมัลแวร์"
+          },
+          "explanation": {
+            "en": "Baiting exploits curiosity or greed—for example, leaving a labeled USB drive in a parking lot or promising a free download that installs malware.",
+            "th": "Baiting อาศัยความอยากรู้อยากเห็นหรือความโลภ เช่น การทิ้งแฟลชไดรฟ์ไว้ในพื้นที่สำนักงานหรือให้ดาวน์โหลดฟรีที่แฝงมัลแวร์"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Social engineering: Baiting",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-011-term-tailgating",
+          "targetId": "MATCH-CC26-011-target-tailgating",
+          "term": {
+            "en": "Tailgating",
+            "th": "การเดินตามเข้าพื้นที่หวงห้าม (Tailgating)"
+          },
+          "description": {
+            "en": "Enters a restricted physical area by closely following an authorized person.",
+            "th": "ลักลอบเข้าพื้นที่หวงห้ามโดยเดินตามผู้ที่มีสิทธิ์ผ่านประตูเข้าไปอย่างใกล้ชิด"
+          },
+          "explanation": {
+            "en": "Tailgating bypasses badge readers without the authorized person's consent. Security awareness and access control vestibules help mitigate this physical threat.",
+            "th": "Tailgating อาศัยจังหวะประตูเปิดเพื่อตามผู้มีสิทธิ์เข้าไปโดยไม่แตะบัตร ป้องกันได้ด้วยความตระหนักรู้และประตูกั้นแบบสองชั้น"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Physical social engineering",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-011-term-quid-pro-quo",
+          "targetId": "MATCH-CC26-011-target-quid-pro-quo",
+          "term": {
+            "en": "Quid Pro Quo",
+            "th": "การหลอกแลกเปลี่ยนผลประโยชน์ (Quid Pro Quo)"
+          },
+          "description": {
+            "en": "Offers a helpful service or benefit in exchange for credentials or access.",
+            "th": "เสนอความช่วยเหลือหรือสิทธิประโยชน์เพื่อแลกกับการได้ข้อมูลรับรองหรือสิทธิ์เข้าถึง"
+          },
+          "explanation": {
+            "en": "In a quid pro quo attack, an adversary pretends to provide free technical support or a reward if the victim shares a password or disables a control.",
+            "th": "Quid Pro Quo คือการเสนอสิ่งที่ดูเป็นประโยชน์ เช่น บริการช่วยแก้ปัญหาไอทีฟรี เพื่อหลอกขอรหัสผ่านหรือให้ปิดระบบป้องกัน"
+          },
+          "domain": 2,
+          "objective": "2.3",
+          "topic": "Social engineering: Quid Pro Quo",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        }
+      ],
+      "examTip": {
+        "en": "Match each social engineering term by its primary channel or mechanism: Vishing = voice, Smishing = SMS, Tailgating = physical door.",
+        "th": "แยกวิศวกรรมสังคมตามช่องทางหรือวิธี: Vishing = โทรศัพท์เสียง, Smishing = SMS, Tailgating = เดินตามเข้าประตู"
+      }
+    },
+    {
+      "id": "MATCH-CC26-012",
+      "difficulty": "easy-medium",
+      "domainScope": "cross-domain",
+      "domains": [
+        1,
+        2,
+        5
+      ],
+      "objectives": [
+        "1.3",
+        "2.1",
+        "5.4"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-012-term-procedure",
+          "targetId": "MATCH-CC26-012-target-procedure",
+          "term": {
+            "en": "Procedure",
+            "th": "ขั้นตอนปฏิบัติ (Procedure)"
+          },
+          "description": {
+            "en": "Provides mandatory step-by-step instructions for performing a specific operational task.",
+            "th": "ระบุวิธีดำเนินงานทีละขั้นตอนอย่างชัดเจนสำหรับงานปฏิบัติการเฉพาะเรื่อง"
+          },
+          "explanation": {
+            "en": "Procedures translate high-level policies and standards into repeatable actions—such as exact steps to disable a departing employee's account.",
+            "th": "Procedure แปลงนโยบายและมาตรฐานให้เป็นลำดับขั้นที่ทำซ้ำได้จริง เช่น ขั้นตอนปิดบัญชีพนักงานที่ลาออกทีละขั้น"
+          },
+          "domain": 1,
+          "objective": "1.3",
+          "topic": "Governance documents: Procedure",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-012-term-standard",
+          "targetId": "MATCH-CC26-012-target-standard",
+          "term": {
+            "en": "Standard",
+            "th": "มาตรฐานบังคับ (Standard)"
+          },
+          "description": {
+            "en": "Defines mandatory technical rules or baseline criteria that support a policy.",
+            "th": "กำหนดเกณฑ์บังคับเชิงเทคนิคหรือข้อกำหนดขั้นต่ำเพื่อรองรับนโยบาย"
+          },
+          "explanation": {
+            "en": "Standards specify measurable requirements—such as minimum encryption strength or password length—making compliance enforceable across systems.",
+            "th": "Standard ระบุข้อกำหนดที่วัดผลและบังคับใช้ได้ เช่น ความยาวรหัสผ่านขั้นต่ำหรือมาตรฐานการเข้ารหัส เพื่อสนับสนุนนโยบาย"
+          },
+          "domain": 1,
+          "objective": "1.3",
+          "topic": "Governance documents: Standard",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-012-term-guideline",
+          "targetId": "MATCH-CC26-012-target-guideline",
+          "term": {
+            "en": "Guideline",
+            "th": "แนวทางแนะนำ (Guideline)"
+          },
+          "description": {
+            "en": "Offers recommended best practices that allow flexibility rather than strict enforcement.",
+            "th": "ให้คำแนะนำแนวปฏิบัติที่ดีซึ่งยืดหยุ่นได้โดยไม่บังคับใช้ตายตัว"
+          },
+          "explanation": {
+            "en": "Guidelines assist teams in making sound security decisions when no rigid standard applies; unlike policies and standards, they are advisory.",
+            "th": "Guideline ช่วยแนะนำแนวทางที่เหมาะสมในกรณีที่ไม่มีมาตรฐานบังคับเฉพาะเจาะจง โดยเป็นข้อแนะนำที่ยืดหยุ่นได้ไม่บังคับตายตัว"
+          },
+          "domain": 1,
+          "objective": "1.3",
+          "topic": "Governance documents: Guideline",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-012-term-configuration-baseline",
+          "targetId": "MATCH-CC26-012-target-configuration-baseline",
+          "term": {
+            "en": "Security Baseline",
+            "th": "ค่าตั้งต้นความปลอดภัย (Security Baseline)"
+          },
+          "description": {
+            "en": "Establishes an approved minimum secure configuration state for systems or devices.",
+            "th": "กำหนดสถานะการตั้งค่าความปลอดภัยขั้นต่ำที่ได้รับอนุมัติสำหรับระบบหรืออุปกรณ์"
+          },
+          "explanation": {
+            "en": "Baselines standardize hardening before deployment and serve as the reference point for detecting unauthorized configuration drift over time.",
+            "th": "Security Baseline เป็นมาตรฐานการตั้งค่าปลอดภัยก่อนใช้งานจริง และใช้เป็นเกณฑ์อ้างอิงเพื่อตรวจจับการเปลี่ยนแปลงค่าที่คลาดเคลื่อน"
+          },
+          "domain": 5,
+          "objective": "5.4",
+          "topic": "Configuration baselines",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-012-term-cis-benchmarks",
+          "targetId": "MATCH-CC26-012-target-cis-benchmarks",
+          "term": {
+            "en": "CIS Benchmarks",
+            "th": "เกณฑ์มาตรฐานการตั้งค่า CIS (CIS Benchmarks)"
+          },
+          "description": {
+            "en": "Provides technology-specific secure configuration recommendations for operating systems and platforms.",
+            "th": "ให้คำแนะนำการตั้งค่าอย่างปลอดภัยเฉพาะเทคโนโลยีสำหรับระบบปฏิบัติการและแพลตฟอร์มต่าง ๆ"
+          },
+          "explanation": {
+            "en": "CIS Benchmarks give detailed hardening settings for specific products like Linux, Windows, or cloud services, whereas COBIT governs enterprise IT overall.",
+            "th": "CIS Benchmarks ให้รายละเอียดการตั้งค่าปลอดภัยเฉพาะผลิตภัณฑ์ เช่น Linux หรือ Windows ต่างจาก COBIT ที่เน้นการกำกับดูแลไอทีระดับองค์กร"
+          },
+          "domain": 2,
+          "objective": "2.1",
+          "topic": "Security benchmarks",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-013",
+      "difficulty": "easy",
+      "domainScope": "single-domain",
+      "domains": [
+        3
+      ],
+      "objectives": [
+        "3.1",
+        "3.2"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-013-term-dac",
+          "targetId": "MATCH-CC26-013-target-dac",
+          "term": {
+            "en": "Discretionary Access Control (DAC)",
+            "th": "การควบคุมการเข้าถึงตามดุลยพินิจ (DAC)"
+          },
+          "description": {
+            "en": "Allows resource owners to grant or revoke permissions on objects they own.",
+            "th": "อนุญาตให้เจ้าของทรัพยากรกำหนดหรือเพิกถอนสิทธิ์การเข้าถึงข้อมูลของตนเองได้"
+          },
+          "explanation": {
+            "en": "DAC is flexible and common in file systems, where a document creator can share access with teammates; however, it carries higher risk of oversharing than MAC.",
+            "th": "DAC ยืดหยุ่นและพบมากในระบบไฟล์ที่เจ้าของเอกสารแชร์สิทธิ์ให้ผู้อื่นได้เอง แต่เสี่ยงต่อการให้สิทธิ์เกินจำเป็นมากกว่า MAC"
+          },
+          "domain": 3,
+          "objective": "3.2",
+          "topic": "Access control models: DAC",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-013-term-abac",
+          "targetId": "MATCH-CC26-013-target-abac",
+          "term": {
+            "en": "Attribute-Based Access Control (ABAC)",
+            "th": "การควบคุมการเข้าถึงตามคุณสมบัติ (ABAC)"
+          },
+          "description": {
+            "en": "Evaluates policies using user, resource, action, and environmental attributes.",
+            "th": "ประเมินสิทธิ์ตามนโยบายโดยใช้คุณสมบัติของผู้ใช้ ทรัพยากร การกระทำ และสภาพแวดล้อม"
+          },
+          "explanation": {
+            "en": "ABAC enables fine-grained, context-aware decisions—such as allowing payroll access only from managed devices during business hours.",
+            "th": "ABAC ช่วยตัดสินใจสิทธิ์ได้อย่างละเอียดตามบริบท เช่น อนุญาตเข้าถึงระบบเงินเดือนเฉพาะจากอุปกรณ์องค์กรในเวลาทำการ"
+          },
+          "domain": 3,
+          "objective": "3.2",
+          "topic": "Access control models: ABAC",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-013-term-pam",
+          "targetId": "MATCH-CC26-013-target-pam",
+          "term": {
+            "en": "Privileged Access Management (PAM)",
+            "th": "การจัดการสิทธิ์ระดับสูง (PAM)"
+          },
+          "description": {
+            "en": "Secures, monitors, and tightly controls administrative and high-privilege accounts.",
+            "th": "ปกป้อง เฝ้าระวัง และควบคุมบัญชีผู้ดูแลระบบและบัญชีที่มีสิทธิ์ระดับสูงอย่างเข้มงวด"
+          },
+          "explanation": {
+            "en": "PAM reduces administrative abuse through credential vaulting, session recording, and just-in-time elevation rather than leaving standing admin rights active.",
+            "th": "PAM ลดความเสี่ยงจากการใช้สิทธิ์ผู้ดูแลระบบในทางมิชอบด้วยการเก็บข้อมูลรับรองในคลัง บันทึกเซสชัน และยกระดับสิทธิ์เฉพาะเวลาจำเป็น"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "Privileged Access Management",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-013-term-idp",
+          "targetId": "MATCH-CC26-013-target-idp",
+          "term": {
+            "en": "Identity Provider (IdP)",
+            "th": "ผู้ให้บริการยืนยันตัวตน (IdP)"
+          },
+          "description": {
+            "en": "Authenticates users centrally and issues identity assertions to relying applications.",
+            "th": "ทำหน้าที่ยืนยันตัวตนผู้ใช้จากศูนย์กลางและออกหลักฐานยืนยันตัวตนให้แอปพลิเคชันที่เชื่อมต่อ"
+          },
+          "explanation": {
+            "en": "An IdP underpins federated identity and SSO so applications trust signed authentication tokens instead of storing separate local passwords.",
+            "th": "IdP เป็นศูนย์กลางของระบบ SSO และ Federated Identity ช่วยให้แอปพลิเคชันเชื่อถือโทเค็นยืนยันตัวตนแทนการเก็บรหัสผ่านแยกแต่ละระบบ"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "IAM infrastructure: IdP",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-013-term-accounting",
+          "targetId": "MATCH-CC26-013-target-accounting",
+          "term": {
+            "en": "Accounting",
+            "th": "การบันทึกและตรวจสอบการใช้งาน (Accounting)"
+          },
+          "description": {
+            "en": "Logs user activities and resource usage to support auditing and accountability.",
+            "th": "บันทึกกิจกรรมของผู้ใช้และการใช้งานทรัพยากรเพื่อสนับสนุนการตรวจสอบและติดตามความรับผิดชอบ"
+          },
+          "explanation": {
+            "en": "Accounting is the third pillar of AAA, capturing who accessed what and when so security teams can investigate incidents and prove compliance.",
+            "th": "Accounting เป็นเสาหลักที่สามของ AAA โดยเก็บบันทึกว่าใครเข้าถึงสิ่งใดและเมื่อใด เพื่อใช้สืบสวนเหตุการณ์และเป็นหลักฐานการปฏิบัติตามข้อกำหนด"
+          },
+          "domain": 3,
+          "objective": "3.1",
+          "topic": "AAA: Accounting",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        }
+      ],
+      "examTip": {
+        "en": "Compare IAM models by who decides access: DAC = resource owner, RBAC = job role, ABAC = dynamic attributes.",
+        "th": "แยกรูปแบบควบคุมสิทธิ์ตามผู้ตัดสินใจ: DAC = เจ้าของทรัพยากร, RBAC = บทบาทงาน, ABAC = คุณสมบัติหลายมิติ"
+      }
+    },
+    {
+      "id": "MATCH-CC26-014",
+      "difficulty": "medium",
+      "domainScope": "mixed-domains",
+      "domains": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.5",
+        "2.4",
+        "3.2",
+        "4.2",
+        "5.2"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-014-term-due-care",
+          "targetId": "MATCH-CC26-014-target-due-care",
+          "term": {
+            "en": "Due Care",
+            "th": "การปฏิบัติหน้าที่ด้วยความระมัดระวัง (Due Care)"
+          },
+          "description": {
+            "en": "Takes reasonable, responsible actions to implement and maintain security protections.",
+            "th": "ลงมือปฏิบัติและดูแลรักษามาตรการความปลอดภัยอย่างเหมาะสมและมีความรับผิดชอบ"
+          },
+          "explanation": {
+            "en": "Due care means doing the right operational work to protect assets—such as applying patches and enforcing policies—complementing the investigative work of due diligence.",
+            "th": "Due Care คือการลงมือดูแลรักษาความปลอดภัยอย่างเหมาะสม เช่น การแพตช์ระบบและบังคับใช้นโยบาย ทำควบคู่กับ Due Diligence ที่เน้นการสืบค้นตรวจสอบ"
+          },
+          "domain": 1,
+          "objective": "1.5",
+          "topic": "Ethics: Due Care",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-014-term-kpi",
+          "targetId": "MATCH-CC26-014-target-kpi",
+          "term": {
+            "en": "Key Performance Indicator (KPI)",
+            "th": "ตัวชี้วัดผลการดำเนินงานหลัก (KPI)"
+          },
+          "description": {
+            "en": "Measures how effectively a security process achieves defined operational targets.",
+            "th": "วัดประสิทธิผลของกระบวนการด้านความปลอดภัยในการบรรลุเป้าหมายปฏิบัติการที่กำหนด"
+          },
+          "explanation": {
+            "en": "KPIs track operational execution against goals—such as percentage of patches installed within SLA—unlike KRIs, which warn of rising risk exposure.",
+            "th": "KPI วัดผลการปฏิบัติงานเทียบกับเป้าหมาย เช่น ร้อยละการแพตช์ทันกำหนด ต่างจาก KRI ที่ใช้ส่งสัญญาณเตือนความเสี่ยงที่เพิ่มขึ้น"
+          },
+          "domain": 2,
+          "objective": "2.4",
+          "topic": "Security metrics: KPI",
+          "sources": [
+            "ISC2 Update 2026/Domain 2/Domain 2.md",
+            "content/isc2-cc-2026/reading/domain-2.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-014-term-jit-access",
+          "targetId": "MATCH-CC26-014-target-jit-access",
+          "term": {
+            "en": "Just-in-Time (JIT) Access",
+            "th": "การให้สิทธิ์เฉพาะเวลาที่จำเป็น (JIT Access)"
+          },
+          "description": {
+            "en": "Grants elevated privileges temporarily for a specific task and revokes them automatically.",
+            "th": "มอบสิทธิ์ระดับสูงเป็นการชั่วคราวสำหรับงานเฉพาะหน้าแล้วเพิกถอนอัตโนมัติเมื่อเสร็จสิ้น"
+          },
+          "explanation": {
+            "en": "JIT access eliminates standing administrative privileges, shrinking the window an attacker can exploit if an administrator's normal account is compromised.",
+            "th": "JIT Access ลดการถือสิทธิ์ผู้ดูแลระบบค้างไว้ตลอดเวลา ทำให้ช่วงเวลาที่ผู้โจมตีจะใช้สิทธิ์ระดับสูงได้ลดลงอย่างมาก"
+          },
+          "domain": 3,
+          "objective": "3.2",
+          "topic": "Modern IAM: JIT Access",
+          "sources": [
+            "ISC2 Update 2026/Domain 3/Domain 3.md",
+            "content/isc2-cc-2026/reading/domain-3.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-014-term-vlan",
+          "targetId": "MATCH-CC26-014-target-vlan",
+          "term": {
+            "en": "Virtual Local Area Network (VLAN)",
+            "th": "เครือข่ายท้องถิ่นเสมือน (VLAN)"
+          },
+          "description": {
+            "en": "Logically segments a switched Layer 2 network into separate broadcast domains.",
+            "th": "แบ่งเครือข่ายสวิตช์ชั้น 2 เชิงตรรกะออกเป็นหลายโดเมนบรอดแคสต์ที่แยกจากกัน"
+          },
+          "explanation": {
+            "en": "VLANs separate broadcast traffic using IEEE 802.1Q tags, though enforcing security between VLANs still requires Layer 3 routing with firewalls or ACLs.",
+            "th": "VLAN แยกทราฟฟิกบรอดแคสต์ด้วยแท็ก IEEE 802.1Q แต่การบังคับใช้นโยบายความปลอดภัยข้าม VLAN ยังต้องอาศัยไฟร์วอลล์หรือ ACL ในชั้น 3"
+          },
+          "domain": 4,
+          "objective": "4.2",
+          "topic": "Network segmentation: VLAN",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-014-term-edr",
+          "targetId": "MATCH-CC26-014-target-edr",
+          "term": {
+            "en": "Endpoint Detection and Response (EDR)",
+            "th": "ระบบตรวจจับและตอบสนองบนเครื่องลูกข่าย (EDR)"
+          },
+          "description": {
+            "en": "Continuously monitors endpoint behavior to detect threats and isolate compromised hosts.",
+            "th": "เฝ้าระวังพฤติกรรมบนเครื่องลูกข่ายอย่างต่อเนื่องเพื่อตรวจจับภัยคุกคามและแยกเครื่องที่ถูกบุกรุก"
+          },
+          "explanation": {
+            "en": "EDR records process, file, and registry telemetry on workstations and servers, giving analysts visibility and rapid host containment beyond signature-only antivirus.",
+            "th": "EDR บันทึกข้อมูลพฤติกรรมโพรเซสและไฟล์บนเครื่องลูกข่าย ช่วยให้นักวิเคราะห์ตรวจพบภัยซับซ้อนและแยกเครื่องออกจากเครือข่ายได้ทันที"
+          },
+          "domain": 5,
+          "objective": "5.2",
+          "topic": "Endpoint monitoring: EDR",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-015",
+      "difficulty": "easy",
+      "domainScope": "single-domain",
+      "domains": [
+        4
+      ],
+      "objectives": [
+        "4.3"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-015-term-iaas",
+          "targetId": "MATCH-CC26-015-target-iaas",
+          "term": {
+            "en": "Infrastructure as a Service (IaaS)",
+            "th": "บริการโครงสร้างพื้นฐานคลาวด์ (IaaS)"
+          },
+          "description": {
+            "en": "Provides virtualized compute, storage, and networking while customers manage operating systems.",
+            "th": "ให้บริการประมวลผล พื้นที่จัดเก็บ และเครือข่ายเสมือนโดยลูกค้าดูแลระบบปฏิบัติการและแอปเอง"
+          },
+          "explanation": {
+            "en": "In IaaS, the cloud provider secures physical facilities and hypervisors, while the customer patches guest operating systems, middleware, and applications.",
+            "th": "ใน IaaS ผู้ให้บริการดูแลศูนย์ข้อมูลและฮาร์ดแวร์ ส่วนลูกค้าต้องดูแลการแพตช์ระบบปฏิบัติการและแอปพลิเคชันบนเครื่องเสมือนเอง"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud service models: IaaS",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-015-term-paas",
+          "targetId": "MATCH-CC26-015-target-paas",
+          "term": {
+            "en": "Platform as a Service (PaaS)",
+            "th": "บริการแพลตฟอร์มคลาวด์ (PaaS)"
+          },
+          "description": {
+            "en": "Delivers a managed runtime environment so developers deploy applications without managing servers.",
+            "th": "ให้บริการสภาพแวดล้อมพร้อมรันที่จัดการไว้แล้วเพื่อให้นักพัฒนาปรับใช้แอปได้โดยไม่ต้องดูแลเซิร์ฟเวอร์"
+          },
+          "explanation": {
+            "en": "PaaS abstracts underlying operating systems and hardware patching, letting teams focus on application code, data, and identity configuration.",
+            "th": "PaaS ลดภาระการดูแลระบบปฏิบัติการและเซิร์ฟเวอร์ ทำให้นักพัฒนาโฟกัสที่โค้ดแอปพลิเคชัน การตั้งค่า และความปลอดภัยของข้อมูล"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud service models: PaaS",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-015-term-saas",
+          "targetId": "MATCH-CC26-015-target-saas",
+          "term": {
+            "en": "Software as a Service (SaaS)",
+            "th": "บริการซอฟต์แวร์คลาวด์ (SaaS)"
+          },
+          "description": {
+            "en": "Delivers fully managed, ready-to-use software applications over the internet.",
+            "th": "ให้บริการซอฟต์แวร์แอปพลิเคชันสำเร็จรูปที่พร้อมใช้งานผ่านอินเทอร์เน็ตโดยผู้ให้บริการดูแลระบบหลังบ้าน"
+          },
+          "explanation": {
+            "en": "With SaaS (such as cloud email or CRM), the provider manages the infrastructure and software, while the customer remains accountable for user access and data.",
+            "th": "ใน SaaS เช่น อีเมลคลาวด์ ผู้ให้บริการดูแลโครงสร้างและซอฟต์แวร์ทั้งหมด แต่ลูกค้ายังคงรับผิดชอบการจัดการสิทธิ์ผู้ใช้และข้อมูลของตน"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud service models: SaaS",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-015-term-hybrid-cloud",
+          "targetId": "MATCH-CC26-015-target-hybrid-cloud",
+          "term": {
+            "en": "Hybrid Cloud",
+            "th": "คลาวด์แบบผสมผสาน (Hybrid Cloud)"
+          },
+          "description": {
+            "en": "Integrates private on-premises infrastructure with public cloud services into one environment.",
+            "th": "เชื่อมโยงโครงสร้างพื้นฐานคลาวด์ส่วนตัวในองค์กรเข้ากับบริการคลาวด์สาธารณะให้ทำงานร่วมกัน"
+          },
+          "explanation": {
+            "en": "Hybrid cloud lets organizations keep highly sensitive workloads on premises while bursting elastic or public-facing workloads into a public cloud.",
+            "th": "Hybrid Cloud ช่วยให้องค์กรเก็บงานที่อ่อนไหวสูงไว้ภายในองค์กร พร้อมใช้ความยืดหยุ่นของคลาวด์สาธารณะสำหรับงานที่ต้องการขยายตัว"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud deployment: Hybrid Cloud",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-015-term-multi-cloud",
+          "targetId": "MATCH-CC26-015-target-multi-cloud",
+          "term": {
+            "en": "Multi-Cloud",
+            "th": "การใช้คลาวด์หลายผู้ให้บริการ (Multi-Cloud)"
+          },
+          "description": {
+            "en": "Uses cloud services from two or more independent public cloud providers.",
+            "th": "ใช้งานบริการคลาวด์จากผู้ให้บริการคลาวด์สาธารณะอิสระตั้งแต่สองรายขึ้นไป"
+          },
+          "explanation": {
+            "en": "Multi-cloud helps avoid vendor lock-in and leverage specialized services across providers, though it increases complexity for consistent IAM and monitoring.",
+            "th": "Multi-Cloud ช่วยลดการพึ่งพาผู้ให้บริการรายเดียวและเลือกใช้บริการที่เหมาะสม แต่เพิ่มความซับซ้อนในการกำกับดูแลสิทธิ์และเฝ้าระวังข้ามคลาวด์"
+          },
+          "domain": 4,
+          "objective": "4.3",
+          "topic": "Cloud deployment: Multi-Cloud",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        }
+      ],
+      "examTip": {
+        "en": "Separate cloud service models by what the provider manages: IaaS = infrastructure, PaaS = runtime platform, SaaS = complete application.",
+        "th": "แยกรูปแบบบริการคลาวด์ตามสิ่งที่ผู้ให้บริการดูแล: IaaS = โครงสร้างพื้นฐาน, PaaS = แพลตฟอร์มรันไทม์, SaaS = แอปพลิเคชันสำเร็จรูป"
+      }
+    },
+    {
+      "id": "MATCH-CC26-016",
+      "difficulty": "easy-medium",
+      "domainScope": "cross-domain",
+      "domains": [
+        1,
+        4,
+        5
+      ],
+      "objectives": [
+        "1.1",
+        "4.1",
+        "5.1"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-016-term-symmetric-encryption",
+          "targetId": "MATCH-CC26-016-target-symmetric-encryption",
+          "term": {
+            "en": "Symmetric Encryption",
+            "th": "การเข้ารหัสแบบสมมาตร (Symmetric Encryption)"
+          },
+          "description": {
+            "en": "Uses a single shared secret key for both encryption and decryption.",
+            "th": "ใช้กุญแจลับร่วมกันเพียงดอกเดียวสำหรับทั้งการเข้ารหัสและถอดรหัส"
+          },
+          "explanation": {
+            "en": "Symmetric algorithms such as AES are fast and ideal for bulk data protection, but securely distributing the shared key between parties is a key challenge.",
+            "th": "อัลกอริทึมแบบสมมาตรเช่น AES ทำงานเร็วและเหมาะกับข้อมูลขนาดใหญ่ แต่มีความท้าทายในการแจกจ่ายกุญแจลับร่วมกันอย่างปลอดภัย"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Cryptography: Symmetric",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-016-term-asymmetric-encryption",
+          "targetId": "MATCH-CC26-016-target-asymmetric-encryption",
+          "term": {
+            "en": "Asymmetric Encryption",
+            "th": "การเข้ารหัสแบบอสมมาตร (Asymmetric Encryption)"
+          },
+          "description": {
+            "en": "Uses a mathematically linked public key and private key pair.",
+            "th": "ใช้คู่กุญแจสาธารณะและกุญแจส่วนตัวที่เชื่อมโยงกันทางคณิตศาสตร์"
+          },
+          "explanation": {
+            "en": "Asymmetric cryptography solves key distribution and enables digital signatures; data encrypted with a recipient's public key can be decrypted only with their private key.",
+            "th": "การเข้ารหัสแบบอสมมาตรแก้ปัญหาการส่งกุญแจลับและรองรับลายเซ็นดิจิทัล โดยข้อมูลที่เข้ารหัสด้วยกุญแจสาธารณะจะถอดรหัสได้ด้วยกุญแจส่วนตัวที่คู่กันเท่านั้น"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Cryptography: Asymmetric",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-016-term-digital-signature",
+          "targetId": "MATCH-CC26-016-target-digital-signature",
+          "term": {
+            "en": "Digital Signature",
+            "th": "ลายเซ็นดิจิทัล (Digital Signature)"
+          },
+          "description": {
+            "en": "Cryptographically binds a message digest to a signer using a private key.",
+            "th": "ผูกค่าแฮชของข้อความเข้ากับผู้ลงนามด้วยกุญแจส่วนตัวทางวิทยาการรหัสลับ"
+          },
+          "explanation": {
+            "en": "A digital signature verifies integrity, authenticity, and non-repudiation when validated with the signer's public key; by itself, it does not encrypt message contents.",
+            "th": "ลายเซ็นดิจิทัลพิสูจน์ความครบถ้วน แหล่งที่มา และการปฏิเสธความรับผิดไม่ได้เมื่อตรวจด้วยกุญแจสาธารณะของผู้ส่ง โดยไม่ได้เข้ารหัสปิดบังเนื้อหาข้อความ"
+          },
+          "domain": 5,
+          "objective": "5.1",
+          "topic": "Cryptography: Digital Signature",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-016-term-tls",
+          "targetId": "MATCH-CC26-016-target-tls",
+          "term": {
+            "en": "Transport Layer Security (TLS)",
+            "th": "โปรโตคอลความปลอดภัยระดับขนส่ง (TLS)"
+          },
+          "description": {
+            "en": "Encrypts and authenticates network communications between clients and servers.",
+            "th": "เข้ารหัสและยืนยันตัวตนการสื่อสารผ่านเครือข่ายระหว่างไคลเอนต์กับเซิร์ฟเวอร์"
+          },
+          "explanation": {
+            "en": "TLS secures web traffic (HTTPS) and other application protocols against eavesdropping and tampering in transit using certificates and session encryption.",
+            "th": "TLS ปกป้องการรับส่งข้อมูลเว็บ (HTTPS) และโปรโตคอลอื่นจากการดักฟังและปลอมแปลงระหว่างทางด้วยใบรับรองดิจิทัลและการเข้ารหัสเซสชัน"
+          },
+          "domain": 4,
+          "objective": "4.1",
+          "topic": "Secure protocols: TLS",
+          "sources": [
+            "ISC2 Update 2026/Domain 4/Domain 4.md",
+            "content/isc2-cc-2026/reading/domain-4.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-016-term-pki",
+          "targetId": "MATCH-CC26-016-target-pki",
+          "term": {
+            "en": "Public Key Infrastructure (PKI)",
+            "th": "โครงสร้างพื้นฐานกุญแจสาธารณะ (PKI)"
+          },
+          "description": {
+            "en": "Manages digital certificates and public-key trust across users and systems.",
+            "th": "บริหารจัดการใบรับรองดิจิทัลและความน่าเชื่อถือของกุญแจสาธารณะระหว่างผู้ใช้และระบบ"
+          },
+          "explanation": {
+            "en": "PKI uses Certificate Authorities (CAs) to issue, validate, and revoke digital certificates that bind public keys to verified identities.",
+            "th": "PKI อาศัยหน่วยงานออกใบรับรอง (CA) ในการออก ตรวจสอบ และเพิกถอนใบรับรองดิจิทัลเพื่อยืนยันว่ากุญแจสาธารณะเป็นของตัวตนที่แท้จริง"
+          },
+          "domain": 1,
+          "objective": "1.1",
+          "topic": "Cryptography trust: PKI",
+          "sources": [
+            "ISC2 Update 2026/Domain 1/Domain 1.md",
+            "content/isc2-cc-2026/reading/domain-1.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MATCH-CC26-017",
+      "difficulty": "medium",
+      "domainScope": "single-domain",
+      "domains": [
+        5
+      ],
+      "objectives": [
+        "5.5"
+      ],
+      "instruction": {
+        "en": "Match each term to its corresponding description.",
+        "th": "จับคู่แต่ละคำกับคำอธิบายที่ตรงกัน"
+      },
+      "pairs": [
+        {
+          "termId": "MATCH-CC26-017-term-sast",
+          "targetId": "MATCH-CC26-017-target-sast",
+          "term": {
+            "en": "Static Application Security Testing (SAST)",
+            "th": "การทดสอบความปลอดภัยโค้ดแบบสถิต (SAST)"
+          },
+          "description": {
+            "en": "Analyzes application source code or binaries for flaws without executing the program.",
+            "th": "วิเคราะห์ซอร์สโค้ดหรือไบนารีของแอปพลิเคชันเพื่อหาจุดอ่อนโดยไม่ต้องรันโปรแกรม"
+          },
+          "explanation": {
+            "en": "SAST is a white-box technique used early in the SDLC (\"shift left\") to locate exact vulnerable lines of code, though it cannot detect runtime configuration issues.",
+            "th": "SAST เป็นการตรวจแบบ White-box ในช่วงต้นของ SDLC เพื่อชี้บรรทัดโค้ดที่มีช่องโหว่ได้แม่นยำ แต่ไม่สามารถตรวจจับปัญหาที่เกิดเฉพาะตอนรันระบบจริง"
+          },
+          "domain": 5,
+          "objective": "5.5",
+          "topic": "Application testing: SAST",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-017-term-dast",
+          "targetId": "MATCH-CC26-017-target-dast",
+          "term": {
+            "en": "Dynamic Application Security Testing (DAST)",
+            "th": "การทดสอบความปลอดภัยแอปขณะทำงาน (DAST)"
+          },
+          "description": {
+            "en": "Tests a running application externally to discover runtime security weaknesses.",
+            "th": "ทดสอบแอปพลิเคชันที่กำลังทำงานอยู่จากภายนอกเพื่อค้นหาจุดอ่อนด้านความปลอดภัยขณะรัน"
+          },
+          "explanation": {
+            "en": "DAST is a black-box approach simulating external attacks against live interfaces and APIs, uncovering runtime flaws such as authentication or server misconfigurations.",
+            "th": "DAST เป็นการทดสอบแบบ Black-box ที่จำลองการโจมตีจากภายนอกขณะระบบทำงาน ช่วยพบช่องโหว่การตั้งค่าและการยืนยันตัวตนที่โค้ดอย่างเดียวไม่เห็น"
+          },
+          "domain": 5,
+          "objective": "5.5",
+          "topic": "Application testing: DAST",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-017-term-vulnerability-assessment",
+          "targetId": "MATCH-CC26-017-target-vulnerability-assessment",
+          "term": {
+            "en": "Vulnerability Assessment",
+            "th": "การประเมินช่องโหว่ (Vulnerability Assessment)"
+          },
+          "description": {
+            "en": "Identifies, classifies, and prioritizes known weaknesses without actively exploiting them.",
+            "th": "ค้นหา จัดหมวดหมู่ และจัดลำดับความสำคัญของช่องโหว่ที่ทราบโดยไม่เจาะระบบจริง"
+          },
+          "explanation": {
+            "en": "Vulnerability assessments give broad visibility across many assets quickly, whereas penetration testing actively exploits weaknesses to prove real-world impact.",
+            "th": "การประเมินช่องโหว่ให้ภาพรวมจุดอ่อนครอบคลุมหลายระบบอย่างรวดเร็ว ต่างจากการทดสอบเจาะระบบที่ทดลองโจมตีจริงเพื่อพิสูจน์ผลกระทบ"
+          },
+          "domain": 5,
+          "objective": "5.5",
+          "topic": "Security assessments",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-017-term-penetration-testing",
+          "targetId": "MATCH-CC26-017-target-penetration-testing",
+          "term": {
+            "en": "Penetration Testing",
+            "th": "การทดสอบเจาะระบบ (Penetration Testing)"
+          },
+          "description": {
+            "en": "Simulates authorized attacks to actively exploit weaknesses and evaluate real impact.",
+            "th": "จำลองการโจมตีที่ได้รับอนุญาตเพื่อทดลองเจาะช่องโหว่และประเมินผลกระทบจริง"
+          },
+          "explanation": {
+            "en": "Penetration testing validates whether discovered flaws can be chained to reach sensitive assets under defined rules of engagement and written authorization.",
+            "th": "การทดสอบเจาะระบบยืนยันว่าช่องโหว่สามารถถูกใช้โจมตีจริงได้หรือไม่ ภายใต้ขอบเขต กติกา และการอนุญาตเป็นลายลักษณ์อักษร"
+          },
+          "domain": 5,
+          "objective": "5.5",
+          "topic": "Penetration testing",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        },
+        {
+          "termId": "MATCH-CC26-017-term-threat-modeling",
+          "targetId": "MATCH-CC26-017-target-threat-modeling",
+          "term": {
+            "en": "Threat Modeling",
+            "th": "การสร้างแบบจำลองภัยคุกคาม (Threat Modeling)"
+          },
+          "description": {
+            "en": "Systematically identifies potential design threats and mitigations before building a system.",
+            "th": "ระบุภัยคุกคามเชิงสถาปัตยกรรมและแนวทางป้องกันอย่างเป็นระบบตั้งแต่ขั้นตอนออกแบบ"
+          },
+          "explanation": {
+            "en": "Frameworks like STRIDE help architects uncover spoofing, tampering, or privilege escalation flaws during design when fixes are far less costly.",
+            "th": "กรอบแนวคิดเช่น STRIDE ช่วยให้ผู้ออกแบบพบความเสี่ยงตั้งแต่ก่อนเขียนโค้ด ทำให้แก้ไขได้ประหยัดและมีประสิทธิภาพกว่าการแก้หลังใช้งานจริง"
+          },
+          "domain": 5,
+          "objective": "5.5",
+          "topic": "Secure design: Threat Modeling",
+          "sources": [
+            "ISC2 Update 2026/Domain 5/Domain 5.md",
+            "content/isc2-cc-2026/reading/domain-5.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

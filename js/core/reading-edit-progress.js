@@ -436,3 +436,30 @@ export function saveReadingLocation(location) {
 export function clearReadingProgress() {
   return getReadingProgressStore().clearProgress();
 }
+
+/**
+ * Loads persisted Reading Notes progress ONLY if explicitly stored in localStorage.
+ * Returns null when no reading session has been saved yet (or if stored payload is invalid).
+ * @param {Storage} [providedStorage]
+ * @returns {Object|null}
+ */
+export function loadStoredReadingProgress(providedStorage = null) {
+  try {
+    const storage = resolveStorage(providedStorage);
+    const raw = storage.getItem(READING_PROGRESS_KEY);
+    if (!raw || raw.length > 500000) return null;
+    const parsed = JSON.parse(raw);
+    return validateProgressData(parsed);
+  } catch (e) {
+    return null;
+  }
+}
+
+/**
+ * Returns true if a valid persisted Reading Notes progress record exists in storage.
+ * @param {Storage} [providedStorage]
+ * @returns {boolean}
+ */
+export function hasStoredReadingProgress(providedStorage = null) {
+  return loadStoredReadingProgress(providedStorage) !== null;
+}

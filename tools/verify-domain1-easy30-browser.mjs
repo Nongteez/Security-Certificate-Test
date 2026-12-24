@@ -10,6 +10,7 @@ const domain=Number(process.env.QA_DOMAIN || 1);
 assert.ok([1,2,3,4,5].includes(domain));
 const cohort=domain===5?{first:1574,last:1733,count:160,bankCount:200,slug:'import160'}:
   domain===1&&process.env.QA_BATCH==='set2-50'?{first:1474,last:1523,count:50,bankCount:200,slug:'set2-50'}:
+  domain===2&&process.env.QA_BATCH==='import150'?{first:1734,last:1883,count:150,bankCount:200,slug:'import150'}:
   domain===2?{first:608,last:1473,count:50,bankCount:50,slug:'refined50'}:
   domain===3&&process.env.QA_BATCH==='mixedv2-50'?{first:1524,last:1573,count:50,bankCount:200,slug:'mixedv2-50'}:
   domain===3&&process.env.QA_BATCH==='easy29'?{first:1435,last:1463,count:29,bankCount:200,slug:'easy29'}:
@@ -118,7 +119,7 @@ try {
   await click('[data-version-id="next-bank"]');
   await waitFor("!!document.querySelector('#btn-study-answers')");
   check(`configuration loads Domain ${domain} with ${cohort.bankCount} questions`,await evaluate(`config.domains[${domain-1}].questionCount===${cohort.bankCount}&&[...document.querySelectorAll('.dcount-badge')].some(e=>e.textContent.trim()==='${cohort.bankCount}')`));
-  check('sequential opening is read from the published bank',await evaluate(`(()=>{const qs=engine.createPracticeSession({questionsByDomain:bank,selectedDomainIds:[${domain}],order:'all',questionCount:7});return ${domain===2?"JSON.stringify(qs.map(q=>q.id))===JSON.stringify([608,609,610,611,612,613,614])":"JSON.stringify(qs.map(q=>q.difficulty==='easy'))===JSON.stringify([true,true,true,false,true,true,false])"};})()`));
+  check('sequential opening is read from the published bank',await evaluate(`(()=>{const qs=engine.createPracticeSession({questionsByDomain:bank,selectedDomainIds:[${domain}],order:'all',questionCount:8});return ${domain===2&&process.env.QA_BATCH==='import150'?"JSON.stringify(qs.map(q=>q.id>=1734))===JSON.stringify([true,true,true,false,true,true,true,false])&&qs.slice(0,3).every(q=>q.difficulty==='easy')&&qs[3].id===608&&qs[7].id===609":domain===2?"JSON.stringify(qs.slice(0,7).map(q=>q.id))===JSON.stringify([608,609,610,611,612,613,614])":"JSON.stringify(qs.slice(0,7).map(q=>q.difficulty==='easy'))===JSON.stringify([true,true,true,false,true,true,false])"};})()`));
   async function openView(view,fallback=false) {
     await evaluate(`mount('${view}',${fallback})`);
     if(view!=='study') {
