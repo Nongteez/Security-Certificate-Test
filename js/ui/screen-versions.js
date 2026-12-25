@@ -1,7 +1,5 @@
 import { getExamVersions, resolveExamVersion } from '../../data/exam-versions.js';
-import { state, updateSetup } from '../core/state.js';
 import { renderThemeToggle, attachThemeToggle } from './components/theme-toggle.js';
-import { matchingDescription } from './screen-matching.js';
 import information, { informationLabels } from '../../data/exam-version-info.js';
 
 const versionIcon = kind => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">${kind === 'notebook' ? '<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M3 7h4m-4 5h4m-4 5h4m5-10h5m-5 4h5"/>' : kind === 'sparkle' ? '<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5Z"/>' : kind === 'legacy' ? '<path d="M3 12a9 9 0 1 0 2.7-6.3L3 8m0-5v5h5m4-1v5l3 2"/>' : kind === 'current' ? '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>' : '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 11h18"/>'}</svg>`;
@@ -108,9 +106,6 @@ export function renderExamVersionsScreen(container, cert, onSelectVersion, onBac
       <div class="start-top-bar">
         <button type="button" class="btn btn-secondary btn-back-home" id="btn-versions-back">← Back to Certifications</button>
         <div class="start-top-actions">
-          <div class="lang-toggle" role="group" aria-label="Language selection">
-            ${['en', 'th', 'both'].map(lang => `<button type="button" class="lang-btn ${state.setup.language === lang ? 'active' : ''}" data-lang="${lang}">${lang === 'both' ? 'EN+TH' : lang.toUpperCase()}</button>`).join('')}
-          </div>
           ${renderThemeToggle('versions-theme-toggle')}
         </div>
       </div>
@@ -145,7 +140,7 @@ export function renderExamVersionsScreen(container, cert, onSelectVersion, onBac
                   <div class="version-card-header">${isMatching ? `<span class="version-label version-label-new">${versionIcon('sparkle')}<span>New</span></span>` : version.id === 'isc2-cc-reading-notes-edit' ? `<span class="version-label version-label-note">${versionIcon('notebook')}<span>Note</span></span>` : ''}
                   ${examLabels ? `<span class="version-label">${versionIcon(examStyle)}<span>${examLabels.badge}</span></span>` : ''}</div>
                   <h3 class="cert-card-title">${escapeHtml(version.title)}</h3>
-                  <p class="cert-card-desc">${isMatching ? matchingDescription() : escapeHtml(version.description)}</p>
+                  <p class="cert-card-desc">${escapeHtml(version.description)}</p>
                   <div class="version-card-metadata">
                   ${examLabels ? `<p class="version-effective">${versionIcon('calendar')}<span>${examLabels.date}</span></p>` : ''}
                   ${version.questionCount !== undefined ? `<span class="meta-badge meta-badge-count">${version.questionCount} Questions</span>` : ''}
@@ -238,7 +233,7 @@ export function renderExamVersionsScreen(container, cert, onSelectVersion, onBac
       if (targetVersion.type === 'vocabulary' && targetVersion.status !== 'available') return;
       if (targetVersion.type === 'reading' && targetVersion.status !== 'available') return;
       selectionPending = true;
-      const controls = [...infoButtons, ...container.querySelectorAll('.lang-btn')];
+      const controls = [...infoButtons];
       controls.forEach(control => { control.disabled = true; });
       try {
         await onSelectVersion(id);
@@ -246,15 +241,6 @@ export function renderExamVersionsScreen(container, cert, onSelectVersion, onBac
         selectionPending = false;
         controls.forEach(control => { control.disabled = false; });
       }
-    });
-  });
-  container.querySelectorAll('.lang-btn').forEach(button => {
-    button.addEventListener('click', () => {
-      if (selectionPending) return;
-      const currentInfoId = openInfoId;
-      closeInformation();
-      updateSetup({ language: button.getAttribute('data-lang') });
-      renderExamVersionsScreen(container, cert, onSelectVersion, onBack, error, currentInfoId, learningAvailability);
     });
   });
   attachThemeToggle(container, 'versions-theme-toggle');
