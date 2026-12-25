@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -86,4 +86,30 @@ test('nested QA, temporary and profile files cannot be published or pass verific
   const rebuilt = run(project, build);
   assert.equal(rebuilt.status, 0, rebuilt.output);
   assert.ok(!existsSync(rogue), 'Rebuild must discard files left by a previous build');
+});
+
+test('all reachable runtime modules and Matching assets are packaged and unmanifested imports fail verification', t => {
+  const project = fixture(t);
+  const verified = run(project, verify);
+  assert.equal(verified.status, 0, verified.output);
+  for (const required of [
+    'css/matching.css',
+    'data/matching/isc2-cc-2026-samples.js',
+    'js/core/matching.js',
+    'js/core/matching-storage.js',
+    'js/core/reading-edit-summary.js',
+    'js/ui/screen-matching.js'
+  ]) {
+    assert.ok(existsSync(join(project, 'dist', required)), `Missing ${required} in dist`);
+  }
+
+  // Simulate forgetting a newly imported module from tools/production-runtime.mjs
+  const runtimeFile = join(project, 'tools/production-runtime.mjs');
+  const original = readFileSync(runtimeFile, 'utf8');
+  writeFileSync(runtimeFile, original.replace("  'js/ui/screen-matching.js',\r\n", '').replace("  'js/ui/screen-matching.js',\n", ''));
+  const rebuilt = run(project, build);
+  assert.equal(rebuilt.status, 0, rebuilt.output);
+  const brokenCheck = run(project, verify, '--verify-only');
+  assert.equal(brokenCheck.status, 1, brokenCheck.output);
+  assert.match(brokenCheck.output, /Unpackaged runtime dependency[\s\S]*js\/ui\/screen-matching\.js/);
 });
